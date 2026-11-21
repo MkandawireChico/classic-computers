@@ -13,6 +13,7 @@ export default async function CartPage() {
   const availableItems = cart.items.filter((item) => item.isAvailable);
   const unavailableItems = cart.items.filter((item) => !item.isAvailable);
   const itemCount = availableItems.reduce((sum, item) => sum + item.quantity, 0);
+  const unavailableItemCount = unavailableItems.reduce((sum, item) => sum + item.quantity, 0);
 
   if (cart.items.length === 0) {
     return (
@@ -122,6 +123,12 @@ export default async function CartPage() {
               <span>Available items</span>
               <span className="font-semibold tabular-nums text-slate-900">{itemCount}</span>
             </div>
+            {unavailableItemCount > 0 ? (
+              <div className="mt-3 flex items-center justify-between gap-3 text-sm text-amber-800">
+                <span>Unavailable items, excluded</span>
+                <span className="font-semibold tabular-nums">{unavailableItemCount}</span>
+              </div>
+            ) : null}
             <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-4">
               <span className="text-sm font-semibold text-slate-700">Subtotal</span>
               <span className="text-xl font-extrabold tabular-nums text-[#102033]">{formatMoney(cart.subtotal)}</span>
