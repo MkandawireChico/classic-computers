@@ -39,7 +39,7 @@ export function DeleteAddressButton({ addressId }: { addressId: string }) {
       >
         {isPending ? "Deleting..." : "Delete"}
       </button>
-      {error ? <Alert variant="danger" className="text-xs">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger" className="text-xs">{error}</Alert></div> : null}
     </div>
   );
 }
