@@ -66,7 +66,7 @@ export function CorporateEnquiryForm() {
   if (submitted) {
     return (
       <div className="space-y-4">
-        <Alert variant="success" className="space-y-3">
+        <Alert variant="success" role="status" aria-live="polite" className="space-y-3">
           <p className="font-medium">Corporate enquiry submitted</p>
           <p className="text-sm">
             Thank you — your corporate enquiry has been received. Our team will follow up using the
@@ -85,7 +85,7 @@ export function CorporateEnquiryForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <section className="space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
         <div>
