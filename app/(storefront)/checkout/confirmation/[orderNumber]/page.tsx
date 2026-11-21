@@ -16,7 +16,20 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
   const isBankProvider = paymentProvider && "accountNumber" in paymentProvider;
   const accountNumber = isBankProvider ? paymentProvider.accountNumber : null;
   const walletNumber = paymentProvider && "walletNumber" in paymentProvider ? paymentProvider.walletNumber : null;
-  const copyDetails = paymentProvider
+  const paymentStatus = order.payment_status as "unpaid" | "paid" | "refunded" | "partial";
+  const paymentStatusLabel: Record<typeof paymentStatus, string> = {
+    unpaid: "Unpaid",
+    paid: "Paid and verified",
+    refunded: "Refunded",
+    partial: "Partially paid",
+  };
+  const paymentStatusMessage: Record<typeof paymentStatus, string> = {
+    unpaid: "Payment has not yet been verified. Follow the instructions below if you selected a bank or mobile-money transfer.",
+    paid: "Classic Computers has recorded and verified your payment.",
+    refunded: "A refund has been recorded for this order. Contact our team if you need an update.",
+    partial: "A partial payment has been recorded. Contact our team to confirm the outstanding balance.",
+  };
+  const copyDetails = paymentProvider && paymentStatus !== "paid" && paymentStatus !== "refunded"
     ? [
         paymentProvider.name,
         `Account holder: ${paymentProvider.accountHolder}`,
@@ -44,14 +57,15 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
               <p className="mt-1 text-lg font-extrabold tracking-wide text-emerald-950">{order.order_number}</p>
             </div>
           </div>
-          <div className="mt-6 grid gap-3 border-t border-slate-100 pt-5 sm:grid-cols-3">
+          <div className="mt-6 grid gap-3 border-t border-slate-100 pt-5 sm:grid-cols-2 lg:grid-cols-4">
             <ConfirmationMeta label="Placed" value={new Date(order.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })} />
             <ConfirmationMeta label="Order status" value={order.order_status.replace(/_/g, " ")} />
+            <ConfirmationMeta label="Payment status" value={paymentStatusLabel[paymentStatus] ?? String(order.payment_status).replace(/_/g, " ")} />
             <ConfirmationMeta label="Fulfilment" value={order.fulfillment_type === "pickup" ? "Pickup in-store" : "Delivery"} />
           </div>
         </header>
 
-        {paymentProvider && copyDetails ? (
+        {paymentStatus !== "paid" && paymentStatus !== "refunded" && paymentProvider && copyDetails ? (
           <section className="mt-6 rounded-2xl border border-cyan-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-instructions-heading">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <div>
@@ -84,6 +98,16 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
             </div>
           </section>
         ) : null}
+
+        <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-status-heading">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="payment-status-heading" className="text-base font-bold text-[#102033]">Payment status</h2>
+            <span className={`rounded-full px-3 py-1 text-xs font-bold ${paymentStatus === "paid" ? "bg-emerald-50 text-emerald-800" : paymentStatus === "refunded" ? "bg-slate-100 text-slate-700" : "bg-amber-50 text-amber-800"}`}>
+              {paymentStatusLabel[paymentStatus] ?? String(order.payment_status).replace(/_/g, " ")}
+            </span>
+          </div>
+          <p className="mt-2 text-sm leading-6 text-slate-600">{paymentStatusMessage[paymentStatus] ?? "Contact our team for confirmation of your payment status."}</p>
+        </section>
 
         {order.fulfillment_type === "delivery" && order.delivery_snapshot ? (
           <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="delivery-heading">
@@ -132,8 +156,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <h2 className="text-base font-bold text-[#102033]">What happens next?</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Our team will contact you using the details supplied at checkout to coordinate your order.
-            {paymentProvider ? " For bank or mobile-money transfers, we will update payment status after verifying the transaction." : ""}
+            Our team will contact you using the details supplied at checkout to coordinate your order. Payment status changes only after our team records the relevant payment confirmation.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             {!order.guest_name ? (
