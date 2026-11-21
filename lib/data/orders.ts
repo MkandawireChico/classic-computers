@@ -8,6 +8,7 @@ export interface OrderListItem {
   created_at: string;
   order_status: string;
   payment_status: string;
+  fulfillment_type: string;
   total: number;
   verified_received: number;
   total_refunded: number;
@@ -90,7 +91,7 @@ export async function getMyOrders(): Promise<OrderListItem[]> {
   // throughout lib/data/ and lib/services/ for tables Phase 3's type file
   // didn't cover.
   const { data, error } = await (supabase.from("orders") as any)
-    .select("id, order_number, created_at, order_status, payment_status, total, order_items(product_id, product_name_snapshot)")
+    .select("id, order_number, created_at, order_status, payment_status, fulfillment_type, total, order_items(product_id, product_name_snapshot)")
     .order("created_at", { ascending: false });
 
   if (error) {
