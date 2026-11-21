@@ -68,7 +68,9 @@ export default async function OrdersPage() {
                     <Badge variant={order.payment_status === "paid" ? "success" : order.payment_status === "refunded" || order.payment_status === "partially_refunded" ? "neutral" : "warning"}>
                       Payment {order.payment_status.replace(/_/g, " ")}
                     </Badge>
+                    <Badge variant="neutral">{order.fulfillment_type === "pickup" ? "Store pickup" : "Delivery"}</Badge>
                   </div>
+                  <p className="mt-2 text-xs text-slate-500">{order.items.length} product line{order.items.length === 1 ? "" : "s"}</p>
                   <p className="mt-2 text-xs font-semibold text-slate-600">
                     {order.outstanding_balance === null
                       ? "Historical payment balance needs review"
