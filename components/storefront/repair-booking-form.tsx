@@ -203,17 +203,19 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Progress Indicator */}
-      <div className="flex items-center justify-between">
+      <nav aria-label="Repair request progress" className="space-y-2">
+        <p className="sr-only" aria-live="polite">Step {currentStepIndex + 1} of {visibleSteps.length}: {visibleSteps[currentStepIndex]?.title}</p>
+        <ol className="flex items-center justify-between">
         {visibleSteps.map((step, index) => {
           const stepNumber = index + 1;
           const isActive = step.id === currentStep;
           const isCompleted = currentStepIndex > index;
 
           return (
-            <div key={step.id} className="flex flex-1 items-center">
+            <li key={step.id} aria-current={isActive ? "step" : undefined} className="flex flex-1 items-center">
               <div className="flex flex-col items-center">
                 <div
                   className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold transition-colors ${
@@ -241,12 +243,13 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 </p>
               </div>
               {index < visibleSteps.length - 1 && (
-                <div className="flex-1 h-0.5 mx-2 bg-slate-200" />
+                <div aria-hidden="true" className="flex-1 h-0.5 mx-2 bg-slate-200" />
               )}
-            </div>
+            </li>
           );
         })}
-      </div>
+        </ol>
+      </nav>
 
       {/* Step 1: Device Information */}
       {currentStep === "device" && (
@@ -266,6 +269,9 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
               <input
                 id="deviceType"
                 type="text"
+                required
+                aria-invalid={Boolean(validationErrors.deviceType)}
+                aria-describedby={validationErrors.deviceType ? "deviceType-error" : undefined}
                 maxLength={80}
                 value={formData.deviceType}
                 onChange={(e) => setFormData({ ...formData, deviceType: e.target.value })}
@@ -275,7 +281,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 }`}
               />
               {validationErrors.deviceType && (
-                <p className="text-xs text-red-600">{validationErrors.deviceType}</p>
+                <p id="deviceType-error" className="text-xs text-red-600">{validationErrors.deviceType}</p>
               )}
             </div>
 
@@ -356,6 +362,9 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
               </label>
               <textarea
                 id="problemDescription"
+                required
+                aria-invalid={Boolean(validationErrors.problemDescription)}
+                aria-describedby={validationErrors.problemDescription ? "problemDescription-error" : "problemDescription-help"}
                 maxLength={2000}
                 value={formData.problemDescription}
                 onChange={(e) => setFormData({ ...formData, problemDescription: e.target.value })}
@@ -366,10 +375,10 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 }`}
               />
               {validationErrors.problemDescription && (
-                <p className="text-xs text-red-600">{validationErrors.problemDescription}</p>
+                <p id="problemDescription-error" className="text-xs text-red-600">{validationErrors.problemDescription}</p>
               )}
               <p className="text-xs text-slate-500">
-                {formData.problemDescription.length} / 2,000 characters · 10 minimum
+                <span id="problemDescription-help">{formData.problemDescription.length} / 2,000 characters · Enter at least 10 characters.</span>
               </p>
             </div>
 
@@ -427,6 +436,9 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
               <input
                 id="guestName"
                 type="text"
+                required
+                aria-invalid={Boolean(validationErrors.guestName)}
+                aria-describedby={validationErrors.guestName ? "guestName-error" : undefined}
                 maxLength={120}
                 value={formData.guestName}
                 onChange={(e) => setFormData({ ...formData, guestName: e.target.value })}
@@ -436,7 +448,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 }`}
               />
               {validationErrors.guestName && (
-                <p className="text-xs text-red-600">{validationErrors.guestName}</p>
+                <p id="guestName-error" className="text-xs text-red-600">{validationErrors.guestName}</p>
               )}
             </div>
 
@@ -447,6 +459,9 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
               <input
                 id="guestPhone"
                 type="tel"
+                required
+                aria-invalid={Boolean(validationErrors.guestPhone)}
+                aria-describedby={validationErrors.guestPhone ? "guestPhone-error" : "guestPhone-help"}
                 maxLength={30}
                 value={formData.guestPhone}
                 onChange={(e) => setFormData({ ...formData, guestPhone: e.target.value })}
@@ -457,7 +472,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 }`}
               />
               {validationErrors.guestPhone && (
-                <p className="text-xs text-red-600">{validationErrors.guestPhone}</p>
+                <p id="guestPhone-error" className="text-xs text-red-600">{validationErrors.guestPhone}</p>
               )}
             </div>
 
