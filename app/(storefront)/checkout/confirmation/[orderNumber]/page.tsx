@@ -33,7 +33,9 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
           : "Payment has not yet been verified. Contact our team for guidance on your selected payment method.",
     paid: "Classic Computers has recorded and verified your payment.",
     refunded: "A refund has been recorded for this order. Contact our team if you need an update.",
-    partial: "A partial payment has been recorded. Contact our team to confirm the outstanding balance.",
+    partial: order.has_verified_transactions
+      ? "A partial payment has been verified. The remaining balance shown below is still due."
+      : "A partial payment is recorded, but transaction details are unavailable. Contact our team to confirm the outstanding balance.",
   };
   const amountDue = order.outstanding_balance;
   const copyDetails = paymentProvider &&
@@ -87,7 +89,9 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
               <span className="w-fit rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">Awaiting verification</span>
             </div>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
-              Transfer the outstanding balance using your bank&apos;s or mobile provider&apos;s normal process. Include the order number as the payment reference where possible. Your order remains unpaid until Classic Computers verifies the transfer.
+              {paymentStatus === "partial"
+                ? "A partial payment has been verified. Transfer only the outstanding balance shown below."
+                : "Payment has not yet been verified. Transfer the amount shown below."} Use your bank&apos;s or mobile provider&apos;s normal process and include the order number as the payment reference where possible.
             </p>
             <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <ConfirmationPaymentDetail label="Account holder" value={paymentProvider.accountHolder} />
@@ -117,6 +121,14 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
             </span>
           </div>
           <p className="mt-2 text-sm leading-6 text-slate-600">{paymentStatusMessage[paymentStatus] ?? "Contact our team for confirmation of your payment status."}</p>
+          {order.has_verified_transactions ? (
+            <dl className="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2">
+              <ConfirmationPaymentDetail label="Verified amount received" value={formatMoney(order.verified_received)} />
+              {order.outstanding_balance !== null ? (
+                <ConfirmationPaymentDetail label="Outstanding balance" value={formatMoney(order.outstanding_balance)} />
+              ) : null}
+            </dl>
+          ) : null}
         </section>
 
         {order.fulfillment_type === "delivery" && order.delivery_snapshot ? (
