@@ -103,7 +103,7 @@ export async function LocationSection() {
             ) : null}
             {businessInfo.whatsapp ? (
               <a
-                href={`https://wa.me/${businessInfo.whatsapp.replace(/[^0-9]/g, "")}`}
+                href={`https://wa.me/${businessInfo.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Classic Computers, I would like to make an enquiry.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Message Classic Computers on WhatsApp"
