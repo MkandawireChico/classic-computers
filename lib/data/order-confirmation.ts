@@ -72,15 +72,18 @@ export async function getOrderConfirmation(orderNumber: string): Promise<OrderDe
   const verifiedReceived = Math.max(paymentTotals.received - paymentTotals.refunded, 0);
   const outstandingBalance = order.payment_status === "unpaid"
     ? Number(order.total)
-    : hasVerifiedTransactions
-      ? Math.max(Number(order.total) - verifiedReceived, 0)
-      : null;
+    : order.payment_status === "refunded" || order.payment_status === "partially_refunded"
+      ? 0
+      : hasVerifiedTransactions
+        ? Math.max(Number(order.total) - verifiedReceived, 0)
+        : null;
 
   return {
     ...order,
     items: items ?? [],
     statusHistory: history ?? [],
     verified_received: verifiedReceived,
+    total_refunded: paymentTotals.refunded,
     outstanding_balance: outstandingBalance,
     has_verified_transactions: hasVerifiedTransactions,
   };
