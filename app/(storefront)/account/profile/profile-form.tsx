@@ -27,8 +27,8 @@ export function ProfileForm({
 
   return (
     <form action={formAction} className="mt-5 max-w-xl space-y-5">
-      {state.error ? <Alert variant="danger">{state.error}</Alert> : null}
-      {state.success ? <Alert variant="success">Profile updated successfully.</Alert> : null}
+      {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
+      {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Profile updated successfully.</Alert></div> : null}
 
       <div className="space-y-4">
         <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-slate-500">Personal information</h3>
