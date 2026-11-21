@@ -39,9 +39,46 @@ export async function listAddresses(): Promise<AddressRecord[]> {
   return data ?? [];
 }
 
-async function unsetExistingDefault(customerId: string): Promise<void> {
+async function prepareDefaultChange(
+  customerId: string,
+): Promise<{ success: true; previousDefaultId: string | null } | { success: false }> {
   const supabase = createClient();
-  await (supabase.from("addresses") as any).update({ is_default: false }).eq("customer_id", customerId).eq("is_default", true);
+  const { data: previousDefault, error: lookupError } = await (supabase.from("addresses") as any)
+    .select("id")
+    .eq("customer_id", customerId)
+    .eq("is_default", true)
+    .maybeSingle();
+
+  if (lookupError) {
+    console.error("Could not read the current default address:", lookupError.message);
+    return { success: false };
+  }
+
+  const { error: unsetError } = await (supabase.from("addresses") as any)
+    .update({ is_default: false })
+    .eq("customer_id", customerId)
+    .eq("is_default", true);
+
+  if (unsetError) {
+    console.error("Could not clear the current default address:", unsetError.message);
+    return { success: false };
+  }
+
+  return { success: true, previousDefaultId: previousDefault?.id ?? null };
+}
+
+async function restorePreviousDefault(customerId: string, addressId: string | null): Promise<void> {
+  if (!addressId) return;
+
+  const supabase = createClient();
+  const { error } = await (supabase.from("addresses") as any)
+    .update({ is_default: true })
+    .eq("id", addressId)
+    .eq("customer_id", customerId);
+
+  if (error) {
+    console.error("Could not restore the previous default address:", error.message);
+  }
 }
 
 export async function createAddress(input: unknown): Promise<AddressActionResult> {
@@ -51,7 +88,10 @@ export async function createAddress(input: unknown): Promise<AddressActionResult
   const customerId = await requireCustomerId();
   if (!customerId) return { success: false, error: "Sign in required." };
 
-  if (parsed.data.isDefault) await unsetExistingDefault(customerId);
+  const defaultChange = parsed.data.isDefault ? await prepareDefaultChange(customerId) : null;
+  if (defaultChange && !defaultChange.success) {
+    return { success: false, error: "Could not update your default address. Your existing default was left unchanged." };
+  }
 
   const supabase = createClient();
   const { error } = await (supabase.from("addresses") as any).insert({
@@ -62,7 +102,12 @@ export async function createAddress(input: unknown): Promise<AddressActionResult
     city: parsed.data.city,
     is_default: parsed.data.isDefault ?? false,
   });
-  if (error) return { success: false, error: "Could not save address." };
+  if (error) {
+    if (defaultChange?.success) {
+      await restorePreviousDefault(customerId, defaultChange.previousDefaultId);
+    }
+    return { success: false, error: "Could not save address." };
+  }
   return { success: true };
 }
 
@@ -73,7 +118,10 @@ export async function updateAddress(input: unknown): Promise<AddressActionResult
   const customerId = await requireCustomerId();
   if (!customerId) return { success: false, error: "Sign in required." };
 
-  if (parsed.data.isDefault) await unsetExistingDefault(customerId);
+  const defaultChange = parsed.data.isDefault ? await prepareDefaultChange(customerId) : null;
+  if (defaultChange && !defaultChange.success) {
+    return { success: false, error: "Could not update your default address. Your existing default was left unchanged." };
+  }
 
   const supabase = createClient();
   // RLS (0006) already restricts this update to rows owned by the caller;
@@ -89,7 +137,12 @@ export async function updateAddress(input: unknown): Promise<AddressActionResult
     })
     .eq("id", parsed.data.id)
     .eq("customer_id", customerId);
-  if (error) return { success: false, error: "Could not update address." };
+  if (error) {
+    if (defaultChange?.success) {
+      await restorePreviousDefault(customerId, defaultChange.previousDefaultId);
+    }
+    return { success: false, error: "Could not update address." };
+  }
   return { success: true };
 }
 
