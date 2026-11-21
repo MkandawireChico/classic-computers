@@ -126,7 +126,7 @@ export async function SiteFooter() {
               <a href={`mailto:${businessInfo.email}`} className="max-w-full break-all font-semibold text-slate-300 transition hover:text-cyan-300">{businessInfo.email}</a>
             ) : null}
             {businessInfo?.whatsapp ? (
-              <a href={`https://wa.me/${businessInfo.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-300 transition hover:text-cyan-300">WhatsApp</a>
+              <a href={`https://wa.me/${businessInfo.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Classic Computers, I would like to make an enquiry.")}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-300 transition hover:text-cyan-300">WhatsApp</a>
             ) : null}
           </div>
         </div>
