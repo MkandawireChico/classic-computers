@@ -44,11 +44,6 @@ export default async function CheckoutPage() {
             Add your contact details, select pickup or delivery, then choose a payment method.
           </p>
         </header>
-        {cart.items.length > availableItems.length ? (
-          <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
-            Some items in your cart are unavailable. Remove them before placing your order. <Link href="/cart" className="font-bold underline underline-offset-2">Review your cart</Link>.
-          </div>
-        ) : null}
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-8">
           <aside className="order-1 h-fit rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:order-2 lg:sticky lg:top-28" aria-labelledby="checkout-summary-heading">
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
