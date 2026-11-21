@@ -35,14 +35,18 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
     refunded: "A refund has been recorded for this order. Contact our team if you need an update.",
     partial: "A partial payment has been recorded. Contact our team to confirm the outstanding balance.",
   };
-  const copyDetails = paymentProvider && paymentStatus !== "paid" && paymentStatus !== "refunded"
+  const amountDue = order.outstanding_balance;
+  const copyDetails = paymentProvider &&
+    (paymentStatus === "unpaid" || paymentStatus === "partial") &&
+    amountDue !== null &&
+    amountDue > 0
     ? [
         paymentProvider.name,
         `Account holder: ${paymentProvider.accountHolder}`,
         isBankProvider ? `Account number: ${paymentProvider.accountNumber}` : `Wallet number: ${walletNumber}`,
         ...(isBankProvider ? [`Branch: ${paymentProvider.branch}`] : []),
         `Order: ${order.order_number}`,
-        `Total: ${formatMoney(order.total)}`,
+        `Outstanding balance: ${formatMoney(amountDue)}`,
       ].join("\n")
     : null;
 
@@ -71,19 +75,19 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
           </div>
         </header>
 
-        {paymentStatus !== "paid" && paymentStatus !== "refunded" && paymentProvider && copyDetails ? (
+        {paymentStatus !== "paid" && paymentStatus !== "refunded" && paymentProvider && copyDetails && amountDue !== null && amountDue > 0 ? (
           <section className="mt-6 rounded-2xl border border-cyan-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-instructions-heading">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">Action required</p>
                 <h2 id="payment-instructions-heading" className="mt-1 text-xl font-bold text-[#102033]">
-                  Complete payment with {paymentProvider.name}
+                  {paymentStatus === "partial" ? "Pay the outstanding balance" : "Complete payment"} with {paymentProvider.name}
                 </h2>
               </div>
               <span className="w-fit rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">Awaiting verification</span>
             </div>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
-              Transfer the exact order total using your bank&apos;s or mobile provider&apos;s normal process. Include the order number as the payment reference where possible. Your order remains unpaid until Classic Computers verifies the transfer.
+              Transfer the outstanding balance using your bank&apos;s or mobile provider&apos;s normal process. Include the order number as the payment reference where possible. Your order remains unpaid until Classic Computers verifies the transfer.
             </p>
             <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <ConfirmationPaymentDetail label="Account holder" value={paymentProvider.accountHolder} />
@@ -95,7 +99,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
               ) : null}
               {walletNumber ? <ConfirmationPaymentDetail label="Wallet number" value={walletNumber} /> : null}
               <ConfirmationPaymentDetail label="Order number" value={order.order_number} />
-              <ConfirmationPaymentDetail label="Amount to send" value={formatMoney(order.total)} />
+              <ConfirmationPaymentDetail label={paymentStatus === "partial" ? "Outstanding balance" : "Amount to send"} value={formatMoney(amountDue)} />
             </dl>
             <div className="mt-4 flex flex-wrap gap-2">
               {accountNumber ? <CopyPaymentValue value={accountNumber} label="account number" /> : null}
