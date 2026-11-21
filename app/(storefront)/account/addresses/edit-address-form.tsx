@@ -41,22 +41,22 @@ export function EditAddressForm({ address }: { address: AddressRecord }) {
       {error ? <div className="sm:col-span-2"><Alert variant="danger">{error}</Alert></div> : null}
       <input type="hidden" name="id" value={address.id} />
       <label className="space-y-1 text-sm font-semibold text-slate-700">Label
-        <input name="label" defaultValue={address.label ?? ""} maxLength={50} className="mt-1 w-full" />
+        <input name="label" defaultValue={address.label ?? ""} maxLength={50} autoComplete="off" className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
       </label>
       <label className="space-y-1 text-sm font-semibold text-slate-700">City
-        <input name="city" defaultValue={address.city} required autoComplete="address-level2" className="mt-1 w-full" />
+        <input name="city" defaultValue={address.city} required maxLength={100} autoComplete="address-level2" className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
       </label>
       <label className="space-y-1 text-sm font-semibold text-slate-700 sm:col-span-2">Address line 1
-        <input name="line1" defaultValue={address.line1} required autoComplete="address-line1" className="mt-1 w-full" />
+        <input name="line1" defaultValue={address.line1} required maxLength={200} autoComplete="address-line1" className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
       </label>
       <label className="space-y-1 text-sm font-semibold text-slate-700 sm:col-span-2">Address line 2
-        <input name="line2" defaultValue={address.line2 ?? ""} autoComplete="address-line2" className="mt-1 w-full" />
+        <input name="line2" defaultValue={address.line2 ?? ""} maxLength={200} autoComplete="address-line2" className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
       </label>
       <label className="flex min-h-11 items-center gap-3 text-sm text-slate-700 sm:col-span-2">
         <input type="checkbox" name="isDefault" defaultChecked={address.is_default} className="h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-emerald-700" />
         Use as my default address
       </label>
-      <div className="flex flex-col gap-2 sm:col-span-2 sm:flex-row">
+      <div className="flex flex-col-reverse gap-2 sm:col-span-2 sm:flex-row">
         <Button type="submit" isLoading={isPending} disabled={isPending} className="min-h-11 rounded-lg">Save changes</Button>
         <Button type="button" variant="outline" disabled={isPending} className="min-h-11 rounded-lg" onClick={() => { setError(null); setIsOpen(false); }}>Cancel</Button>
       </div>
