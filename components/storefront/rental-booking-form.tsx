@@ -232,17 +232,19 @@ export function RentalBookingForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Progress Indicator */}
-      <div className="flex items-center justify-between rounded-xl bg-slate-50 p-4">
+      <nav aria-label="Rental request progress" className="space-y-2 rounded-xl bg-slate-50 p-4">
+        <p className="sr-only" aria-live="polite">Step {adjustedStepIndex + 1} of {adjustedSteps.length}: {adjustedSteps[adjustedStepIndex]?.title}</p>
+        <ol className="flex items-center justify-between">
         {adjustedSteps.map((step, index) => {
           const stepNumber = index + 1;
           const isActive = step.id === currentStep;
           const isCompleted = adjustedStepIndex > index;
 
           return (
-            <div key={step.id} className="flex flex-1 items-center">
+            <li key={step.id} aria-current={isActive ? "step" : undefined} className="flex flex-1 items-center">
               <div className="flex flex-col items-center">
                 <div
                   className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold transition-colors ${
@@ -276,10 +278,11 @@ export function RentalBookingForm({
                   }`}
                 />
               )}
-            </div>
+            </li>
           );
         })}
-      </div>
+        </ol>
+      </nav>
 
       {/* Step Content */}
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -340,6 +343,9 @@ export function RentalBookingForm({
                 <input
                   id="rental-start-date"
                   type="date"
+                  required
+                  aria-invalid={Boolean(validationErrors.startDate)}
+                  aria-describedby={validationErrors.startDate ? "rental-start-error" : undefined}
                   min={minRentalDate}
                   value={startDate}
                   onChange={(e) => {
@@ -352,7 +358,7 @@ export function RentalBookingForm({
                   className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 {validationErrors.startDate && (
-                  <p className="text-sm text-rose-600">{validationErrors.startDate}</p>
+                  <p id="rental-start-error" className="text-sm text-rose-600">{validationErrors.startDate}</p>
                 )}
               </div>
               <div className="space-y-1">
@@ -362,6 +368,9 @@ export function RentalBookingForm({
                 <input
                   id="rental-end-date"
                   type="date"
+                  required
+                  aria-invalid={Boolean(validationErrors.endDate)}
+                  aria-describedby={validationErrors.endDate ? "rental-end-error" : undefined}
                   min={startDate || minRentalDate}
                   value={endDate}
                   onChange={(e) => {
@@ -371,7 +380,7 @@ export function RentalBookingForm({
                   className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 {validationErrors.endDate && (
-                  <p className="text-sm text-rose-600">{validationErrors.endDate}</p>
+                  <p id="rental-end-error" className="text-sm text-rose-600">{validationErrors.endDate}</p>
                 )}
               </div>
             </div>
@@ -428,13 +437,16 @@ export function RentalBookingForm({
                 <input
                   id="rental-guest-name"
                   type="text"
+                  required
+                  aria-invalid={Boolean(validationErrors.guestName)}
+                  aria-describedby={validationErrors.guestName ? "rental-guest-name-error" : undefined}
                   value={formData.guestName}
                   onChange={(e) => setFormData({ ...formData, guestName: e.target.value })}
                   autoComplete="name"
                   className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 {validationErrors.guestName && (
-                  <p className="text-sm text-rose-600">{validationErrors.guestName}</p>
+                  <p id="rental-guest-name-error" className="text-sm text-rose-600">{validationErrors.guestName}</p>
                 )}
               </div>
               <div className="space-y-1">
@@ -444,6 +456,9 @@ export function RentalBookingForm({
                 <input
                   id="rental-guest-phone"
                   type="tel"
+                  required
+                  aria-invalid={Boolean(validationErrors.guestPhone)}
+                  aria-describedby={validationErrors.guestPhone ? "rental-guest-phone-error" : "rental-guest-phone-help"}
                   value={formData.guestPhone}
                   onChange={(e) => setFormData({ ...formData, guestPhone: e.target.value })}
                   autoComplete="tel"
@@ -451,7 +466,7 @@ export function RentalBookingForm({
                   className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 {validationErrors.guestPhone && (
-                  <p className="text-sm text-rose-600">{validationErrors.guestPhone}</p>
+                  <p id="rental-guest-phone-error" className="text-sm text-rose-600">{validationErrors.guestPhone}</p>
                 )}
               </div>
             </div>
