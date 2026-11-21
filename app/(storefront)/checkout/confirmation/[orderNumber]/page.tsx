@@ -16,12 +16,13 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
   const isBankProvider = paymentProvider && "accountNumber" in paymentProvider;
   const accountNumber = isBankProvider ? paymentProvider.accountNumber : null;
   const walletNumber = paymentProvider && "walletNumber" in paymentProvider ? paymentProvider.walletNumber : null;
-  const paymentStatus = order.payment_status as "unpaid" | "paid" | "refunded" | "partial";
+  const paymentStatus = order.payment_status as "unpaid" | "paid" | "refunded" | "partial" | "partially_refunded";
   const paymentStatusLabel: Record<typeof paymentStatus, string> = {
     unpaid: "Unpaid",
     paid: "Paid and verified",
     refunded: "Refunded",
     partial: "Partially paid",
+    partially_refunded: "Partially refunded",
   };
   const paymentStatusMessage: Record<typeof paymentStatus, string> = {
     unpaid: order.payment_method === "bank_transfer" || order.payment_method === "mobile_money"
@@ -36,6 +37,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
     partial: order.has_verified_transactions
       ? "A partial payment has been verified. The remaining balance shown below is still due."
       : "A partial payment is recorded, but transaction details are unavailable. Contact our team to confirm the outstanding balance.",
+    partially_refunded: "A partial refund has been recorded. No further payment is due for this order. Contact our team if you need the refund details.",
   };
   const amountDue = order.outstanding_balance;
   const copyDetails = paymentProvider &&
@@ -116,7 +118,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-status-heading">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="payment-status-heading" className="text-base font-bold text-[#102033]">Payment status</h2>
-            <span className={`rounded-full px-3 py-1 text-xs font-bold ${paymentStatus === "paid" ? "bg-emerald-50 text-emerald-800" : paymentStatus === "refunded" ? "bg-slate-100 text-slate-700" : "bg-amber-50 text-amber-800"}`}>
+            <span className={`rounded-full px-3 py-1 text-xs font-bold ${paymentStatus === "paid" ? "bg-emerald-50 text-emerald-800" : paymentStatus === "refunded" || paymentStatus === "partially_refunded" ? "bg-slate-100 text-slate-700" : "bg-amber-50 text-amber-800"}`}>
               {paymentStatusLabel[paymentStatus] ?? String(order.payment_status).replace(/_/g, " ")}
             </span>
           </div>
@@ -124,6 +126,9 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
           {order.has_verified_transactions ? (
             <dl className="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2">
               <ConfirmationPaymentDetail label="Verified amount received" value={formatMoney(order.verified_received)} />
+              {order.total_refunded > 0 ? (
+                <ConfirmationPaymentDetail label="Total refunded" value={formatMoney(order.total_refunded)} />
+              ) : null}
               {order.outstanding_balance !== null ? (
                 <ConfirmationPaymentDetail label="Outstanding balance" value={formatMoney(order.outstanding_balance)} />
               ) : null}
