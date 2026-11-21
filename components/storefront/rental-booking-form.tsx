@@ -295,6 +295,9 @@ export function RentalBookingForm({
               </label>
               <select
                 id="rental-product"
+                required
+                aria-invalid={Boolean(validationErrors.rentalProductId)}
+                aria-describedby={validationErrors.rentalProductId ? "rental-product-error" : undefined}
                 value={rentalProductId}
                 onChange={(e) => {
                   setRentalProductId(e.target.value);
@@ -326,7 +329,7 @@ export function RentalBookingForm({
                 </p>
               ) : null}
               {validationErrors.rentalProductId && (
-                <p className="text-sm text-rose-600">{validationErrors.rentalProductId}</p>
+                <p id="rental-product-error" className="text-sm text-rose-600">{validationErrors.rentalProductId}</p>
               )}
             </div>
           </div>
@@ -391,6 +394,9 @@ export function RentalBookingForm({
               <input
                 id="rental-quantity"
                 type="number"
+                required
+                aria-invalid={Boolean(validationErrors.quantity)}
+                aria-describedby={validationErrors.quantity ? "rental-quantity-error" : undefined}
                 min={1}
                 max={10}
                 value={quantity}
@@ -399,7 +405,7 @@ export function RentalBookingForm({
                 className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
               {validationErrors.quantity && (
-                <p className="text-sm text-rose-600">{validationErrors.quantity}</p>
+                <p id="rental-quantity-error" className="text-sm text-rose-600">{validationErrors.quantity}</p>
               )}
             </div>
             {isCheckingAvailability ? (
