@@ -101,7 +101,7 @@ export function RepairTrackingForm() {
       </form>
 
       {error ? (
-        <Alert variant="danger" className="rounded-xl" role="alert">
+        <Alert variant="danger" className="rounded-xl" role="alert" aria-live="assertive">
           {error}
         </Alert>
       ) : null}
