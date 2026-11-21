@@ -42,7 +42,8 @@ export function ProfileForm({
             defaultValue={initialFullName}
             required
             autoComplete="name"
-            className="w-full rounded-card border border-surface-border bg-white px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            maxLength={120}
+            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
         <div className="space-y-1">
@@ -53,9 +54,11 @@ export function ProfileForm({
             id="phone"
             name="phone"
             type="tel"
+            inputMode="tel"
             defaultValue={initialPhone}
             autoComplete="tel"
-            className="w-full rounded-card border border-surface-border bg-white px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            maxLength={30}
+            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
       </div>
