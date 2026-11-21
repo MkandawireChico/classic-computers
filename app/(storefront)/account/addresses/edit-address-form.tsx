@@ -33,7 +33,7 @@ export function EditAddressForm({ address }: { address: AddressRecord }) {
   }
 
   if (!isOpen) {
-    return <Button type="button" variant="outline" size="sm" className="min-h-10 rounded-lg" aria-expanded={isOpen} aria-controls={`edit-address-${address.id}`} onClick={() => setIsOpen(true)}>Edit</Button>;
+    return <Button type="button" variant="outline" size="sm" className="min-h-10 rounded-lg" aria-expanded={isOpen} aria-controls={isOpen ? `edit-address-${address.id}` : undefined} onClick={() => setIsOpen(true)}>Edit</Button>;
   }
 
   return (
