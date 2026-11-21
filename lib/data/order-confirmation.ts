@@ -38,7 +38,7 @@ export async function getOrderConfirmation(orderNumber: string): Promise<OrderDe
   // is what stands in for that boundary.
   if (user && order.customer_id && order.customer_id !== user.id) return null;
 
-  const [{ data: items }, { data: history }] = await Promise.all([
+  const [{ data: items, error: itemsError }, { data: history, error: historyError }, { data: transactions, error: transactionsError }] = await Promise.all([
     (client.from("order_items") as any)
       .select("id, product_name_snapshot, sku_snapshot, unit_price, quantity, discount_amount, line_total")
       .eq("order_id", order.id),
@@ -46,7 +46,42 @@ export async function getOrderConfirmation(orderNumber: string): Promise<OrderDe
       .select("from_status, to_status, created_at")
       .eq("order_id", order.id)
       .order("created_at", { ascending: true }),
+    (client.from("order_payment_transactions") as any)
+      .select("transaction_type, amount")
+      .eq("order_id", order.id),
   ]);
 
-  return { ...order, items: items ?? [], statusHistory: history ?? [] };
+  if (itemsError || historyError || transactionsError) {
+    console.error("getOrderConfirmation related data failed:", {
+      items: itemsError?.message,
+      history: historyError?.message,
+      transactions: transactionsError?.message,
+    });
+    return null;
+  }
+
+  const paymentTotals = (transactions ?? []).reduce(
+    (totals: { received: number; refunded: number }, transaction: { transaction_type: string; amount: number }) => {
+      if (transaction.transaction_type === "refund") totals.refunded += Number(transaction.amount);
+      else totals.received += Number(transaction.amount);
+      return totals;
+    },
+    { received: 0, refunded: 0 },
+  );
+  const hasVerifiedTransactions = (transactions ?? []).length > 0;
+  const verifiedReceived = Math.max(paymentTotals.received - paymentTotals.refunded, 0);
+  const outstandingBalance = order.payment_status === "unpaid"
+    ? Number(order.total)
+    : hasVerifiedTransactions
+      ? Math.max(Number(order.total) - verifiedReceived, 0)
+      : null;
+
+  return {
+    ...order,
+    items: items ?? [],
+    statusHistory: history ?? [],
+    verified_received: verifiedReceived,
+    outstanding_balance: outstandingBalance,
+    has_verified_transactions: hasVerifiedTransactions,
+  };
 }
