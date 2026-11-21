@@ -70,6 +70,7 @@ export function AccountNavigation() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const panel = panelRef.current;
+    const trigger = triggerRef.current;
     const focusable = () =>
       panel?.querySelectorAll<HTMLElement>(
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
@@ -83,9 +84,9 @@ export function AccountNavigation() {
       }
       if (event.key !== "Tab") return;
       const elements = focusable();
-      if (!elements?.length) return;
-      const first = elements[0];
-      const last = elements[elements.length - 1];
+      if (!elements || elements.length === 0) return;
+      const first = elements.item(0);
+      const last = elements.item(elements.length - 1);
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
@@ -98,7 +99,7 @@ export function AccountNavigation() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
-      triggerRef.current?.focus();
+      trigger?.focus();
     };
   }, [isOpen]);
 
