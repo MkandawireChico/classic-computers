@@ -20,6 +20,7 @@ export type MyNotification = {
 };
 
 function notificationLink(notification: MyNotification): string | null {
+  if (!notification.related_entity_id) return null;
   switch (notification.related_entity_type) {
     case "order":
       return `/account/orders/${notification.related_entity_id}`;
@@ -140,7 +141,7 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
                   type="button"
                   disabled={isPending}
                   onClick={() => markRead(n.id)}
-                  aria-label="Mark as read"
+                  aria-label={`Mark "${n.title}" as read`}
                   className="min-h-11 min-w-11 shrink-0 self-start rounded-lg border border-slate-200 bg-white p-3 text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 disabled:opacity-50"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
