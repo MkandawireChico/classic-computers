@@ -57,12 +57,14 @@ export function CheckoutForm({
   subtotal,
   addresses,
   paymentMethods,
+  hasUnavailableItems,
 }: {
   isAuthenticated: boolean;
   userEmail: string | null;
   subtotal: number;
   addresses: AddressRecord[];
   paymentMethods: PaymentMethodsSetting;
+  hasUnavailableItems: boolean;
 }) {
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
@@ -138,6 +140,12 @@ export function CheckoutForm({
 
   return (
     <form action={handleSubmit} className="space-y-6 sm:space-y-8">
+      {hasUnavailableItems ? (
+        <Alert variant="warning">
+          Some products in your cart are unavailable. Remove them before placing your order. <Link href="/cart" className="font-bold underline underline-offset-2">Review your cart</Link>.
+        </Alert>
+      ) : null}
+
       {error ? (
         <Alert variant="danger">
           {error}
@@ -441,6 +449,7 @@ export function CheckoutForm({
         isLoading={isPending}
         disabled={
           isPending ||
+          hasUnavailableItems ||
           enabledMethods.length === 0 ||
           ((selectedMethod === "bank_transfer" || selectedMethod === "mobile_money") &&
             !selectedProvider) ||
