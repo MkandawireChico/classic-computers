@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { AccountPageHeader } from "@/components/storefront/account-page-header";
 import Image from "next/image";
 import { getMyOrderById } from "@/lib/data/orders";
@@ -248,6 +249,12 @@ export default async function OrderDetailPage({ params }: { params: { id: string
           <p className="mt-4 text-sm leading-6 text-slate-600">Your order has been received. Updates will appear here as our team processes the purchase.</p>
         )}
       </section>
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <Link href="/account/orders" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:border-brand-500 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+          Back to my orders
+        </Link>
+      </div>
     </div>
   );
 }
