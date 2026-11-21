@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { updateCartItemQuantityAction, removeCartItemAction } from "@/app/(storefront)/cart/actions";
 
-export function CartItemControls({ cartItemId, quantity }: { cartItemId: string; quantity: number }) {
+export function CartItemControls({ cartItemId, quantity, productName }: { cartItemId: string; quantity: number; productName: string }) {
   const router = useRouter();
   const [value, setValue] = useState(quantity);
   const [isPending, setIsPending] = useState(false);
@@ -58,22 +58,22 @@ export function CartItemControls({ cartItemId, quantity }: { cartItemId: string;
 
   return (
     <div className="flex flex-col items-end gap-1.5">
-      <div className="flex items-center rounded-xl border border-slate-200 bg-white">
+      <div role="group" aria-label={`Quantity for ${productName}`} className="flex items-center rounded-xl border border-slate-200 bg-white">
         <button
           type="button"
-          aria-label="Decrease quantity"
+          aria-label={`Decrease ${productName} quantity`}
           onClick={() => commitQuantity(value - 1)}
           disabled={isPending || value <= 1}
           className="flex h-9 w-9 items-center justify-center rounded-l-xl text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
         >
           −
         </button>
-        <span className="w-8 text-center text-sm font-semibold tabular-nums text-slate-900" aria-live="polite">
+        <span className="w-8 text-center text-sm font-semibold tabular-nums text-slate-900" aria-live="polite" aria-label={`Quantity: ${value}`}>
           {value}
         </span>
         <button
           type="button"
-          aria-label="Increase quantity"
+          aria-label={`Increase ${productName} quantity`}
           onClick={() => commitQuantity(value + 1)}
           disabled={isPending || value >= 20}
           className="flex h-9 w-9 items-center justify-center rounded-r-xl text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
@@ -84,6 +84,7 @@ export function CartItemControls({ cartItemId, quantity }: { cartItemId: string;
       <button
         type="button"
         onClick={handleRemove}
+        aria-label={`Remove ${productName} from cart`}
         disabled={isPending}
         className="text-xs font-semibold text-slate-500 underline-offset-4 transition hover:text-rose-700 hover:underline disabled:opacity-40"
       >
