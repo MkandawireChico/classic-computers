@@ -132,7 +132,7 @@ export function CheckoutForm({
 
   if (enabledMethods.length === 0) {
     return (
-      <Alert variant="warning" className="mt-6">
+      <Alert variant="warning" role="status" aria-live="polite" className="mt-6">
         No payment methods are currently configured. Please contact us to place an order.
       </Alert>
     );
@@ -147,7 +147,7 @@ export function CheckoutForm({
       ) : null}
 
       {error ? (
-        <Alert variant="danger">
+        <Alert variant="danger" role="alert" aria-live="assertive">
           {error}
           {error.startsWith("Stock changed while you were checking out") || error.startsWith("One or more items no longer have enough stock") ? (
             <Link href="/cart" className="ml-1 font-bold underline underline-offset-2">Review your cart</Link>
@@ -427,7 +427,7 @@ export function CheckoutForm({
       </fieldset>
 
       {enabledMethods.length === 0 ? (
-        <Alert variant="warning">
+        <Alert variant="warning" role="status" aria-live="polite">
           No payment methods are currently available. Please <Link href="/contact" className="font-bold underline">contact Classic Computers</Link> before placing your order.
         </Alert>
       ) : null}
