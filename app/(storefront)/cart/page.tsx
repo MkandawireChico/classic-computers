@@ -83,7 +83,7 @@ export default async function CartPage() {
                     </p>
                   </div>
                   <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:min-w-44 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
-                    <CartItemControls cartItemId={item.cartItemId} quantity={item.quantity} />
+                    <CartItemControls cartItemId={item.cartItemId} quantity={item.quantity} productName={item.productName} />
                     <p className="text-sm font-bold tabular-nums text-[#102033]">{formatMoney(item.unitPrice * item.quantity)}</p>
                   </div>
                 </article>
@@ -109,7 +109,7 @@ export default async function CartPage() {
                         item.inventoryStatus === null ? "Stock status unavailable" :
                         "Product or configuration unavailable"} · Remove this item or leave it in your cart.</p>
                     </div>
-                    <CartItemControls cartItemId={item.cartItemId} quantity={item.quantity} />
+                    <CartItemControls cartItemId={item.cartItemId} quantity={item.quantity} productName={item.productName} />
                   </div>
                 ))}
               </section>
