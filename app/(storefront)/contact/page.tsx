@@ -101,7 +101,7 @@ export default async function ContactPage() {
                 <ContactDetail
                   label="WhatsApp"
                   value={businessInfo.whatsapp}
-                  href={`https://wa.me/${businessInfo.whatsapp.replace(/[^0-9]/g, "")}`}
+                  href={`https://wa.me/${businessInfo.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Classic Computers, I would like to make an enquiry.")}`}
                   icon={<WhatsAppIcon />}
                   tone="brand"
                   compactLabel
