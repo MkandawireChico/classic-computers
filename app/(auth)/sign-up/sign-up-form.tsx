@@ -132,7 +132,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
         </div>
       </div>
 
-      <form action={formAction} className="space-y-5" noValidate>
+      <form action={formAction} className="space-y-5">
         {redirectTo ? <input type="hidden" name="redirectTo" value={redirectTo} /> : null}
         {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
 
