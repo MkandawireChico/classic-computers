@@ -21,8 +21,8 @@ export function ChangePasswordForm() {
 
   return (
     <form action={formAction} className="mt-5 max-w-xl space-y-5">
-      {state.error ? <Alert variant="danger">{state.error}</Alert> : null}
-      {state.success ? <Alert variant="success">Password updated.</Alert> : null}
+      {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
+      {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Password updated.</Alert></div> : null}
 
       <div className="space-y-1">
         <label htmlFor="currentPassword" className="text-sm font-semibold text-slate-700">
@@ -51,7 +51,7 @@ export function ChangePasswordForm() {
           className="w-full min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
         />
       </div>
-      <SubmitButton />
+      <p id="account-new-password-help" className="text-sm text-slate-500">Use at least 8 characters for your new password.</p>\n      <SubmitButton />
     </form>
   );
 }
