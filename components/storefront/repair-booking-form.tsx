@@ -474,6 +474,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
               {validationErrors.guestPhone && (
                 <p id="guestPhone-error" className="text-xs text-red-600">{validationErrors.guestPhone}</p>
               )}
+              <p id="guestPhone-help" className="text-xs text-slate-500">Include your country code if you are using an international number.</p>
             </div>
 
             <div className="space-y-1.5">
