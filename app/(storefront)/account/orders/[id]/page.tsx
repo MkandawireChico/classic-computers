@@ -99,7 +99,9 @@ export default async function OrderDetailPage({ params }: { params: { id: string
         <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
           <p className="text-sm font-bold text-slate-900">Partial refund recorded</p>
           <p className="mt-1 text-sm leading-6 text-slate-600">
-            We have recorded a refund of {formatMoney(totalRefunded)}. No further payment is due for this order. Contact our team if you need the transaction details.
+            {hasVerifiedTransactions
+              ? `We have recorded a refund of ${formatMoney(totalRefunded)}. No further payment is due for this order.`
+              : "The order has a partial-refund status, but detailed transaction records are unavailable. Contact our team to confirm the refund amount."} Contact our team if you need further transaction details.
           </p>
         </section>
       ) : null}
