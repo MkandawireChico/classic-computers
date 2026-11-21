@@ -66,13 +66,15 @@ export default async function AccountOverviewPage() {
           <h2 id="account-shortcuts-heading" className="text-lg font-extrabold text-slate-950">Useful shortcuts</h2>
           <p className="mt-1 text-sm text-slate-600">Pick up where you need to.</p>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {[
             ["/shop", "Browse products"],
             ["/repairs/book", "Book a repair"],
             ["/rentals", "Explore rentals"],
             ["/account/student-verification", "Student benefits"],
             ["/corporate/enquire", "Request a quote"],
+            ["/account/addresses", "Saved addresses"],
+            ["/account/notifications", "Notifications"],
           ].map(([href, label]) => (
             <Link key={href as string} href={href as string} className="flex min-h-[76px] items-center rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-4">
               <span>{label}</span>
