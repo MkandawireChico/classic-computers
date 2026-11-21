@@ -133,7 +133,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
   if (result) {
     return (
       <div className="space-y-6">
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-emerald-200 bg-brand-50 p-12 text-center">
+        <div role="status" aria-live="polite" className="flex flex-col items-center justify-center rounded-2xl border border-emerald-200 bg-brand-50 p-12 text-center">
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-4 text-brand-700">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
             <path d="M22 4L12 14.01l-3-3" />
