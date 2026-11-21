@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { addToCartAction } from "@/app/(storefront)/cart/actions";
@@ -71,7 +72,16 @@ export function AddToCartButton({
           {error}
         </Alert>
       ) : null}
-      {added ? <Alert variant="success" className="mt-2">Item added to cart successfully.</Alert> : null}
+      {added ? (
+        <div className="mt-2 space-y-2" role="status" aria-live="polite">
+          <Alert variant="success">Item added to your cart.</Alert>
+          {!buyNow ? (
+            <Link href="/cart" className="inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-brand-200 bg-brand-50 px-4 text-sm font-semibold text-brand-800 transition-colors hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+              View cart
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
