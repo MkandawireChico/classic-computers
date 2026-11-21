@@ -468,6 +468,7 @@ export function RentalBookingForm({
                 {validationErrors.guestPhone && (
                   <p id="rental-guest-phone-error" className="text-sm text-rose-600">{validationErrors.guestPhone}</p>
                 )}
+                <p id="rental-guest-phone-help" className="text-xs text-slate-500">Include your country code if you are using an international number.</p>
               </div>
             </div>
             <div className="space-y-1">
