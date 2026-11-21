@@ -58,13 +58,13 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
 
   return (
     <div className="flex flex-col items-end gap-1.5">
-      <div role="group" aria-label={`Quantity for ${productName}`} className="flex items-center rounded-xl border border-slate-200 bg-white">
+      <div role="group" aria-label={`Quantity for ${productName}`} className="flex items-center rounded-xl border border-slate-200 bg-white" aria-busy={isPending}>
         <button
           type="button"
           aria-label={`Decrease ${productName} quantity`}
           onClick={() => commitQuantity(value - 1)}
           disabled={isPending || value <= 1}
-          className="flex h-9 w-9 items-center justify-center rounded-l-xl text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
+          className="flex h-9 w-9 items-center justify-center rounded-l-xl text-slate-700 transition hover:bg-slate-100 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
         >
           −
         </button>
@@ -76,7 +76,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
           aria-label={`Increase ${productName} quantity`}
           onClick={() => commitQuantity(value + 1)}
           disabled={isPending || value >= 20}
-          className="flex h-9 w-9 items-center justify-center rounded-r-xl text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
+          className="flex h-9 w-9 items-center justify-center rounded-r-xl text-slate-700 transition hover:bg-slate-100 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
         >
           +
         </button>
@@ -86,7 +86,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
         onClick={handleRemove}
         aria-label={`Remove ${productName} from cart`}
         disabled={isPending}
-        className="text-xs font-semibold text-slate-500 underline-offset-4 transition hover:text-rose-700 hover:underline disabled:opacity-40"
+        className="rounded-sm text-xs font-semibold text-slate-500 underline-offset-4 transition hover:text-rose-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-40"
       >
         Remove
       </button>
