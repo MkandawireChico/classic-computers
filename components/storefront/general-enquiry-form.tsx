@@ -63,7 +63,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
   if (submitted) {
     return (
       <div className="space-y-4">
-        <Alert variant="success" className="space-y-3">
+        <Alert variant="success" role="status" aria-live="polite" className="space-y-3">
           <p className="font-medium">Message sent</p>
           <p className="text-sm">
             Thanks — we've received your message
