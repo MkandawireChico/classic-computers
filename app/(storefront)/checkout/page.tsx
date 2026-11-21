@@ -97,6 +97,7 @@ export default async function CheckoutPage() {
               subtotal={cart.subtotal}
               addresses={addresses}
               paymentMethods={paymentMethods}
+              hasUnavailableItems={cart.items.length > availableItems.length}
             />
           </div>
         </div>
