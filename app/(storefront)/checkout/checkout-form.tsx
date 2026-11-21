@@ -158,6 +158,7 @@ export function CheckoutForm({
               <input
                 id="guestName"
                 name="guestName"
+                autoComplete="name"
                 maxLength={120}
                 required
                 className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
@@ -170,6 +171,9 @@ export function CheckoutForm({
               <input
                 id="guestPhone"
                 name="guestPhone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 maxLength={30}
                 required
                 className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
@@ -182,6 +186,7 @@ export function CheckoutForm({
               <input
                 id="guestEmail"
                 name="guestEmail"
+                autoComplete="email"
                 maxLength={254}
                 type="email"
                 className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
@@ -263,6 +268,7 @@ export function CheckoutForm({
                 <input
                   id="guestDeliveryLine1"
                   name="guestDeliveryLine1"
+                  autoComplete="address-line1"
                   maxLength={200}
                   required
                   className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
@@ -275,11 +281,12 @@ export function CheckoutForm({
                 <input
                   id="guestDeliveryLine2"
                   name="guestDeliveryLine2"
+                  autoComplete="address-line2"
                   maxLength={200}
                   className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <label htmlFor="guestDeliveryCity" className="text-sm font-bold text-slate-700">
                     City
@@ -287,6 +294,7 @@ export function CheckoutForm({
                   <input
                     id="guestDeliveryCity"
                     name="guestDeliveryCity"
+                    autoComplete="address-level2"
                     maxLength={100}
                     required
                     className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
