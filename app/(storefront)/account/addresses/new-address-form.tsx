@@ -33,7 +33,7 @@ export function NewAddressForm() {
 
   if (!open) {
     return (
-      <Button type="button" variant="outline" aria-expanded={open} aria-controls="new-address-form" onClick={() => setOpen(true)}>
+      <Button type="button" variant="outline" aria-expanded={open} aria-controls={open ? "new-address-form" : undefined} onClick={() => setOpen(true)}>
         Add address
       </Button>
     );
