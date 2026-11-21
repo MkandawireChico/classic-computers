@@ -136,15 +136,15 @@ export default async function AccountOverviewPage() {
                 <Link
                   key={o.id}
                   href={`/account/orders/${o.id}`}
-                  className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm transition-colors hover:bg-slate-100 hover:border-slate-200"
+                  className="flex flex-col gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm transition-colors hover:border-slate-200 hover:bg-slate-100 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div>
-                    <p className="font-semibold text-slate-900">{o.order_number}</p>
+                  <div className="min-w-0">
+                    <p className="break-all font-semibold text-slate-900">{o.order_number}</p>
                     <p className="mt-1 text-xs text-slate-600">{formatMoney(o.total)} · {new Date(o.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", day: "numeric", month: "short", year: "numeric" })}</p>
                   </div>
-                  <div className="flex flex-col items-end gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
                     <Badge variant={STATUS_VARIANT[o.order_status] ?? "neutral"} className="text-xs">{o.order_status.replace(/_/g, " ")}</Badge>
-                    <span className="text-xs capitalize text-slate-500">Payment: {o.payment_status.replace(/_/g, " ")}</span>
+                    <Badge variant={o.payment_status === "paid" ? "success" : o.payment_status === "refunded" ? "neutral" : "warning"} className="text-xs">Payment {o.payment_status.replace(/_/g, " ")}</Badge>
                   </div>
                 </Link>
               ))}
