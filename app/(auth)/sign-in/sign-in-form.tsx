@@ -94,11 +94,11 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
 
       <form action={formAction} className="space-y-5" noValidate>
         {redirectTo ? <input type="hidden" name="redirectTo" value={redirectTo} /> : null}
-        {state.error ? <Alert variant="danger">{state.error}</Alert> : null}
+        {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
         {state.error?.startsWith("Please confirm your email") ? (
           <div className="space-y-3">
-            {resendError ? <Alert variant="danger">{resendError}</Alert> : null}
-            {resendMessage ? <Alert variant="info">{resendMessage}</Alert> : null}
+            {resendError ? <div role="alert" aria-live="assertive"><Alert variant="danger">{resendError}</Alert></div> : null}
+            {resendMessage ? <div role="status" aria-live="polite"><Alert variant="info">{resendMessage}</Alert></div> : null}
             <Button
               type="button"
               onClick={handleResend}
