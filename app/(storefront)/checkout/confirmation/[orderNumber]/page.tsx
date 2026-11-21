@@ -24,7 +24,13 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
     partial: "Partially paid",
   };
   const paymentStatusMessage: Record<typeof paymentStatus, string> = {
-    unpaid: "Payment has not yet been verified. Follow the instructions below if you selected a bank or mobile-money transfer.",
+    unpaid: order.payment_method === "bank_transfer" || order.payment_method === "mobile_money"
+      ? "Payment has not yet been verified. Follow the transfer instructions above and include your order number as the reference."
+      : order.payment_method === "pay_at_shop"
+        ? "Payment is due when you visit the shop. Our team will confirm receipt and update this status."
+        : order.payment_method === "cash_on_delivery"
+          ? "Payment is due when your order is delivered. Our team will confirm receipt and update this status."
+          : "Payment has not yet been verified. Contact our team for guidance on your selected payment method.",
     paid: "Classic Computers has recorded and verified your payment.",
     refunded: "A refund has been recorded for this order. Contact our team if you need an update.",
     partial: "A partial payment has been recorded. Contact our team to confirm the outstanding balance.",
