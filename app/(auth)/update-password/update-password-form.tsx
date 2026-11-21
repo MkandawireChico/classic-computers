@@ -38,8 +38,8 @@ export function UpdatePasswordForm() {
   }
 
   return (
-    <form action={formAction} className="space-y-4" noValidate>
-      {state.error ? <Alert variant="danger">{state.error}</Alert> : null}
+    <form action={formAction} className="space-y-4">
+      {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       <div className="space-y-1">
         <label htmlFor="password" className="text-sm font-medium text-gray-700">
           New password
