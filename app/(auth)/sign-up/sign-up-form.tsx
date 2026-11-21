@@ -93,13 +93,13 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
     const email = successEmail ? maskEmail(successEmail) : "your email address";
     return (
       <div className="space-y-4">
-        <Alert variant="success" className="space-y-2">
+        <Alert variant="success" role="status" aria-live="polite" className="space-y-2">
           <p className="font-medium">Registration request accepted</p>
           <p className="text-sm">{successMessage} Address: <span className="font-semibold">{email}</span></p>
         </Alert>
         <p className="text-sm text-slate-600">If an email arrives, check your inbox and spam folder. Confirmation links expire; you can request another below.</p>
-        {resendError ? <Alert variant="danger">{resendError}</Alert> : null}
-        {resendMessage ? <Alert variant="info">{resendMessage}</Alert> : null}
+        {resendError ? <div role="alert" aria-live="assertive"><Alert variant="danger">{resendError}</Alert></div> : null}
+        {resendMessage ? <div role="status" aria-live="polite"><Alert variant="info">{resendMessage}</Alert></div> : null}
         <Button
           type="button"
           onClick={handleResend}
@@ -134,7 +134,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
 
       <form action={formAction} className="space-y-5" noValidate>
         {redirectTo ? <input type="hidden" name="redirectTo" value={redirectTo} /> : null}
-        {state.error ? <Alert variant="danger">{state.error}</Alert> : null}
+        {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
 
       <div className="space-y-2">
         <label htmlFor="fullName" className="text-sm font-bold text-slate-700">
