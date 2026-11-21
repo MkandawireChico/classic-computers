@@ -204,28 +204,34 @@ export function CheckoutForm({
         <legend className="px-3 text-lg font-extrabold text-navy-950">Fulfillment</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <label
-            className={`flex min-h-14 cursor-pointer items-center gap-4 rounded-xl border px-5 py-4 text-sm font-bold transition-all duration-300 ${fulfillmentType === "pickup" ? "border-brand-500 bg-brand-50 text-brand-950" : "border-slate-200 bg-white text-slate-700 hover:border-brand-300"}`}
+            className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-4 transition-all duration-200 focus-within:ring-2 focus-within:ring-brand-500 focus-within:ring-offset-2 sm:px-5 ${fulfillmentType === "pickup" ? "border-brand-500 bg-brand-50 text-brand-950" : "border-slate-200 bg-white text-slate-700 hover:border-brand-300"}`}
           >
             <input
               type="radio"
               name="fulfillmentTypeChoice"
               checked={fulfillmentType === "pickup"}
               onChange={() => setFulfillmentType("pickup")}
-              className="h-5 w-5 accent-brand-700 focus:ring-brand-500"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-brand-700 focus:ring-brand-500"
             />
-            Pickup in-store
+            <span className="min-w-0">
+              <span className="block text-sm font-bold">Pickup in-store</span>
+              <span className="mt-1 block text-xs font-normal leading-5 text-slate-600">Collect your order from the Classic Computers shop.</span>
+            </span>
           </label>
           <label
-            className={`flex min-h-14 cursor-pointer items-center gap-4 rounded-xl border px-5 py-4 text-sm font-bold transition-all duration-300 ${fulfillmentType === "delivery" ? "border-brand-500 bg-brand-50 text-brand-950" : "border-slate-200 bg-white text-slate-700 hover:border-brand-300"}`}
+            className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-4 transition-all duration-200 focus-within:ring-2 focus-within:ring-brand-500 focus-within:ring-offset-2 sm:px-5 ${fulfillmentType === "delivery" ? "border-brand-500 bg-brand-50 text-brand-950" : "border-slate-200 bg-white text-slate-700 hover:border-brand-300"}`}
           >
             <input
               type="radio"
               name="fulfillmentTypeChoice"
               checked={fulfillmentType === "delivery"}
               onChange={() => setFulfillmentType("delivery")}
-              className="h-5 w-5 accent-brand-700 focus:ring-brand-500"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-brand-700 focus:ring-brand-500"
             />
-            Delivery
+            <span className="min-w-0">
+              <span className="block text-sm font-bold">Delivery</span>
+              <span className="mt-1 block text-xs font-normal leading-5 text-slate-600">Provide the address where you want your order delivered. Any delivery charge is confirmed with your order.</span>
+            </span>
           </label>
         </div>
 
