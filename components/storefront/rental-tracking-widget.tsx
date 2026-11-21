@@ -16,25 +16,53 @@ export function RentalTrackingWidget() {
   function handleSubmit(formData: FormData) {
     setError(null);
     setRental(null);
+    const trackingToken = formData.get("trackingToken")?.toString().trim() ?? "";
+    if (!trackingToken) {
+      setError("Enter the tracking code from your rental confirmation.");
+      return;
+    }
     startTransition(async () => {
-      const result = await trackRentalAction({ trackingToken: formData.get("trackingToken")?.toString() ?? "" });
-      if ("error" in result) setError(result.error);
-      else setRental(result);
+      try {
+        const result = await trackRentalAction({ trackingToken });
+        if ("error" in result) setError(result.error);
+        else setRental(result);
+      } catch {
+        setError("We couldn't retrieve your rental update. Check your connection and try again.");
+      }
     });
   }
 
   return (
     <div className="rounded-card border border-surface-border p-4">
       <h3 className="mb-2 text-sm font-semibold text-gray-900">Track a rental request</h3>
-      <form action={handleSubmit} className="flex gap-2">
-        <input name="trackingToken" required placeholder="Tracking code" className="flex-1 rounded-card border border-surface-border px-3 py-1.5 text-sm" />
-        <Button type="submit" size="sm" isLoading={isPending}>
-          Track
+      <form action={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+        <div className="min-w-0 flex-1">
+          <label htmlFor="rental-tracking-code" className="mb-1.5 block text-sm font-medium text-gray-700">
+            Private tracking code
+          </label>
+          <input
+            id="rental-tracking-code"
+            name="trackingToken"
+            type="text"
+            required
+            maxLength={200}
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Enter the code from your confirmation"
+            aria-describedby="rental-tracking-help"
+            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          />
+          <p id="rental-tracking-help" className="mt-1.5 text-xs text-slate-500">
+            Keep this code private. You need it to view your guest rental request.
+          </p>
+        </div>
+        <Button type="submit" isLoading={isPending} disabled={isPending} className="min-h-11 w-full self-end sm:w-auto">
+          Track rental
         </Button>
       </form>
-      {error ? <Alert variant="danger" className="mt-2">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger" className="mt-2">{error}</Alert></div> : null}
       {rental ? (
-        <div className="mt-3 text-sm">
+        <div aria-live="polite" className="mt-3 rounded-xl border border-slate-200 bg-white p-4 text-sm">
           <div className="flex items-center justify-between">
             <span className="font-medium text-gray-900">{rental.productName ?? "Rental"}</span>
             <Badge variant="info">{rental.status}</Badge>
