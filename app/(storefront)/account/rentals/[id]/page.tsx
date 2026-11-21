@@ -27,7 +27,8 @@ function formatDateTime(dateString: string): string {
   return new Date(dateString).toLocaleString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "medium", timeStyle: "short" });
 }
 
-export default async function AccountRentalDetailPage({ params }: { params: { id: string } }) {
+export default async function AccountRentalDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const rental = await getMyRentalById(params.id);
   if (!rental) notFound();
   const reviewStatuses = await getMyReviewStatuses({ rentalIds: [rental.id] });

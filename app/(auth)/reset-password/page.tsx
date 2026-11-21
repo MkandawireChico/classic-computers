@@ -1,7 +1,8 @@
 import { AuthVisualPanel } from "@/components/auth/auth-visual-panel";
 import { ResetPasswordForm } from "./reset-password-form";
 
-export default function ResetPasswordPage({ searchParams }: { searchParams: { error?: string } }) {
+export default async function ResetPasswordPage(props: { searchParams: Promise<{ error?: string }> }) {
+  const searchParams = await props.searchParams;
   return (
     <main className="min-h-screen bg-[#f4f6f7]">
       <div className="grid min-h-screen lg:grid-cols-[1.02fr_0.98fr]">

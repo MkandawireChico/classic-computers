@@ -6,7 +6,8 @@ import { RepairDetailControls } from "@/components/admin/repair-detail-controls"
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 import { RepairQuotationBuilder } from "@/components/admin/repair-quotation-builder";
 
-export default async function AdminRepairDetailPage({ params }: { params: { id: string } }) {
+export default async function AdminRepairDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await requirePermission("repairs.read");
 
   const [repair, technicians, stockOptions] = await Promise.all([

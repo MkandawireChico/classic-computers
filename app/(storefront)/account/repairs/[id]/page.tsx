@@ -16,7 +16,8 @@ function formatDate(value: string): string {
   });
 }
 
-export default async function AccountRepairDetailPage({ params }: { params: { id: string } }) {
+export default async function AccountRepairDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const repair = await getMyRepairById(params.id);
   if (!repair) notFound();
   const reviewStatuses = await getMyReviewStatuses({ repairIds: [repair.id] });

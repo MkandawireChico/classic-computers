@@ -3,11 +3,12 @@ import { Alert } from "@/components/ui/alert";
 import { AuthVisualPanel } from "@/components/auth/auth-visual-panel";
 import { SignInForm } from "./sign-in-form";
 
-export default function SignInPage({
-  searchParams,
-}: {
-  searchParams: { verify?: string; redirectTo?: string; error?: string };
-}) {
+export default async function SignInPage(
+  props: {
+    searchParams: Promise<{ verify?: string; redirectTo?: string; error?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   return (
     <main className="min-h-screen bg-[#f4f6f7]">
       <div className="grid min-h-screen lg:grid-cols-[1.02fr_0.98fr]">

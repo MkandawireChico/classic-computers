@@ -4,7 +4,8 @@ import { getAdminStudentVerificationById, getStudentDocumentSignedUrl } from "@/
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { StudentDecisionControls } from "@/components/admin/student-decision-controls";
 
-export default async function AdminStudentDetailPage({ params }: { params: { id: string } }) {
+export default async function AdminStudentDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await requirePermission("students.read");
   const verification = await getAdminStudentVerificationById(params.id);
   if (!verification) notFound();

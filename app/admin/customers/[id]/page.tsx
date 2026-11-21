@@ -6,7 +6,8 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatMoney } from "@/lib/format/money";
 
-export default async function AdminCustomerDetailPage({ params }: { params: { id: string } }) {
+export default async function AdminCustomerDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await requirePermission("customers.read");
   const customer = await getAdminCustomerById(params.id);
   if (!customer) notFound();

@@ -3,11 +3,12 @@ import { Alert } from "@/components/ui/alert";
 import { AuthVisualPanel } from "@/components/auth/auth-visual-panel";
 import { SignUpForm } from "./sign-up-form";
 
-export default function SignUpPage({
-  searchParams,
-}: {
-  searchParams: { ref?: string; redirectTo?: string; error?: string };
-}) {
+export default async function SignUpPage(
+  props: {
+    searchParams: Promise<{ ref?: string; redirectTo?: string; error?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   return (
     <main className="min-h-screen bg-[#f4f6f7]">
       <div className="grid min-h-screen lg:grid-cols-[1.02fr_0.98fr]">

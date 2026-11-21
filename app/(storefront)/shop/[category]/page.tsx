@@ -29,7 +29,8 @@ function categoryPageHref(categorySlug: string, searchParams: Record<string, str
   return query ? `/shop/${categorySlug}?${query}` : `/shop/${categorySlug}`;
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const normalizedCategory = normalizeShopCategorySlug(params.category);
   const category = await getCategoryBySlug(normalizedCategory);
   if (!category) return {};
@@ -41,13 +42,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-export default async function CategoryShopPage({
-  params,
-  searchParams,
-}: {
-  params: Params;
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function CategoryShopPage(
+  props: {
+    params: Promise<Params>;
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const normalizedCategory = normalizeShopCategorySlug(params.category);
 
   if (params.category.toLowerCase() === "laptops" || params.category.toLowerCase() === "laptop") {

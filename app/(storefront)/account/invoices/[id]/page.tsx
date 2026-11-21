@@ -3,7 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/format/money";
 import { AccountPageHeader } from "@/components/storefront/account-page-header";
 
-export default async function AccountInvoiceDetailPage({ params }: { params: { id: string } }) {
+export default async function AccountInvoiceDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const supabase = createClient();
   const { data: invoice } = await ((supabase as any).from("business_documents") as any)
     .select("id,document_number,source_type,status,subtotal,discount_amount,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,created_at,issued_at")

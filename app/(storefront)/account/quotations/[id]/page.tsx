@@ -5,7 +5,8 @@ import { formatMoney } from "@/lib/format/money";
 import { AccountPageHeader } from "@/components/storefront/account-page-header";
 import { QuotationDecisionControls } from "@/components/storefront/quotation-decision-controls";
 
-export default async function AccountQuotationDetailPage({ params }: { params: { id: string } }) {
+export default async function AccountQuotationDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const supabase = createClient();
   const { data: document } = await ((supabase as any).from("business_documents") as any)
     .select("id,document_type,document_number,source_type,status,customer_name,subtotal,discount_amount,discount_reason,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,valid_until,issued_at,created_at")

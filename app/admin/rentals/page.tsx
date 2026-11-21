@@ -17,11 +17,12 @@ const STATUS_VARIANT: Record<string, "neutral" | "success" | "warning" | "danger
   cancelled: "neutral",
 };
 
-export default async function AdminRentalsPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function AdminRentalsPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePermission("rentals.read");
   const status = typeof searchParams.status === "string" ? searchParams.status : undefined;
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;

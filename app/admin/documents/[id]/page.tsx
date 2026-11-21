@@ -7,7 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/format/money";
 import { PrintDocumentButton } from "@/components/admin/print-document-button";
 
-export default async function AdminBusinessDocumentPage({ params }: { params: { id: string } }) {
+export default async function AdminBusinessDocumentPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const permissions = await getMyPermissions();
   const supabase = createClient();
   const { data: document } = await ((supabase as any).from("business_documents") as any)

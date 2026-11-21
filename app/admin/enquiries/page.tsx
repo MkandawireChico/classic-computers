@@ -6,11 +6,12 @@ import { GeneralEnquiryRow } from "@/components/admin/general-enquiry-row";
 import { CorporateEnquiryRow } from "@/components/admin/corporate-enquiry-row";
 import { Pagination } from "@/components/storefront/pagination";
 
-export default async function AdminEnquiriesPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function AdminEnquiriesPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePermission("customers.read");
 
   const tab = typeof searchParams.tab === "string" ? searchParams.tab : "general";

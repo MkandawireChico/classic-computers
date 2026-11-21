@@ -28,11 +28,12 @@ export const metadata: Metadata = {
   description: "Browse the products currently listed by Classic Computers LLC in Blantyre.",
 };
 
-export default async function ShopPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function ShopPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const filters = parseShopSearchParams(searchParams);
   const [result, brands, categories] = await Promise.all([searchShop({ ...filters, page: filters.page ?? 1, pageSize: filters.pageSize ?? 24 }), getBrands(), getCategories()]);
   const requestedPage = typeof searchParams.page === "string" ? Number(searchParams.page) : undefined;

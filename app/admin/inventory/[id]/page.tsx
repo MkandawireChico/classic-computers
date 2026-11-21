@@ -6,7 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { StockAdjustForm } from "@/components/admin/stock-adjust-form";
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 
-export default async function InventoryDetailPage({ params }: { params: { id: string } }) {
+export default async function InventoryDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await requirePermission("inventory.read");
 
   const [inventory, movements] = await Promise.all([

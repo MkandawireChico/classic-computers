@@ -8,7 +8,8 @@ import { CopyPaymentValue } from "@/components/storefront/copy-payment-value";
 
 export const metadata: Metadata = { title: "Order Confirmed", robots: { index: false } };
 
-export default async function OrderConfirmationPage({ params }: { params: { orderNumber: string } }) {
+export default async function OrderConfirmationPage(props: { params: Promise<{ orderNumber: string }> }) {
+  const params = await props.params;
   const order = await getOrderConfirmation(params.orderNumber);
   if (!order) notFound();
 

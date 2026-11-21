@@ -11,11 +11,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default async function SearchPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function SearchPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const query =
     (typeof searchParams.q === "string" ? searchParams.q : undefined) ??
     (typeof searchParams.query === "string" ? searchParams.query : undefined) ??

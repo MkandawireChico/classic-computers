@@ -20,7 +20,8 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-export default async function ReviewsPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function ReviewsPage(props: { searchParams: Promise<SearchParams> }) {
+  const searchParams = await props.searchParams;
   const rawType = typeof searchParams.type === "string" ? searchParams.type : undefined;
   const reviewType = REVIEW_TYPES.find((type) => type === rawType);
   const parsedRating = typeof searchParams.rating === "string" ? Number(searchParams.rating) : 0;

@@ -8,11 +8,12 @@ function getSafeNext(value?: string, type?: string): string {
   return value.startsWith("/") && !value.startsWith("//") && value !== "/" ? value : fallback;
 }
 
-export default function AuthConfirmPage({
-  searchParams,
-}: {
-  searchParams?: { code?: string; token_hash?: string; type?: string; flow?: string; next?: string };
-}) {
+export default async function AuthConfirmPage(
+  props: {
+    searchParams?: Promise<{ code?: string; token_hash?: string; type?: string; flow?: string; next?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const code = searchParams?.code ?? "";
   const tokenHash = searchParams?.token_hash ?? "";
   const type = searchParams?.type ?? (

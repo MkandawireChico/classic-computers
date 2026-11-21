@@ -1,11 +1,12 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { cookies, type UnsafeUnwrappedCookies } from "next/headers";
 
 const COMPARE_COOKIE = "cc_compare";
 const MAX_COMPARE = 4;
 
 export function getCompareIdsReadOnly(): string[] {
-  const raw = cookies().get(COMPARE_COOKIE)?.value;
+  const raw = (/* @next-codemod-error Await this API and update its callers; remove the temporary UnsafeUnwrappedCookies cast after repairing the migration. */
+  cookies() as unknown as UnsafeUnwrappedCookies).get(COMPARE_COOKIE)?.value;
   if (!raw) return [];
   return raw.split(",").filter(Boolean);
 }
@@ -22,7 +23,8 @@ export function toggleCompare(productId: string): { ids: string[]; added: boolea
     ? current.filter((id) => id !== productId)
     : [...current, productId];
 
-  cookies().set(COMPARE_COOKIE, next.join(","), {
+  (/* @next-codemod-error Await this API and update its callers; remove the temporary UnsafeUnwrappedCookies cast after repairing the migration. */
+  cookies() as unknown as UnsafeUnwrappedCookies).set(COMPARE_COOKIE, next.join(","), {
     httpOnly: false, // read by the compare-button UI to show active state; holds only product ids, nothing sensitive
     sameSite: "lax",
     path: "/",
@@ -33,7 +35,8 @@ export function toggleCompare(productId: string): { ids: string[]; added: boolea
 
 /** Server Action only. */
 export function clearCompare(): void {
-  cookies().delete(COMPARE_COOKIE);
+  (/* @next-codemod-error Await this API and update its callers; remove the temporary UnsafeUnwrappedCookies cast after repairing the migration. */
+  cookies() as unknown as UnsafeUnwrappedCookies).delete(COMPARE_COOKIE);
 }
 
 export const MAX_COMPARE_ITEMS = MAX_COMPARE;

@@ -13,11 +13,12 @@ const STATUS_VARIANT: Record<string, "neutral" | "success" | "warning" | "danger
   coming_soon: "info",
 };
 
-export default async function AdminInventoryPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function AdminInventoryPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePermission("inventory.read");
 
   const query = typeof searchParams.q === "string" ? searchParams.q : undefined;

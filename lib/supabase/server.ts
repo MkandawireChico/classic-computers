@@ -1,6 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { cookies } from "next/headers";
+import { cookies, type UnsafeUnwrappedCookies } from "next/headers";
 import type { Database } from "@/types/supabase";
 
 /**
@@ -9,7 +9,8 @@ import type { Database } from "@/types/supabase";
  * This is NOT the privileged client; see server-admin.ts for that.
  */
 export function createClient(): SupabaseClient<Database> {
-  const cookieStore = cookies();
+  const cookieStore = (/* @next-codemod-error Await this API and update its callers; remove the temporary UnsafeUnwrappedCookies cast after repairing the migration. */
+  cookies() as unknown as UnsafeUnwrappedCookies);
 
   return createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

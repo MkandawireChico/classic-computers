@@ -201,7 +201,7 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
     // (CC-YYYY-NNNNNN) are sequential and low-entropy, so without this
     // cookie check, a guest confirmation route keyed only on order_number
     // would let anyone enumerate other guests' order details.
-    cookies().set(`${GUEST_ORDER_COOKIE_PREFIX}${row.order_number}`, "1", {
+    (await cookies()).set(`${GUEST_ORDER_COOKIE_PREFIX}${row.order_number}`, "1", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
@@ -214,5 +214,5 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
 }
 
 export async function guestHasConfirmationAccess(orderNumber: string): Promise<boolean> {
-  return cookies().get(`${GUEST_ORDER_COOKIE_PREFIX}${orderNumber}`) !== undefined;
+  return (await cookies()).get(`${GUEST_ORDER_COOKIE_PREFIX}${orderNumber}`) !== undefined;
 }

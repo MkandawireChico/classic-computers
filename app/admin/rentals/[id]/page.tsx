@@ -6,7 +6,8 @@ import { RentalDetailControls } from "@/components/admin/rental-detail-controls"
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 import { RentalLedgerControls } from "@/components/admin/rental-ledger-controls";
 
-export default async function AdminRentalDetailPage({ params }: { params: { id: string } }) {
+export default async function AdminRentalDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await requirePermission("rentals.read");
   const rental = await getAdminRentalById(params.id);
   if (!rental) notFound();

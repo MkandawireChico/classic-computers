@@ -25,11 +25,12 @@ const STATUS_VARIANT: Record<string, "neutral" | "success" | "warning" | "danger
   refunded: "neutral",
 };
 
-export default async function AdminOrdersPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function AdminOrdersPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePermission("orders.read");
 
   const query = typeof searchParams.q === "string" ? searchParams.q : undefined;

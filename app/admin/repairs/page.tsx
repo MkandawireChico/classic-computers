@@ -16,11 +16,12 @@ const STATUS_VARIANT: Record<string, "neutral" | "success" | "warning" | "danger
   cancelled: "danger",
 };
 
-export default async function AdminRepairsPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function AdminRepairsPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePermission("repairs.read");
 
   const status = typeof searchParams.status === "string" ? searchParams.status : undefined;

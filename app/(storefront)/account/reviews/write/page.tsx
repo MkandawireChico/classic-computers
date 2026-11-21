@@ -61,7 +61,8 @@ function getCandidates(transactions: Awaited<ReturnType<typeof getCustomerReview
   ];
 }
 
-export default async function WriteReviewPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function WriteReviewPage(props: { searchParams: Promise<SearchParams> }) {
+  const searchParams = await props.searchParams;
   const user = await getCurrentUser();
   if (!user) redirect("/sign-in?redirectTo=%2Faccount%2Freviews%2Fwrite");
 

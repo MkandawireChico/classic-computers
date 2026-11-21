@@ -5,11 +5,12 @@ import { ReviewRow } from "@/components/admin/review-row";
 import { Pagination } from "@/components/storefront/pagination";
 import { getMyPermissions } from "@/lib/auth/permissions";
 
-export default async function AdminReviewsPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function AdminReviewsPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePermission("reviews.read");
   const permissions = await getMyPermissions();
   const status = typeof searchParams.status === "string" ? searchParams.status : undefined;

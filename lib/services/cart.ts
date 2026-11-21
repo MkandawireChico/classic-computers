@@ -48,7 +48,7 @@ export async function getCartIdReadOnly(): Promise<string | null> {
     return data?.id ?? null;
   }
 
-  const token = cookies().get(GUEST_CART_COOKIE)?.value;
+  const token = (await cookies()).get(GUEST_CART_COOKIE)?.value;
   if (!token) return null;
 
   const admin = createAdminClient();
@@ -95,7 +95,7 @@ export async function getOrCreateCartId(): Promise<string> {
     return created.id;
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const existingToken = cookieStore.get(GUEST_CART_COOKIE)?.value;
   const admin = createAdminClient();
 
@@ -144,7 +144,7 @@ async function getCartClient(): Promise<SupabaseClient<Database>> {
 }
 
 export async function clearGuestCartCookie(): Promise<void> {
-  cookies().delete(GUEST_CART_COOKIE);
+  (await cookies()).delete(GUEST_CART_COOKIE);
 }
 
 /**
@@ -159,7 +159,7 @@ export async function clearGuestCartCookie(): Promise<void> {
  */
 export async function mergeGuestCartIntoCustomerCart(customerId: string): Promise<void> {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const guestToken = cookieStore.get(GUEST_CART_COOKIE)?.value;
     if (!guestToken) return;
 

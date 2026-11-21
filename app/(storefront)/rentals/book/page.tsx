@@ -12,11 +12,12 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default async function BookRentalPage({
-  searchParams,
-}: {
-  searchParams?: { product?: string; variant?: string };
-}) {
+export default async function BookRentalPage(
+  props: {
+    searchParams?: Promise<{ product?: string; variant?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const supabase = createClient();
   const [
     { data: { user } },

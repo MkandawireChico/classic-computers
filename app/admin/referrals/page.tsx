@@ -3,11 +3,12 @@ import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { listAdminReferrals } from "@/lib/data/admin/referrals";
 import { ReferralRow } from "@/components/admin/referral-row";
 
-export default async function AdminReferralsPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function AdminReferralsPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePermission("settings.write");
   const status = typeof searchParams.status === "string" ? searchParams.status : undefined;
   const referrals = await listAdminReferrals(status);

@@ -12,11 +12,12 @@ const STATUS_VARIANT: Record<string, "neutral" | "success" | "warning" | "danger
   expired: "neutral",
 };
 
-export default async function AdminStudentsPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function AdminStudentsPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePermission("students.read");
   const status = typeof searchParams.status === "string" ? searchParams.status : undefined;
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;

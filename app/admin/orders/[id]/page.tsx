@@ -10,7 +10,8 @@ import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 import { AdminOrderPaymentCard } from "@/components/admin/admin-order-payment-card";
 import { PaymentTransactionForm } from "@/components/admin/payment-transaction-form";
 
-export default async function AdminOrderDetailPage({ params }: { params: { id: string } }) {
+export default async function AdminOrderDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await requirePermission("orders.read");
   const order = await getAdminOrderById(params.id);
   if (!order) notFound();

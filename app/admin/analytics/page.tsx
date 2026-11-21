@@ -86,7 +86,8 @@ function periodChange(current: number, previous: number): string {
   return `${change > 0 ? "+" : ""}${change.toFixed(1)}%`;
 }
 
-export default async function AdminAnalyticsPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function AdminAnalyticsPage(props: { searchParams: Promise<SearchParams> }) {
+  const searchParams = await props.searchParams;
   await requirePermission("reports.read");
   const { from, to, preset, invalidCustomRange } = getRange(searchParams);
   const periodDuration = to.getTime() - from.getTime();

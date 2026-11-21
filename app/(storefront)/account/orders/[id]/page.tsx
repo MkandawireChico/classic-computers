@@ -10,7 +10,8 @@ import { CustomerReviewAction } from "@/components/storefront/customer-review-ac
 import { getManualPaymentProviderFromNotes } from "@/lib/payments/manual-payment";
 import { CopyPaymentValue } from "@/components/storefront/copy-payment-value";
 
-export default async function OrderDetailPage({ params }: { params: { id: string } }) {
+export default async function OrderDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const order = await getMyOrderById(params.id);
   if (!order) notFound();
   const reviewStatuses = await getMyReviewStatuses({ orderIds: [order.id] });

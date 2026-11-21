@@ -12,7 +12,8 @@ import { ImagesManager } from "@/components/admin/images-manager";
 import { RentalSettingsManager } from "@/components/admin/rental-settings-manager";
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 
-export default async function EditProductPage({ params }: { params: { id: string } }) {
+export default async function EditProductPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     await requirePermission("products.read");
   } catch (error) {

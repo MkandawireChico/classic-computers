@@ -12,11 +12,12 @@ function validDateFilter(value: string | undefined): value is string {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
-export default async function AdminCustomersPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function AdminCustomersPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePermission("customers.read");
   const query = typeof searchParams.q === "string" ? searchParams.q : undefined;
   const parsedPage = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;

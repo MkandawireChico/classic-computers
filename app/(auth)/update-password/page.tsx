@@ -3,7 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { AuthVisualPanel } from "@/components/auth/auth-visual-panel";
 import { UpdatePasswordForm } from "./update-password-form";
 
-export default async function UpdatePasswordPage({ searchParams }: { searchParams: { error?: string } }) {
+export default async function UpdatePasswordPage(props: { searchParams: Promise<{ error?: string }> }) {
+  const searchParams = await props.searchParams;
   const supabase = createClient();
   const {
     data: { user },

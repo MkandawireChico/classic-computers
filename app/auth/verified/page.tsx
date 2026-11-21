@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
-export default function AuthVerifiedPage({
-  searchParams,
-}: {
-  searchParams?: { next?: string };
-}) {
+export default async function AuthVerifiedPage(
+  props: {
+    searchParams?: Promise<{ next?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const requestedNext = searchParams?.next;
   const next =
     requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") && requestedNext !== "/"
