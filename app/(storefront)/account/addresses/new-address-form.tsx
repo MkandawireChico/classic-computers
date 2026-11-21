@@ -33,15 +33,15 @@ export function NewAddressForm() {
 
   if (!open) {
     return (
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button type="button" variant="outline" aria-expanded={open} aria-controls="new-address-form" onClick={() => setOpen(true)}>
         Add address
       </Button>
     );
   }
 
   return (
-    <form action={handleSubmit} className="mt-4 max-w-xl space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+    <form id="new-address-form" action={handleSubmit} className="mt-4 max-w-xl space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Address Details */}
       <div className="grid gap-4 sm:grid-cols-2">
