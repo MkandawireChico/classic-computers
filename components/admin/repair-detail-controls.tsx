@@ -335,7 +335,9 @@ export function RepairDetailControls({
               <div key={p.id} className="flex items-center justify-between rounded-card border border-surface-border p-2 text-sm">
                 <span>
                   {p.part_name} × {p.quantity} — {formatMoney(p.cost * p.quantity)} total
-                  {p.inventory_movement_id ? <Badge variant="info" className="ml-2">Stock deducted</Badge> : null}
+                  {p.product_id ? (p.inventory_movement_id
+                    ? <Badge variant="info" className="ml-2">Stock deducted</Badge>
+                    : <Badge variant="warning" className="ml-2">Stock movement needs verification</Badge>) : <Badge variant="neutral" className="ml-2">Manual part</Badge>}
                 </span>
                 <button
                   type="button"
