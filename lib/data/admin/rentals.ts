@@ -21,8 +21,10 @@ export interface RentalFilters {
 
 export async function listAdminRentals(filters: RentalFilters) {
   const supabase = createClient();
-  const page = filters.page && filters.page > 0 ? filters.page : 1;
-  const pageSize = filters.pageSize && filters.pageSize > 0 ? filters.pageSize : 25;
+  const requestedPage = filters.page ?? 1;
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 100_000) : 1;
+  const requestedPageSize = filters.pageSize ?? 25;
+  const pageSize = Number.isSafeInteger(requestedPageSize) && requestedPageSize > 0 ? Math.min(requestedPageSize, 100) : 25;
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
@@ -37,7 +39,7 @@ export async function listAdminRentals(filters: RentalFilters) {
     )
     .order("created_at", { ascending: false });
 
-  if (filters.status) query = query.eq("status", filters.status);
+  if (filters.status && ["requested", "approved", "ready", "active", "returned", "overdue", "damaged", "lost", "cancelled"].includes(filters.status)) query = query.eq("status", filters.status);
 
   const { data, error, count } = await query.range(from, to);
   if (error) {
