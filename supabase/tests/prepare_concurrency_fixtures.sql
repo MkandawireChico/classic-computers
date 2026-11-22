@@ -186,7 +186,7 @@ WHERE ur.role_id = r.id
 
 -- Fail closed if any fixture is incomplete or the local admin invariant is
 -- not isolated as expected. Any exception rolls the entire setup transaction back.
-DO $
+DO $fixture_check$
 BEGIN
   IF (
     SELECT count(*) FROM auth.users
@@ -260,7 +260,7 @@ BEGIN
     RAISE EXCEPTION 'Repair-part fixture is missing its linked original stock deduction';
   END IF;
 END;
-$;
+$fixture_check$;
 
 COMMIT;
 
