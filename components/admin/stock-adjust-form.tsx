@@ -27,15 +27,25 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
     if (delta < 0 && !window.confirm(`Reduce stock by ${Math.abs(delta)} units? Check the physical stock count before confirming.`)) return;
     setError(null);
     startTransition(async () => {
-      const result = await adjustInventoryAction({ inventoryId, movementType, quantityDelta: delta, note });
-      if (!result.success) {
-        setError(result.error);
-        return;
+      try {
+        const result = await adjustInventoryAction({
+          inventoryId,
+          movementType,
+          quantityDelta: delta,
+          note: note.trim(),
+        });
+        if (!result.success) {
+          setError(result.error);
+          return;
+        }
+        setDelta(0);
+        setNote("");
+        router.refresh();
+        onDone?.();
+      } catch (cause) {
+        console.error("Stock adjustment action failed:", cause);
+        setError("The stock adjustment could not be completed. Refresh the page and check the movement history before trying again.");
       }
-      setDelta(0);
-      setNote("");
-      router.refresh();
-      onDone?.();
     });
   }
 
