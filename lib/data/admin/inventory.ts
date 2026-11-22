@@ -150,12 +150,13 @@ export async function getInventoryDetail(inventoryId: string) {
 }
 
 export async function getInventoryMovements(inventoryId: string, limit = 50): Promise<MovementRow[]> {
+  const safeLimit = Number.isSafeInteger(limit) && limit > 0 ? Math.min(limit, 200) : 50;
   const supabase = createClient();
   const { data, error } = await (supabase.from("inventory_movements") as any)
     .select("id, movement_type, quantity_delta, reference_type, reference_id, note, created_at, created_by")
     .eq("inventory_id", inventoryId)
     .order("created_at", { ascending: false })
-    .limit(limit);
+    .limit(safeLimit);
   if (error) {
     console.error("getInventoryMovements failed:", error.message);
     throw new Error("Could not load stock movement history. Please refresh the page and try again.");
