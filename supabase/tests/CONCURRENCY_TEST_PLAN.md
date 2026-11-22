@@ -8,8 +8,9 @@ project or production for destructive concurrency tests.
 ## Runnable two-session scenarios
 
 The repository now includes `run_two_session_race.sh` and independent SQL session files under
-`supabase/tests/concurrency/`. The runner starts two separate `psql` processes, checks
-`pg_stat_activity` to confirm Session B is waiting on a PostgreSQL lock, checks the expected
+`supabase/tests/concurrency/`. The runner starts two separate `psql` processes. It first observes Session A inside its lock-hold
+`pg_sleep` through `pg_stat_activity`, then starts Session B and confirms B is waiting on a
+PostgreSQL lock. It checks the expected
 success or business-rule rejection, and runs final-state assertions for business rows and
 inventory/payment/repair ledgers.
 
@@ -92,9 +93,12 @@ been restored. The payment provider reference and inventory movement IDs must be
 3. Confirm the local database reports PostgreSQL 17.
 4. Create isolated fixtures for each scenario. Use dedicated test users with
    only the permissions named below. Record fixture IDs in the test log.
-5. Open two independent SQL sessions against the local database. Do not use a
+5. Ensure `HOLD_SECONDS` exceeds `LOCK_WAIT_TIMEOUT_SECONDS` (defaults: 5 and 4 seconds).
+   The runner waits for Session A's `PgSleep` state before launching B, so B always
+   competes after A has acquired the intended lock.
+6. Open two independent SQL sessions against the local database. Do not use a
    single transaction/session to simulate concurrency.
-6. Set each session's JWT subject and role claims to the intended test user.
+7. Set each session's JWT subject and role claims to the intended test user.
    Never copy production user IDs or data into fixtures.
 
 ## Required scenarios
