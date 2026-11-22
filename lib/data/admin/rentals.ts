@@ -60,6 +60,41 @@ export async function listAdminRentals(filters: RentalFilters) {
   return { items, total: count ?? items.length, page, pageSize };
 }
 
+
+export interface AdminRentalOverview {
+  requested: number;
+  active: number;
+  overdue: number;
+  returnsDueSoon: number;
+}
+
+export async function getAdminRentalOverview(): Promise<AdminRentalOverview> {
+  const supabase = createClient();
+  const today = new Date().toISOString().slice(0, 10);
+  const dueSoon = new Date();
+  dueSoon.setUTCDate(dueSoon.getUTCDate() + 3);
+  const dueSoonDate = dueSoon.toISOString().slice(0, 10);
+
+  const count = async (configure: (query: any) => any) => {
+    let query = (supabase.from("rental_bookings") as any).select("id", { count: "exact", head: true });
+    const { count: total, error } = await configure(query);
+    if (error) {
+      console.error("getAdminRentalOverview failed:", error.message);
+      return 0;
+    }
+    return total ?? 0;
+  };
+
+  const [requested, active, overdue, returnsDueSoon] = await Promise.all([
+    count((query) => query.eq("status", "requested")),
+    count((query) => query.eq("status", "active")),
+    count((query) => query.eq("status", "overdue")),
+    count((query) => query.eq("status", "active").gte("end_date", today).lte("end_date", dueSoonDate)),
+  ]);
+
+  return { requested, active, overdue, returnsDueSoon };
+}
+
 export interface AdminRentalDetail extends AdminRentalListItem {
   rental_product_id: string;
   product_id: string | null;
