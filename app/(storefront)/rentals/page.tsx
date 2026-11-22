@@ -157,7 +157,7 @@ export default async function RentalsPage() {
                         <div className="flex h-full items-center justify-center text-sm text-slate-400">Product image unavailable</div>
                       )}
                       <span className="absolute left-3 top-3 rounded-full border border-slate-200 bg-white/95 px-3 py-1 text-[11px] font-semibold text-slate-700">
-                        {product.availableQuantity} {product.availableQuantity === 1 ? "unit" : "units"} listed
+                        Available to request
                       </span>
                     </Link>
                     <div className="flex flex-1 flex-col p-5">
