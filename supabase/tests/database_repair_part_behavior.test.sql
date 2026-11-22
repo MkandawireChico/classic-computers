@@ -64,7 +64,7 @@ INSERT INTO public.inventory (
 ) VALUES (
   '55555555-5555-4555-8555-555555555555',
   '44444444-4444-4444-8444-444444444444',
-  1, 0, 1, 'in_stock'::public.inventory_status_enum, now(), now()
+  0, 0, 1, 'out_of_stock'::public.inventory_status_enum, now(), now()
 );
 
 INSERT INTO public.repair_tickets (
@@ -138,7 +138,7 @@ SELECT extensions.is(
 SELECT extensions.is(
   (SELECT quantity_on_hand FROM public.inventory
    WHERE id = '55555555-5555-4555-8555-555555555555'::uuid),
-  2,
+  1,
   'Removing the part restores the consumed inventory quantity'
 );
 
