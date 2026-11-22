@@ -103,8 +103,24 @@ SELECT extensions.ok(
   AND has_table_privilege('authenticated', 'public.site_promotions', 'SELECT')
   AND has_table_privilege('authenticated', 'public.site_promotions', 'INSERT')
   AND has_table_privilege('authenticated', 'public.site_promotions', 'UPDATE')
-  AND has_table_privilege('authenticated', 'public.site_promotions', 'DELETE'),
-  'Promotion Data API grants match the public-read and staff-write RLS model'
+  AND has_table_privilege('authenticated', 'public.site_promotions', 'DELETE')
+  AND EXISTS (
+    SELECT 1 FROM pg_catalog.pg_policies p
+    WHERE p.schemaname = 'public'
+      AND p.tablename = 'site_promotions'
+      AND p.policyname = 'settings.write deletes promotions'
+      AND p.cmd = 'DELETE'
+      AND p.qual ILIKE '%has_permission%'
+  )
+  AND EXISTS (
+    SELECT 1 FROM pg_catalog.pg_policies p
+    WHERE p.schemaname = 'storage'
+      AND p.tablename = 'objects'
+      AND p.policyname = 'site-media write requires settings.write'
+      AND p.cmd = 'INSERT'
+      AND p.with_check ILIKE '%has_permission%'
+  ),
+  'Promotion and media upload grants are constrained by settings.write RLS policies'
 );
 
 SELECT * FROM extensions.finish();
