@@ -107,3 +107,16 @@ The project-wide audit is complete only after every route group has been reviewe
 6. Rebuild the homepage hero as a media-backed background composition.
 7. Apply media galleries to rental, corporate, repair and location sections.
 8. Review responsive layouts, accessibility, type safety and production build.
+
+## Implementation progress (2026-11-22)
+
+The shared visual system has been applied to the following areas on the redesign branch:
+
+- Shared button, card, alert, and badge primitives.
+- Admin shell, sidebar, and header foundations.
+- Customer account navigation and account layout.
+- Storefront repair, contact, about, rental catalogue, rental request, cart, and order confirmation pages.
+- Product purchase panel, specifications table, and catalogue sort control.
+- Store footer and mobile navigation foundations.
+
+This is a route-level and component-level implementation in progress, not a completed visual QA sign-off. Remaining work includes reviewing the other storefront and admin routes, auditing form controls and responsive states, and running typecheck, lint, build, and browser regression checks in a local environment.
