@@ -40,8 +40,9 @@ Status definitions:
 
 ## C. Verification and release readiness
 
-- [ ] Add a repeatable automated test harness for service validation and critical state transitions.
-- [ ] Add database tests for concurrent repair returns, rental transitions, charge/payment races and last-admin removal. Repair-part removal, rental charge serialization, atomic rental lifecycle transitions and last-administrator protection are drafted but not runtime-tested.
+- [x] Add the initial pgTAP database security regression contract at `supabase/tests/database_security_regression.test.sql`, with local-only run instructions in `supabase/tests/README.md`. Not executed yet; behavior and concurrency coverage remain outstanding.
+- [ ] Add a repeatable automated application test harness for service validation and critical state transitions.
+- [ ] Add database behavior and concurrency tests for inventory movement rollback, repair returns, rental transitions, charge/payment races and last-admin removal. The initial pgTAP suite checks catalog/security contracts only. Atomic workflow migrations remain unexecuted and untested.
 - [ ] Run typecheck, lint and production build on the final branch state; record actual results.
 - [ ] Complete end-to-end admin workflows for repairs, rentals, inventory, staff roles, audit history and quotations.
 - [ ] Complete regression checks for storefront, account, checkout and payment flows affected by shared code.
