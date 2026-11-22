@@ -25,14 +25,14 @@ Scenarios:
   condition-report-wins
 
 Required environment variables:
-  Rental scenarios:
+  Rental payment/charge scenarios:
     RENTAL_USER_ID, BOOKING_ID, PAYMENT_REFERENCE
+  Rental lifecycle/condition scenarios:
+    RENTAL_USER_ID, BOOKING_ID, INVENTORY_ID
   Last-admin scenario:
     OPERATOR_USER_ID, ADMIN_A_USER_ID, ADMIN_B_USER_ID, ADMIN_ROLE_ID
   Inventory scenario:
     INVENTORY_USER_ID, INVENTORY_ID, MOVEMENT_A_ID, MOVEMENT_B_ID
-  Rental lifecycle scenarios:
-    RENTAL_USER_ID, BOOKING_ID
   Repair scenario:
     REPAIR_USER_ID, PART_ID, TICKET_ID
 
