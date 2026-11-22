@@ -120,7 +120,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
           </div>
         </div>
         <div className="relative flex shrink-0 items-center gap-2 sm:gap-3">
-          <Link href="/shop" className="hidden min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-bold text-slate-600 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:inline-flex">
+          <Link href="/shop" className="hidden min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-bold text-slate-600 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:inline-flex">
             <AccountIcon name="shopping-bag" />Browse shop
           </Link>
           <form action={signOut}>
