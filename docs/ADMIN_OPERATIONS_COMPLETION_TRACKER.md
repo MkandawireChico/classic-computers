@@ -28,7 +28,7 @@ Status definitions:
 - [x] Draft atomic rental status transitions that lock the booking, validate the transition matrix and required condition event, apply checkout/return stock movements, and update status in one transaction. Damage/loss transitions do not create zero-quantity stock movements.
 - [x] Draft condition-report trigger validation that locks the same booking row and enforces checkout/return/damage/loss stage rules. Runtime and concurrent-request tests remain outstanding.
 - [x] Draft a locked rental-charge RPC and switch the admin service to it. The RPC takes the booking-row lock before reading payment/refund totals, matching the payment-insert trigger. Database application and concurrent-request tests remain outstanding.
-- [ ] Make administrator role removal and last-admin protection atomic under concurrent requests.
+- [x] Draft atomic administrator-role removal through a database RPC and a BEFORE DELETE trigger. A transaction-scoped advisory lock serializes all admin-role removals, protects direct-delete and cascade paths, and blocks self-removal and removal of the final administrator. Database application and concurrency tests remain outstanding.
 - [x] Draft migration to harden `apply_inventory_movement` with explicit missing-row detection, non-zero delta validation and an empty SECURITY DEFINER search path. Database application and regression tests remain outstanding.
 - [x] Identify 23 trigger-only SECURITY DEFINER functions with unnecessary direct API execution and draft a scoped revocation migration. Apply and rerun security advisor after regression testing.
 - [ ] Review remaining RPC grants, RLS policies, mutable function search paths, security-definer view and unique constraints after proposed schema changes. The repair-part ledger uniqueness rules are drafted, pending migration tests.
@@ -37,7 +37,7 @@ Status definitions:
 ## C. Verification and release readiness
 
 - [ ] Add a repeatable automated test harness for service validation and critical state transitions.
-- [ ] Add database tests for concurrent repair returns, rental transitions, charge/payment races and last-admin removal. Repair-part removal, rental charge serialization and atomic rental lifecycle transitions are drafted but not runtime-tested.
+- [ ] Add database tests for concurrent repair returns, rental transitions, charge/payment races and last-admin removal. Repair-part removal, rental charge serialization, atomic rental lifecycle transitions and last-administrator protection are drafted but not runtime-tested.
 - [ ] Run typecheck, lint and production build on the final branch state; record actual results.
 - [ ] Complete end-to-end admin workflows for repairs, rentals, inventory, staff roles, audit history and quotations.
 - [ ] Complete regression checks for storefront, account, checkout and payment flows affected by shared code.
@@ -48,5 +48,5 @@ Status definitions:
 
 - The package scripts provide `typecheck`, `lint` and `build`, but no dedicated test script or checked-in Vitest/Playwright configuration was found.
 - Recent GitHub Actions runs were cancelled or queued. A green build has not been established by this audit.
-- Five database migration drafts are committed on the development branch. None has been applied. Schema changes require a reviewed migration and explicit approval.
+- Six database migration drafts are committed on the development branch. None has been applied. Schema changes require a reviewed migration and explicit approval.
 - Source-level completion does not equal successful runtime or production verification.
