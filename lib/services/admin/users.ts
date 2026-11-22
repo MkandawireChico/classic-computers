@@ -1,4 +1,5 @@
 import "server-only";
+import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requirePermission, AuthorizationError } from "@/lib/auth/permissions";
 
@@ -15,6 +16,9 @@ async function guard(): Promise<ServiceResult | null> {
 }
 
 export async function assignRole(userId: string, roleId: string): Promise<ServiceResult> {
+  const ids = z.object({ userId: z.string().uuid(), roleId: z.string().uuid() }).safeParse({ userId, roleId });
+  if (!ids.success) return { success: false, error: "Choose a valid user and role." };
+
   const guardResult = await guard();
   if (guardResult) return guardResult;
 
@@ -35,6 +39,9 @@ export async function assignRole(userId: string, roleId: string): Promise<Servic
  * "no admin left", not "this specific admin".
  */
 export async function removeRole(userId: string, roleId: string): Promise<ServiceResult> {
+  const ids = z.object({ userId: z.string().uuid(), roleId: z.string().uuid() }).safeParse({ userId, roleId });
+  if (!ids.success) return { success: false, error: "Choose a valid user and role." };
+
   const guardResult = await guard();
   if (guardResult) return guardResult;
 
@@ -61,7 +68,16 @@ export async function removeRole(userId: string, roleId: string): Promise<Servic
     }
   }
 
-  const { error } = await (supabase.from("user_roles") as any).delete().eq("user_id", userId).eq("role_id", roleId);
-  if (error) return { success: false, error: "Could not remove role." };
+  const { data: removed, error } = await (supabase.from("user_roles") as any)
+    .delete()
+    .eq("user_id", userId)
+    .eq("role_id", roleId)
+    .select("user_id")
+    .maybeSingle();
+  if (error) {
+    console.error("removeRole failed:", error.message);
+    return { success: false, error: "Could not remove role." };
+  }
+  if (!removed) return { success: false, error: "This user does not currently hold the selected role." };
   return { success: true };
 }
