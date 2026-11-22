@@ -32,7 +32,8 @@ Status definitions:
 - [x] Draft migration to harden `apply_inventory_movement` with explicit missing-row detection, non-zero delta validation and an empty SECURITY DEFINER search path. Database application and regression tests remain outstanding.
 - [x] Identify 23 trigger-only SECURITY DEFINER functions with unnecessary direct API execution and draft a scoped revocation migration. Apply and rerun security advisor after regression testing.
 - [x] Review and draft hardening for all ten mutable-search_path functions. Each now has an empty search_path, qualified references and revoked direct API execution in migration `20261122100000_harden_mutable_search_path_functions.sql`. Application and advisor verification remain outstanding.
-- [ ] Review remaining RPC grants, RLS policies, security-definer view and unique constraints after proposed schema changes. The repair-part ledger uniqueness rules are drafted, pending migration tests.
+- [x] Review the security-definer storefront inventory view and both RLS-enabled/no-policy tables. The view intentionally exposes only product/variant availability status, never stock counts; the two tables intentionally deny direct API access and use server-side/service-role or permission-checked function paths.
+- [ ] Review remaining RPC grants and unique constraints after proposed schema changes. The repair-part ledger uniqueness rules are drafted, pending migration tests.
 - [ ] Resolve the live security-advisor findings: 28 SECURITY DEFINER functions executable by anon, ten mutable function search paths, one security-definer view warning, and two RLS-enabled tables with no policies. Draft changes do not affect the live advisor until applied.
 
 ## C. Verification and release readiness
