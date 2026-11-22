@@ -48,7 +48,7 @@ export async function listInventory(filters: InventoryFilters) {
       ...(variantMatches.data ?? []).map((row: any) => row.product_id),
     ]));
     if (matchingProductIds.length === 0) {
-      throw new Error("Could not load inventory. Please refresh the page and try again.");
+      return { items: [] as AdminInventoryRow[], total: 0, page, pageSize };
     }
   }
 
@@ -69,7 +69,7 @@ export async function listInventory(filters: InventoryFilters) {
   const { data, error, count } = await query.range(from, to);
   if (error) {
     console.error("listInventory failed:", error.message);
-    return { items: [] as AdminInventoryRow[], total: 0, page, pageSize };
+    throw new Error("Could not load inventory. Please refresh the page and try again.");
   }
 
   const items: AdminInventoryRow[] = (data ?? []).map((row: any) => ({
