@@ -8,6 +8,5 @@ INSERT INTO public.rental_payment_transactions (
   :'booking_id'::uuid, 'payment', 'Concurrency Test', 60,
   :'payment_reference'
 );
-\echo SESSION_A_LOCKED
 SELECT pg_sleep(:hold_seconds);
 COMMIT;
