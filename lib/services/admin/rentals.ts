@@ -176,6 +176,21 @@ export async function updateRentalStatus(input: unknown): Promise<ServiceResult>
 
   const inventoryEffect = INVENTORY_EFFECT[newStatus];
   if (inventoryEffect && booking.rental_products?.product_id) {
+    // apply_inventory_movement enforces inventory.write or inventory.adjust
+    // inside PostgreSQL. Check the same permissions here so rental staff get
+    // a clear, actionable response before any stock operation is attempted.
+    try {
+      await requirePermission("inventory.write");
+    } catch (error) {
+      if (!(error instanceof AuthorizationError)) throw error;
+      try {
+        await requirePermission("inventory.adjust");
+      } catch (adjustError) {
+        if (!(adjustError instanceof AuthorizationError)) throw adjustError;
+        return { success: false, error: "You need inventory write or inventory adjustment permission to process this rental stock movement. Ask an administrator to update your role." };
+      }
+    }
+
     let inventoryRowQuery = (supabase.from("inventory") as any)
       .select("id")
       .eq("product_id", booking.rental_products.product_id);
