@@ -70,8 +70,15 @@ export interface AdminRentalOverview {
 
 export async function getAdminRentalOverview(): Promise<AdminRentalOverview> {
   const supabase = createClient();
-  const today = new Date().toISOString().slice(0, 10);
-  const dueSoon = new Date();
+  const localDateParts = new Intl.DateTimeFormat("en", {
+    timeZone: "Africa/Blantyre",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const datePart = (type: string) => localDateParts.find((part) => part.type === type)?.value ?? "";
+  const today = `${datePart("year")}-${datePart("month")}-${datePart("day")}`;
+  const dueSoon = new Date(`${today}T00:00:00Z`);
   dueSoon.setUTCDate(dueSoon.getUTCDate() + 3);
   const dueSoonDate = dueSoon.toISOString().slice(0, 10);
 
