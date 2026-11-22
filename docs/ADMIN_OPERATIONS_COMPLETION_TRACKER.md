@@ -13,7 +13,7 @@ Status definitions:
 
 - [x] Repair status transitions use conditional updates to detect competing changes.
 - [x] Repair part consumption uses the inventory movement RPC rather than direct stock quantity writes.
-- [x] Repair part removal checks original deduction and prior return records before restoring stock.
+- [x] Repair part removal now calls a database RPC draft that locks the ticket and part, verifies the original deduction, checks legacy/current returns, restores stock and deletes the part in one transaction.
 - [x] Rental lifecycle transitions validate allowed stages and required condition reports in the service layer.
 - [x] Rental payment ledger validates payment/refund limits under a booking-row lock.
 - [x] Rental payment provider references have a uniqueness constraint.
@@ -24,20 +24,20 @@ Status definitions:
 
 ## B. Database integrity work outstanding
 
-- [ ] Make repair-part return idempotent under concurrent requests. Current check-then-insert flow is not atomic.
+- [x] Draft atomic, idempotent repair-part removal with row locks and scoped unique ledger indexes. Database application and concurrent-request tests remain outstanding.
 - [ ] Make rental stock movement and rental status transition one database transaction.
 - [ ] Enforce required rental condition-event stage checks inside the same transaction as the status transition.
 - [ ] Serialize rental charge changes against payment/refund inserts so a charge cannot race with a payment.
 - [ ] Make administrator role removal and last-admin protection atomic under concurrent requests.
 - [x] Draft migration to harden `apply_inventory_movement` with explicit missing-row detection, non-zero delta validation and an empty SECURITY DEFINER search path. Database application and regression tests remain outstanding.
 - [x] Identify 23 trigger-only SECURITY DEFINER functions with unnecessary direct API execution and draft a scoped revocation migration. Apply and rerun security advisor after regression testing.
-- [ ] Review remaining RPC grants, RLS policies, mutable function search paths, security-definer view and unique constraints after proposed schema changes.
+- [ ] Review remaining RPC grants, RLS policies, mutable function search paths, security-definer view and unique constraints after proposed schema changes. The repair-part ledger uniqueness rules are drafted, pending migration tests.
 - [ ] Resolve the live security-advisor findings: 28 SECURITY DEFINER functions executable by anon, 10 mutable function search paths, one security-definer view warning, and two RLS-enabled tables with no policies.
 
 ## C. Verification and release readiness
 
 - [ ] Add a repeatable automated test harness for service validation and critical state transitions.
-- [ ] Add database tests for concurrent repair returns, rental transitions, charge/payment races and last-admin removal.
+- [ ] Add database tests for concurrent repair returns, rental transitions, charge/payment races and last-admin removal. The repair RPC and its unique indexes are drafted but not runtime-tested.
 - [ ] Run typecheck, lint and production build on the final branch state; record actual results.
 - [ ] Complete end-to-end admin workflows for repairs, rentals, inventory, staff roles, audit history and quotations.
 - [ ] Complete regression checks for storefront, account, checkout and payment flows affected by shared code.
