@@ -31,6 +31,7 @@ Status definitions:
 - [ ] Make administrator role removal and last-admin protection atomic under concurrent requests.
 - [ ] Harden `apply_inventory_movement` so a missing inventory row aborts before a movement record is inserted.
 - [ ] Review relevant RPC grants, RLS policies, trigger permissions and unique constraints after proposed schema changes.
+- [ ] Resolve the live security-advisor findings: 28 SECURITY DEFINER functions executable by anon, 10 mutable function search paths, one security-definer view warning, and two RLS-enabled tables with no policies.
 
 ## C. Verification and release readiness
 
