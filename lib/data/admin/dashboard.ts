@@ -66,6 +66,22 @@ export interface DashboardAccess {
 export async function getDashboardStats(access: DashboardAccess): Promise<DashboardStats> {
   const supabase = createClient();
   const emptyResult = () => Promise.resolve({ count: 0, data: null, error: null });
+  const completedSalesResult = access.sales
+    ? (async () => {
+        let total = 0;
+        for (let offset = 0; ; offset += 1000) {
+          const { data, error } = await (supabase.from("orders") as any)
+            .select("total")
+            .eq("order_status", "completed")
+            .order("id", { ascending: true })
+            .range(offset, offset + 999);
+          if (error) return { count: null, data: null, error };
+          for (const row of data ?? []) total += Number(row.total);
+          if (!data || data.length < 1000) break;
+        }
+        return { count: null, data: [{ total }], error: null };
+      })()
+    : emptyResult();
 
   const [
     totalOrders,
@@ -102,7 +118,7 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     access.rentals ? (supabase.from("rental_bookings") as any).select("id", { count: "exact", head: true }).eq("status", "requested") : emptyResult(),
     access.rentals ? (supabase.from("rental_bookings") as any).select("id", { count: "exact", head: true }).eq("status", "overdue") : emptyResult(),
     access.students ? (supabase.from("student_verifications") as any).select("id", { count: "exact", head: true }).eq("status", "pending") : emptyResult(),
-    access.sales ? (supabase.from("orders") as any).select("total").eq("order_status", "completed") : emptyResult(),
+    completedSalesResult,
   ]);
 
   const queryResults = [
