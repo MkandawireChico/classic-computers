@@ -87,7 +87,7 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
             )}
           </div>
 
-          {repair.quote_amount ? (
+          {repair.quote_amount !== null ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Quote</h2>
               <div className="mt-4">
