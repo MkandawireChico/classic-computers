@@ -25,9 +25,16 @@ export default async function AdminUsersPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
-            {users.map((u) => (
-              <StaffRow key={u.id} user={u} allRoles={roles} />
-            ))}
+            {users.length === 0 ? (
+              <tr>
+                <td colSpan={3} className="p-8 text-center">
+                  <p className="font-medium text-gray-800">No user accounts found</p>
+                  <p className="mt-1 text-xs text-gray-500">New customer and staff accounts will appear here.</p>
+                </td>
+              </tr>
+            ) : (
+              users.map((u) => <StaffRow key={u.id} user={u} allRoles={roles} />)
+            )}
           </tbody>
         </table>
       </div>
