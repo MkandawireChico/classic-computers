@@ -58,7 +58,7 @@ export async function SiteFooter() {
             <p className="mt-2 text-sm leading-6 text-slate-300">Talk to our team about products, repairs, rentals or business supply.</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-600 px-5 text-sm font-bold text-white transition hover:bg-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10243a]">
+            <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-600 px-5 text-sm font-bold text-white transition hover:bg-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10243a]">
               Contact our team
             </Link>
             <Link href="/shop" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/25 px-5 text-sm font-bold text-white transition hover:border-cyan-300 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10243a]">
