@@ -319,14 +319,26 @@ export async function getAdminRepairById(id: string): Promise<AdminRepairDetail 
 
 export async function listTechnicians(): Promise<Array<{ id: string; name: string | null }>> {
   const supabase = createClient();
-  const { data: roleRow, error: roleError } = await (supabase.from("roles") as any).select("id").eq("name", "technician").maybeSingle();\n  if (roleError) {\n    console.error("Technician role lookup failed:", roleError.message);\n    throw new Error("Could not load the technician directory. Please refresh the page and try again.");\n  }
+  const { data: roleRow, error: roleError } = await (supabase.from("roles") as any).select("id").eq("name", "technician").maybeSingle();
+  if (roleError) {
+    console.error("Technician role lookup failed:", roleError.message);
+    throw new Error("Could not load the technician directory. Please refresh the page and try again.");
+  }
   if (!roleRow) return [];
 
-  const { data: assignments, error: assignmentsError } = await (supabase.from("user_roles") as any).select("user_id").eq("role_id", roleRow.id);\n  if (assignmentsError) {\n    console.error("Technician assignments lookup failed:", assignmentsError.message);\n    throw new Error("Could not load technician assignments. Please refresh the page and try again.");\n  }
+  const { data: assignments, error: assignmentsError } = await (supabase.from("user_roles") as any).select("user_id").eq("role_id", roleRow.id);
+  if (assignmentsError) {
+    console.error("Technician assignments lookup failed:", assignmentsError.message);
+    throw new Error("Could not load technician assignments. Please refresh the page and try again.");
+  }
   const userIds = (assignments ?? []).map((a: any) => a.user_id);
   if (userIds.length === 0) return [];
 
-  const { data: profiles, error: profilesError } = await (supabase.from("profiles") as any).select("id, full_name").in("id", userIds);\n  if (profilesError) {\n    console.error("Technician profiles lookup failed:", profilesError.message);\n    throw new Error("Could not load technician names. Please refresh the page and try again.");\n  }
+  const { data: profiles, error: profilesError } = await (supabase.from("profiles") as any).select("id, full_name").in("id", userIds);
+  if (profilesError) {
+    console.error("Technician profiles lookup failed:", profilesError.message);
+    throw new Error("Could not load technician names. Please refresh the page and try again.");
+  }
   const nameById = new Map((profiles ?? []).map((p: any) => [p.id, p.full_name]));
 
   return userIds.map((id: string) => ({ id, name: nameById.get(id) ?? null }));
