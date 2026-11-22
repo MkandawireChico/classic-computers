@@ -37,6 +37,7 @@ Status definitions:
 - [x] Pin five additional SECURITY DEFINER RPC/trigger helpers to an empty search path after confirming their relation and auth references are schema-qualified. Draft migration: `20261122102000_empty_search_path_for_public_rpc_helpers.sql`.
 - [ ] Review remaining RPC grants and unique constraints after proposed schema changes. The repair-part ledger uniqueness rules are drafted, pending migration tests.
 - [ ] Resolve the live security-advisor findings: 28 SECURITY DEFINER functions executable by anon, ten mutable function search paths, one security-definer view warning, and two RLS-enabled tables with no policies. Draft changes do not affect the live advisor until applied.
+- [ ] Schedule and approve the managed PostgreSQL upgrade from live version 17.6 to 17.11 after backup and maintenance-window review. Supabase's September 2026 release closes 44 CVEs; preflight findings are documented in the database audit.
 
 ## C. Verification and release readiness
 
