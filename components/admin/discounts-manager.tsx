@@ -69,7 +69,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
 
       <div className="overflow-x-auto rounded-card border border-surface-border">
         <table className="w-full min-w-[700px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
+          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
               <th className="p-3">Name</th>
               <th className="p-3">Type</th>
@@ -81,26 +81,26 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
           <tbody className="divide-y divide-surface-border">
             {discounts.length === 0 ? (
               <tr>
-                <td colSpan={5} className="p-6 text-center text-gray-500">
+                <td colSpan={5} className="p-6 text-center text-slate-500">
                   No discounts yet.
                 </td>
               </tr>
             ) : (
               discounts.map((d) => (
                 <tr key={d.id}>
-                  <td className="p-3 font-medium text-gray-900">{d.name}</td>
-                  <td className="p-3 text-gray-600">
+                  <td className="p-3 font-medium text-navy-950">{d.name}</td>
+                  <td className="p-3 text-slate-600">
                     {d.type === "percentage" ? `${d.value}%` : formatMoney(d.value)}
                   </td>
                   <td className="p-3">
                     <div>
                       <Badge variant="neutral">{d.scope}</Badge>
                       {d.scope === "student" && d.product_names.length > 0 ? (
-                        <p className="mt-1 text-xs text-gray-500">{d.product_names.join(", ")}</p>
+                        <p className="mt-1 text-xs text-slate-500">{d.product_names.join(", ")}</p>
                       ) : null}
                     </div>
                   </td>
-                  <td className="p-3 text-xs text-gray-500">
+                  <td className="p-3 text-xs text-slate-500">
                     {d.min_quantity ? `min qty ${d.min_quantity} · ` : ""}
                     {d.min_order_total ? `min order ${formatMoney(d.min_order_total)} · ` : ""}
                     {d.max_discount_amount ? `cap ${formatMoney(d.max_discount_amount)}` : ""}
@@ -112,7 +112,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                       disabled={isPending}
                       onClick={() => handleToggle(d.id, !d.is_active)}
                       className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                        d.is_active ? "bg-green-100 text-green-800" : "bg-surface-muted text-gray-500"
+                        d.is_active ? "bg-emerald-50 text-emerald-800" : "bg-surface-muted text-slate-500"
                       }`}
                     >
                       {d.is_active ? "Active" : "Inactive"}
@@ -126,45 +126,45 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
       </div>
 
       {showNew ? (
-        <form onSubmit={handleCreate} className="max-w-lg space-y-3 rounded-card border border-surface-border p-4">
+        <form onSubmit={handleCreate} className="max-w-lg space-y-3 rounded-card border border-surface-border bg-white p-4 shadow-sm">
           <div className="space-y-1">
-            <label className="text-xs font-medium text-gray-700">Name</label>
+            <label className="text-xs font-medium text-navy-800">Name</label>
             <input
               required
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+              className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-medium text-gray-700">Type</label>
+              <label className="text-xs font-medium text-navy-800">Type</label>
               <select
                 value={form.type}
                 onChange={(e) => setForm((f) => ({ ...f, type: e.target.value as "percentage" | "fixed" }))}
-                className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               >
                 <option value="percentage">Percentage</option>
                 <option value="fixed">Fixed amount</option>
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-gray-700">Value</label>
+              <label className="text-xs font-medium text-navy-800">Value</label>
               <input
                 required
                 type="number"
                 value={form.value}
                 onChange={(e) => setForm((f) => ({ ...f, value: Number(e.target.value) }))}
-                className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-medium text-gray-700">Scope</label>
+            <label className="text-xs font-medium text-navy-800">Scope</label>
             <select
               value={form.scope}
               onChange={(e) => setForm((f) => ({ ...f, scope: e.target.value as any }))}
-              className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+              className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
             >
               <option value="all">All products</option>
               <option value="category">Specific category (assign after creating)</option>
@@ -175,13 +175,13 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
           </div>
           {form.scope === "student" ? (
             <fieldset className="space-y-2">
-              <legend className="text-xs font-medium text-gray-700">Eligible products</legend>
+              <legend className="text-xs font-medium text-navy-800">Eligible products</legend>
               {products.length === 0 ? (
-                <p className="text-xs text-gray-500">No published products are available for student offers.</p>
+                <p className="text-xs text-slate-500">No published products are available for student offers.</p>
               ) : (
-                <div className="max-h-48 space-y-1 overflow-y-auto rounded-card border border-surface-border p-2">
+                <div className="max-h-48 space-y-1 overflow-y-auto rounded-card border border-surface-border bg-surface-muted p-2">
                   {products.map((product) => (
-                    <label key={product.id} className="flex items-center gap-2 py-1 text-sm text-gray-700">
+                    <label key={product.id} className="flex items-center gap-2 py-1 text-sm text-navy-800">
                       <input
                         type="checkbox"
                         checked={form.productIds.includes(product.id)}
@@ -192,7 +192,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                             : current.productIds.filter((productId) => productId !== product.id),
                         }))}
                       />
-                      <span>{product.name} <span className="text-xs text-gray-500">({product.sku})</span></span>
+                      <span>{product.name} <span className="text-xs text-slate-500">({product.sku})</span></span>
                     </label>
                   ))}
                 </div>
@@ -201,50 +201,50 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
           ) : null}
           <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-medium text-gray-700">Min quantity</label>
+              <label className="text-xs font-medium text-navy-800">Min quantity</label>
               <input
                 type="number"
                 value={form.minQuantity}
                 onChange={(e) => setForm((f) => ({ ...f, minQuantity: e.target.value }))}
-                className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-gray-700">Min order total</label>
+              <label className="text-xs font-medium text-navy-800">Min order total</label>
               <input
                 type="number"
                 value={form.minOrderTotal}
                 onChange={(e) => setForm((f) => ({ ...f, minOrderTotal: e.target.value }))}
-                className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-gray-700">Max discount</label>
+              <label className="text-xs font-medium text-navy-800">Max discount</label>
               <input
                 type="number"
                 value={form.maxDiscountAmount}
                 onChange={(e) => setForm((f) => ({ ...f, maxDiscountAmount: e.target.value }))}
-                className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-medium text-gray-700">Starts</label>
+              <label className="text-xs font-medium text-navy-800">Starts</label>
               <input
                 type="date"
                 value={form.startsAt}
                 onChange={(e) => setForm((f) => ({ ...f, startsAt: e.target.value }))}
-                className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-gray-700">Ends</label>
+              <label className="text-xs font-medium text-navy-800">Ends</label>
               <input
                 type="date"
                 value={form.endsAt}
                 onChange={(e) => setForm((f) => ({ ...f, endsAt: e.target.value }))}
-                className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
           </div>
