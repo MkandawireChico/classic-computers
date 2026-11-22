@@ -149,7 +149,7 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
           </label>
           <label className="block text-sm font-medium text-slate-700">
             Media file
-            <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" required className="mt-1.5 block w-full rounded-xl border border-slate-200 p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-800" />
+            <input ref={fileRef} type="file" accept={placement === "promotions" ? "image/jpeg,image/png,image/webp,video/mp4,video/webm" : "image/jpeg,image/png,image/webp"} required className="mt-1.5 block w-full rounded-xl border border-slate-200 p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-800" />
           </label>
         </div>
         <label className="block text-sm font-medium text-slate-700">
