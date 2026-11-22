@@ -84,10 +84,14 @@ export async function updateRepairStatus(input: unknown): Promise<ServiceResult>
 
   // notify_repair_status_trigger (0036) + audit_repair_ticket_change
   // (Phase 2) both fire automatically on this update.
-  const { error } = await (supabase.from("repair_tickets") as any)
+  const { data: updatedTicket, error } = await (supabase.from("repair_tickets") as any)
     .update({ status: parsed.data.newStatus })
-    .eq("id", parsed.data.ticketId);
+    .eq("id", parsed.data.ticketId)
+    .eq("status", ticket.status)
+    .select("id")
+    .maybeSingle();
   if (error) return { success: false, error: "Could not update status." };
+  if (!updatedTicket) return { success: false, error: "Another staff member updated this repair. Refresh the page before trying again." };
   return { success: true };
 }
 
@@ -101,10 +105,29 @@ export async function assignTechnician(input: unknown): Promise<ServiceResult> {
   if (!parsed.success) return { success: false, error: "Invalid assignment." };
 
   const supabase = createClient();
-  const { error } = await (supabase.from("repair_tickets") as any)
+  if (parsed.data.technicianId) {
+    const { data: technicianRole, error: roleError } = await (supabase.from("roles") as any)
+      .select("id")
+      .eq("name", "technician")
+      .maybeSingle();
+    if (roleError || !technicianRole) return { success: false, error: "Could not verify the technician role." };
+
+    const { data: roleAssignment, error: assignmentError } = await (supabase.from("user_roles") as any)
+      .select("user_id")
+      .eq("user_id", parsed.data.technicianId)
+      .eq("role_id", technicianRole.id)
+      .maybeSingle();
+    if (assignmentError) return { success: false, error: "Could not verify the selected technician." };
+    if (!roleAssignment) return { success: false, error: "Choose an account with the technician role." };
+  }
+
+  const { data: updatedTicket, error } = await (supabase.from("repair_tickets") as any)
     .update({ assigned_technician_id: parsed.data.technicianId })
-    .eq("id", parsed.data.ticketId);
+    .eq("id", parsed.data.ticketId)
+    .select("id")
+    .maybeSingle();
   if (error) return { success: false, error: "Could not assign technician." };
+  if (!updatedTicket) return { success: false, error: "Repair ticket not found or unavailable." };
   return { success: true };
 }
 
