@@ -95,7 +95,7 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
       <form onSubmit={handleUpload} className="max-w-2xl space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div>
           <h2 className="text-base font-bold text-navy-950">Upload website media</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-500">Images: JPEG, PNG or WebP up to 8MB. Videos: MP4 or WebM up to 100MB.</p>
+          <p className="mt-1 text-sm leading-6 text-slate-500">Images: JPEG, PNG or WebP up to 8MB. Promotion videos: MP4 or WebM up to 100MB.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm font-medium text-slate-700">
