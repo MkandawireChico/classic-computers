@@ -54,6 +54,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     label: "Content",
     items: [
       { href: "/admin/site-media", label: "Site Media", permission: "settings.write" },
+      { href: "/admin/promotions", label: "Promotions", permission: "settings.write" },
       { href: "/admin/settings", label: "Settings", permission: "settings.read" },
     ],
   },
