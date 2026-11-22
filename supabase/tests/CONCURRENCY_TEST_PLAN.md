@@ -85,6 +85,28 @@ The user IDs must belong to real synthetic `auth.users` rows and have the requir
 assignments. Do not reuse one fixture between cases unless every starting-state invariant has
 been restored. The payment provider reference and inventory movement IDs must be unique per run.
 
+
+The bootstrap prints UUIDs as `variable | value`. Map them to the runner's
+environment variables as follows:
+
+| Runner case | Environment values |
+|---|---|
+| `inventory-decrement-wins` | `INVENTORY_USER_ID`, `INVENTORY_ID`, `MOVEMENT_A_ID`, `MOVEMENT_B_ID` |
+| `rental-payment-wins` | `RENTAL_USER_ID`, `BOOKING_ID=$PAYMENT_BOOKING_ID`, unique `PAYMENT_REFERENCE` |
+| `rental-charge-wins` | `RENTAL_USER_ID`, `BOOKING_ID=$CHARGE_BOOKING_ID`, unique `PAYMENT_REFERENCE` |
+| `rental-checkout-wins` | `RENTAL_USER_ID`, `BOOKING_ID=$CHECKOUT_BOOKING_ID`, `INVENTORY_ID=$CHECKOUT_INVENTORY_ID` |
+| `rental-return-wins` | `RENTAL_USER_ID`, `BOOKING_ID=$RETURN_BOOKING_ID`, `INVENTORY_ID=$RETURN_INVENTORY_ID` |
+| `condition-report-wins` | `RENTAL_USER_ID`, `BOOKING_ID=$CONDITION_BOOKING_ID`, `INVENTORY_ID=$CONDITION_INVENTORY_ID` |
+| `repair-part-removal-wins` | `REPAIR_USER_ID`, `PART_ID`, `TICKET_ID`, `INVENTORY_ID=$REPAIR_INVENTORY_ID` |
+| `last-admin-wins` | `OPERATOR_USER_ID`, `ADMIN_A_USER_ID`, `ADMIN_B_USER_ID`, `ADMIN_ROLE_ID` |
+
+Run all eight cases against one prepared fixture set for the first pass. To
+repeat a full round, reset the disposable local database, apply the reviewed
+migrations locally, run the guarded fixture bootstrap again, and execute all
+eight cases. Ten rounds provide ten fresh fixture repetitions per case. Do not
+reuse a completed fixture set for another round: checkout, return, inventory,
+repair and administrator races change their starting state.
+
 ## Preconditions
 
 1. Install the Supabase CLI version pinned by the repository lockfile.
