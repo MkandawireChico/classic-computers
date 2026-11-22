@@ -59,14 +59,20 @@ const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const VIDEO_TYPES = new Set(["video/mp4", "video/webm"]);
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
+const EXTENSIONS: Record<string, string> = {
+  "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp",
+  "video/mp4": "mp4", "video/webm": "webm",
+};
 const PLACEMENTS = new Set<SiteMediaPlacement>([
   "logo", "homepage_hero", "homepage_banner", "store_photo", "rental_promo",
   "corporate_promo", "repair_promo", "location", "promotions", "footer_logo", "other",
 ]);
 
-export async function uploadSiteMedia(
+export async function registerSiteMediaUpload(
   placement: string,
-  file: File,
+  storagePath: string,
+  mimeType: string,
+  fileSize: number,
   altText: string,
   title: string,
 ): Promise<ServiceResult<{ id: string }>> {
@@ -74,48 +80,47 @@ export async function uploadSiteMedia(
   if (guardResult) return guardResult as ServiceResult<never>;
 
   if (!PLACEMENTS.has(placement as SiteMediaPlacement)) return fail("Choose a valid media placement.");
-  const isImage = IMAGE_TYPES.has(file.type);
-  const isVideo = VIDEO_TYPES.has(file.type);
+  const isImage = IMAGE_TYPES.has(mimeType);
+  const isVideo = VIDEO_TYPES.has(mimeType);
   if (!isImage && !isVideo) return fail("Use JPEG, PNG, WebP, MP4 or WebM files.");
-  if (isVideo && placement !== "promotions") return fail("Video uploads are currently reserved for promotion campaigns. Use an image for other website placements.");
-  if (isImage && file.size > MAX_IMAGE_BYTES) return fail("Images must be 8MB or smaller.");
-  if (isVideo && file.size > MAX_VIDEO_BYTES) return fail("Videos must be 100MB or smaller.");
-  if (!altText.trim()) return fail("Add a short accessible description for this media.");
+  if (isVideo && placement !== "promotions") return fail("Video uploads are reserved for promotion campaigns.");
+  if (!Number.isInteger(fileSize) || fileSize <= 0) return fail("The uploaded file size is invalid.");
+  if (isImage && fileSize > MAX_IMAGE_BYTES) return fail("Images must be 8MB or smaller.");
+  if (isVideo && fileSize > MAX_VIDEO_BYTES) return fail("Videos must be 100MB or smaller.");
+  if (!altText.trim() || altText.trim().length > 300) return fail("Add an accessible description of up to 300 characters.");
+
+  const extension = EXTENSIONS[mimeType];
+  const prefix = `${placement}/`;
+  const fileName = storagePath.startsWith(prefix) ? storagePath.slice(prefix.length) : "";
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\./i.test(fileName) || !fileName.endsWith(`.${extension}`)) {
+    return fail("The uploaded media path is invalid.");
+  }
 
   const supabase = createClient();
-  const extensions: Record<string, string> = {
-    "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp",
-    "video/mp4": "mp4", "video/webm": "webm",
-  };
-  const path = `${placement}/${crypto.randomUUID()}.${extensions[file.type]}`;
-
-  const { error: uploadError } = await supabase.storage.from("site-media").upload(path, file, {
-    contentType: file.type,
-    cacheControl: "3600",
-    upsert: false,
+  const { data: objects, error: listError } = await supabase.storage.from("site-media").list(placement, {
+    search: fileName,
+    limit: 10,
   });
-  if (uploadError) {
-    console.error("uploadSiteMedia storage error:", uploadError.message);
-    return fail("Could not upload media. Check the file format and size, then try again.");
+  if (listError || !objects?.some((object) => object.name === fileName)) {
+    return fail("The uploaded file could not be verified in Site Media storage.");
   }
 
   const { data, error } = await (supabase.from("site_media") as any)
     .insert({
       placement,
-      storage_path: path,
+      storage_path: storagePath,
       alt_text: altText.trim(),
       title: title.trim() || null,
       media_type: isVideo ? "video" : "image",
-      mime_type: file.type,
-      file_size_bytes: file.size,
+      mime_type: mimeType,
+      file_size_bytes: fileSize,
       is_active: true,
     })
     .select("id")
     .single();
 
   if (error) {
-    await supabase.storage.from("site-media").remove([path]);
-    console.error("uploadSiteMedia metadata error:", error.message);
+    console.error("registerSiteMediaUpload metadata error:", error.message);
     return fail("The file uploaded, but its media record could not be saved.");
   }
   return { success: true, data: { id: data.id } };
