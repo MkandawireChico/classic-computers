@@ -24,7 +24,7 @@ const SERVICES = [
   },
   {
     number: "03",
-    placement: "rental" as const,
+    placement: null,
     href: "/student-deals",
     title: "Student deals",
     description: "Visit the student deals page for verification information and current offers.",
@@ -55,7 +55,7 @@ export async function ServicesSection() {
 
         <div className="grid gap-5 lg:grid-cols-3">
           {SERVICES.map((service) => {
-            const media = mediaByPlacement[service.placement];
+            const media = service.placement ? mediaByPlacement[service.placement] : [];
             return (
               <Link key={service.href} href={service.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
                 {media.length > 0 ? (
