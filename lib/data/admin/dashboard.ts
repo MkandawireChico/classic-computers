@@ -11,6 +11,7 @@ export interface DashboardStats {
   lowStockCount: number;
   outOfStockCount: number;
   pendingEnquiries: number;
+  pendingCorporateEnquiries: number;
   pendingRepairs: number;
   unassignedRepairs: number;
   activeRentals: number;
@@ -76,6 +77,7 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     lowStock,
     outOfStock,
     pendingEnquiries,
+    pendingCorporateEnquiries,
     pendingRepairs,
     unassignedRepairs,
     activeRentals,
@@ -93,6 +95,7 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     access.inventory ? (supabase.from("inventory") as any).select("id", { count: "exact", head: true }).eq("status", "low_stock") : emptyResult(),
     access.inventory ? (supabase.from("inventory") as any).select("id", { count: "exact", head: true }).eq("status", "out_of_stock") : emptyResult(),
     access.enquiries ? (supabase.from("enquiries") as any).select("id", { count: "exact", head: true }).eq("status", "new") : emptyResult(),
+    access.enquiries ? (supabase.from("corporate_enquiries") as any).select("id", { count: "exact", head: true }).eq("status", "new") : emptyResult(),
     access.repairs ? (supabase.from("repair_tickets") as any).select("id", { count: "exact", head: true }).not("status", "in", "(completed,cancelled)") : emptyResult(),
     access.repairs ? (supabase.from("repair_tickets") as any).select("id", { count: "exact", head: true }).not("status", "in", "(completed,cancelled)").is("assigned_technician_id", null) : emptyResult(),
     access.rentals ? (supabase.from("rental_bookings") as any).select("id", { count: "exact", head: true }).eq("status", "active") : emptyResult(),
@@ -104,7 +107,7 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
 
   const queryResults = [
     totalOrders, pendingOrders, confirmedOrders, processingOrders, readyForPickupOrders, outForDeliveryOrders, lowStock,
-    outOfStock, pendingEnquiries, pendingRepairs, unassignedRepairs, activeRentals,
+    outOfStock, pendingEnquiries, pendingCorporateEnquiries, pendingRepairs, unassignedRepairs, activeRentals,
     requestedRentals, overdueRentals, pendingStudents,
     completedOrdersSum,
   ];
@@ -129,6 +132,7 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     lowStockCount: lowStock.count ?? 0,
     outOfStockCount: outOfStock.count ?? 0,
     pendingEnquiries: pendingEnquiries.count ?? 0,
+    pendingCorporateEnquiries: pendingCorporateEnquiries.count ?? 0,
     pendingRepairs: pendingRepairs.count ?? 0,
     unassignedRepairs: unassignedRepairs.count ?? 0,
     activeRentals: activeRentals.count ?? 0,
