@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { CorporateEnquiryForm } from "@/components/storefront/corporate-enquiry-form";
+import { getSiteMedia } from "@/lib/data/site-media";
+import { SiteMediaGallery } from "@/components/storefront/site-media-gallery";
 
 export const metadata: Metadata = {
   title: "Corporate Enquiry",
@@ -7,9 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default async function CorporateEnquiryPage() {
+  const corporateMedia = await getSiteMedia("corporate_promo", 4);
+
   return (
     <div className="section-shell pb-16 pt-5 sm:pt-8">
-      <header className="relative isolate overflow-hidden rounded-xl border border-slate-200 bg-white px-6 py-9 text-slate-950 shadow-sm sm:px-10 sm:py-12">
+      <header className={"relative isolate overflow-hidden rounded-2xl border border-slate-200 bg-white px-6 py-9 text-slate-950 shadow-sm sm:px-10 sm:py-12 " + (corporateMedia.length > 0 ? "grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10" : "")}>
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">
           Corporate ICT supply
         </p>
@@ -20,6 +24,7 @@ export default async function CorporateEnquiryPage() {
           Share your equipment requirements and our team will review your enquiry and follow up.
           Submitting this form is a request for a quote, not a confirmed order.
         </p>
+        {corporateMedia.length > 0 ? <SiteMediaGallery items={corporateMedia} priority sizes="(max-width: 1023px) 100vw, 42vw" /> : null}
       </header>
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.7fr)] lg:gap-8">
