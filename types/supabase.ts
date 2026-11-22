@@ -1703,7 +1703,7 @@ export type Database = {
           file_size_bytes: number | null
           id: string
           is_active: boolean
-          media_type: string
+          media_type: "image" | "video"
           mime_type: string | null
           placement: Database["public"]["Enums"]["site_media_placement_enum"]
           storage_path: string
