@@ -373,7 +373,8 @@ export async function recordRentalCondition(input: unknown): Promise<ServiceResu
     damage: ["active", "overdue"],
     loss: ["active", "overdue"],
   };
-  if (!allowedStatuses[value.eventType].includes(booking.status)) {
+  const validStatuses = allowedStatuses[value.eventType];
+  if (!validStatuses || !validStatuses.includes(booking.status)) {
     return { success: false, error: `A ${value.eventType} inspection is not valid while this rental is ${booking.status.replaceAll("_", " ")}.` };
   }
 
