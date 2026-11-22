@@ -102,13 +102,13 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
               </select>
             </label>
             <label className="text-xs font-semibold text-slate-700">Provider
-              <input required disabled={pending} disabled={pending} maxLength={80} disabled={pending} value={provider} onChange={(e) => setProvider(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Cash, bank, TNM Mpamba..." />
+              <input required disabled={pending} maxLength={80} value={provider} onChange={(e) => setProvider(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Cash, bank, TNM Mpamba..." />
             </label>
             <label className="text-xs font-semibold text-slate-700">Amount (MWK)
-              <input required disabled={pending} type="number" min="0.01" step="0.01" max={type === "payment" ? outstanding ?? 0 : refundable} value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" />
+              <input required disabled={pending} type="number" min="0.01" step="0.01" max={type === "payment" ? outstanding ?? 0 : refundable} disabled={pending} value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" />
             </label>
             <label className="text-xs font-semibold text-slate-700">Provider reference
-              <input disabled={pending} maxLength={120} disabled={pending} value={reference} onChange={(e) => setReference(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Optional" />
+              <input disabled={pending} maxLength={120} value={reference} onChange={(e) => setReference(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Optional" />
             </label>
           </div>
           <label className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-950">
@@ -148,7 +148,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
               </select>
             </label>
             <label className="block text-xs font-semibold text-slate-700">Inspection notes
-              <textarea id="rental-inspection-notes" required minLength={3} maxLength={1500} rows={3} value={conditionNotes} onChange={(e) => setConditionNotes(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Record visible condition, accessories, faults or missing items." />
+              <textarea id="rental-inspection-notes" required minLength={3} maxLength={1500} rows={3} disabled={pending} value={conditionNotes} onChange={(e) => setConditionNotes(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Record visible condition, accessories, faults or missing items." />
             </label>
             <Button type="submit" size="sm" isLoading={pending} disabled={pending || conditionNotes.trim().length < 3}>Save condition report</Button>
           </form>
