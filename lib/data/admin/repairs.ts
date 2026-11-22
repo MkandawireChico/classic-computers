@@ -117,7 +117,13 @@ export async function getAdminRepairOverview(): Promise<AdminRepairOverview> {
     const firstCompletionByTicket = new Map<string, string>();
     for (const row of completions) if (!firstCompletionByTicket.has(row.ticket_id)) firstCompletionByTicket.set(row.ticket_id, row.created_at);
     const ticketIds = [...firstCompletionByTicket.keys()];
-    const { data: tickets } = await (supabase.from("repair_tickets") as any).select("id,created_at").in("id", ticketIds);
+    const { data: tickets, error: ticketsError } = await (supabase.from("repair_tickets") as any)
+      .select("id,created_at")
+      .in("id", ticketIds);
+    if (ticketsError) {
+      console.error("getAdminRepairOverview ticket dates unavailable:", ticketsError.message);
+      throw new Error("Could not calculate repair turnaround metrics. Please refresh the page and try again.");
+    }
     const createdAtById = new Map((tickets ?? []).map((ticket: any) => [ticket.id, new Date(ticket.created_at).getTime()]));
     const durations = [...firstCompletionByTicket.entries()].map(([ticketId, completedAt]) => {
       const start = createdAtById.get(ticketId);
