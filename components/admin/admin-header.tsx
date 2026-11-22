@@ -7,7 +7,7 @@ export function AdminHeader({ email, notifications }: { email: string | undefine
   return (
     <header className="cc-page-header sticky top-0 z-40 flex min-h-[68px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <Link href="/admin" className="group flex min-w-0 items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-xs font-black text-white transition-colors group-hover:bg-brand-800">CC</span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-xs font-black text-white transition-colors group-hover:bg-brand-800">CC</span>
         <span className="flex min-w-0 flex-col leading-tight">
           <span className="truncate text-sm font-black uppercase tracking-[0.1em] text-navy-950 sm:text-base">Classic Computers</span>
           <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.17em] text-brand-700 sm:text-[10px]">Administration workspace</span>
