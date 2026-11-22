@@ -31,17 +31,17 @@ export default async function AccountOverviewPage() {
   return (
     <div className="space-y-8">
       <header className="relative overflow-hidden rounded-[1.75rem] border border-slate-800 bg-slate-950 p-6 text-white shadow-[0_18px_45px_rgba(15,23,42,0.12)] sm:p-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[36px] border-cyan-300/10" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[36px] border-brand-300/10" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 right-24 h-56 w-56 rounded-full bg-blue-500/10 blur-3xl" />
         <div className="relative">
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cyan-300">Customer dashboard</p>
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-brand-200">Customer dashboard</p>
         <h1 className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.04em] text-white sm:text-4xl">
           {summary.displayName ? `Welcome back, ${summary.displayName}` : "Your account overview"}
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
           Your Classic Computers account, all in one place. Manage purchases and services, explore student benefits and stay updated.
         </p>
-        <Link href="/account/profile" className="mt-5 inline-flex min-h-11 items-center rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+        <Link href="/account/profile" className="mt-5 inline-flex min-h-11 items-center rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300">
           Manage your profile
         </Link>
         </div>
@@ -50,7 +50,7 @@ export default async function AccountOverviewPage() {
       {metrics.length > 0 ? (
         <section aria-label="Account summary" className="grid gap-3 sm:grid-cols-3">
           {metrics.map((metric) => (
-            <Link key={metric.label} href={metric.href} className="group flex min-h-[112px] items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-[0_3px_14px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:p-5">
+            <Link key={metric.label} href={metric.href} className="group flex min-h-[112px] items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-[0_3px_14px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:p-5">
               <span>
                 <span className="block text-sm font-semibold text-slate-700">{metric.label}</span>
                 <span className="mt-1 block text-xs text-slate-500">{metric.detail}</span>
@@ -76,7 +76,7 @@ export default async function AccountOverviewPage() {
             ["/account/addresses", "Saved addresses"],
             ["/account/notifications", "Notifications"],
           ].map(([href, label]) => (
-            <Link key={href as string} href={href as string} className="flex min-h-[76px] items-center rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-4">
+            <Link key={href as string} href={href as string} className="flex min-h-[76px] items-center rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-4">
               <span>{label}</span>
             </Link>
           ))}
@@ -222,7 +222,7 @@ export default async function AccountOverviewPage() {
               <p className="mt-1 text-xs text-slate-400">Rent equipment for your needs</p>
               <Link
                 href="/rentals"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-violet-100"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
               >
                 Browse Rentals
               </Link>
