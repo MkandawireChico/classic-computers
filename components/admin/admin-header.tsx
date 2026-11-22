@@ -5,7 +5,7 @@ import type { AdminNotification } from "@/lib/data/admin/notifications";
 
 export function AdminHeader({ email, notifications }: { email: string | undefined; notifications: AdminNotification[] }) {
   return (
-    <header className="sticky top-0 z-40 flex min-h-[68px] items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-[0_2px_12px_rgba(15,23,42,0.04)] backdrop-blur sm:px-6">
+    <header className="cc-page-header sticky top-0 z-40 flex min-h-[68px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <Link href="/admin" className="group flex min-w-0 items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-xs font-black text-white transition-colors group-hover:bg-brand-800">CC</span>
         <span className="flex min-w-0 flex-col leading-tight">
