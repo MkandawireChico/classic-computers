@@ -58,7 +58,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
             setSubmittedEmail(null);
             setError(null);
           }}
-          className="text-sm font-semibold text-cyan-800 underline underline-offset-4"
+          className="text-sm font-semibold text-brand-700 underline underline-offset-4"
         >
           Use a different email address
         </button>
@@ -70,7 +70,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
     <form onSubmit={handleSubmit} className="space-y-4">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       <div className="space-y-1">
-        <label htmlFor="email" className="text-sm font-medium text-gray-700">
+        <label htmlFor="email" className="text-sm font-medium text-navy-800">
           Email
         </label>
         <input
@@ -81,7 +81,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="w-full rounded-card border border-surface-border px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+          className="w-full h-11 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
         />
       </div>
       <Button type="submit" isLoading={loading} disabled={loading} className="w-full">
