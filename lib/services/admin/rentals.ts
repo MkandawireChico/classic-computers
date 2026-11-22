@@ -295,10 +295,16 @@ export async function updateRentalInternalNotes(input: unknown): Promise<Service
   const supabase = createClient();
   // internal_notes (0043) — separate from rental_bookings.notes, which is
   // the customer's own request notes and must never be overwritten here.
-  const { error } = await (supabase.from("rental_bookings") as any)
+  const { data: updated, error } = await (supabase.from("rental_bookings") as any)
     .update({ internal_notes: parsed.data.notes })
-    .eq("id", parsed.data.bookingId);
-  if (error) return { success: false, error: "Could not update notes." };
+    .eq("id", parsed.data.bookingId)
+    .select("id")
+    .maybeSingle();
+  if (error) {
+    console.error("updateRentalInternalNotes failed:", error.message);
+    return { success: false, error: "Could not update internal notes. Refresh and try again." };
+  }
+  if (!updated) return { success: false, error: "Rental not found or no longer available for updates." };
   return { success: true };
 }
 
@@ -325,10 +331,16 @@ export async function setRentalCharge(input: unknown): Promise<ServiceResult> {
   if (parsed.data.totalCharge < verifiedNet) {
     return { success: false, error: "The agreed charge cannot be lower than verified funds already received." };
   }
-  const { error } = await (supabase.from("rental_bookings") as any)
+  const { data: updated, error } = await (supabase.from("rental_bookings") as any)
     .update({ total_charge: parsed.data.totalCharge })
-    .eq("id", parsed.data.bookingId);
-  if (error) return { success: false, error: "Could not set charge." };
+    .eq("id", parsed.data.bookingId)
+    .select("id")
+    .maybeSingle();
+  if (error) {
+    console.error("setRentalCharge failed:", error.message);
+    return { success: false, error: "Could not update the rental charge. Refresh and try again." };
+  }
+  if (!updated) return { success: false, error: "Rental not found or no longer available for updates." };
   return { success: true };
 }
 
