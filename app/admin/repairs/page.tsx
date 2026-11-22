@@ -147,6 +147,7 @@ export default async function AdminRepairsPage({
                 <p className="text-xs font-bold uppercase tracking-wide text-brand-700">{r.ticket_number}</p>
                 <p className="mt-1 font-semibold text-slate-950">{r.device_type}</p>
                 <p className="mt-1 truncate text-sm text-slate-600">{r.customer_name ?? r.guest_name ?? "Customer not recorded"}</p>
+                <p className="mt-1 text-xs text-slate-500">{r.technician_name ? `Assigned: ${r.technician_name}` : "Unassigned"}</p>
                 <p className="mt-1 text-xs font-medium text-slate-500">{Math.max(0, Math.floor((Date.now() - new Date(r.created_at).getTime()) / 86400000))} days since booking</p>
               </div>
               <Badge variant={STATUS_VARIANT[r.status] ?? "neutral"}>{r.status.replace(/_/g, " ")}</Badge>
@@ -166,6 +167,7 @@ export default async function AdminRepairsPage({
               <th className="p-3">Ticket</th>
               <th className="p-3">Customer</th>
               <th className="p-3">Device</th>
+              <th className="p-3">Technician</th>
               <th className="p-3">Status</th>
               <th className="p-3">Booked</th>
               <th className="p-3">Age</th>
@@ -174,7 +176,7 @@ export default async function AdminRepairsPage({
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={6} className="p-6 text-center text-gray-500">
+                <td colSpan={7} className="p-6 text-center text-gray-500">
                   No repairs found.
                 </td>
               </tr>
@@ -188,6 +190,7 @@ export default async function AdminRepairsPage({
                   </td>
                   <td className="p-3 text-gray-700">{r.customer_name ?? r.guest_name ?? "—"}</td>
                   <td className="p-3 text-gray-600">{r.device_type}</td>
+                  <td className="p-3 text-gray-600">{r.technician_name ?? <span className="font-medium text-amber-700">Unassigned</span>}</td>
                   <td className="p-3">
                     <Badge variant={STATUS_VARIANT[r.status] ?? "neutral"}>{r.status.replace(/_/g, " ")}</Badge>
                   </td>
