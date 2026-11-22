@@ -51,7 +51,7 @@ export default async function AdminRentalsPage({
       </section>
 
       <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get" aria-label="Filter rental bookings">
-        <select name="status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <label htmlFor="rental-status-filter" className="sr-only">Filter rentals by status</label>\n        <select id="rental-status-filter" name="status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">All statuses</option>
           {["requested", "approved", "ready", "active", "returned", "overdue", "damaged", "lost", "cancelled"].map((s) => (
             <option key={s} value={s}>
