@@ -39,6 +39,6 @@ Important safeguards:
 
 `database_workflow_auth.test.sql` adds ten negative behavior tests. Each of the five critical workflow RPCs must reject both an unauthenticated request and an authenticated user with no relevant permission before accessing or changing business data. The test uses synthetic UUIDs and performs no writes.
 
-`CONCURRENCY_TEST_PLAN.md` documents seven two-session race scenarios. These scenarios still require implementation as executable local tests and repeated execution. Neither SQL test file has been executed yet. These tests are not evidence of successful migrations or runtime behavior.
+`CONCURRENCY_TEST_PLAN.md` documents seven two-session race scenarios. These scenarios still require implementation as executable local tests and repeated execution. These SQL test files have not been executed yet. These tests are not evidence of successful migrations or runtime behavior.
 
-Separate fixture-backed transactional tests are still required for inventory rollback, repair-part returns, rental payment/charge races, rental status and stock transitions, and concurrent administrator removal.
+The inventory fixture test still needs local execution. Separate fixture-backed transactional tests are still required for repair-part returns, rental payment/charge races, rental status and stock transitions, and concurrent administrator removal.
