@@ -23,14 +23,14 @@ project or production for destructive concurrency tests.
 | Workflow | Session A | Session B | Required result |
 |---|---|---|---|
 | Inventory decrement | Deduct stock from one inventory row | Deduct stock from the same row before A commits | Both serialize; the final quantity never becomes negative. If combined demand exceeds stock, one transaction fails and writes no ledger row. |
-| Rental payment vs charge | Insert a verified payment for a booking | Lower the booking charge below the net verified payments | The booking-row lock serializes both operations. The final charge cannot be below verified net payments. |
+| Rental payment vs charge | Insert a verified payment for a booking and hold the transaction open | Lower the booking charge below the payment total in the competing session | Session B waits for the booking-row lock. After A commits, B must reject the lower charge. The final charge cannot be below verified net payments. |
 | Rental checkout vs checkout | Transition one ready booking to active | Repeat the same transition | Exactly one checkout movement exists. The second transition fails as invalid. |
 | Rental return vs return | Transition one active booking to returned | Repeat the same transition | Exactly one return movement exists. The second transition fails as invalid. |
 | Repair-part removal vs removal | Remove one repair part | Remove the same part concurrently | At most one call succeeds. Stock is restored exactly once, and the part is absent after commit. |
 | Last administrator removal | Remove one of two administrator assignments | Remove the other administrator assignment | One removal succeeds; the other is rejected. At least one administrator remains. |
 | Condition report vs status change | Insert the required rental condition report | Transition the same booking to the corresponding status | The booking lock serializes the operations. The status transition succeeds only when a valid report is committed. |
 
-## Execution protocol
+## Rental payment/charge interleavings\n\nRun both orders with fresh fixtures. Use a booking with an agreed charge of 100 MWK.\n\n**Payment insert obtains the lock first**\n\n1. Session A inserts a payment of 60 MWK and leaves the transaction open.\n2. Session B calls `public.set_rental_charge(booking_id, 50)` and must wait on the booking row.\n3. Commit Session A.\n4. Session B must raise `Agreed charge cannot be lower than verified funds already received`; confirm the charge remains 100 MWK and the payment ledger contains exactly one 60 MWK payment.\n\n**Charge update obtains the lock first**\n\n1. Session B calls `public.set_rental_charge(booking_id, 50)` and leaves the transaction open.\n2. Session A attempts to insert a 60 MWK payment and must wait on the same booking row.\n3. Commit Session B.\n4. Session A must raise `Payment exceeds the outstanding rental balance`; confirm the charge remains 50 MWK and no payment row was inserted.\n\nRepeat the two orders at least 10 times each. The nine assertions in `database_rental_charge_behavior.test.sql` cover single-session payment/refund balance rules; this two-session protocol is the concurrency evidence.\n\n## Execution protocol
 
 For each row:
 
