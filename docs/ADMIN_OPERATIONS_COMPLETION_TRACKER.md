@@ -33,6 +33,7 @@ Status definitions:
 - [x] Identify 23 trigger-only SECURITY DEFINER functions with unnecessary direct API execution and draft a scoped revocation migration. Apply and rerun security advisor after regression testing.
 - [x] Review and draft hardening for all ten mutable-search_path functions. Each now has an empty search_path, qualified references and revoked direct API execution in migration `20261122100000_harden_mutable_search_path_functions.sql`. Application and advisor verification remain outstanding.
 - [x] Review the security-definer storefront inventory view and both RLS-enabled/no-policy tables. The view intentionally exposes only product/variant availability status, never stock counts; the two tables intentionally deny direct API access and use server-side/service-role or permission-checked function paths.
+- [x] Review and draft caller-bound permission helpers and trigger-only audit logging. `has_permission` and `has_role` now reject UUIDs other than `auth.uid()`, and `log_audit_event` loses direct API execution in migration `20261122101000_restrict_audit_and_permission_helpers.sql`.
 - [ ] Review remaining RPC grants and unique constraints after proposed schema changes. The repair-part ledger uniqueness rules are drafted, pending migration tests.
 - [ ] Resolve the live security-advisor findings: 28 SECURITY DEFINER functions executable by anon, ten mutable function search paths, one security-definer view warning, and two RLS-enabled tables with no policies. Draft changes do not affect the live advisor until applied.
 
@@ -50,5 +51,5 @@ Status definitions:
 
 - The package scripts provide `typecheck`, `lint` and `build`, but no dedicated test script or checked-in Vitest/Playwright configuration was found.
 - Recent GitHub Actions runs were cancelled or queued. A green build has not been established by this audit.
-- Seven database migration drafts are committed on the development branch. None has been applied. Schema changes require a reviewed migration and explicit approval.
+- Eight database migration drafts are committed on the development branch. None has been applied. Schema changes require a reviewed migration and explicit approval.
 - Source-level completion does not equal successful runtime or production verification.
