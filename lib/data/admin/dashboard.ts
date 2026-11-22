@@ -5,6 +5,8 @@ export interface DashboardStats {
   totalOrders: number;
   pendingOrders: number;
   ordersAwaitingAction: number; // confirmed + processing
+  readyForPickupOrders: number;
+  outForDeliveryOrders: number;
   salesTotalMwk: number; // sum of `total` for completed orders
   lowStockCount: number;
   outOfStockCount: number;
@@ -69,6 +71,8 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     pendingOrders,
     confirmedOrders,
     processingOrders,
+    readyForPickupOrders,
+    outForDeliveryOrders,
     lowStock,
     outOfStock,
     pendingEnquiries,
@@ -84,6 +88,8 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     access.orders ? (supabase.from("orders") as any).select("id", { count: "exact", head: true }).eq("order_status", "pending") : emptyResult(),
     access.orders ? (supabase.from("orders") as any).select("id", { count: "exact", head: true }).eq("order_status", "confirmed") : emptyResult(),
     access.orders ? (supabase.from("orders") as any).select("id", { count: "exact", head: true }).eq("order_status", "processing") : emptyResult(),
+    access.orders ? (supabase.from("orders") as any).select("id", { count: "exact", head: true }).eq("order_status", "ready_for_pickup") : emptyResult(),
+    access.orders ? (supabase.from("orders") as any).select("id", { count: "exact", head: true }).eq("order_status", "out_for_delivery") : emptyResult(),
     access.inventory ? (supabase.from("inventory") as any).select("id", { count: "exact", head: true }).eq("status", "low_stock") : emptyResult(),
     access.inventory ? (supabase.from("inventory") as any).select("id", { count: "exact", head: true }).eq("status", "out_of_stock") : emptyResult(),
     access.enquiries ? (supabase.from("enquiries") as any).select("id", { count: "exact", head: true }).eq("status", "new") : emptyResult(),
@@ -97,7 +103,7 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
   ]);
 
   const queryResults = [
-    totalOrders, pendingOrders, confirmedOrders, processingOrders, lowStock,
+    totalOrders, pendingOrders, confirmedOrders, processingOrders, readyForPickupOrders, outForDeliveryOrders, lowStock,
     outOfStock, pendingEnquiries, pendingRepairs, unassignedRepairs, activeRentals,
     requestedRentals, overdueRentals, pendingStudents,
     completedOrdersSum,
@@ -117,6 +123,8 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     totalOrders: totalOrders.count ?? 0,
     pendingOrders: pendingOrders.count ?? 0,
     ordersAwaitingAction: (confirmedOrders.count ?? 0) + (processingOrders.count ?? 0),
+    readyForPickupOrders: readyForPickupOrders.count ?? 0,
+    outForDeliveryOrders: outForDeliveryOrders.count ?? 0,
     salesTotalMwk,
     lowStockCount: lowStock.count ?? 0,
     outOfStockCount: outOfStock.count ?? 0,
