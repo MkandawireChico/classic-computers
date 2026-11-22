@@ -189,6 +189,18 @@ npx supabase test db
 
 The local reset and test commands have not been run. No hosted database was linked or changed. The test suite is a catalog-level foundation, not behavioral or concurrency coverage. Add transactional behavior tests for stock rollback, repair-part restoration, rental payment/charge races, rental status/stock atomicity and last-admin concurrency before considering the migration set validated.
 
+### 5.8 PostgreSQL minor-version security update
+
+Live verification on 2026-11-22 returned PostgreSQL `17.6`. Supabase's 2026-09-25 release notice identifies PostgreSQL `17.11` as the current minor release from `17.6`, closing 44 CVEs across five upstream security cycles. The upgrade became available for existing projects from 2026-09-28. This project should be scheduled for the managed database upgrade through Supabase Project Settings after a backup and maintenance-window review. No upgrade was performed during this audit.
+
+Preflight observations:
+- Installed extensions are `citext`, `pg_stat_statements`, `pgcrypto`, `plpgsql`, `supabase_vault` and `uuid-ossp`.
+- `ltree` and `btree_gist` are not installed, so their index-specific upgrade checks do not apply to the current extension set.
+- The official custom-operator detection query returned no rows.
+- Repository search found no calls to `pgp_sym_encrypt`, `pgp_pub_encrypt`, `pgp_sym_decrypt` or `pgp_pub_decrypt`. `pgcrypto` is used for random bytes in the proposed tracking-token improvement, not PGP encryption. This source review does not rule out ad hoc SQL or data encrypted outside the repository.
+
+Before upgrading, confirm backups and check the project's service version in the Supabase dashboard. Review the official PostgreSQL 17.11 release notice for any project-specific pgcrypto legacy-cipher data checks. The upgrade itself is an operational change and requires separate approval.
+
 ## 6. Migration drafts committed to the development branch
 
 Nine migrations have been drafted and committed, but none has been applied to the database:
