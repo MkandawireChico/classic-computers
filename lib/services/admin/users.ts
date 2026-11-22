@@ -56,6 +56,15 @@ export async function removeRole(userId: string, roleId: string): Promise<Servic
     return { success: false, error: "Could not verify this role. Refresh the page and try again." };
   }
   if (role.name === "admin") {
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || !authData.user) {
+      console.error("removeRole current actor lookup failed:", authError?.message ?? "No authenticated user");
+      return { success: false, error: "Could not verify your account. No role was removed." };
+    }
+    if (authData.user.id === userId) {
+      return { success: false, error: "You cannot remove your own administrator role. Ask another administrator to make this change." };
+    }
+
     const { count, error: countError } = await (supabase.from("user_roles") as any)
       .select("user_id", { count: "exact", head: true })
       .eq("role_id", roleId);
