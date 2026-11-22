@@ -50,22 +50,35 @@ export async function listStaffUsers(): Promise<StaffUser[]> {
   }
 
   const supabase = createClient();
-  const [{ data: assignments, error: assignmentsError }, { data: profiles, error: profilesError }] = await Promise.all([
-    (supabase.from("user_roles") as any).select("user_id, roles ( name )"),
-    (supabase.from("profiles") as any).select("id, full_name"),
-  ]);
-  if (assignmentsError || profilesError) {
-    console.error("listStaffUsers related data failed:", assignmentsError?.message, profilesError?.message);
-    throw new Error("Could not load staff roles and profiles. Please refresh the page and try again.");
+  // Supabase applies a default row cap to table reads. Fetch related records
+  // in bounded user-ID batches so large staff directories do not silently
+  // lose role assignments or profile names after the first page.
+  const userIds = allUsers.map((user) => user.id);
+  const batches: string[][] = [];
+  for (let index = 0; index < userIds.length; index += 500) {
+    batches.push(userIds.slice(index, index + 500));
   }
+  const relatedRows = await Promise.all(batches.map(async (ids) => {
+    const [{ data: assignments, error: assignmentsError }, { data: profiles, error: profilesError }] = await Promise.all([
+      (supabase.from("user_roles") as any).select("user_id, roles ( name )").in("user_id", ids),
+      (supabase.from("profiles") as any).select("id, full_name").in("id", ids),
+    ]);
+    if (assignmentsError || profilesError) {
+      console.error("listStaffUsers related data failed:", assignmentsError?.message, profilesError?.message);
+      throw new Error("Could not load staff roles and profiles. Please refresh the page and try again.");
+    }
+    return { assignments: assignments ?? [], profiles: profiles ?? [] };
+  }));
+  const assignments = relatedRows.flatMap((batch) => batch.assignments);
+  const profiles = relatedRows.flatMap((batch) => batch.profiles);
 
   const rolesByUser = new Map<string, string[]>();
-  for (const row of assignments ?? []) {
+  for (const row of assignments) {
     const list = rolesByUser.get(row.user_id) ?? [];
     if (row.roles?.name) list.push(row.roles.name);
     rolesByUser.set(row.user_id, list);
   }
-  const nameByUser = new Map<string, string | null>((profiles ?? []).map((p: any) => [p.id, p.full_name]));
+  const nameByUser = new Map<string, string | null>(profiles.map((p: any) => [p.id, p.full_name]));
 
   return allUsers
     .map((u) => ({
