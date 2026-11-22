@@ -43,9 +43,10 @@ Status definitions:
 
 - [x] Add the initial pgTAP database security regression contract at `supabase/tests/database_security_regression.test.sql`, with local-only run instructions in `supabase/tests/README.md`. Not executed yet; behavior and concurrency coverage remain outstanding.
 - [x] Add ten pgTAP negative behavior tests at `supabase/tests/database_workflow_auth.test.sql` covering unauthenticated and authenticated-but-unprivileged calls to inventory movement, repair-part removal, rental charge changes, rental status transitions and staff-role removal. Tests are written but not executed. The suite now contains 19 catalog/security assertions, including an ownership/context check for all 14 current audit-helper callers.
+- [x] Add six transactional inventory behavior assertions in `supabase/tests/database_inventory_behavior.test.sql`, covering successful decrement, ledger creation, negative-stock rejection and rollback. Written but not executed.
 - [ ] Add a repeatable automated application test harness for service validation and critical state transitions.
 - [x] Document a repeatable two-session concurrency protocol for seven critical race scenarios in `supabase/tests/CONCURRENCY_TEST_PLAN.md`. The plan defines preconditions, expected serialization, rollback invariants and required evidence. It is a test procedure, not executed test evidence.
-- [ ] Implement and execute fixture-backed database behavior tests for inventory movement rollback, repair returns, rental transitions, charge/payment races and last-admin removal. The 19-assertion catalog suite and five unauthenticated-call tests are written but unexecuted. Atomic workflow migrations remain unexecuted and untested.
+- [ ] Execute the six inventory behavior assertions and implement fixture-backed tests for repair returns, rental transitions, charge/payment races and last-admin removal. The 19-assertion catalog suite and five unauthenticated-call tests are written but unexecuted. Atomic workflow migrations remain unexecuted and untested.
 - [ ] Run typecheck, lint and production build on the final branch state; record actual results.
 - [ ] Complete end-to-end admin workflows for repairs, rentals, inventory, staff roles, audit history and quotations.
 - [ ] Complete regression checks for storefront, account, checkout and payment flows affected by shared code.
