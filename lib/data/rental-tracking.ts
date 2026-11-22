@@ -40,7 +40,7 @@ export async function trackRentalAsGuest(input: unknown): Promise<TrackedRental 
     startDate: booking.start_date,
     endDate: booking.end_date,
     quantity: booking.quantity,
-    totalCharge: booking.total_charge ? Number(booking.total_charge) : null,
+    totalCharge: booking.total_charge !== null ? Number(booking.total_charge) : null,
     notes: booking.notes,
     productName: booking.rental_products?.products?.name ?? null,
   };
