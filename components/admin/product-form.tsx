@@ -107,7 +107,7 @@ export function ProductForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-1 sm:col-span-2">
-          <label className="text-sm font-medium text-gray-700">Name</label>
+          <label className="text-sm font-medium text-slate-700">Name</label>
           <input
             required
             maxLength={160}
@@ -116,12 +116,12 @@ export function ProductForm({
               update("name", e.target.value);
               if (!slugTouched) update("slug", slugify(e.target.value));
             }}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Slug</label>
+          <label className="text-sm font-medium text-slate-700">Slug</label>
           <input
             required
             maxLength={180}
@@ -130,27 +130,27 @@ export function ProductForm({
               setSlugTouched(true);
               update("slug", e.target.value);
             }}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">SKU</label>
+          <label className="text-sm font-medium text-slate-700">SKU</label>
           <input
             required
             maxLength={80}
             value={values.sku}
             onChange={(e) => update("sku", e.target.value)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Brand</label>
+          <label className="text-sm font-medium text-slate-700">Brand</label>
           <select
             value={values.brandId ?? ""}
             onChange={(e) => update("brandId", e.target.value || null)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           >
             <option value="">No brand</option>
             {brands.map((b) => (
@@ -162,12 +162,12 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Category</label>
+          <label className="text-sm font-medium text-slate-700">Category</label>
           <select
             required
             value={values.categoryId}
             onChange={(e) => update("categoryId", e.target.value)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           >
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
@@ -178,11 +178,11 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Product type</label>
+          <label className="text-sm font-medium text-slate-700">Product type</label>
           <select
             value={values.productType}
             onChange={(e) => update("productType", e.target.value)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           >
             {PRODUCT_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -193,11 +193,11 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Condition</label>
+          <label className="text-sm font-medium text-slate-700">Condition</label>
           <select
             value={values.condition}
             onChange={(e) => update("condition", e.target.value)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           >
             <option value="new">New</option>
             <option value="refurbished">Refurbished</option>
@@ -206,11 +206,11 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Status</label>
+          <label className="text-sm font-medium text-slate-700">Status</label>
           <select
             value={values.status}
             onChange={(e) => update("status", e.target.value)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           >
             <option value="draft">Draft</option>
             <option value="published">Published</option>
@@ -219,75 +219,75 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Base price (MWK)</label>
+          <label className="text-sm font-medium text-slate-700">Base price (MWK)</label>
           <input
             required
             type="number"
             min={0}
             value={values.basePrice}
             onChange={(e) => update("basePrice", Number(e.target.value))}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
-          <p className="text-xs leading-5 text-gray-500">Used when the product has no active configurations. When active variants exist, the storefront uses the lowest active variant price as the starting price.</p>
+          <p className="text-xs leading-5 text-slate-500">Used when the product has no active configurations. When active variants exist, the storefront uses the lowest active variant price as the starting price.</p>
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Sale price (optional)</label>
+          <label className="text-sm font-medium text-slate-700">Sale price (optional)</label>
           <input
             type="number"
             min={0}
             value={values.salePrice ?? ""}
             onChange={(e) => update("salePrice", e.target.value ? Number(e.target.value) : null)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-gray-700 sm:col-span-2">
+        <label className="flex items-center gap-2 text-sm text-slate-700 sm:col-span-2">
           <input
             type="checkbox"
             checked={values.isFeatured}
             onChange={(e) => update("isFeatured", e.target.checked)}
-            className="h-4 w-4 rounded border-surface-border text-brand-500"
+            className="h-4 w-4 rounded border-surface-border text-brand-700 focus:ring-brand-500"
           />
           Featured on homepage
         </label>
 
         <div className="space-y-1 sm:col-span-2">
-          <label className="text-sm font-medium text-gray-700">Description</label>
+          <label className="text-sm font-medium text-slate-700">Description</label>
           <textarea
             rows={4}
             value={values.description ?? ""}
             onChange={(e) => update("description", e.target.value)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
 
         <div className="space-y-1 sm:col-span-2">
-          <label className="text-sm font-medium text-gray-700">Warranty</label>
+          <label className="text-sm font-medium text-slate-700">Warranty</label>
           <input
             maxLength={500}
             value={values.warrantyText ?? ""}
             onChange={(e) => update("warrantyText", e.target.value)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">SEO title (optional)</label>
+          <label className="text-sm font-medium text-slate-700">SEO title (optional)</label>
           <input
             maxLength={200}
             value={values.seoTitle ?? ""}
             onChange={(e) => update("seoTitle", e.target.value)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">SEO description (optional)</label>
+          <label className="text-sm font-medium text-slate-700">SEO description (optional)</label>
           <input
             maxLength={300}
             value={values.seoDescription ?? ""}
             onChange={(e) => update("seoDescription", e.target.value)}
-            className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
       </div>
