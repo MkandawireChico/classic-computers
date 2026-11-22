@@ -174,9 +174,9 @@ export async function addRepairUpdate(input: unknown): Promise<ServiceResult> {
 
 const addPartSchema = z.object({
   ticketId: z.string().uuid(),
-  partName: z.string().trim().min(1),
-  cost: z.coerce.number().min(0),
-  quantity: z.coerce.number().int().positive(),
+  partName: z.string().trim().min(1).max(200),
+  cost: z.coerce.number().finite().min(0).max(1_000_000_000),
+  quantity: z.coerce.number().int().positive().max(100_000),
   productId: z.string().uuid().nullable().optional(),
   variantId: z.string().uuid().nullable().optional(),
 });
@@ -411,6 +411,8 @@ export async function addRepairWorkLog(input: unknown): Promise<ServiceResult> {
   if (actionGuard) return actionGuard;
 
   const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { success: false, error: "Not signed in." };
   const { data: ticket } = await (supabase.from("repair_tickets") as any)
     .select("status,assigned_technician_id")
     .eq("id", parsed.data.ticketId)
@@ -422,6 +424,7 @@ export async function addRepairWorkLog(input: unknown): Promise<ServiceResult> {
 
   const { error } = await (supabase.from("repair_work_logs" as any) as any).insert({
     ticket_id: parsed.data.ticketId,
+    technician_id: user.id,
     duration_minutes: parsed.data.durationMinutes,
     work_performed: parsed.data.workPerformed,
     work_date: parsed.data.workDate,
