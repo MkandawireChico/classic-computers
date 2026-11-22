@@ -77,6 +77,7 @@ export async function uploadSiteMedia(
   const isImage = IMAGE_TYPES.has(file.type);
   const isVideo = VIDEO_TYPES.has(file.type);
   if (!isImage && !isVideo) return fail("Use JPEG, PNG, WebP, MP4 or WebM files.");
+  if (isVideo && placement !== "promotions") return fail("Video uploads are currently reserved for promotion campaigns. Use an image for other website placements.");
   if (isImage && file.size > MAX_IMAGE_BYTES) return fail("Images must be 8MB or smaller.");
   if (isVideo && file.size > MAX_VIDEO_BYTES) return fail("Videos must be 100MB or smaller.");
   if (!altText.trim()) return fail("Add a short accessible description for this media.");
