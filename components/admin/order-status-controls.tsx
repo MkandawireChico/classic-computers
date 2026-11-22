@@ -57,12 +57,12 @@ export function OrderStatusControls({
 
   return (
     <div className="space-y-3">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {statusOptions.length > 0 ? (
         <div>
-          <p className="mb-1 text-xs font-medium uppercase text-gray-500">Move order to</p>
-          <div className="flex flex-wrap gap-2">
+          <p id="order-status-actions-label" className="mb-1 text-xs font-medium uppercase text-gray-500">Move order to</p>
+          <div className="flex flex-wrap gap-2" aria-labelledby="order-status-actions-label">
             {statusOptions.map((s) => (
               <Button
                 key={s}
