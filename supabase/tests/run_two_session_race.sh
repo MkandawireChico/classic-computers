@@ -82,7 +82,7 @@ const u = new URL(process.env.DATABASE_URL);
 process.stdout.write(u.hostname);
 ' 2>/dev/null)" || fail "DATABASE_URL must be a valid PostgreSQL URL"
 case "$DB_HOST" in
-  localhost|127.0.0.1|::1) ;;
+  localhost|127.0.0.1|::1|\[::1\]) ;;
   *) fail "Refusing non-local database host: $DB_HOST" ;;
 esac
 
@@ -165,13 +165,7 @@ if ! grep -Fq "$EXPECTED_ERROR" "$B_LOG"; then
   fail "Session B failed, but not with the expected error: $EXPECTED_ERROR"
 fi
 
-VERIFY_RESULT="$(psql -X -v ON_ERROR_STOP=1 -Atq "$DATABASE_URL" \
-  $(if [[ "$SCENARIO" == rental-* ]]; then
-      printf '%s ' -v booking_id="$BOOKING_ID" -v payment_reference="$PAYMENT_REFERENCE"
-    else
-      printf '%s ' -v admin_role_id="$ADMIN_ROLE_ID"
-    fi) \
-  -f "$VERIFY")" || fail "Final-state verification query failed"
+VERIFY_RESULT="$(psql -X -v ON_ERROR_STOP=1 -Atq "$DATABASE_URL" "${VERIFY_ARGS[@]}" -f "$VERIFY")" || fail "Final-state verification query failed"
 
 [[ "$VERIFY_RESULT" == "t" ]] || fail "Final-state invariant failed; verification returned: $VERIFY_RESULT"
 
