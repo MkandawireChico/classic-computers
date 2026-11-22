@@ -35,13 +35,13 @@ export default async function AdminInventoryPage({
 
       <section aria-label="Inventory overview" className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-5">
         {[
-          { label: "Inventory records", value: overview.totalRecords, detail: "Tracked stock entries", tone: "text-slate-950" },
+          { label: "Inventory records", value: overview.totalRecords, detail: "Tracked stock entries", tone: "text-navy-950" },
           { label: "In stock", value: overview.inStock, detail: "Available stock records", tone: "text-emerald-700" },
           { label: "Low stock", value: overview.lowStock, detail: "Below reorder threshold", tone: "text-amber-700" },
           { label: "Out of stock", value: overview.outOfStock, detail: "No available units", tone: "text-rose-700" },
           { label: "Discontinued", value: overview.discontinued, detail: "No longer stocked", tone: "text-slate-600" },
         ].map((metric) => (
-          <div key={metric.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div key={metric.label} className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{metric.label}</p>
             <p className={"mt-2 text-2xl font-bold tabular-nums " + metric.tone}>{metric.value.toLocaleString("en-MW")}</p>
             <p className="mt-1 text-xs text-slate-500">{metric.detail}</p>
@@ -49,7 +49,7 @@ export default async function AdminInventoryPage({
         ))}
       </section>
 
-      <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get">
+      <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get">
         <input
           type="search"
           name="q"
@@ -57,7 +57,7 @@ export default async function AdminInventoryPage({
           placeholder="Search product or SKU…"
           aria-label="Search inventory by product name or SKU"
           maxLength={100}
-          className="rounded-card border border-surface-border px-3 py-1.5 text-sm"
+          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
         <select name="status" defaultValue={status ?? ""} aria-label="Filter inventory by stock status" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">All statuses</option>
@@ -67,16 +67,16 @@ export default async function AdminInventoryPage({
           <option value="discontinued">Discontinued</option>
           <option value="coming_soon">Coming soon</option>
         </select>
-        <button type="submit" className="rounded-card border border-surface-border px-3 py-1.5 text-sm hover:bg-surface-muted">
+        <button type="submit" className="min-h-10 rounded-card border border-surface-border bg-white px-4 text-sm font-semibold text-navy-800 transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Filter
         </button>
       </form>
 
       <div className="space-y-3 md:hidden">
         {result.items.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">No inventory records found.</div>
+          <div className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No inventory records found.</div>
         ) : result.items.map((row) => (
-          <Link key={row.id} href={`/admin/inventory/${row.id}`} className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-200">
+          <Link key={row.id} href={`/admin/inventory/${row.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold text-slate-950">{row.product_name}</p>
@@ -93,9 +93,9 @@ export default async function AdminInventoryPage({
         ))}
       </div>
 
-      <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
+      <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm md:block">
         <table className="w-full min-w-[700px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
+          <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
               <th className="p-3">Product</th>
               <th className="p-3">SKU</th>
@@ -108,7 +108,7 @@ export default async function AdminInventoryPage({
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={6} className="p-6 text-center text-gray-500">
+                <td colSpan={6} className="p-6 text-center text-slate-500">
                   No inventory records found.
                 </td>
               </tr>
@@ -116,12 +116,12 @@ export default async function AdminInventoryPage({
               result.items.map((row) => (
                 <tr key={row.id} className="hover:bg-surface-muted">
                   <td className="p-3">
-                    <p className="font-medium text-gray-900">{row.product_name}</p>
-                    {row.variant_name ? <p className="text-xs text-gray-500">{row.variant_name}</p> : null}
+                    <p className="font-medium text-navy-900">{row.product_name}</p>
+                    {row.variant_name ? <p className="text-xs text-slate-500">{row.variant_name}</p> : null}
                   </td>
-                  <td className="p-3 text-gray-600">{row.sku}</td>
-                  <td className="p-3 text-gray-900">{row.quantity_on_hand}</td>
-                  <td className="p-3 text-gray-500">{row.low_stock_threshold}</td>
+                  <td className="p-3 text-slate-600">{row.sku}</td>
+                  <td className="p-3 text-navy-900">{row.quantity_on_hand}</td>
+                  <td className="p-3 text-slate-500">{row.low_stock_threshold}</td>
                   <td className="p-3">
                     <Badge variant={STATUS_VARIANT[row.status] ?? "neutral"}>{row.status.replace(/_/g, " ")}</Badge>
                   </td>
