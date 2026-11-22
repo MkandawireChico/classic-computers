@@ -160,7 +160,7 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
           Internal title <span className="font-normal text-slate-400">(optional)</span>
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Main store exterior, November campaign" maxLength={120} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
         </label>
-        <Button type="submit" isLoading={isPending}>Upload media</Button>
+        <Button type="submit" isLoading={isPending}>{isPending ? "Uploading media..." : "Upload media"}</Button>
       </form>
 
       <div className="space-y-8">
