@@ -60,7 +60,7 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
 
       <div className="overflow-x-auto rounded-card border border-surface-border">
         <table className="w-full min-w-[400px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
+          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
               <th className="p-2">Name</th>
               <th className="p-2">Slug</th>
@@ -76,18 +76,18 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
                     <input
                       value={v.name}
                       onChange={(e) => setEdits((s) => ({ ...s, [b.id]: { ...v, name: e.target.value } }))}
-                      className="w-full rounded border border-surface-border px-2 py-1 text-sm"
+                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
                     />
                   </td>
                   <td className="p-2">
                     <input
                       value={v.slug}
                       onChange={(e) => setEdits((s) => ({ ...s, [b.id]: { ...v, slug: e.target.value } }))}
-                      className="w-full rounded border border-surface-border px-2 py-1 text-sm"
+                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
                     />
                   </td>
                   <td className="space-x-2 whitespace-nowrap p-2 text-right">
-                    <button type="button" disabled={isPending} onClick={() => handleSave(b)} className="text-xs text-brand-600 hover:underline">
+                    <button type="button" disabled={isPending} onClick={() => handleSave(b)} className="text-xs font-medium text-brand-700 underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30">
                       Save
                     </button>
                     <button type="button" disabled={isPending} onClick={() => handleDelete(b.id)} className="text-xs text-status-danger hover:underline">
@@ -103,20 +103,20 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
 
       <form onSubmit={handleCreate} className="flex max-w-md flex-wrap items-end gap-2">
         <div className="space-y-1">
-          <label className="text-xs font-medium text-gray-700">Name</label>
+          <label className="text-xs font-medium text-navy-800">Name</label>
           <input
             required
             value={newBrand.name}
             onChange={(e) => setNewBrand((v) => ({ ...v, name: e.target.value, slug: v.slug || slugify(e.target.value) }))}
-            className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
+            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-medium text-gray-700">Slug</label>
+          <label className="text-xs font-medium text-navy-800">Slug</label>
           <input
             value={newBrand.slug}
             onChange={(e) => setNewBrand((v) => ({ ...v, slug: e.target.value }))}
-            className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
+            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
         </div>
         <Button type="submit" size="sm" isLoading={isPending}>
