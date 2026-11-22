@@ -5,7 +5,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(17);
+SELECT extensions.plan(18);
 
 -- 1. All ten mutable-search_path functions exist and have a pinned empty path.
 SELECT extensions.ok(
@@ -181,6 +181,16 @@ SELECT extensions.ok(
   ),
   'Permission helpers retain authenticated RLS use and reject anonymous execution'
 );
+
+-- 9. Permission helpers must reject another user's UUID even for authenticated callers.
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
+SELECT extensions.ok(
+  NOT public.has_permission('22222222-2222-4222-8222-222222222222'::uuid, 'users.manage')
+  AND NOT public.has_role('22222222-2222-4222-8222-222222222222'::uuid, 'admin'),
+  'Authenticated callers cannot probe another user role or permission'
+);
+RESET ROLE;
 
 -- 9. Audit logging is trigger-internal.
 SELECT extensions.ok(
