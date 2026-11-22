@@ -4,7 +4,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(17);
+SELECT extensions.plan(18);
 
 -- 1. All ten advisor-flagged functions exist and pin an empty search_path.
 SELECT extensions.ok((
@@ -196,5 +196,20 @@ SELECT extensions.ok(EXISTS (
   SELECT 1 FROM pg_catalog.pg_trigger t
   WHERE NOT t.tgisinternal AND t.tgfoid='public.validate_rental_condition_report()'::regprocedure
 ), 'Rental condition validation remains attached to a trigger');
+
+-- 18. The six revoked trigger wrappers remain attached to their original tables.
+SELECT extensions.ok((
+  SELECT count(*) = 6 AND bool_and(EXISTS (
+    SELECT 1 FROM pg_catalog.pg_trigger t
+    WHERE NOT t.tgisinternal AND t.tgfoid = p.oid
+  ))
+  FROM pg_catalog.pg_proc p
+  JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+  WHERE n.nspname = 'public'
+    AND p.proname = ANY (ARRAY[
+      'set_updated_at','set_referral_code','sync_inventory_status',
+      'set_order_number','set_repair_tracking_token','set_rental_tracking_token'
+    ])
+), 'All six trigger wrappers remain attached after direct execution is revoked');
 
 SELECT * FROM extensions.finish();
