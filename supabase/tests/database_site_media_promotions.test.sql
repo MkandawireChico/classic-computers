@@ -25,7 +25,7 @@ SELECT extensions.ok((
 ), 'Site Media stores media type, MIME type and file size metadata');
 
 SELECT extensions.ok((
-  SELECT array_agg(e.enumlabel ORDER BY e.enumlabel) @> ARRAY['repair_promo', 'location', 'promotions']::text[]
+  SELECT array_agg(e.enumlabel::text ORDER BY e.enumlabel::text) @> ARRAY['repair_promo', 'location', 'promotions']::text[]
   FROM pg_catalog.pg_enum e
   JOIN pg_catalog.pg_type t ON t.oid = e.enumtypid
   WHERE t.typname = 'site_media_placement_enum'
