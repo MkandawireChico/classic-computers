@@ -141,7 +141,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
     <div className="space-y-6">
       <header>
         <AdminPageHeader eyebrow="Reports · Store insights" title="Customer interest analytics" description="Understand opted-in customer activity across the storefront." />
-        <p className="mt-1 text-sm text-gray-600">
+        <p className="mt-1 text-sm text-slate-600">
           First-party activity from visitors who opted in to analytics. Counts describe observed
           activity, not guaranteed purchase intent.
         </p>
@@ -151,7 +151,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         method="get"
         className="grid gap-3 rounded-card border border-surface-border bg-white p-4 sm:grid-cols-2 lg:grid-cols-4"
       >
-        <label className="space-y-1 text-sm font-medium text-gray-700">
+        <label className="space-y-1 text-sm font-medium text-slate-700">
           Period
           <select
             name="period"
@@ -165,7 +165,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
             <option value="custom">Custom date range</option>
           </select>
         </label>
-        <label className="space-y-1 text-sm font-medium text-gray-700">
+        <label className="space-y-1 text-sm font-medium text-slate-700">
           From
           <input
             type="date"
@@ -174,7 +174,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
             className="min-h-10 w-full rounded-card border border-surface-border px-3"
           />
         </label>
-        <label className="space-y-1 text-sm font-medium text-gray-700">
+        <label className="space-y-1 text-sm font-medium text-slate-700">
           Through
           <input
             type="date"
@@ -200,8 +200,8 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
 
       {!hasData ? (
         <div className="rounded-card border border-dashed border-surface-border bg-white p-8 text-center">
-          <h2 className="font-semibold text-gray-900">No opt-in analytics for this period</h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <h2 className="font-semibold text-navy-950">No opt-in analytics for this period</h2>
+          <p className="mt-2 text-sm text-slate-600">
             Activity will appear when visitors allow optional analytics and browse the site.
           </p>
         </div>
@@ -214,10 +214,10 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
             <div className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
               {comparisonMetrics.map(([label, current, previous]) => (
                 <div key={label} className="rounded-lg bg-surface-muted p-3">
-                  <p className="text-gray-600">{label}</p>
-                  <p className="mt-1 font-semibold text-gray-900">
+                  <p className="text-slate-600">{label}</p>
+                  <p className="mt-1 font-semibold text-navy-950">
                     {periodChange(current, previous)}{" "}
-                    <span className="font-normal text-gray-500">
+                    <span className="font-normal text-slate-500">
                       ({formatNumber(current)} vs {formatNumber(previous)})
                     </span>
                   </p>
@@ -231,10 +231,10 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
           >
             {overviewMetrics.map(([label, value]) => (
               <Card key={label}>
-                <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   {label}
                 </p>
-                <p className="mt-2 text-2xl font-bold text-gray-900">
+                <p className="mt-2 text-2xl font-bold text-navy-950">
                   {typeof value === "number" ? formatNumber(value) : value}
                 </p>
               </Card>
@@ -247,11 +247,11 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                 <CardTitle>Product interest</CardTitle>
               </CardHeader>
               {analytics.topProducts.length === 0 ? (
-                <p className="text-sm text-gray-500">No product interest events recorded.</p>
+                <p className="text-sm text-slate-500">No product interest events recorded.</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[620px] text-left text-sm">
-                    <thead className="text-xs uppercase text-gray-500">
+                    <thead className="text-xs uppercase text-slate-500">
                       <tr>
                         <th className="py-2">Product</th>
                         <th className="p-2">Views</th>
@@ -264,7 +264,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                     <tbody className="divide-y divide-surface-border">
                       {analytics.topProducts.map((product) => (
                         <tr key={product.id}>
-                          <td className="py-2 font-medium text-gray-900">{product.name}</td>
+                          <td className="py-2 font-medium text-navy-950">{product.name}</td>
                           <td className="p-2">{formatNumber(product.views)}</td>
                           <td className="p-2">{formatNumber(product.carts)}</td>
                           <td className="p-2">{formatNumber(product.wishlists)}</td>
@@ -293,11 +293,11 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                 <CardTitle>Search interest</CardTitle>
               </CardHeader>
               {analytics.topSearches.length === 0 ? (
-                <p className="text-sm text-gray-500">No search terms recorded.</p>
+                <p className="text-sm text-slate-500">No search terms recorded.</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[360px] text-left text-sm">
-                    <thead className="text-xs uppercase text-gray-500">
+                    <thead className="text-xs uppercase text-slate-500">
                       <tr>
                         <th className="py-2">Term</th>
                         <th className="p-2">Searches</th>
@@ -307,7 +307,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                     <tbody className="divide-y divide-surface-border">
                       {analytics.topSearches.map((search) => (
                         <tr key={search.search_term}>
-                          <td className="py-2 font-medium text-gray-900">{search.search_term}</td>
+                          <td className="py-2 font-medium text-navy-950">{search.search_term}</td>
                           <td className="p-2">{formatNumber(search.searches)}</td>
                           <td className="p-2">{formatNumber(search.no_results)}</td>
                         </tr>
@@ -317,7 +317,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                 </div>
               )}
               {noResultTerms.length > 0 ? (
-                <p className="mt-4 text-sm text-gray-600">
+                <p className="mt-4 text-sm text-slate-600">
                   <span className="font-semibold">Searches with no matches:</span>{" "}
                   {noResultTerms
                     .map((term) => `${term.search_term} (${formatNumber(term.no_results)})`)
@@ -331,7 +331,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                 <CardTitle>Category interest</CardTitle>
               </CardHeader>
               {analytics.topCategories.length === 0 ? (
-                <p className="text-sm text-gray-500">No category interest recorded.</p>
+                <p className="text-sm text-slate-500">No category interest recorded.</p>
               ) : (
                 <ul className="space-y-2">
                   {analytics.topCategories.map((category) => (
@@ -339,8 +339,8 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                       key={category.id}
                       className="flex items-center justify-between gap-3 text-sm"
                     >
-                      <span className="font-medium text-gray-900">{category.name}</span>
-                      <span className="text-gray-600">
+                      <span className="font-medium text-navy-950">{category.name}</span>
+                      <span className="text-slate-600">
                         {formatNumber(category.views)} observed views
                       </span>
                     </li>
@@ -349,7 +349,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
               )}
               {growingCategories.length > 0 ? (
                 <div className="mt-4 border-t border-surface-border pt-3">
-                  <p className="mb-2 text-sm font-semibold text-gray-900">Largest view increases</p>
+                  <p className="mb-2 text-sm font-semibold text-navy-950">Largest view increases</p>
                   <ul className="space-y-2">
                     {growingCategories.slice(0, 3).map((category) => (
                       <li
@@ -357,7 +357,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                         className="flex items-center justify-between gap-3 text-sm"
                       >
                         <span>{category.name}</span>
-                        <span className="text-gray-600">
+                        <span className="text-slate-600">
                           {periodChange(category.views, category.previousViews)} (
                           {category.views - category.previousViews > 0 ? "+" : ""}
                           {formatNumber(category.views - category.previousViews)})
@@ -376,12 +376,12 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
               <dl className="grid grid-cols-2 gap-3 text-sm">
                 {funnelMetrics.map(([label, value]) => (
                   <div key={label}>
-                    <dt className="text-gray-500">{label}</dt>
-                    <dd className="mt-1 font-semibold text-gray-900">{formatNumber(value)}</dd>
+                    <dt className="text-slate-500">{label}</dt>
+                    <dd className="mt-1 font-semibold text-navy-950">{formatNumber(value)}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-xs leading-5 text-gray-500">
+              <p className="mt-4 text-xs leading-5 text-slate-500">
                 Checkout abandonment is not estimated: the event data cannot reliably distinguish a
                 visitor who left from one who completed checkout in another session or declined
                 analytics.
@@ -390,7 +390,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
           </section>
         </>
       )}
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-slate-500">
         Activity is pseudonymous and only represents visitors who opted in. The visitor-to-order
         percentage is a measured ratio within the selected consenting audience, not a
         population-wide conversion estimate. A scheduled database purge must be configured to
