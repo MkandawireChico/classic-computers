@@ -71,13 +71,13 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
               <Badge variant="success">Verified</Badge>
             )}
           </div>
-          {review.title ? <p className="mt-2 text-sm font-medium text-gray-900">{review.title}</p> : null}
-          {review.comment ? <p className="mt-1 text-sm text-gray-600">{review.comment}</p> : null}
-          <p className="mt-2 text-xs text-gray-500">
+          {review.title ? <p className="mt-2 text-sm font-medium text-navy-950">{review.title}</p> : null}
+          {review.comment ? <p className="mt-1 text-sm text-slate-600">{review.comment}</p> : null}
+          <p className="mt-2 text-xs text-slate-500">
             {review.review_type === "product" && review.product_name ? `${review.product_name} · ` : ""}
             Transaction: {review.transaction_reference} · Customer: {review.customer_name ?? "Unknown customer"}
           </p>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-slate-400">
             {new Date(review.created_at).toLocaleDateString()} {review.updated_at !== review.created_at ? `· Updated ${new Date(review.updated_at).toLocaleDateString()}` : ""}
           </p>
         </div>
@@ -93,7 +93,7 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
             </button>
           ) : null}
           {review.status !== "hidden" ? (
-            <button type="button" disabled={isPending} onClick={() => moderate("hidden")} className="text-xs text-gray-500 hover:underline">
+            <button type="button" disabled={isPending} onClick={() => moderate("hidden")} className="text-xs text-slate-500 hover:underline">
               Hide
             </button>
           ) : null}
@@ -101,7 +101,7 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
             type="button"
             disabled={isPending}
             onClick={() => setShowResponseForm(!showResponseForm)}
-            className="text-xs text-brand-600 hover:underline"
+            className="text-xs text-brand-700 hover:underline"
           >
             {review.admin_response ? "Edit response" : "Respond"}
           </button>
@@ -111,13 +111,13 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
       {actionError ? <p role="alert" className="text-sm text-status-danger">{actionError}</p> : null}
       {actionMessage ? <p role="status" className="text-sm text-status-success">{actionMessage}</p> : null}
       {showResponseForm && (
-        <div className="space-y-2 rounded-lg bg-slate-50 p-3">
+        <div className="space-y-2 rounded-lg border border-surface-border bg-surface-muted p-3">
           <textarea
             value={response}
             onChange={(e) => setResponse(e.target.value)}
             placeholder="Write a response to this review..."
             rows={3}
-            className="w-full rounded-lg border border-slate-300 p-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+            className="w-full rounded-lg border border-surface-border p-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
           {responseError && <p className="text-xs text-status-danger">{responseError}</p>}
           <div className="flex gap-2">
@@ -125,7 +125,7 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
               type="button"
               disabled={isPending}
               onClick={submitResponse}
-              className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
+              className="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800"
             >
               Save response
             </button>
@@ -133,7 +133,7 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
               type="button"
               disabled={isPending}
               onClick={() => setShowResponseForm(false)}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-slate-100"
+              className="rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-surface-muted"
             >
               Cancel
             </button>
@@ -142,11 +142,11 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
       )}
 
       {review.admin_response && !showResponseForm && (
-        <div className="rounded-lg bg-slate-50 p-3">
-          <p className="text-xs font-semibold text-gray-900">Response from Classic Computers:</p>
-          <p className="mt-1 text-sm text-gray-600">{review.admin_response}</p>
+        <div className="rounded-lg border border-surface-border bg-surface-muted p-3">
+          <p className="text-xs font-semibold text-navy-950">Response from Classic Computers:</p>
+          <p className="mt-1 text-sm text-slate-600">{review.admin_response}</p>
           {review.admin_response_at && (
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-slate-400">
               {new Date(review.admin_response_at).toLocaleDateString()}
             </p>
           )}
