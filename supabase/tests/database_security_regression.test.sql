@@ -197,16 +197,17 @@ SELECT extensions.ok(
 -- 10. Additional reviewed RPC/trigger functions have pinned paths.
 SELECT extensions.ok(
   (
-    SELECT count(*) = 4 AND bool_and(p.proconfig @> ARRAY['search_path=""'])
+    SELECT count(*) = 5 AND bool_and(p.proconfig @> ARRAY['search_path=""'])
     FROM pg_catalog.pg_proc p
     WHERE p.oid = ANY (ARRAY[
       'public.record_customer_interest_event(text,text,uuid,uuid,text,uuid,uuid,text,text,jsonb)'::regprocedure,
       'public.get_admin_customer_interest_analytics(timestamptz,timestamptz)'::regprocedure,
       'public.get_rental_available_quantity(uuid,date,date)'::regprocedure,
-      'public.enqueue_admin_email_outbox()'::regprocedure
+      'public.enqueue_admin_email_outbox()'::regprocedure,
+      'public.admin_list_customers(text,date,date,text,integer,integer)'::regprocedure
     ])
   ),
-  'Four additional reviewed functions use an empty search_path'
+  'Five additional reviewed functions use an empty search_path'
 );
 
 -- 11. Public storefront RPCs remain callable by anon.
