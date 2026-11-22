@@ -2155,6 +2155,9 @@ export type Database = {
         | "store_photo"
         | "rental_promo"
         | "corporate_promo"
+        | "repair_promo"
+        | "location"
+        | "promotions"
         | "footer_logo"
         | "other"
       spec_data_type_enum: "text" | "number" | "boolean" | "enum"
@@ -2400,6 +2403,9 @@ export const Constants = {
         "store_photo",
         "rental_promo",
         "corporate_promo",
+        "repair_promo",
+        "location",
+        "promotions",
         "footer_logo",
         "other",
       ],
