@@ -31,22 +31,22 @@ export default async function AdminRepairDetailPage({ params }: { params: { id: 
           <CardHeader>
             <CardTitle>Device &amp; problem</CardTitle>
           </CardHeader>
-          <div className="space-y-1 text-sm text-gray-700">
+          <div className="space-y-1 text-sm text-slate-600">
             <p>
-              <span className="font-medium text-gray-900">Device:</span> {repair.device_type}
+              <span className="font-medium text-navy-950">Device:</span> {repair.device_type}
               {repair.brand ? ` · ${repair.brand}` : ""} {repair.model ?? ""}
             </p>
             {repair.serial_number ? (
               <p>
-                <span className="font-medium text-gray-900">Serial:</span> {repair.serial_number}
+                <span className="font-medium text-navy-950">Serial:</span> {repair.serial_number}
               </p>
             ) : null}
             <p>
-              <span className="font-medium text-gray-900">Problem:</span> {repair.problem_description}
+              <span className="font-medium text-navy-950">Problem:</span> {repair.problem_description}
             </p>
             {repair.accessories_received ? (
               <p>
-                <span className="font-medium text-gray-900">Accessories:</span> {repair.accessories_received}
+                <span className="font-medium text-navy-950">Accessories:</span> {repair.accessories_received}
               </p>
             ) : null}
           </div>
@@ -61,8 +61,8 @@ export default async function AdminRepairDetailPage({ params }: { params: { id: 
             <CardTitle>Customer</CardTitle>
           </CardHeader>
           <p className="font-semibold text-slate-950">{repair.customer_name ?? repair.guest_name ?? "Customer details unavailable"}</p>
-          {repair.guest_phone ? <a href={`tel:${repair.guest_phone}`} className="mt-2 inline-flex min-h-9 items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-brand-700 hover:border-brand-300">{repair.guest_phone}</a> : <p className="mt-1 text-xs text-slate-500">No phone number recorded.</p>}
-          {repair.guest_email ? <a href={`mailto:${repair.guest_email}`} className="mt-2 block break-all text-sm font-medium text-brand-700 hover:text-brand-900">{repair.guest_email}</a> : null}
+          {repair.guest_phone ? <a href={`tel:${repair.guest_phone}`} className="mt-2 inline-flex min-h-9 items-center rounded-lg border border-surface-border px-3 py-2 text-sm font-semibold text-brand-700 transition hover:border-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30">{repair.guest_phone}</a> : <p className="mt-1 text-xs text-slate-500">No phone number recorded.</p>}
+          {repair.guest_email ? <a href={`mailto:${repair.guest_email}`} className="mt-2 block break-all text-sm font-medium text-brand-700 transition hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30">{repair.guest_email}</a> : null}
           {!repair.customer_id ? <p className="mt-2 text-xs text-slate-500">Guest booking</p> : <p className="mt-2 text-xs text-slate-500">Registered customer</p>}
         </Card>
       </div>
