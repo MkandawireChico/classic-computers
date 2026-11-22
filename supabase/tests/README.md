@@ -34,4 +34,8 @@ Important safeguards:
 - Critical last-admin and rental-condition triggers.
 - Trusted SECURITY DEFINER ownership for all routines calling the restricted audit helper.
 
-This is not a substitute for behavior and concurrency tests. Separate transactional test cases are still required for inventory rollback, repair-part returns, rental payment/charge races, rental status and stock transitions, and concurrent administrator removal.
+`database_workflow_auth.test.sql` adds five negative behavior tests. Each critical workflow RPC must reject an unauthenticated request before accessing or changing business data. The test uses synthetic UUIDs and performs no writes.
+
+`CONCURRENCY_TEST_PLAN.md` documents seven two-session race scenarios. These scenarios still require implementation as executable local tests and repeated execution. Neither SQL test file has been executed yet. These tests are not evidence of successful migrations or runtime behavior.
+
+Separate fixture-backed transactional tests are still required for inventory rollback, repair-part returns, rental payment/charge races, rental status and stock transitions, and concurrent administrator removal.
