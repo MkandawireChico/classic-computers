@@ -49,7 +49,19 @@ create table public.site_promotions (
       (cta_label is null and cta_url is null)
       or
       (nullif(trim(cta_label), '') is not null and nullif(trim(cta_url), '') is not null)
-    )
+    ),
+  constraint site_promotions_cta_url_check
+    check (
+      cta_url is null
+      or (cta_url like '/%%' and cta_url not like '//%%')
+      or cta_url ~* '^https?://'
+    ),
+  constraint site_promotions_cta_label_length_check
+    check (cta_label is null or char_length(trim(cta_label)) <= 40),
+  constraint site_promotions_description_length_check
+    check (description is null or char_length(trim(description)) <= 500),
+  constraint site_promotions_display_order_check
+    check (display_order >= 0)
 );
 
 create index site_promotions_public_schedule_idx
