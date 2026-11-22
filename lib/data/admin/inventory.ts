@@ -31,7 +31,7 @@ export async function listInventory(filters: InventoryFilters) {
   const to = from + pageSize - 1;
 
   let matchingProductIds: string[] | null = null;
-  const term = filters.query?.trim().slice(0, 100);
+  const rawTerm = filters.query?.trim().slice(0, 100);\n  const term = rawTerm?.replace(/[\\\\%_]/g, "\\\\  const term = filters.query?.trim().slice(0, 100);");
   if (term) {
     const [nameMatches, skuMatches, variantMatches] = await Promise.all([
       (supabase.from("products") as any).select("id").ilike("name", `%${term}%`),
