@@ -23,7 +23,7 @@ Important safeguards:
 
 ## Current coverage
 
-Seven pgTAP suites now contain 67 assertions: 19 catalog/security, 10 workflow authorization, 6 inventory behavior, 7 repair-part behavior, 10 rental lifecycle, 9 rental charge/payment behavior and 6 last-administrator behavior. All remain unexecuted until the migration drafts are reviewed and local test execution is approved.
+Eight pgTAP suites now contain 79 assertions: 19 catalog/security, 10 workflow authorization, 6 inventory behavior, 7 repair-part behavior, 10 rental lifecycle, 9 rental charge/payment behavior, 6 last-administrator behavior and 12 Site Media/promotions schema-security checks. All remain unexecuted until the migration drafts are reviewed and local test execution is approved.
 
 `database_security_regression.test.sql` is the initial catalog-level security contract with 19 assertions. It checks:
 
@@ -54,3 +54,6 @@ Seven pgTAP suites now contain 67 assertions: 19 catalog/security, 10 workflow a
 `prepare_concurrency_fixtures.sql` and its `prepare_concurrency_fixtures.sh` wrapper create committed synthetic fixtures for the eight two-session cases. The wrapper validates the database URL and refuses non-loopback hosts. The SQL fixture setup is intended to run once after a fresh local reset; it creates least-privilege test users and workflow rows, then leaves exactly two synthetic administrators so the global last-admin test is deterministic. It also removes other seeded administrator assignments, so never run it outside a disposable local database. It has not been executed.\n\n`CONCURRENCY_TEST_PLAN.md` documents seven workflow categories and eight runnable two-session cases. The local runner now covers inventory decrement, rental payment/charge in both lock orders, checkout, return, repair-part removal, last-admin removal, and condition-report/status serialization. It observes Session A holding its lock before starting B, confirms Session B waits on a PostgreSQL lock, checks the expected success or rejection, and validates final business and ledger state. It refuses non-loopback database hosts. Fixtures must be prepared manually. No concurrency scenario has been run. All SQL test files remain unexecuted. Committed test files are not evidence of successful migrations or runtime behavior.
 
 The inventory, repair-part, rental lifecycle, rental charge/payment and last-administrator fixture tests still need local execution. Run the concurrency harness only after migrations are reviewed and applied to a disposable local database, and after fixtures have been created. The harness never resets the database or applies migrations.
+
+
+`database_site_media_promotions.test.sql` adds twelve catalog-level checks for the Site Media metadata columns and placements, media bucket restrictions, promotions table RLS, scheduled public reads, staff write permissions, and the campaign-to-media cascade relationship. The suite is written for local execution only and has not been run.
