@@ -81,6 +81,11 @@ begin
       raise exception 'The linked stock movement does not match the inventory ledger.';
     end if;
 
+    if v_consumption.movement_type <> 'adjustment'::public.movement_type_enum
+       or v_consumption.quantity_delta <> -v_part.quantity then
+      raise exception 'The original stock deduction does not match the repair part quantity. Reconcile the inventory ledger before removal.';
+    end if;
+
     if not (
       public.has_permission(auth.uid(), 'inventory.write')
       or public.has_permission(auth.uid(), 'inventory.adjust')
