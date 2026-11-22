@@ -41,6 +41,7 @@ fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 [[ -n "$DATABASE_URL" ]] || { usage; fail "DATABASE_URL is required"; }
 command -v psql >/dev/null 2>&1 || fail "psql is required"
 command -v awk >/dev/null 2>&1 || fail "awk is required"
+command -v node >/dev/null 2>&1 || fail "Node.js is required to validate the database URL"
 
 case "$SCENARIO" in
   rental-payment-wins)
@@ -95,12 +96,14 @@ cleanup() { rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
 
 PSQL_ARGS=(-X -v ON_ERROR_STOP=1 -Atq "$DATABASE_URL" -v hold_seconds="$HOLD_SECONDS")
+VERIFY_ARGS=()
 if [[ "$SCENARIO" == rental-* ]]; then
   PSQL_ARGS+=(
     -v rental_user_id="$RENTAL_USER_ID"
     -v booking_id="$BOOKING_ID"
     -v payment_reference="$PAYMENT_REFERENCE"
   )
+  VERIFY_ARGS=(-v booking_id="$BOOKING_ID" -v payment_reference="$PAYMENT_REFERENCE")
 else
   PSQL_ARGS+=(
     -v operator_user_id="$OPERATOR_USER_ID"
@@ -108,6 +111,7 @@ else
     -v admin_b_user_id="$ADMIN_B_USER_ID"
     -v admin_role_id="$ADMIN_ROLE_ID"
   )
+  VERIFY_ARGS=(-v admin_role_id="$ADMIN_ROLE_ID")
 fi
 
 printf 'Scenario: %s\n' "$SCENARIO"
