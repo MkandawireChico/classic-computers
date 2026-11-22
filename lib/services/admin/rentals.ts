@@ -327,25 +327,24 @@ export async function setRentalCharge(input: unknown): Promise<ServiceResult> {
   if (!parsed.success) return { success: false, error: "Invalid amount." };
 
   const supabase = createClient();
-  const { data: transactions, error: transactionError } = await ((supabase as any).from("rental_payment_transactions") as any)
-    .select("transaction_type, amount")
-    .eq("booking_id", parsed.data.bookingId);
-  if (transactionError) return { success: false, error: "Could not verify existing rental payments before changing the charge." };
-  const verifiedNet = (transactions ?? []).reduce((sum: number, row: any) =>
-    sum + Number(row.amount) * (row.transaction_type === "refund" ? -1 : 1), 0);
-  if (parsed.data.totalCharge < verifiedNet) {
-    return { success: false, error: "The agreed charge cannot be lower than verified funds already received." };
-  }
-  const { data: updated, error } = await (supabase.from("rental_bookings") as any)
-    .update({ total_charge: parsed.data.totalCharge })
-    .eq("id", parsed.data.bookingId)
-    .select("id")
-    .maybeSingle();
+  const { error } = await (supabase as any).rpc("set_rental_charge", {
+    p_booking_id: parsed.data.bookingId,
+    p_total_charge: parsed.data.totalCharge,
+  });
   if (error) {
-    console.error("setRentalCharge failed:", error.message);
+    console.error("setRentalCharge failed:", { code: error.code, message: error.message });
+    const message = error.message.toLowerCase();
+    if (message.includes("cannot be lower than verified funds")) {
+      return { success: false, error: "The agreed charge cannot be lower than verified funds already received." };
+    }
+    if (message.includes("rental booking not found")) {
+      return { success: false, error: "Rental not found or no longer available for updates." };
+    }
+    if (message.includes("permission")) {
+      return { success: false, error: "You don't have permission to change rental charges." };
+    }
     return { success: false, error: "Could not update the rental charge. Refresh and try again." };
   }
-  if (!updated) return { success: false, error: "Rental not found or no longer available for updates." };
   return { success: true };
 }
 
