@@ -220,7 +220,18 @@ export async function updateRentalStatus(input: unknown): Promise<ServiceResult>
       .select("id")
       .maybeSingle();
 
-    if (statusError || !updatedBooking) {
+    if (statusError) {
+      // A database/network error does not prove the UPDATE failed to commit.
+      // Compensating stock here risks reversing a checkout/return whose status
+      // change succeeded but whose response was lost. Leave the ledger intact
+      // and require reconciliation against the booking status.
+      console.error("Rental status update outcome is uncertain after stock movement:", statusError.message);
+      return { success: false, error: "The stock movement was recorded, but the rental status update could not be confirmed. Do not retry this transition. Check the booking status and inventory ledger, then reconcile before proceeding." };
+    }
+
+    if (!updatedBooking) {
+      // A confirmed compare-and-set miss means another staff member changed
+      // the status first. Only this unambiguous case is safe to compensate.
       if (inventoryEffect.sign !== 0) {
         const compensationType = inventoryEffect.sign < 0 ? "rental_return" : "rental_checkout";
         const { error: compensationError } = await supabase.rpc("apply_inventory_movement" as any, {
@@ -233,7 +244,7 @@ export async function updateRentalStatus(input: unknown): Promise<ServiceResult>
         } as any);
         if (compensationError) {
           console.error("Rental stock compensation failed:", compensationError.message);
-          return { success: false, error: "The rental status was not changed, but stock compensation failed. Stop processing this booking and reconcile its inventory ledger." };
+          return { success: false, error: "Another staff member updated this rental, but stock compensation failed. Stop processing this booking and reconcile its inventory ledger." };
         }
       }
       return { success: false, error: "Another staff member updated this rental. Refresh the page before trying again." };
