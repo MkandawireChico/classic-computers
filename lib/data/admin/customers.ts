@@ -54,12 +54,15 @@ export async function listAdminCustomers({
   await requirePermission("customers.read");
   const supabase = createClient();
   const safePage = Number.isSafeInteger(page) && page > 0 ? Math.min(page, 4001) : 1;
-  const safePageSize = Number.isInteger(pageSize) ? Math.min(Math.max(pageSize, 1), 100) : 25;
+  const safePageSize = Number.isSafeInteger(pageSize) ? Math.min(Math.max(pageSize, 1), 100) : 25;
+  const safeQuery = query?.trim().slice(0, 100) || null;
+  const allowedActivities: CustomerActivityFilter[] = ["all", "purchases", "active_orders", "rentals", "repairs", "enquiries_no_purchases"];
+  const safeActivity = allowedActivities.includes(activity) ? activity : "all";
   const { data, error } = await (supabase.rpc as any)("admin_list_customers", {
-    p_search: query?.trim() || null,
+    p_search: safeQuery,
     p_registered_from: registeredFrom || null,
     p_registered_to: registeredTo || null,
-    p_activity: activity,
+    p_activity: safeActivity,
     p_limit: safePageSize,
     p_offset: (safePage - 1) * safePageSize,
   });
