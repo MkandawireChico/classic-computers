@@ -22,8 +22,10 @@ export interface RepairFilters {
 
 export async function listAdminRepairs(filters: RepairFilters) {
   const supabase = createClient();
-  const page = filters.page && filters.page > 0 ? filters.page : 1;
-  const pageSize = filters.pageSize && filters.pageSize > 0 ? filters.pageSize : 25;
+  const requestedPage = filters.page ?? 1;
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 100_000) : 1;
+  const requestedPageSize = filters.pageSize ?? 25;
+  const pageSize = Number.isSafeInteger(requestedPageSize) && requestedPageSize > 0 ? Math.min(requestedPageSize, 100) : 25;
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
@@ -37,10 +39,11 @@ export async function listAdminRepairs(filters: RepairFilters) {
     )
     .order("created_at", { ascending: false });
 
-  if (filters.status) query = query.eq("status", filters.status);
+  if (filters.status && ["checked_in", "diagnosing", "quoted", "awaiting_approval", "in_progress", "ready_for_pickup", "completed", "cancelled"].includes(filters.status)) query = query.eq("status", filters.status);
   if (filters.technicianId === "unassigned") query = query.is("assigned_technician_id", null);
   else if (filters.technicianId) query = query.eq("assigned_technician_id", filters.technicianId);
-  if (filters.query && filters.query.trim()) query = query.ilike("ticket_number", `%${filters.query.trim()}%`);
+  const searchTerm = filters.query?.trim().slice(0, 100);
+  if (searchTerm) query = query.ilike("ticket_number", `%${searchTerm}%`);
 
   const { data, error, count } = await query.range(from, to);
   if (error) {
