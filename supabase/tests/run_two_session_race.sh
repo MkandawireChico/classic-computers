@@ -244,5 +244,9 @@ VERIFY_RESULT="$(psql -X -v ON_ERROR_STOP=1 -Atq "${VERIFY_ARGS[@]}" "$DATABASE_
 [[ "$VERIFY_RESULT" == "t" ]] || fail "Final-state invariant failed; verification returned: $VERIFY_RESULT"
 
 printf 'PASS: Session B waited on a database lock.\n'
-printf 'PASS: Session B was rejected with the expected business-rule error.\n'
+if [[ "${B_EXPECT_SUCCESS:-0}" == "1" ]]; then
+  printf 'PASS: Session B succeeded after the required report committed.\n'
+else
+  printf 'PASS: Session B was rejected with the expected business-rule error.\n'
+fi
 printf 'PASS: Final-state invariant verified.\n'
