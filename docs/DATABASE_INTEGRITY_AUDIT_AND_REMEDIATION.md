@@ -175,6 +175,20 @@ The 32 authenticated findings include the 23 trigger-only functions, six intende
 
 The advisor also confirms the two no-policy RLS tables and the security-definer view. These are not being changed blindly. No live database change has been made.
 
+### 5.7 Automated database test foundation
+
+Added `supabase/tests/database_security_regression.test.sql`, an initial pgTAP catalog contract with 17 assertions. It checks the ten search-path functions, preserves invoker security, verifies trigger-only RPC revocations, tests permission/audit helper grants, checks the intentionally public storefront RPCs, validates the security-barrier view and deny-by-default RLS tables, and verifies the five atomic workflow RPCs and critical triggers.
+
+Added `supabase/tests/README.md` with the local-only workflow:
+```bash
+npx supabase --version
+npx supabase start
+npx supabase db reset
+npx supabase test db
+```
+
+The local reset and test commands have not been run. No hosted database was linked or changed. The test suite is a catalog-level foundation, not behavioral or concurrency coverage. Add transactional behavior tests for stock rollback, repair-part restoration, rental payment/charge races, rental status/stock atomicity and last-admin concurrency before considering the migration set validated.
+
 ## 6. Migration drafts committed to the development branch
 
 Nine migrations have been drafted and committed, but none has been applied to the database:
