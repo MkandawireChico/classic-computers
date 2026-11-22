@@ -4,7 +4,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(4);
+SELECT extensions.plan(6);
 
 -- Stable synthetic identities keep this test deterministic. No hosted data is used.
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -120,6 +120,22 @@ SELECT extensions.throws_ok(
   '23514',
   NULL,
   'Negative stock is rejected by the inventory constraint'
+);
+
+
+SELECT extensions.is(
+  (SELECT quantity_on_hand FROM public.inventory
+   WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  1,
+  'Rejected movement rolls back the stock update'
+);
+
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.inventory_movements
+   WHERE inventory_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid
+     AND reference_type = 'pgtap_inventory_test'),
+  1,
+  'Rejected movement does not leave a ledger entry'
 );
 
 RESET ROLE;
