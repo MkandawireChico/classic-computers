@@ -80,7 +80,7 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
           <aside id="mobile-admin-navigation" aria-label="Admin menu" className="absolute inset-y-0 left-0 flex w-[min(21rem,88vw)] flex-col border-r border-white/10 bg-slate-950 text-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-400 text-sm font-black text-slate-950">CC</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-400 text-sm font-black text-white">CC</span>
                 <div className="min-w-0"><p className="truncate text-sm font-extrabold text-white">Classic Computers</p><p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.17em] text-brand-300">Admin workspace</p></div>
               </div>
               <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 text-xl text-slate-300 transition hover:bg-white/10 hover:text-white">×</button>
@@ -92,7 +92,7 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
       ) : null}
 
       <aside className="sticky top-[68px] hidden h-[calc(100vh-68px)] w-[17rem] shrink-0 flex-col overflow-y-auto border-r border-slate-800 bg-slate-950 text-white lg:flex xl:w-[18rem]">
-        <div className="border-b border-white/10 px-5 py-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400 text-sm font-black text-slate-950">CC</span><div><p className="text-sm font-extrabold text-white">Control centre</p><p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Store operations</p></div></div></div>
+        <div className="border-b border-white/10 px-5 py-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-400 text-sm font-black text-white">CC</span><div><p className="text-sm font-extrabold text-white">Control centre</p><p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Store operations</p></div></div></div>
         <div className="min-h-0 flex-1 overflow-y-auto">{navContent()}</div>
         <div className="border-t border-white/10 px-5 py-4"><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Classic Computers LLC</p><p className="mt-1 text-xs text-slate-400">Blantyre, Malawi</p></div>
       </aside>
