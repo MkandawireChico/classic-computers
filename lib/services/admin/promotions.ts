@@ -32,7 +32,7 @@ async function guard() {
 }
 
 function validDestination(value: string) {
-  if (value.includes("\\\\") || /[\\u0000-\\u001F]/.test(value)) return false;
+  if (value.includes("\\") || /[\u0000-\u001F]/.test(value)) return false;
   if (value.startsWith("/") && !value.startsWith("//")) return true;
   try {
     const url = new URL(value);
