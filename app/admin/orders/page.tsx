@@ -117,7 +117,7 @@ export default async function AdminOrdersPage({
 
       <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
         <table className="w-full min-w-[820px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
+          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
               <th className="p-3">Order</th>
               <th className="p-3">Customer</th>
@@ -131,7 +131,7 @@ export default async function AdminOrdersPage({
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-gray-500">
+                <td colSpan={7} className="p-6 text-center text-slate-500">
                   No orders found.
                 </td>
               </tr>
@@ -143,12 +143,12 @@ export default async function AdminOrdersPage({
                       {o.order_number}
                     </Link>
                     <p className="mt-1 text-[11px] text-slate-500">{ageInDays(o.created_at)} days since order</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-slate-400">
                       {new Date(o.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}
                     </p>
                   </td>
-                  <td className="p-3 text-gray-700">{o.customer_name ?? o.guest_name ?? "—"}</td>
-                  <td className="p-3 text-gray-900">{formatMoney(o.total)}</td>
+                  <td className="p-3 text-slate-700">{o.customer_name ?? o.guest_name ?? "—"}</td>
+                  <td className="p-3 text-slate-900">{formatMoney(o.total)}</td>
                   <td className="p-3">
                     <Badge variant={STATUS_VARIANT[o.order_status] ?? "neutral"}>{o.order_status.replace(/_/g, " ")}</Badge>
                   </td>
@@ -156,7 +156,7 @@ export default async function AdminOrdersPage({
                   <td className="p-3 text-xs font-semibold tabular-nums text-slate-700">
                     {o.outstanding_balance === null ? "Review legacy record" : o.outstanding_balance > 0 ? formatMoney(o.outstanding_balance) : "Settled"}
                   </td>
-                  <td className="p-3 text-gray-600 capitalize">{o.fulfillment_type}</td>
+                  <td className="p-3 text-slate-600 capitalize">{o.fulfillment_type}</td>
                 </tr>
               ))
             )}
