@@ -53,8 +53,13 @@ create table public.site_promotions (
   constraint site_promotions_cta_url_check
     check (
       cta_url is null
-      or (cta_url like '/%' and cta_url not like '//%')
-      or cta_url ~* '^https?://'
+      or (
+        position(chr(92) in cta_url) = 0
+        and (
+          (cta_url like '/%' and cta_url not like '//%')
+          or cta_url ~* '^https?://'
+        )
+      )
     ),
   constraint site_promotions_cta_label_length_check
     check (cta_label is null or char_length(trim(cta_label)) <= 40),
