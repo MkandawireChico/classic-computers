@@ -137,6 +137,18 @@ export interface SiteMediaItem {
   storage_path: string;
   alt_text: string;
   title: string | null;
+  media_type: "image" | "video";
+  mime_type: string | null;
+}
+
+export interface PublicPromotion {
+  id: string;
+  title: string;
+  description: string | null;
+  cta_label: string | null;
+  cta_url: string | null;
+  display_order: number;
+  media: SiteMediaItem;
 }
 
 export interface ShopFilters {
