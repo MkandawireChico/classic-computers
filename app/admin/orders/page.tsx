@@ -39,6 +39,7 @@ export default async function AdminOrdersPage({
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
 
   const result = await listAdminOrders({ query, status, paymentStatus, fulfillmentType, page, pageSize: 25 });
+  const ageInDays = (createdAt: string) => Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / 86_400_000));
 
   return (
     <div>
@@ -48,12 +49,13 @@ export default async function AdminOrdersPage({
         <input
           type="search"
           name="q"
+          aria-label="Search by order number"
           maxLength={100}
           defaultValue={query}
           placeholder="Search order number…"
           className="rounded-card border border-surface-border px-3 py-1.5 text-sm"
         />
-        <select name="status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select name="status" aria-label="Filter orders by fulfilment status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">All statuses</option>
           {["pending", "confirmed", "processing", "ready_for_pickup", "out_for_delivery", "completed", "cancelled", "refunded"].map((s) => (
             <option key={s} value={s}>
@@ -61,7 +63,7 @@ export default async function AdminOrdersPage({
             </option>
           ))}
         </select>
-        <select name="payment" defaultValue={paymentStatus ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select name="payment" aria-label="Filter orders by payment status" defaultValue={paymentStatus ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">All payment statuses</option>
           {["unpaid", "paid", "partial", "partially_refunded", "refunded"].map((s) => (
             <option key={s} value={s}>
@@ -69,7 +71,7 @@ export default async function AdminOrdersPage({
             </option>
           ))}
         </select>
-        <select name="fulfillment" defaultValue={fulfillmentType ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select name="fulfillment" aria-label="Filter orders by fulfilment method" defaultValue={fulfillmentType ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">Pickup + delivery</option>
           <option value="pickup">Pickup</option>
           <option value="delivery">Delivery</option>
@@ -100,7 +102,7 @@ export default async function AdminOrdersPage({
               <span className="text-xs capitalize text-slate-500">{o.fulfillment_type}</span>
             </div>
             <div className="mt-3 flex items-center justify-between gap-2">
-              <p className="text-[11px] text-slate-400">{new Date(o.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}</p>
+              <p className="text-[11px] text-slate-400">{new Date(o.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })} · {ageInDays(o.created_at)}d old</p>
               <p className="text-xs font-semibold tabular-nums text-slate-700">
                 {o.outstanding_balance === null
                   ? "Legacy balance needs review"
@@ -140,6 +142,7 @@ export default async function AdminOrdersPage({
                     <Link href={`/admin/orders/${o.id}`} className="font-medium text-brand-600 hover:underline">
                       {o.order_number}
                     </Link>
+                    <p className="mt-1 text-[11px] text-slate-500">{ageInDays(o.created_at)} days since order</p>
                     <p className="text-xs text-gray-400">
                       {new Date(o.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}
                     </p>
