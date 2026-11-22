@@ -56,8 +56,11 @@ async function getRoleAssignmentsForUser(userId: string) {
     .select("role_id, roles ( name, role_permissions ( permissions ( key ) ) )")
     .eq("user_id", userId);
 
-  if (error || !data) return [];
-  return data as any[];
+  if (error) {
+    console.error("getRoleAssignmentsForUser failed:", error.message);
+    throw new Error("Could not verify your staff permissions. Please refresh the page and try again.");
+  }
+  return data ?? [];
 }
 
 export async function getPermissionsForUser(userId: string): Promise<Set<string>> {
