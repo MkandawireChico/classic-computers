@@ -94,6 +94,7 @@ export function PaymentTransactionForm({
         <label className="block text-xs font-semibold text-slate-700">
           Transaction type
           <select
+            id="order-transaction-type"
             value={transactionType}
             onChange={(event) => { setTransactionType(event.target.value as "payment" | "refund"); setVerified(false); }}
             className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium"
@@ -105,6 +106,7 @@ export function PaymentTransactionForm({
         <label className="block text-xs font-semibold text-slate-700">
           Provider
           <input
+            id="order-transaction-provider"
             required
             maxLength={80}
             value={provider}
@@ -116,6 +118,7 @@ export function PaymentTransactionForm({
         <label className="block text-xs font-semibold text-slate-700">
           Amount ({currency})
           <input
+            id="order-transaction-amount"
             required
             type="number"
             min="0.01"
@@ -123,15 +126,17 @@ export function PaymentTransactionForm({
             step="0.01"
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
+            aria-describedby="order-transaction-amount-limit"
             className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium"
           />
-          <span className="mt-1 block font-normal text-slate-500">
+          <span id="order-transaction-amount-limit" className="mt-1 block font-normal text-slate-500">
             Maximum: {limit.toLocaleString()} {currency}
           </span>
         </label>
         <label className="block text-xs font-semibold text-slate-700">
           Provider transaction reference
           <input
+            id="order-transaction-reference"
             maxLength={120}
             value={reference}
             onChange={(event) => setReference(event.target.value)}
@@ -143,6 +148,7 @@ export function PaymentTransactionForm({
 
       <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-950">
         <input
+          id="order-transaction-verified"
           type="checkbox"
           checked={verified}
           onChange={(event) => setVerified(event.target.checked)}
@@ -154,7 +160,7 @@ export function PaymentTransactionForm({
       </label>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-500" aria-live="polite">
           {transactionType === "payment"
             ? "The order balance updates after the payment is recorded."
             : "Refunds reduce the verified amount received."}
