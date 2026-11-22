@@ -122,14 +122,25 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
   ]);
 
   const queryResults = [
-    totalOrders, pendingOrders, confirmedOrders, processingOrders, readyForPickupOrders, outForDeliveryOrders, lowStock,
-    outOfStock, pendingEnquiries, pendingCorporateEnquiries, pendingRepairs, unassignedRepairs, activeRentals,
-    requestedRentals, overdueRentals, pendingStudents,
-    completedOrdersSum,
-  ];
-  const errors = queryResults.filter((result) => result.error);
+    ["totalOrders", totalOrders], ["pendingOrders", pendingOrders],
+    ["confirmedOrders", confirmedOrders], ["processingOrders", processingOrders],
+    ["readyForPickupOrders", readyForPickupOrders], ["outForDeliveryOrders", outForDeliveryOrders],
+    ["lowStock", lowStock], ["outOfStock", outOfStock],
+    ["pendingEnquiries", pendingEnquiries], ["pendingCorporateEnquiries", pendingCorporateEnquiries],
+    ["pendingRepairs", pendingRepairs], ["unassignedRepairs", unassignedRepairs],
+    ["activeRentals", activeRentals], ["requestedRentals", requestedRentals],
+    ["overdueRentals", overdueRentals], ["pendingStudents", pendingStudents],
+    ["completedOrdersSum", completedOrdersSum],
+  ] as const;
+  const errors = queryResults.filter(([, result]) => result.error);
   if (errors.length > 0) {
-    console.error("getDashboardStats failed:", errors.map((result) => result.error?.message));
+    console.error(
+      "getDashboardStats failed:",
+      errors.map(([query, result]) => ({
+        query,
+        error: result.error,
+      })),
+    );
     throw new Error("Could not load dashboard data. Please refresh the page and try again.");
   }
 
