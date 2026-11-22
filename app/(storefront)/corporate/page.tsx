@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { getBusinessInfo } from "@/lib/data/site-settings";
 import { getSiteMedia } from "@/lib/data/site-media";
-import { getPublicStorageUrl } from "@/lib/storage";
 import { ProductEnquiry } from "@/components/product/product-enquiry";
+import { SiteMediaGallery } from "@/components/storefront/site-media-gallery";
 
 export const metadata: Metadata = {
   title: "Corporate & Bulk Supply",
@@ -14,14 +13,13 @@ export const metadata: Metadata = {
 export default async function CorporatePage() {
   const [businessInfo, promoMedia] = await Promise.all([
     getBusinessInfo(),
-    getSiteMedia("corporate_promo", 1),
+    getSiteMedia("corporate_promo", 4),
   ]);
-  const promo = promoMedia[0] ?? null;
-  const promoUrl = promo ? getPublicStorageUrl("site-media", promo.storage_path) : null;
+
 
   return (
     <div className="section-shell pb-16 pt-5 sm:pt-8">
-      <header className={`relative isolate overflow-hidden rounded-[2rem] bg-[#f4f7f9] px-6 py-12 text-[#10243a] shadow-sm sm:px-10 sm:py-16 lg:px-14 ${promoUrl ? "grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12" : ""}`}>
+      <header className={`relative isolate overflow-hidden rounded-[2rem] bg-[#f4f7f9] px-6 py-12 text-[#10243a] shadow-sm sm:px-10 sm:py-16 lg:px-14 ${promoMedia.length > 0 ? "grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12" : ""}`}>
         
         <div className="relative z-10">
           <p className="inline-flex rounded-full border border-brand-200 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand-800">
@@ -35,22 +33,8 @@ export default async function CorporatePage() {
             us your requirements, and our team will prepare a tailored quotation for you.
           </p>
         </div>
-        {promoUrl ? (
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <Image
-              src={promoUrl}
-              alt={promo?.alt_text ?? "Corporate ICT equipment supply from Classic Computers"}
-              fill
-              priority
-              sizes="(max-width: 1023px) 100vw, 42vw"
-              className="object-cover"
-            />
-            {promo?.title ? (
-              <p className="absolute bottom-4 left-4 rounded-lg border border-white/25 bg-[#10243a]/90 px-4 py-2 text-xs font-bold text-white backdrop-blur">
-                {promo.title}
-              </p>
-            ) : null}
-          </div>
+        {promoMedia.length > 0 ? (
+          <SiteMediaGallery items={promoMedia} priority sizes="(max-width: 1023px) 100vw, 42vw" />
         ) : null}
       </header>
 
