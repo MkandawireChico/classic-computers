@@ -199,7 +199,14 @@ export async function getAdminRepairById(id: string): Promise<AdminRepairDetail 
   }
   if (!ticket) return null;
 
-  const [\n    { data: updates, error: updatesError },\n    { data: parts, error: partsError },\n    { data: workLogs, error: workLogsError },\n    { data: quotations, error: quotationsError },\n    { data: invoices, error: invoicesError },\n    { data: statusHistory, error: statusHistoryError },\n  ] = await Promise.all([
+  const [
+    { data: updates, error: updatesError },
+    { data: parts, error: partsError },
+    { data: workLogs, error: workLogsError },
+    { data: quotations, error: quotationsError },
+    { data: invoices, error: invoicesError },
+    { data: statusHistory, error: statusHistoryError },
+  ] = await Promise.all([
     (supabase.from("repair_updates") as any).select("id, note, is_internal, created_at").eq("ticket_id", id).order("created_at"),
     (supabase.from("repair_parts") as any).select("id, part_name, cost, quantity, product_id, variant_id, inventory_movement_id").eq("ticket_id", id),
     (supabase.from("repair_work_logs" as any) as any).select("id, technician_id, work_date, duration_minutes, work_performed").eq("ticket_id", id).order("work_date", { ascending: false }).order("created_at", { ascending: false }),
@@ -207,17 +214,29 @@ export async function getAdminRepairById(id: string): Promise<AdminRepairDetail 
     (supabase.from("business_documents" as any) as any).select("id,document_number,status,taxable_amount,grand_total").eq("source_type", "repair").eq("source_id", id).eq("document_type", "invoice").order("created_at", { ascending: false }),
     (supabase.from("repair_status_history" as any) as any).select("id,from_status,to_status,changed_by,is_baseline,created_at").eq("ticket_id", id).order("created_at", { ascending: false }),
   ]);
-  if (statusHistoryError) console.error("Repair status history unavailable:", statusHistoryError.message);
-  const { data: repairSettings } = await (supabase.from("site_settings") as any)
+  const detailErrors = [updatesError, partsError, workLogsError, quotationsError, invoicesError, statusHistoryError].filter(Boolean);
+  if (detailErrors.length) {
+    console.error("getAdminRepairById detail queries failed:", detailErrors.map((queryError: any) => queryError.message));
+    throw new Error("Could not load the complete repair record. Please refresh the page and try again.");
+  }
+  const { data: repairSettings, error: settingsError } = await (supabase.from("site_settings") as any)
     .select("value").eq("key", "repair_settings").maybeSingle();
+  if (settingsError) {
+    console.error("Repair settings lookup failed:", settingsError.message);
+    throw new Error("Could not load repair settings. Please refresh the page and try again.");
+  }
   const configuredRate = Number(repairSettings?.value?.internal_labour_rate_mwk_per_hour);
   const internalLabourRate = Number.isFinite(configuredRate) && configuredRate > 0 ? configuredRate : null;
   const technicianIds = [...new Set((workLogs ?? []).map((entry: any) => entry.technician_id).filter(Boolean))];
   const statusActorIds = [...new Set((statusHistory ?? []).map((entry: any) => entry.changed_by).filter(Boolean))];
   const profileIds = [...new Set([...technicianIds, ...statusActorIds])];
-  const { data: technicianProfiles } = profileIds.length
+  const { data: technicianProfiles, error: technicianProfilesError } = profileIds.length
     ? await (supabase.from("profiles") as any).select("id,full_name").in("id", profileIds)
-    : { data: [] as any[] };
+    : { data: [] as any[], error: null };
+  if (technicianProfilesError) {
+    console.error("Repair staff profile lookup failed:", technicianProfilesError.message);
+    throw new Error("Could not load repair staff details. Please refresh the page and try again.");
+  }
   const technicianNames = new Map((technicianProfiles ?? []).map((profile: any) => [profile.id, profile.full_name]));
   const normalizedParts = (parts ?? []).map((part: any) => ({ ...part, cost: Number(part.cost), quantity: Number(part.quantity) }));
   const normalizedWorkLogs = (workLogs ?? []).map((entry: any) => ({
@@ -230,8 +249,12 @@ export async function getAdminRepairById(id: string): Promise<AdminRepairDetail 
   let finalInvoice = null;
   if (invoiceRows.length > 0) {
     const invoiceIds = invoiceRows.map((row: any) => row.id);
-    const { data: transactions } = await (supabase.from("business_document_transactions" as any) as any)
+    const { data: transactions, error: transactionsError } = await (supabase.from("business_document_transactions" as any) as any)
       .select("document_id,transaction_type,amount").in("document_id", invoiceIds);
+    if (transactionsError) {
+      console.error("Repair invoice transactions unavailable:", transactionsError.message);
+      throw new Error("Could not load repair invoice payments. Please refresh the page and try again.");
+    }
     const paid = (transactions ?? []).filter((row: any) => row.transaction_type === "payment").reduce((sum: number, row: any) => sum + Number(row.amount), 0);
     const refunded = (transactions ?? []).filter((row: any) => row.transaction_type === "refund").reduce((sum: number, row: any) => sum + Number(row.amount), 0);
     const taxableAmount = invoiceRows.reduce((sum: number, row: any) => sum + Number(row.taxable_amount), 0);
