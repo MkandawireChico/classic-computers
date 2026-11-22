@@ -10,7 +10,10 @@ export interface DashboardStats {
   outOfStockCount: number;
   pendingEnquiries: number;
   pendingRepairs: number;
+  unassignedRepairs: number;
   activeRentals: number;
+  requestedRentals: number;
+  overdueRentals: number;
   pendingStudentVerifications: number;
 }
 
@@ -70,7 +73,10 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     outOfStock,
     pendingEnquiries,
     pendingRepairs,
+    unassignedRepairs,
     activeRentals,
+    requestedRentals,
+    overdueRentals,
     pendingStudents,
     completedOrdersSum,
   ] = await Promise.all([
@@ -82,14 +88,18 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     access.inventory ? (supabase.from("inventory") as any).select("id", { count: "exact", head: true }).eq("status", "out_of_stock") : emptyResult(),
     access.enquiries ? (supabase.from("enquiries") as any).select("id", { count: "exact", head: true }).eq("status", "new") : emptyResult(),
     access.repairs ? (supabase.from("repair_tickets") as any).select("id", { count: "exact", head: true }).not("status", "in", "(completed,cancelled)") : emptyResult(),
+    access.repairs ? (supabase.from("repair_tickets") as any).select("id", { count: "exact", head: true }).not("status", "in", "(completed,cancelled)").is("assigned_technician_id", null) : emptyResult(),
     access.rentals ? (supabase.from("rental_bookings") as any).select("id", { count: "exact", head: true }).eq("status", "active") : emptyResult(),
+    access.rentals ? (supabase.from("rental_bookings") as any).select("id", { count: "exact", head: true }).eq("status", "requested") : emptyResult(),
+    access.rentals ? (supabase.from("rental_bookings") as any).select("id", { count: "exact", head: true }).eq("status", "overdue") : emptyResult(),
     access.students ? (supabase.from("student_verifications") as any).select("id", { count: "exact", head: true }).eq("status", "pending") : emptyResult(),
     access.sales ? (supabase.from("orders") as any).select("total").eq("order_status", "completed") : emptyResult(),
   ]);
 
   const queryResults = [
     totalOrders, pendingOrders, confirmedOrders, processingOrders, lowStock,
-    outOfStock, pendingEnquiries, pendingRepairs, activeRentals, pendingStudents,
+    outOfStock, pendingEnquiries, pendingRepairs, unassignedRepairs, activeRentals,
+    requestedRentals, overdueRentals, pendingStudents,
     completedOrdersSum,
   ];
   const errors = queryResults.filter((result) => result.error);
@@ -112,7 +122,10 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
     outOfStockCount: outOfStock.count ?? 0,
     pendingEnquiries: pendingEnquiries.count ?? 0,
     pendingRepairs: pendingRepairs.count ?? 0,
+    unassignedRepairs: unassignedRepairs.count ?? 0,
     activeRentals: activeRentals.count ?? 0,
+    requestedRentals: requestedRentals.count ?? 0,
+    overdueRentals: overdueRentals.count ?? 0,
     pendingStudentVerifications: pendingStudents.count ?? 0,
   };
 }
