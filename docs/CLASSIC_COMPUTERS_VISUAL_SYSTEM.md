@@ -116,7 +116,9 @@ The shared visual system has been applied to the following areas on the redesign
 - Admin shell, sidebar, and header foundations.
 - Customer account navigation and account layout.
 - Storefront repair, contact, about, rental catalogue, rental request, cart, and order confirmation pages.
-- Product purchase panel, specifications table, and catalogue sort control.
+- Product purchase panel, specifications table, catalogue sort control, and admin product form.
+- Admin settings editor and analytics dashboard typography.
 - Store footer and mobile navigation foundations.
+- Checkout form actions, rental booking form focus states, and customer account dashboard accents.
 
 This is a route-level and component-level implementation in progress, not a completed visual QA sign-off. Remaining work includes reviewing the other storefront and admin routes, auditing form controls and responsive states, and running typecheck, lint, build, and browser regression checks in a local environment.
