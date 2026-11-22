@@ -17,15 +17,15 @@ export default async function CartPage() {
 
   if (cart.items.length === 0) {
     return (
-      <main className="min-h-screen bg-[#f5f7fa]">
+      <main className="min-h-screen bg-surface-muted">
         <div className="section-shell max-w-5xl py-12 sm:py-16">
           <div className="rounded-3xl border border-slate-200 bg-white px-6 py-14 text-center shadow-sm sm:px-12">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-800">Classic Computers</p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#102033]">Your cart is empty</h1>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-800">Classic Computers</p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy-950">Your cart is empty</h1>
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
               Your next upgrade starts in the shop. Browse our available computers, accessories and ICT equipment.
             </p>
-            <Link href="/shop" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-[#123653] px-6 text-sm font-bold text-white transition hover:bg-cyan-800">
+            <Link href="/shop" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 text-sm font-bold text-white transition hover:bg-brand-800">
               Browse the shop
             </Link>
           </div>
@@ -69,7 +69,7 @@ export default async function CartPage() {
                     )}
                   </Link>
                   <div className="min-w-0 flex-1">
-                    <Link href={`/product/${item.productSlug}`} className="text-sm font-bold leading-5 text-[#102033] hover:text-cyan-800 hover:underline">
+                    <Link href={`/product/${item.productSlug}`} className="text-sm font-bold leading-5 text-[#102033] hover:text-brand-800 hover:underline">
                       {item.productName}
                     </Link>
                     {item.variantName ? <p className="mt-1 text-xs text-slate-500">{item.variantName}</p> : null}
