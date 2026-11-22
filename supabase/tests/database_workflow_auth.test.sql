@@ -72,54 +72,54 @@ SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 SET LOCAL ROLE authenticated;
 
 SELECT extensions.throws_ok(
-  $SELECT public.apply_inventory_movement(
+  $$SELECT public.apply_inventory_movement(
     NULL::uuid,
     'adjustment'::public.movement_type_enum,
     1,
     NULL::text,
     NULL::uuid,
     NULL::text
-  )$,
+  )$$,
   '42501',
   'Missing permission: inventory.write or inventory.adjust',
   'Authenticated users without inventory permission cannot move stock'
 );
 
 SELECT extensions.throws_ok(
-  $SELECT public.remove_repair_part(
+  $$SELECT public.remove_repair_part(
     '00000000-0000-4000-8000-000000000001'::uuid,
     '00000000-0000-4000-8000-000000000002'::uuid
-  )$,
+  )$$,
   'P0001',
   'Missing permission: repairs.write',
   'Authenticated users without repair permission cannot remove parts'
 );
 
 SELECT extensions.throws_ok(
-  $SELECT public.set_rental_charge(
+  $$SELECT public.set_rental_charge(
     '00000000-0000-4000-8000-000000000003'::uuid,
     100::numeric
-  )$,
+  )$$,
   'P0001',
   'You do not have permission to change rental charges',
   'Authenticated users without rental permission cannot change charges'
 );
 
 SELECT extensions.throws_ok(
-  $SELECT public.update_rental_status_atomic(
+  $$SELECT public.update_rental_status_atomic(
     '00000000-0000-4000-8000-000000000004'::uuid,
     'active'::public.rental_status_enum
-  )$,
+  )$$,
   'P0001',
   'You do not have permission to manage rentals',
   'Authenticated users without rental permission cannot change status'
 );
 
 SELECT extensions.throws_ok(
-  $SELECT public.remove_user_role_atomic(
+  $$SELECT public.remove_user_role_atomic(
     '00000000-0000-4000-8000-000000000005'::uuid,
     '00000000-0000-4000-8000-000000000006'::uuid
-  )$,
+  )$$,
   'P0001',
   'You do not have permission to manage staff roles',
   'Authenticated users without staff-management permission cannot remove roles'
