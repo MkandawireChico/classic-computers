@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
@@ -49,28 +49,29 @@ export function RepairDetailControls({
   stockOptions: RepairStockOption[];
 }) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [isInternal, setIsInternal] = useState(true);
-  const [quote, setQuote] = useState(repair.quote_amount ?? 0);
+  const [quote, setQuote] = useState(String(repair.quote_amount ?? 0));
   const [partForm, setPartForm] = useState({ partName: "", cost: 0, quantity: 1 });
   const [stockInventoryId, setStockInventoryId] = useState("");
   const [workLog, setWorkLog] = useState({ workDate: getBlantyreDate(), durationMinutes: 30, workPerformed: "" });
   const selectedStockOption = stockOptions.find((option) => option.inventory_id === stockInventoryId) ?? null;
 
-  function run(fn: () => Promise<{ success: boolean; error?: string }>) {
+  async function run(fn: () => Promise<{ success: boolean; error?: string }>) {
     if (isPending) return;
     setError(null);
-    startTransition(async () => {
-      try {
-        const result = await fn();
-        if (!result.success) setError(result.error ?? "Something went wrong.");
-        else router.refresh();
-      } catch {
-        setError("The repair update failed. Refresh the page and try again.");
-      }
-    });
+    setIsPending(true);
+    try {
+      const result = await fn();
+      if (!result.success) setError(result.error ?? "Something went wrong.");
+      else router.refresh();
+    } catch {
+      setError("The repair update failed. Refresh the page and try again.");
+    } finally {
+      setIsPending(false);
+    }
   }
 
   const loggedHours = Math.floor(repair.loggedMinutes / 60);
@@ -229,10 +230,10 @@ export function RepairDetailControls({
             step="0.01"
             value={quote}
             disabled={isPending}
-            onChange={(e) => setQuote(Number(e.target.value))}
+            onChange={(e) => setQuote(e.target.value)}
             className="w-32 rounded-card border border-surface-border px-2 py-1.5 text-sm"
           />
-          <Button size="sm" variant="outline" disabled={isPending || !Number.isFinite(quote) || quote < 0} isLoading={isPending} onClick={() => run(() => setRepairQuoteAction({ ticketId: repair.id, quoteAmount: quote }))}>
+          <Button size="sm" variant="outline" disabled={isPending || quote.trim() === "" || !Number.isFinite(Number(quote)) || Number(quote) < 0} isLoading={isPending} onClick={() => run(() => setRepairQuoteAction({ ticketId: repair.id, quoteAmount: Number(quote) }))}>
             Set quote
           </Button>
         </div>
