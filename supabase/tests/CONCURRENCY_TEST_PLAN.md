@@ -83,7 +83,40 @@ procedures and still need dedicated fixture SQL and runner cases.
 | Last administrator removal | Remove one of two administrator assignments | Remove the other administrator assignment | One removal succeeds; the other is rejected. At least one administrator remains. |
 | Condition report vs status change | Insert the required rental condition report | Transition the same booking to the corresponding status | The booking lock serializes the operations. The status transition succeeds only when a valid report is committed. |
 
-## Rental payment/charge interleavings\n\nRun both orders with fresh fixtures. Use a booking with an agreed charge of 100 MWK.\n\n**Payment insert obtains the lock first**\n\n1. Session A inserts a payment of 60 MWK and leaves the transaction open.\n2. Session B calls `public.set_rental_charge(booking_id, 50)` and must wait on the booking row.\n3. Commit Session A.\n4. Session B must raise `Agreed charge cannot be lower than verified funds already received`; confirm the charge remains 100 MWK and the payment ledger contains exactly one 60 MWK payment.\n\n**Charge update obtains the lock first**\n\n1. Session B calls `public.set_rental_charge(booking_id, 50)` and leaves the transaction open.\n2. Session A attempts to insert a 60 MWK payment and must wait on the same booking row.\n3. Commit Session B.\n4. Session A must raise `Payment exceeds the outstanding rental balance`; confirm the charge remains 50 MWK and no payment row was inserted.\n\nRepeat the two orders at least 10 times each. The nine assertions in `database_rental_charge_behavior.test.sql` cover single-session payment/refund balance rules; this two-session protocol is the concurrency evidence.\n\n## Last-administrator removal interleaving\n\nStart with exactly two administrator assignments and use a separate operator with `users.manage` permission.\n\n1. Session A calls `public.remove_user_role_atomic()` for administrator A and leaves the transaction open.\n2. Session B calls the same RPC for administrator B. It must wait for the shared transaction-scoped advisory lock.\n3. Commit Session A.\n4. Session B must reject removal with `Cannot remove the last administrator. Assign another admin first`.\n5. Confirm exactly one administrator assignment remains and both transactions have no partial side effects beyond the one successful role removal.\n6. Repeat with reversed session order and fresh fixtures at least 10 times.\n\nThe six assertions in `database_last_admin_behavior.test.sql` verify sequential permission, self-removal and last-admin behavior. They do not prove concurrent serialization.\n\n## Execution protocol
+## Rental payment/charge interleavings
+
+Run both orders with fresh fixtures. Use a booking with an agreed charge of 100 MWK.
+
+**Payment insert obtains the lock first**
+
+1. Session A inserts a payment of 60 MWK and leaves the transaction open.
+2. Session B calls `public.set_rental_charge(booking_id, 50)` and must wait on the booking row.
+3. Commit Session A.
+4. Session B must raise `Agreed charge cannot be lower than verified funds already received`; confirm the charge remains 100 MWK and the payment ledger contains exactly one 60 MWK payment.
+
+**Charge update obtains the lock first**
+
+1. Session B calls `public.set_rental_charge(booking_id, 50)` and leaves the transaction open.
+2. Session A attempts to insert a 60 MWK payment and must wait on the same booking row.
+3. Commit Session B.
+4. Session A must raise `Payment exceeds the outstanding rental balance`; confirm the charge remains 50 MWK and no payment row was inserted.
+
+Repeat the two orders at least 10 times each. The nine assertions in `database_rental_charge_behavior.test.sql` cover single-session payment/refund balance rules; this two-session protocol is the concurrency evidence.
+
+## Last-administrator removal interleaving
+
+Start with exactly two administrator assignments and use a separate operator with `users.manage` permission.
+
+1. Session A calls `public.remove_user_role_atomic()` for administrator A and leaves the transaction open.
+2. Session B calls the same RPC for administrator B. It must wait for the shared transaction-scoped advisory lock.
+3. Commit Session A.
+4. Session B must reject removal with `Cannot remove the last administrator. Assign another admin first`.
+5. Confirm exactly one administrator assignment remains and both transactions have no partial side effects beyond the one successful role removal.
+6. Repeat with reversed session order and fresh fixtures at least 10 times.
+
+The six assertions in `database_last_admin_behavior.test.sql` verify sequential permission, self-removal and last-admin behavior. They do not prove concurrent serialization.
+
+## Execution protocol
 
 For each row:
 
