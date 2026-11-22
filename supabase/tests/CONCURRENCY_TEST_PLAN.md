@@ -1,6 +1,6 @@
 # Database concurrency verification
 
-Status: three two-session scenarios have executable local runner scripts; none have been executed. Four additional scenarios remain procedure-only.
+Status: all seven workflow categories now have executable local two-session runner cases, with rental payment/charge tested in both lock orders. Eight runner invocations exist. None has been executed.
 
 Run only against a disposable local Supabase database. Never use the hosted development
 project or production for destructive concurrency tests.
@@ -10,7 +10,8 @@ project or production for destructive concurrency tests.
 The repository now includes `run_two_session_race.sh` and independent SQL session files under
 `supabase/tests/concurrency/`. The runner starts two separate `psql` processes, checks
 `pg_stat_activity` to confirm Session B is waiting on a PostgreSQL lock, checks the expected
-business-rule rejection, and runs a final-state assertion.
+success or business-rule rejection, and runs final-state assertions for business rows and
+inventory/payment/repair ledgers.
 
 Prepare committed local fixtures before running a scenario. Do not reuse IDs from the pgTAP
 files because their test transactions roll back.
@@ -53,10 +54,35 @@ The runner rejects non-loopback database hosts. It does not create fixtures, res
 apply migrations, or clean up fixture rows. Prepare and clean up fixtures manually on the
 disposable local database. Never supply a hosted project URL.
 
-The runner currently automates three of the seven scenarios: payment-first/charge-second,
-charge-first/payment-second, and concurrent last-admin removal. Inventory, rental checkout,
-rental return, repair-part removal, and condition-report/status races remain documented
-procedures and still need dedicated fixture SQL and runner cases.
+The runner now automates all seven workflow categories: inventory decrement, rental payment/charge
+in both lock orders, rental checkout, rental return, repair-part removal, concurrent last-admin
+removal, and condition-report/status transition. The five formerly procedure-only categories
+now have dedicated session and verification SQL files. Fixture creation remains a separate
+manual prerequisite.
+
+## Fixture state required by each runner case
+
+The runner deliberately does not create, reset, or delete fixtures. Prepare synthetic rows in
+the disposable local database and pass their UUIDs through environment variables.
+
+| Case | Starting state | Required permission | Final invariant checked |
+|---|---|---|---|
+| `inventory-decrement-wins` | One inventory row with quantity 1; no race movements | `inventory.write` | Quantity 0 and exactly one of the two attempted -1 movements exists |
+| `rental-payment-wins` | Booking charge 100; no payment rows | `rentals.write` | Payment of 60 persists; charge stays 100 |
+| `rental-charge-wins` | Booking charge 100; no payment rows | `rentals.write` | Charge becomes 50; competing payment is absent |
+| `rental-checkout-wins` | Booking ready; checkout report exists; inventory quantity 1 | `rentals.write`, `inventory.write` | Booking active; inventory 0; one checkout movement |
+| `rental-return-wins` | Booking active; return report exists; inventory quantity 0 | `rentals.write`, `inventory.write` | Booking returned; inventory 1; one return movement |
+| `repair-part-removal-wins` | Open repair ticket; part row linked to original -1 adjustment; inventory quantity 0 | `repairs.write`, `inventory.write` | Part absent; inventory 1; one dedicated return movement |
+| `last-admin-wins` | Exactly two admin role assignments; separate operator | `users.manage` | One admin assignment remains |
+| `condition-report-wins` | Booking ready; no checkout report; inventory quantity 1 | `rentals.write`, `inventory.write` | Report committed, booking active, inventory 0, one checkout movement |
+
+For repair removal, the original consumption movement must have `reference_type = 'repair_part'`,
+`reference_id = part_id`, movement type `adjustment`, and quantity delta equal to the negative
+part quantity. Its inventory row starts at zero for a one-unit part.
+
+The user IDs must belong to real synthetic `auth.users` rows and have the required permission
+assignments. Do not reuse one fixture between cases unless every starting-state invariant has
+been restored. The payment provider reference and inventory movement IDs must be unique per run.
 
 ## Preconditions
 
@@ -142,7 +168,7 @@ ledger counts, and pass/fail outcome. Keep test data synthetic.
 
 ## Exit criteria
 
-- All seven scenarios pass at least 10 repetitions.
+- All seven workflow categories, including both rental payment/charge lock orders, pass at least 10 repetitions.
 - Every rejected operation leaves no partial writes.
 - Inventory and rental movement counts match the number of successful lifecycle
   transitions exactly.
