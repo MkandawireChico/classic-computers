@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { getPublicStorageUrl } from "@/lib/storage";
-import { uploadSiteMediaAction, toggleSiteMediaActiveAction, deleteSiteMediaAction } from "@/app/admin/site-media/actions";
+import { createClient } from "@/lib/supabase/client";
+import { registerSiteMediaUploadAction, toggleSiteMediaActiveAction, deleteSiteMediaAction } from "@/app/admin/site-media/actions";
 import type { AdminSiteMediaItem, SiteMediaPlacement } from "@/lib/services/admin/site-media";
 
 const PLACEMENTS: { value: SiteMediaPlacement; label: string }[] = [
@@ -43,21 +44,63 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
     e.preventDefault();
     const file = fileRef.current?.files?.[0];
     if (!file) return;
+
+    const extensions: Record<string, string> = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp",
+      "video/mp4": "mp4",
+      "video/webm": "webm",
+    };
+    const extension = extensions[file.type];
+    const isVideo = file.type.startsWith("video/");
+    if (!extension) {
+      setError("Use JPEG, PNG, WebP, MP4 or WebM files.");
+      return;
+    }
+    if (isVideo && placement !== "promotions") {
+      setError("Video uploads are reserved for promotion campaigns. Choose the Promotions placement.");
+      return;
+    }
+    if (!altText.trim()) {
+      setError("Add an accessible description before uploading.");
+      return;
+    }
+    if ((!isVideo && file.size > 8 * 1024 * 1024) || (isVideo && file.size > 100 * 1024 * 1024)) {
+      setError(isVideo ? "Videos must be 100MB or smaller." : "Images must be 8MB or smaller.");
+      return;
+    }
+
     setError(null);
     setSuccess(null);
-
-    const formData = new FormData();
-    formData.set("placement", placement);
-    formData.set("altText", altText);
-    formData.set("title", title);
-    formData.set("file", file);
-
     startTransition(async () => {
-      const result = await uploadSiteMediaAction(formData);
+      const storagePath = `${placement}/${crypto.randomUUID()}.${extension}`;
+      const supabase = createClient();
+      const { error: uploadError } = await supabase.storage.from("site-media").upload(storagePath, file, {
+        contentType: file.type,
+        cacheControl: "3600",
+        upsert: false,
+      });
+
+      if (uploadError) {
+        setError("Could not upload media. Check the file format, size and your media permissions.");
+        return;
+      }
+
+      const result = await registerSiteMediaUploadAction(
+        placement,
+        storagePath,
+        file.type,
+        file.size,
+        altText,
+        title,
+      );
       if (!result.success) {
+        await supabase.storage.from("site-media").remove([storagePath]);
         setError(result.error);
         return;
       }
+
       setAltText("");
       setTitle("");
       if (fileRef.current) fileRef.current.value = "";
