@@ -31,7 +31,9 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
   const paid = rental.paymentTransactions.reduce((sum, row) => sum + (row.transaction_type === "payment" ? row.amount : 0), 0);
   const refunded = rental.paymentTransactions.reduce((sum, row) => sum + (row.transaction_type === "refund" ? row.amount : 0), 0);
   const net = paid - refunded;
-  const outstanding = rental.total_charge === null ? null : Math.max(rental.total_charge - net, 0);
+  // Keep negative balances visible. A credit can indicate a refund or
+  // historical ledger inconsistency and should not be silently displayed as zero.
+  const outstanding = rental.total_charge === null ? null : rental.total_charge - net;
   const refundable = Math.max(net, 0);
   const recordedEvents = new Set(rental.conditionReports.map((row) => row.event_type));
   const eventsByStatus: Record<string, string[]> = {
@@ -88,7 +90,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
         <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
           <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Agreed charge</p><p className="mt-1 font-bold text-slate-950">{rental.total_charge === null ? "Not set" : formatMoney(rental.total_charge)}</p></div>
           <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Verified net received</p><p className="mt-1 font-bold text-slate-950">{formatMoney(net)}</p></div>
-          <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Outstanding</p><p className="mt-1 font-bold text-slate-950">{outstanding === null ? "Set charge first" : formatMoney(outstanding)}</p></div>
+          <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">{outstanding !== null && outstanding < 0 ? "Credit / review" : "Outstanding"}</p><p className={`mt-1 font-bold ${outstanding !== null && outstanding < 0 ? "text-amber-800" : "text-slate-950"}`}>{outstanding === null ? "Set charge first" : formatMoney(Math.abs(outstanding))}</p></div>
           <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Refunded</p><p className="mt-1 font-bold text-slate-950">{formatMoney(refunded)}</p></div>
         </div>
         <form onSubmit={submitPayment} className="mt-4 space-y-3 border-t border-slate-100 pt-4">
@@ -113,6 +115,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
             <span>I checked the provider account and confirmed this {type === "payment" ? "payment was received" : "refund was processed"}.</span>
           </label>
           <Button type="submit" size="sm" isLoading={pending} disabled={pending || !verified || (type === "payment" ? outstanding === null || outstanding <= 0 || hasRefund : refundable <= 0)}>{type === "payment" ? "Record verified payment" : "Record verified refund"}</Button>
+          {type === "payment" && outstanding !== null && outstanding < 0 ? <p className="text-xs text-amber-800">The verified net received exceeds the agreed charge. Review the ledger and correct the charge or refund records before accepting more funds.</p> : null}
         </form>
         {type === "payment" && hasRefund ? <p className="mt-2 text-xs text-amber-800">Further payments are disabled after a refund has been recorded.</p> : null}
         {rental.paymentTransactions.length ? (
