@@ -23,7 +23,7 @@ Important safeguards:
 
 ## Current coverage
 
-`database_security_regression.test.sql` is the initial catalog-level security contract. It checks:
+`database_security_regression.test.sql` is the initial catalog-level security contract with 19 assertions. It checks:
 
 - Empty search paths and preserved invoker security for the ten mutable-search-path functions.
 - Direct execution grants for trigger-only functions and helper functions.
@@ -32,5 +32,6 @@ Important safeguards:
 - Deny-by-default RLS posture for internal event/outbox tables.
 - Presence and security configuration of the five atomic workflow RPCs.
 - Critical last-admin and rental-condition triggers.
+- Trusted SECURITY DEFINER ownership for all routines calling the restricted audit helper.
 
 This is not a substitute for behavior and concurrency tests. Separate transactional test cases are still required for inventory rollback, repair-part returns, rental payment/charge races, rental status and stock transitions, and concurrent administrator removal.
