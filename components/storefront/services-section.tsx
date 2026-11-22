@@ -1,8 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
+import { getSiteMedia } from "@/lib/data/site-media";
+import { getPublicStorageUrl } from "@/lib/storage";
 
 const SERVICES = [
   {
     number: "01",
+    placement: "rental" as const,
     href: "/rentals",
     title: "Laptop rentals",
     description: "Ask our team about equipment availability, rental periods and pricing.",
@@ -11,6 +15,7 @@ const SERVICES = [
   },
   {
     number: "02",
+    placement: "repair" as const,
     href: "/repairs",
     title: "Repairs & support",
     description: "Submit a repair request and follow your ticket through the service process.",
@@ -19,6 +24,7 @@ const SERVICES = [
   },
   {
     number: "03",
+    placement: "rental" as const,
     href: "/student-deals",
     title: "Student deals",
     description: "Visit the student deals page for verification information and current offers.",
@@ -27,37 +33,56 @@ const SERVICES = [
   },
 ];
 
-export function ServicesSection() {
+export async function ServicesSection() {
+  const [rentalMedia, repairMedia] = await Promise.all([
+    getSiteMedia("rental_promo", 4),
+    getSiteMedia("repair_promo", 4),
+  ]);
+  const mediaByPlacement = { rental: rentalMedia, repair: repairMedia };
+
   return (
     <section aria-labelledby="services-heading" className="bg-surface-muted">
       <div className="section-shell py-14 sm:py-20 lg:py-24">
         <div className="mb-8 grid gap-4 border-b border-slate-300 pb-7 sm:mb-12 sm:pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-brand-700">More services</p>
-            <h2 id="services-heading" className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.05] tracking-[-0.05em] text-navy-900 sm:text-4xl lg:text-5xl">
-              Rentals, repairs and
-              <span className="block text-brand-700">student deals.</span>
+            <p className="section-kicker">More services</p>
+            <h2 id="services-heading" className="section-heading mt-4 max-w-2xl">
+              Rentals, repairs and <span className="block text-brand-700">student deals.</span>
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">Need equipment temporarily, a repair, or a student offer? Start here.</p>
         </div>
 
-        <div className="grid gap-px overflow-hidden border border-slate-300 bg-slate-300 md:grid-cols-3">
-          {SERVICES.map((service) => (
-            <Link key={service.href} href={service.href} className="group flex min-h-[240px] flex-col bg-white p-5 transition-colors hover:bg-surface-muted focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600 sm:min-h-[280px] sm:p-8 lg:min-h-[320px]">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-slate-400">{service.number}</span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-800 transition duration-300 group-hover:scale-105 group-hover:bg-brand-700 group-hover:text-white">{service.icon}</span>
-              </div>
-              <div className="mt-auto pt-8 sm:pt-12">
-                <h3 className="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">{service.title}</h3>
-                <p className="mt-3 min-h-[52px] text-sm leading-6 text-slate-600">{service.description}</p>
-                <span className="mt-5 inline-flex items-center gap-3 text-sm font-extrabold text-brand-800 transition group-hover:gap-5 sm:mt-6">
-                  {service.action} <span aria-hidden="true">↗</span>
-                </span>
-              </div>
-            </Link>
-          ))}
+        <div className="grid gap-5 lg:grid-cols-3">
+          {SERVICES.map((service) => {
+            const media = mediaByPlacement[service.placement];
+            return (
+              <Link key={service.href} href={service.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+                {media.length > 0 ? (
+                  <div className="grid aspect-[16/8] grid-cols-2 gap-1 overflow-hidden bg-slate-100">
+                    {media.slice(0, 2).map((item, index) => (
+                      <div key={item.id} className={"relative min-w-0 overflow-hidden " + (index === 0 && media.length === 1 ? "col-span-2" : "")}>
+                        <Image src={getPublicStorageUrl("site-media", item.storage_path)} alt={item.alt_text} fill sizes="(max-width: 1023px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex aspect-[16/8] items-center justify-center bg-gradient-to-br from-navy-950 to-brand-800 text-white">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10">{service.icon}</span>
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs text-slate-400">{service.number}</span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-800 transition-colors group-hover:bg-brand-700 group-hover:text-white">{service.icon}</span>
+                  </div>
+                  <h3 className="mt-5 text-xl font-bold text-navy-950">{service.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{service.description}</p>
+                  <span className="cc-text-link mt-5 inline-flex w-fit items-center gap-2 text-sm">{service.action} <span aria-hidden="true">↗</span></span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
