@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requirePermission } from "@/lib/auth/permissions";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
-import { listAdminRentals } from "@/lib/data/admin/rentals";
+import { getAdminRentalOverview, listAdminRentals } from "@/lib/data/admin/rentals";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/storefront/pagination";
 
@@ -26,11 +26,29 @@ export default async function AdminRentalsPage({
   const status = typeof searchParams.status === "string" ? searchParams.status : undefined;
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
 
-  const result = await listAdminRentals({ status, page, pageSize: 25 });
+  const [result, overview] = await Promise.all([
+    listAdminRentals({ status, page, pageSize: 25 }),
+    getAdminRentalOverview(),
+  ]);
 
   return (
     <div>
       <AdminPageHeader eyebrow="Operations · Equipment hire" title="Rentals" description="Manage booking requests, active rentals, returns and exceptions." />
+
+      <section aria-label="Rental operations overview" className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {[
+          { label: "New requests", value: overview.requested, detail: "Awaiting staff review", tone: "text-amber-700" },
+          { label: "Active rentals", value: overview.active, detail: "Equipment currently on hire", tone: "text-blue-700" },
+          { label: "Overdue", value: overview.overdue, detail: "Past the agreed return date", tone: "text-rose-700" },
+          { label: "Returns due soon", value: overview.returnsDueSoon, detail: "Active rentals due within 3 days", tone: "text-emerald-700" },
+        ].map((metric) => (
+          <div key={metric.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{metric.label}</p>
+            <p className={"mt-2 text-2xl font-bold tabular-nums " + metric.tone}>{metric.value.toLocaleString("en-MW")}</p>
+            <p className="mt-1 text-xs text-slate-500">{metric.detail}</p>
+          </div>
+        ))}
+      </section>
 
       <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get" aria-label="Filter rental bookings">
         <select name="status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
