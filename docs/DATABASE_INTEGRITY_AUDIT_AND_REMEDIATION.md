@@ -118,7 +118,7 @@ These functions have a direct call surface and must not be blindly revoked:
 - `admin_list_customers(...)`, `get_admin_customer_interest_analytics(...)`: authenticated-only administrative RPCs; verify permission checks inside each function, not merely EXECUTE grants.
 - `apply_inventory_movement(...)`, `create_order(...)`: authenticated-only application RPCs; preserve intended grants and inspect internal authorization and input validation.
 
-A blanket revoke of every SECURITY DEFINER function would break intentional application RPCs and is not an acceptable remediation.
+A blanket revoke of every SECURITY DEFINER function would break intentional application RPCs and is not an acceptable remediation. A live privilege check also confirmed `anon`, `authenticated`, `service_role` and `PUBLIC` have no CREATE privilege on schema `public`, reducing the ability of untrusted API roles to shadow objects there. This does not replace empty search paths for SECURITY DEFINER functions.
 
 ### 5.3 Mutable search_path
 
@@ -153,11 +153,11 @@ The advisor identifies `public.admin_email_outbox` and `public.customer_interest
 - `admin_email_outbox` grants data access to `service_role` for the server-side notification worker. Its trigger function `enqueue_admin_email_outbox()` inserts notification payloads. The table is not intended for direct browser access.
 - `customer_interest_events` has no direct CRUD grant for anon/authenticated/service_role. The public analytics ingestion path is the SECURITY DEFINER RPC `record_customer_interest_event(...)`, which validates the event allowlist, payload shape and size, and applies a per-visitor transaction lock/rate limit before inserting. Direct table access remains denied.
 
-These no-policy findings are intentional deny-by-default controls, not missing customer-facing policies. Do not add broad policies to silence the advisor. Continue reviewing the RPC's authorization, abuse resistance and search-path configuration separately.
+These no-policy findings are intentional deny-by-default controls, not missing customer-facing policies. Do not add broad policies to silence the advisor. Continue reviewing the RPC's authorization and abuse resistance separately. Migration `20261122102000_empty_search_path_for_public_rpc_helpers.sql` also pins the analytics ingestion RPC, admin analytics RPC, public rental availability RPC and admin email outbox trigger to an empty search path after confirming their relation and auth references are schema-qualified.
 
 ## 6. Migration drafts committed to the development branch
 
-Eight migrations have been drafted and committed, but none has been applied to the database:
+Nine migrations have been drafted and committed, but none has been applied to the database:
 
 1. `20261122090000_harden_inventory_movement_function.sql` explicitly detects a missing inventory row, rejects zero deltas, checks authentication, uses an empty search path and preserves the authenticated-only RPC grant.
 2. `20261122091000_revoke_trigger_only_function_execution.sql` revokes direct API execution from 23 confirmed trigger-only functions. Their attached triggers remain in place. The list was cross-checked against live `pg_proc` and `pg_trigger` catalog results.
@@ -167,8 +167,9 @@ Eight migrations have been drafted and committed, but none has been applied to t
 6. `20261122095000_protect_last_admin_removal.sql` adds a transaction-scoped advisory lock in a `BEFORE DELETE` trigger on `user_roles`, enforcing the last-administrator invariant across concurrent UI requests and direct/cascade deletes. The `remove_user_role_atomic(uuid, uuid)` RPC adds authenticated permission checks and is now used by the admin service.
 7. `20261122100000_harden_mutable_search_path_functions.sql` hardens all ten advisor-flagged functions with empty search paths and qualified references, and revokes direct API execution from internal trigger/generator functions. Existing trigger attachments are preserved.
 8. `20261122101000_restrict_audit_and_permission_helpers.sql` binds `has_permission` and `has_role` to `auth.uid()` to prevent cross-user UUID probing, removes anon execution while retaining authenticated RLS use, and revokes direct API execution from the trigger-only `log_audit_event` helper.
+9. `20261122102000_empty_search_path_for_public_rpc_helpers.sql` pins the customer-interest analytics ingestion RPC, admin analytics RPC, public rental availability RPC and admin email outbox trigger to an empty search path after confirming schema-qualified references.
 
-All eight drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
+All nine drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
 
 ## 7. Migration sequencing
 
