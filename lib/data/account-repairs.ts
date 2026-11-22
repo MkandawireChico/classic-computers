@@ -55,5 +55,5 @@ export async function getMyRepairById(id: string): Promise<MyRepairDetail | null
     .eq("ticket_id", id)
     .order("created_at", { ascending: true });
 
-  return { ...ticket, quote_amount: ticket.quote_amount ? Number(ticket.quote_amount) : null, updates: updates ?? [] };
+  return { ...ticket, quote_amount: ticket.quote_amount !== null ? Number(ticket.quote_amount) : null, updates: updates ?? [] };
 }
