@@ -1,7 +1,8 @@
 -- Harden the ten functions flagged by the Supabase mutable search_path advisor.
 -- All functions are trigger helpers or internal generators. Their attached triggers
--- remain unchanged. SECURITY DEFINER is intentional so nested helper calls continue
--- to work after direct API EXECUTE is revoked. Every object reference is qualified.
+-- remain unchanged. The original SECURITY INVOKER model is preserved. Every object
+-- reference is qualified. Trigger wrappers lose direct API execution; generator
+-- helpers retain their existing grants for trusted invoker callers.
 
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS trigger
