@@ -31,12 +31,12 @@ export default async function AdminCustomerDetailPage({ params }: { params: { id
           Student: {customer.student_status}
         </Badge>
       </div>
-      <section aria-label="Customer activity summary" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <section aria-label="Customer activity records loaded" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {[
-          { label: "Orders", value: customer.orders.length },
-          { label: "Rentals", value: customer.rentals.length },
-          { label: "Repairs", value: customer.repairs.length },
-          { label: "Enquiries", value: customer.enquiries.length },
+          { label: "Orders loaded", value: customer.orders.length },
+          { label: "Rentals loaded", value: customer.rentals.length },
+          { label: "Repairs loaded", value: customer.repairs.length },
+          { label: "Enquiries loaded", value: customer.enquiries.length },
         ].map((metric) => (
           <div key={metric.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{metric.label}</p>
