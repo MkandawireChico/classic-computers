@@ -136,11 +136,11 @@ The advisor reports ten functions:
 
 Live inspection confirmed all ten are ordinary PL/pgSQL/SQL trigger helpers or internal generators. Their definitions, attached triggers, sequence dependencies and repository call sites were reviewed. Migration `20261122100000_harden_mutable_search_path_functions.sql` now:
 - Sets an empty search path on all ten functions and qualifies relation, sequence and built-in function references.
-- Uses SECURITY DEFINER only for these internal trigger/generator functions, with the empty search path as a fixed boundary.
-- Revokes direct execution from PUBLIC, anon and authenticated. Existing triggers remain attached; nested generator calls run under the trusted trigger/function owner.
+- Preserves the original SECURITY INVOKER execution model. The functions only manipulate trigger rows, generate identifiers, or read the referral-code collision check; this remediation does not elevate their privileges.
+- Revokes direct API execution from six trigger wrapper functions. Four generator helpers retain their existing execution grants because invoker trigger/application functions call them.
 - Preserves the current referral, inventory status, order number, repair ticket number and tracking-token generation logic.
 
-This is a draft only. Validate function-owner assumptions and trigger behavior in a disposable database before applying. The existing tracking-token generator uses MD5 over PostgreSQL pseudo-random/time inputs; review replacing this with cryptographically secure random bytes as a separate security improvement.
+This is a draft only. Validate sequence/table privileges and trigger behavior in a disposable database before applying. The existing tracking-token generator uses MD5 over PostgreSQL pseudo-random/time inputs; review replacing this with cryptographically secure random bytes as a separate security improvement.
 
 ### 5.4 Security-definer view
 
@@ -185,7 +185,7 @@ Nine migrations have been drafted and committed, but none has been applied to th
 4. `20261122093000_serialize_rental_charge_updates.sql` adds `set_rental_charge(uuid, numeric)`. It locks the booking before reading payment/refund totals, matching the lock already taken by the payment-validation trigger. The admin rental service now calls this RPC.
 5. `20261122094000_make_rental_status_and_stock_atomic.sql` adds `update_rental_status_atomic(uuid, rental_status_enum)` and strengthens the condition-report trigger. Booking status, checkout/return stock movement and required condition-event checks now share a transaction and booking-row lock. Damage/loss transitions rely on their condition report and status audit rather than invalid zero-quantity inventory movements.
 6. `20261122095000_protect_last_admin_removal.sql` adds a transaction-scoped advisory lock in a `BEFORE DELETE` trigger on `user_roles`, enforcing the last-administrator invariant across concurrent UI requests and direct/cascade deletes. The `remove_user_role_atomic(uuid, uuid)` RPC adds authenticated permission checks and is now used by the admin service.
-7. `20261122100000_harden_mutable_search_path_functions.sql` hardens all ten advisor-flagged functions with empty search paths and qualified references, and revokes direct API execution from internal trigger/generator functions. Existing trigger attachments are preserved.
+7. `20261122100000_harden_mutable_search_path_functions.sql` hardens all ten advisor-flagged functions with empty search paths and qualified references while preserving SECURITY INVOKER. It revokes direct API execution from six trigger wrappers and retains generator-helper grants required by invoker callers. Existing trigger attachments are preserved.
 8. `20261122101000_restrict_audit_and_permission_helpers.sql` binds `has_permission` and `has_role` to `auth.uid()` to prevent cross-user UUID probing, removes anon execution while retaining authenticated RLS use, and revokes direct API execution from the trigger-only `log_audit_event` helper.
 9. `20261122102000_empty_search_path_for_public_rpc_helpers.sql` pins the customer-interest analytics ingestion RPC, admin analytics RPC, public rental availability RPC and admin email outbox trigger to an empty search path after confirming schema-qualified references.
 
