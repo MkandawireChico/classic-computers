@@ -25,10 +25,11 @@ export default async function AdminRepairsPage({
 
   const status = typeof searchParams.status === "string" ? searchParams.status : undefined;
   const query = typeof searchParams.q === "string" ? searchParams.q : undefined;
+  const technicianId = typeof searchParams.technician === "string" ? searchParams.technician : undefined;
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
 
   const [result, overview, technicianPerformance] = await Promise.all([
-    listAdminRepairs({ status, query, page, pageSize: 25 }),
+    listAdminRepairs({ status, query, technicianId, page, pageSize: 25 }),
     getAdminRepairOverview(),
     getAdminRepairTechnicianPerformance(),
   ]);
@@ -113,12 +114,21 @@ export default async function AdminRepairsPage({
       </section>
 
       <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get">
-        <input type="search" name="q" maxLength={100} defaultValue={query} placeholder="Ticket number…" className="rounded-card border border-surface-border px-3 py-1.5 text-sm" />
-        <select name="status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <input type="search" name="q" maxLength={100} defaultValue={query} aria-label="Search by repair ticket number" placeholder="Ticket number…" className="rounded-card border border-surface-border px-3 py-1.5 text-sm" />
+        <select name="status" defaultValue={status ?? ""} aria-label="Filter repairs by status" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">All statuses</option>
           {["checked_in", "diagnosing", "quoted", "awaiting_approval", "in_progress", "ready_for_pickup", "completed", "cancelled"].map((s) => (
             <option key={s} value={s}>
               {s.replace(/_/g, " ")}
+            </option>
+          ))}
+        </select>
+        <select name="technician" defaultValue={technicianId ?? ""} aria-label="Filter repairs by assigned technician" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+          <option value="">All technicians</option>
+          <option value="unassigned" disabled>Unassigned tickets are shown under the overview</option>
+          {technicianPerformance.map((technician) => (
+            <option key={technician.id} value={technician.id}>
+              {technician.name ?? "Technician"}
             </option>
           ))}
         </select>
