@@ -5,9 +5,15 @@
 :root {
   --font-sans: "Aptos", "Segoe UI", sans-serif;
   --color-ink: #101d35;
+  --color-ink-strong: #091426;
   --color-muted: #64748b;
   --color-line: #e2e8f0;
+  --color-page: #f5f7fb;
+  --color-surface: #ffffff;
   --color-brand: #168bce;
+  --color-brand-hover: #0872b2;
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
 }
 
 html {
@@ -38,7 +44,8 @@ body {
     @apply transition-colors duration-200;
   }
 
-  img {
+  img,
+  video {
     @apply block max-w-full;
   }
 
@@ -105,6 +112,34 @@ body {
     @apply rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-sm text-slate-600;
   }
 
+  .cc-text-link {
+    @apply font-medium text-brand-700 underline-offset-4 transition-colors hover:text-brand-900 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  }
+
+  .cc-nav-link {
+    @apply inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  }
+
+  .cc-nav-link[aria-current="page"] {
+    @apply bg-brand-50 font-semibold text-brand-800;
+  }
+
+  .cc-button-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .cc-button-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .cc-page-header {
+    @apply border-b border-slate-200 bg-white/95 text-navy-950 shadow-sm backdrop-blur;
+  }
+
+  .cc-account-banner {
+    @apply relative overflow-hidden rounded-2xl border border-slate-200 bg-white px-4 py-4 text-navy-950 shadow-soft sm:px-6 sm:py-5;
+  }
+
   .admin-content table {
     @apply min-w-full border-separate border-spacing-0 overflow-hidden rounded-2xl border border-slate-200 bg-white;
   }
@@ -129,6 +164,24 @@ body {
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .cc-media-drift {
+    animation: cc-media-drift 24s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+
+  .cc-media-overlay {
+    background: linear-gradient(90deg, rgba(9, 20, 38, 0.88) 0%, rgba(9, 20, 38, 0.68) 48%, rgba(9, 20, 38, 0.2) 100%);
+  }
+}
+
+@keyframes cc-media-drift {
+  from {
+    transform: scale(1.02) translate3d(-0.35%, 0, 0);
+  }
+  to {
+    transform: scale(1.09) translate3d(0.35%, -0.25%, 0);
   }
 }
 
