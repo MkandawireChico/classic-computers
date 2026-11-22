@@ -50,11 +50,11 @@ export default async function AdminCustomersPage({
           defaultValue={query}
           placeholder="Search name, email or phone"
           aria-label="Search customers"
-          className="min-h-10 rounded-card border border-surface-border px-3 py-1.5 text-sm"
+          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
         <input type="date" name="from" aria-label="Registered from" defaultValue={fromValue} className="min-h-10 rounded-card border border-surface-border px-3 py-1.5 text-sm" />
         <input type="date" name="to" aria-label="Registered to" defaultValue={toValue} className="min-h-10 rounded-card border border-surface-border px-3 py-1.5 text-sm" />
-        <select name="activity" aria-label="Filter by customer activity" defaultValue={activity} className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-1.5 text-sm">
+        <select name="activity" aria-label="Filter by customer activity" defaultValue={activity} className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
           <option value="all">All registered customers</option>
           <option value="purchases">Completed purchases</option>
           <option value="active_orders">Active orders</option>
@@ -62,7 +62,7 @@ export default async function AdminCustomersPage({
           <option value="repairs">Repair activity</option>
           <option value="enquiries_no_purchases">Enquiries, no completed purchase</option>
         </select>
-        <button type="submit" className="min-h-10 rounded-card border border-surface-border px-3 py-1.5 text-sm hover:bg-surface-muted">
+        <button type="submit" className="min-h-10 rounded-card border border-surface-border bg-white px-4 text-sm font-semibold text-navy-800 transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Search
         </button>
       </form>
@@ -75,20 +75,20 @@ export default async function AdminCustomersPage({
         ) : result.items.map((customer) => {
           const name = (customer.full_name ?? "").trim() || customer.email || "Unnamed customer";
           return (
-            <Link key={customer.id} href={`/admin/customers/${customer.id}`} className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+            <Link key={customer.id} href={`/admin/customers/${customer.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-slate-900">{name}</p>
+                  <p className="truncate text-sm font-bold text-navy-900">{name}</p>
                   <p className="mt-1 break-all text-xs text-slate-500">{customer.email ?? "No email recorded"}</p>
                   {customer.phone ? <p className="mt-1 text-xs text-slate-500">{customer.phone}</p> : null}
                 </div>
                 <Badge variant={customer.account_status === "active" ? "success" : "warning"}>{customer.account_status}</Badge>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 text-xs">
-                <div><p className="text-slate-500">Completed purchases</p><p className="mt-1 font-semibold text-slate-900">{customer.completed_order_count}</p></div>
-                <div><p className="text-slate-500">Purchase value</p><p className="mt-1 font-semibold text-slate-900">{formatMoney(customer.completed_purchase_value)}</p></div>
-                <div><p className="text-slate-500">Rentals · Repairs</p><p className="mt-1 font-semibold text-slate-900">{customer.rental_count} · {customer.repair_count}</p></div>
-                <div><p className="text-slate-500">Last activity</p><p className="mt-1 font-semibold text-slate-900">{customer.last_activity ? new Date(customer.last_activity).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" }) : "—"}</p></div>
+                <div><p className="text-slate-500">Completed purchases</p><p className="mt-1 font-semibold text-navy-900">{customer.completed_order_count}</p></div>
+                <div><p className="text-slate-500">Purchase value</p><p className="mt-1 font-semibold text-navy-900">{formatMoney(customer.completed_purchase_value)}</p></div>
+                <div><p className="text-slate-500">Rentals · Repairs</p><p className="mt-1 font-semibold text-navy-900">{customer.rental_count} · {customer.repair_count}</p></div>
+                <div><p className="text-slate-500">Last activity</p><p className="mt-1 font-semibold text-navy-900">{customer.last_activity ? new Date(customer.last_activity).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" }) : "—"}</p></div>
               </div>
               <p className="mt-3 text-xs font-bold text-brand-700">View customer record ↗</p>
             </Link>
@@ -96,9 +96,9 @@ export default async function AdminCustomersPage({
         })}
       </div>
 
-      <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm lg:block">
+      <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm lg:block">
         <table className="w-full min-w-[1120px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
+          <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
               <th className="p-3">Name</th>
               <th className="p-3">Email</th>
@@ -134,11 +134,11 @@ export default async function AdminCustomersPage({
                     <td className="p-3 text-slate-600">{c.email ?? "—"}</td>
                     <td className="p-3 text-slate-600">{c.phone ?? "—"}</td>
                     <td className="p-3"><Badge variant={c.account_status === "active" ? "success" : "warning"}>{c.account_status}</Badge></td>
-                    <td className="p-3 text-slate-900">{c.completed_order_count} completed · {c.active_order_count} active</td>
-                    <td className="p-3 text-slate-900">{c.rental_count}</td>
-                    <td className="p-3 text-slate-900">{c.repair_count}</td>
-                    <td className="p-3 text-slate-900">{c.enquiry_count}{c.completed_order_count === 0 && c.enquiry_count > 0 ? <span className="ml-1 text-xs text-amber-800">Prospect</span> : null}</td>
-                    <td className="p-3 text-slate-900">{formatMoney(c.completed_purchase_value)}</td>
+                    <td className="p-3 text-navy-900">{c.completed_order_count} completed · {c.active_order_count} active</td>
+                    <td className="p-3 text-navy-900">{c.rental_count}</td>
+                    <td className="p-3 text-navy-900">{c.repair_count}</td>
+                    <td className="p-3 text-navy-900">{c.enquiry_count}{c.completed_order_count === 0 && c.enquiry_count > 0 ? <span className="ml-1 text-xs text-amber-800">Prospect</span> : null}</td>
+                    <td className="p-3 text-navy-900">{formatMoney(c.completed_purchase_value)}</td>
                     <td className="p-3">
                       <Badge variant={c.student_status === "approved" ? "success" : "neutral"}>{c.student_status}</Badge>
                     </td>
