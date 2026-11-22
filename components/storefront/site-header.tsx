@@ -31,7 +31,7 @@ export async function SiteHeader() {
   const permissions = user ? await getMyPermissions() : new Set<string>();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+    <header className="cc-page-header sticky top-0 z-30">
       <div className="section-shell flex h-[4.5rem] items-center justify-between gap-3 lg:h-[4.75rem]">
         <Link href="/" aria-label="Classic Computers home" className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
           {logoUrl ? (
