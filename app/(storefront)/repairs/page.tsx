@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { getSiteMedia } from "@/lib/data/site-media";
-import { getPublicStorageUrl } from "@/lib/storage";
 import { ReviewCategorySection } from "@/components/storefront/review-category-section";
+import { SiteMediaGallery } from "@/components/storefront/site-media-gallery";
 
 export const metadata: Metadata = {
   title: "Computer Repairs",
@@ -11,9 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RepairsPage() {
-  const heroMedia = await getSiteMedia("store_photo", 1);
-  const heroImage = heroMedia[0] ?? null;
-  const heroImageUrl = heroImage ? getPublicStorageUrl("site-media", heroImage.storage_path) : null;
+  const heroMedia = await getSiteMedia("repair_promo", 4);
 
   return (
     <main>
@@ -47,19 +44,11 @@ export default async function RepairsPage() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            {heroImageUrl ? (
-              <Image
-                src={heroImageUrl}
-                alt={heroImage?.alt_text ?? heroImage?.title ?? "Classic Computers store in Blantyre"}
-                width={960}
-                height={720}
-                priority
-                sizes="(max-width: 1023px) 100vw, 45vw"
-                className="aspect-[16/8] w-full object-cover sm:aspect-[16/9] lg:aspect-[5/4]"
-              />
+          <div className="mx-auto w-full max-w-xl">
+            {heroMedia.length > 0 ? (
+              <SiteMediaGallery items={heroMedia} priority sizes="(max-width: 1023px) 100vw, 45vw" />
             ) : (
-              <div aria-hidden="true" className="flex aspect-[16/8] items-center justify-center bg-slate-100 text-brand-700 sm:aspect-[16/9] lg:aspect-[5/4]">
+              <div aria-hidden="true" className="flex aspect-[16/8] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white text-brand-700 shadow-sm sm:aspect-[16/9] lg:aspect-[5/4]">
                 <svg viewBox="0 0 72 56" fill="none" className="h-20 w-24">
                   <rect x="9" y="4" width="54" height="38" rx="3" stroke="currentColor" strokeWidth="2.5" />
                   <path d="M3 51h66l-6-9H9l-6 9ZM29 51h14" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
