@@ -10,9 +10,10 @@ This document records read-only findings and proposed remediation. No database s
 
 Live definition of `public.apply_inventory_movement(uuid, movement_type_enum, integer, text, uuid, text)` matches migration `0015_inventory_movements.sql`.
 
-The function updates `public.inventory` and then inserts into `public.inventory_movements`, but it does not check whether the UPDATE affected a row. A nonexistent inventory ID therefore does not raise an error from the UPDATE, while the following ledger INSERT is attempted. The foreign key may reject the insert, but the function should fail explicitly at the missing-row boundary rather than relying on a later constraint error.
+The function updates `public.inventory` and then inserts into `public.inventory_movements`, but it does not check whether the UPDATE affected a row. A nonexistent inventory ID therefore does not raise an error from the UPDATE. The movement ledger foreign key rejects the subsequent insert and rolls back the transaction, so this does not create a committed orphan movement. The defect is unclear failure behavior and reliance on a downstream constraint rather than an explicit missing-item check.
 
-Proposed correction:
+Implemented on the development branch in `20261122090000_harden_inventory_movement_function.sql` (not applied to any database):
+- Capture the affected UPDATE row count and raise a clear not-found error before ledger insertion.
 - Use a fully qualified table name.
 - Capture the UPDATE row with `RETURNING id INTO ...`.
 - Raise a clear exception if no row was updated.
