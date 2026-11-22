@@ -42,7 +42,7 @@ export async function listAdminRentals(filters: RentalFilters) {
   const { data, error, count } = await query.range(from, to);
   if (error) {
     console.error("listAdminRentals failed:", error.message);
-    return { items: [] as AdminRentalListItem[], total: 0, page, pageSize };
+    throw new Error("Could not load the rental queue. Please refresh the page and try again.");
   }
 
   const items: AdminRentalListItem[] = (data ?? []).map((row: any) => ({
@@ -87,7 +87,7 @@ export async function getAdminRentalOverview(): Promise<AdminRentalOverview> {
     const { count: total, error } = await configure(query);
     if (error) {
       console.error("getAdminRentalOverview failed:", error.message);
-      return 0;
+      throw new Error("Could not load rental overview metrics. Please refresh the page and try again.");
     }
     return total ?? 0;
   };
