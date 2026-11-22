@@ -50,7 +50,7 @@ Site Media will manage section-specific assets. Planned placements include:
 - promotions: promotional campaigns supporting either image or video media.
 - logo and footer_logo: brand assets.
 
-The homepage hero and promotional content must read active media from Site Media. Do not hardcode uploaded asset URLs into page components.
+The homepage hero and promotional content must read active media from Site Media. Do not hardcode uploaded asset URLs into page components. Uploads go directly from the browser to the public Storage bucket under authenticated Storage policies; a permission-checked server action verifies the object and records its metadata. This avoids sending large media files through Next.js Server Actions.
 
 ## Homepage hero
 
@@ -65,7 +65,8 @@ Promotions are a separate content capability, not another hero placement. Each p
 - Start and end scheduling.
 - Display ordering.
 - Accessible alt text for images and captions or equivalent text for video.
-- Video poster image, muted inline playback and no autoplay with sound.
+- Muted inline video playback with user-controlled playback; never autoplay with sound.
+- Video uploads are limited to MP4/WebM campaign assets. Images remain available for all placements.
 - Mobile-friendly aspect ratios and reduced-motion/accessibility considerations.
 
 Only active promotions inside their configured date window should appear publicly.
