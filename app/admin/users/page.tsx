@@ -10,14 +10,14 @@ export default async function AdminUsersPage() {
   return (
     <div>
       <AdminPageHeader eyebrow="Administration · Access control" title="Staff & Roles" description="Manage staff access and permission assignments." />
-      <p className="mb-4 text-sm text-gray-500">
+      <p className="mb-4 text-sm text-slate-500">
         Roles are assigned here; permissions per role were seeded in Phase 2 and aren&apos;t edited
         from this screen. The last remaining admin cannot be removed.
       </p>
 
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table className="w-full min-w-[600px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
+          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
               <th className="p-3">User</th>
               <th className="p-3">Roles</th>
@@ -28,8 +28,8 @@ export default async function AdminUsersPage() {
             {users.length === 0 ? (
               <tr>
                 <td colSpan={3} className="p-8 text-center">
-                  <p className="font-medium text-gray-800">No user accounts found</p>
-                  <p className="mt-1 text-xs text-gray-500">New customer and staff accounts will appear here.</p>
+                  <p className="font-medium text-slate-800">No user accounts found</p>
+                  <p className="mt-1 text-xs text-slate-500">New customer and staff accounts will appear here.</p>
                 </td>
               </tr>
             ) : (
