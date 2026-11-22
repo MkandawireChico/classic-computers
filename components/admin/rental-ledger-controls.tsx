@@ -76,7 +76,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
 
   return (
     <div className="space-y-5">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       <section className="rounded-xl border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-bold text-slate-950">Rental payment ledger</h2>
         <p className="mt-1 text-xs leading-5 text-slate-500">Only record funds after confirming the payment or refund in the provider account. All rental charges and transactions use MWK.</p>
@@ -89,7 +89,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
         <form onSubmit={submitPayment} className="mt-4 space-y-3 border-t border-slate-100 pt-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="text-xs font-semibold text-slate-700">Transaction
-              <select value={type} onChange={(e) => { setType(e.target.value as "payment" | "refund"); setVerified(false); }} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+              <select id="rental-transaction-type" value={type} onChange={(e) => { setType(e.target.value as "payment" | "refund"); setVerified(false); }} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
                 <option value="payment">Payment received</option><option value="refund">Refund processed</option>
               </select>
             </label>
@@ -131,12 +131,12 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
               </select>
             </label>
             <label className="block text-xs font-semibold text-slate-700">Overall condition
-              <select value={condition} onChange={(e) => setCondition(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+              <select id="rental-inspection-condition" value={condition} onChange={(e) => setCondition(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
                 <option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option><option value="damaged">Damaged</option><option value="missing">Missing</option>
               </select>
             </label>
             <label className="block text-xs font-semibold text-slate-700">Inspection notes
-              <textarea required minLength={3} maxLength={1500} rows={3} value={conditionNotes} onChange={(e) => setConditionNotes(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Record visible condition, accessories, faults or missing items." />
+              <textarea id="rental-inspection-notes" required minLength={3} maxLength={1500} rows={3} value={conditionNotes} onChange={(e) => setConditionNotes(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Record visible condition, accessories, faults or missing items." />
             </label>
             <Button type="submit" size="sm" isLoading={pending} disabled={pending || conditionNotes.trim().length < 3}>Save condition report</Button>
           </form>
