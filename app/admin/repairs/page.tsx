@@ -125,7 +125,7 @@ export default async function AdminRepairsPage({
         </select>
         <select name="technician" defaultValue={technicianId ?? ""} aria-label="Filter repairs by assigned technician" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">All technicians</option>
-          <option value="unassigned" disabled>Unassigned tickets are shown under the overview</option>
+          <option value="unassigned">Unassigned</option>
           {technicianPerformance.map((technician) => (
             <option key={technician.id} value={technician.id}>
               {technician.name ?? "Technician"}
