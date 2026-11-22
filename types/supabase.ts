@@ -1700,8 +1700,11 @@ export type Database = {
           alt_text: string
           created_at: string
           display_order: number
+          file_size_bytes: number | null
           id: string
           is_active: boolean
+          media_type: string
+          mime_type: string | null
           placement: Database["public"]["Enums"]["site_media_placement_enum"]
           storage_path: string
           title: string | null
@@ -1711,8 +1714,11 @@ export type Database = {
           alt_text: string
           created_at?: string
           display_order?: number
+          file_size_bytes?: number | null
           id?: string
           is_active?: boolean
+          media_type?: string
+          mime_type?: string | null
           placement: Database["public"]["Enums"]["site_media_placement_enum"]
           storage_path: string
           title?: string | null
@@ -1722,14 +1728,70 @@ export type Database = {
           alt_text?: string
           created_at?: string
           display_order?: number
+          file_size_bytes?: number | null
           id?: string
           is_active?: boolean
+          media_type?: string
+          mime_type?: string | null
           placement?: Database["public"]["Enums"]["site_media_placement_enum"]
           storage_path?: string
           title?: string | null
           updated_at?: string
         }
         Relationships: []
+      }
+      site_promotions: {
+        Row: {
+          cta_label: string | null
+          cta_url: string | null
+          created_at: string
+          description: string | null
+          display_order: number
+          ends_at: string | null
+          id: string
+          is_active: boolean
+          media_id: string
+          starts_at: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          cta_label?: string | null
+          cta_url?: string | null
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          media_id: string
+          starts_at?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          cta_label?: string | null
+          cta_url?: string | null
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          media_id?: string
+          starts_at?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "site_promotions_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "site_media"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       site_settings: {
         Row: {
