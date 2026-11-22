@@ -88,28 +88,28 @@ case "$SCENARIO" in
     B="$TEST_DIR/rental_checkout_wins.session_b.sql"
     VERIFY="$TEST_DIR/rental_checkout_wins.verify.sql"
     EXPECTED_ERROR='Cannot move from "active" to "active"'
-    REQUIRED=(RENTAL_USER_ID BOOKING_ID)
+    REQUIRED=(RENTAL_USER_ID BOOKING_ID INVENTORY_ID)
     ;;
   rental-return-wins)
     A="$TEST_DIR/rental_return_wins.session_a.sql"
     B="$TEST_DIR/rental_return_wins.session_b.sql"
     VERIFY="$TEST_DIR/rental_return_wins.verify.sql"
     EXPECTED_ERROR='Cannot move from "returned" to "returned"'
-    REQUIRED=(RENTAL_USER_ID BOOKING_ID)
+    REQUIRED=(RENTAL_USER_ID BOOKING_ID INVENTORY_ID)
     ;;
   repair-part-removal-wins)
     A="$TEST_DIR/repair_part_removal_wins.session_a.sql"
     B="$TEST_DIR/repair_part_removal_wins.session_b.sql"
     VERIFY="$TEST_DIR/repair_part_removal_wins.verify.sql"
     EXPECTED_ERROR="Repair part not found or already removed."
-    REQUIRED=(REPAIR_USER_ID PART_ID TICKET_ID)
+    REQUIRED=(REPAIR_USER_ID PART_ID TICKET_ID INVENTORY_ID)
     ;;
   condition-report-wins)
     A="$TEST_DIR/condition_report_wins.session_a.sql"
     B="$TEST_DIR/condition_report_wins.session_b.sql"
     VERIFY="$TEST_DIR/condition_report_wins.verify.sql"
     B_EXPECT_SUCCESS=1
-    REQUIRED=(RENTAL_USER_ID BOOKING_ID)
+    REQUIRED=(RENTAL_USER_ID BOOKING_ID INVENTORY_ID)
     ;;
   *) usage; fail "Unknown scenario: $SCENARIO" ;;
 esac
@@ -147,13 +147,13 @@ if [[ "$SCENARIO" == rental-* || "$SCENARIO" == condition-report-wins ]]; then
   PSQL_ARGS+=(
     -v rental_user_id="$RENTAL_USER_ID"
     -v booking_id="$BOOKING_ID"
-    -v payment_reference="$PAYMENT_REFERENCE"
   )
   if [[ "$SCENARIO" == rental-payment-wins || "$SCENARIO" == rental-charge-wins ]]; then
     PSQL_ARGS+=(-v payment_reference="$PAYMENT_REFERENCE")
     VERIFY_ARGS=(-v booking_id="$BOOKING_ID" -v payment_reference="$PAYMENT_REFERENCE")
   else
-    VERIFY_ARGS=(-v booking_id="$BOOKING_ID")
+    PSQL_ARGS+=(-v inventory_id="$INVENTORY_ID")
+    VERIFY_ARGS=(-v booking_id="$BOOKING_ID" -v inventory_id="$INVENTORY_ID")
   fi
 elif [[ "$SCENARIO" == inventory-decrement-wins ]]; then
   PSQL_ARGS+=(
@@ -168,8 +168,9 @@ elif [[ "$SCENARIO" == repair-part-removal-wins ]]; then
     -v repair_user_id="$REPAIR_USER_ID"
     -v part_id="$PART_ID"
     -v ticket_id="$TICKET_ID"
+    -v inventory_id="$INVENTORY_ID"
   )
-  VERIFY_ARGS=(-v part_id="$PART_ID")
+  VERIFY_ARGS=(-v part_id="$PART_ID" -v inventory_id="$INVENTORY_ID")
 else
   PSQL_ARGS+=(
     -v operator_user_id="$OPERATOR_USER_ID"
@@ -196,13 +197,13 @@ B_PID=$!
 # merely running after Session A has already committed.
 deadline=$((SECONDS + LOCK_WAIT_TIMEOUT_SECONDS))
 while (( SECONDS <= deadline )); do
-  waiting="$(psql -X -Atq "$DATABASE_URL" -c "
+  waiting="$(psql -X -Atq -c "
     SELECT count(*)
     FROM pg_catalog.pg_stat_activity
     WHERE application_name = 'classic-computers-race-b'
       AND state = 'active'
       AND wait_event_type = 'Lock';
-  " 2>/dev/null || true)"
+  " "$DATABASE_URL" 2>/dev/null || true)"
   if [[ "$waiting" =~ ^[0-9]+$ ]] && (( waiting > 0 )); then
     LOCK_SEEN=1
     break
