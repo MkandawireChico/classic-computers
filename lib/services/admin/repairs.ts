@@ -255,7 +255,11 @@ export async function addRepairPart(input: unknown): Promise<ServiceResult> {
       // Deleting it would sever the audit reference and make retries unsafe.
       if (!consumption.error.startsWith("Stock was deducted") &&
           !consumption.error.startsWith("Stock movement was not found")) {
-        await (supabase.from("repair_parts") as any).delete().eq("id", part.id);
+        const { error: cleanupError } = await (supabase.from("repair_parts") as any).delete().eq("id", part.id);
+        if (cleanupError) {
+          console.error("addRepairPart cleanup failed:", cleanupError.message);
+          return { success: false, error: "Stock was not deducted, but the pending repair part could not be removed. Do not add it again until the repair record is checked." };
+        }
       }
       return consumption;
     }
