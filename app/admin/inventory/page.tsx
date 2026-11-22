@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requirePermission } from "@/lib/auth/permissions";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
-import { listInventory } from "@/lib/data/admin/inventory";
+import { getInventoryOverview, listInventory } from "@/lib/data/admin/inventory";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/storefront/pagination";
 
@@ -24,11 +24,30 @@ export default async function AdminInventoryPage({
   const status = typeof searchParams.status === "string" ? searchParams.status : undefined;
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
 
-  const result = await listInventory({ query, status, page, pageSize: 30 });
+  const [result, overview] = await Promise.all([
+    listInventory({ query, status, page, pageSize: 30 }),
+    getInventoryOverview(),
+  ]);
 
   return (
     <div>
       <AdminPageHeader eyebrow="Commerce · Stock control" title="Inventory" description="Monitor stock availability, low-stock items and adjustment history." />
+
+      <section aria-label="Inventory overview" className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-5">
+        {[
+          { label: "Inventory records", value: overview.totalRecords, detail: "Tracked stock entries", tone: "text-slate-950" },
+          { label: "In stock", value: overview.inStock, detail: "Available stock records", tone: "text-emerald-700" },
+          { label: "Low stock", value: overview.lowStock, detail: "Below reorder threshold", tone: "text-amber-700" },
+          { label: "Out of stock", value: overview.outOfStock, detail: "No available units", tone: "text-rose-700" },
+          { label: "Discontinued", value: overview.discontinued, detail: "No longer stocked", tone: "text-slate-600" },
+        ].map((metric) => (
+          <div key={metric.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{metric.label}</p>
+            <p className={"mt-2 text-2xl font-bold tabular-nums " + metric.tone}>{metric.value.toLocaleString("en-MW")}</p>
+            <p className="mt-1 text-xs text-slate-500">{metric.detail}</p>
+          </div>
+        ))}
+      </section>
 
       <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get">
         <input
@@ -36,9 +55,11 @@ export default async function AdminInventoryPage({
           name="q"
           defaultValue={query}
           placeholder="Search product or SKU…"
+          aria-label="Search inventory by product name or SKU"
+          maxLength={100}
           className="rounded-card border border-surface-border px-3 py-1.5 text-sm"
         />
-        <select name="status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select name="status" defaultValue={status ?? ""} aria-label="Filter inventory by stock status" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">All statuses</option>
           <option value="in_stock">In stock</option>
           <option value="low_stock">Low stock</option>
