@@ -4,7 +4,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(18);
+SELECT extensions.plan(19);
 
 -- 1. All ten advisor-flagged functions exist and pin an empty search_path.
 SELECT extensions.ok((
@@ -211,5 +211,18 @@ SELECT extensions.ok((
       'set_order_number','set_repair_tracking_token','set_rental_tracking_token'
     ])
 ), 'All six trigger wrappers remain attached after direct execution is revoked');
+
+-- 19. Every routine that calls the restricted audit helper runs with the
+-- same trusted owner and SECURITY DEFINER context. Trigger execution does not
+-- check EXECUTE grants on the trigger function it invokes.
+SELECT extensions.ok((
+  SELECT count(*) = 14 AND bool_and(p.prosecdef AND p.proowner = audit_fn.proowner)
+  FROM pg_catalog.pg_proc p
+  JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+  CROSS JOIN pg_catalog.pg_proc audit_fn
+  WHERE n.nspname = 'public'
+    AND p.prosrc ILIKE '%log_audit_event%'
+    AND audit_fn.oid = 'public.log_audit_event(text,text,uuid,jsonb)'::regprocedure
+), 'All audit-helper callers retain trusted SECURITY DEFINER execution');
 
 SELECT * FROM extensions.finish();
