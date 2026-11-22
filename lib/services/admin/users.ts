@@ -46,47 +46,26 @@ export async function removeRole(userId: string, roleId: string): Promise<Servic
   if (guardResult) return guardResult;
 
   const supabase = createClient();
+  const { data: removed, error } = await (supabase as any).rpc("remove_user_role_atomic", {
+    p_user_id: userId,
+    p_role_id: roleId,
+  });
 
-  const { data: role, error: roleError } = await (supabase.from("roles") as any)
-    .select("name")
-    .eq("id", roleId)
-    .maybeSingle();
-  if (roleError || !role) {
-    console.error("removeRole role lookup failed:", roleError?.message ?? "Role not found");
-    return { success: false, error: "Could not verify this role. Refresh the page and try again." };
-  }
-  if (role.name === "admin") {
-    const { data: authData, error: authError } = await supabase.auth.getUser();
-    if (authError || !authData.user) {
-      console.error("removeRole current actor lookup failed:", authError?.message ?? "No authenticated user");
-      return { success: false, error: "Could not verify your account. No role was removed." };
-    }
-    if (authData.user.id === userId) {
+  if (error) {
+    console.error("removeRole failed:", { code: error.code, message: error.message });
+    const message = error.message.toLowerCase();
+    if (message.includes("your own administrator role")) {
       return { success: false, error: "You cannot remove your own administrator role. Ask another administrator to make this change." };
     }
-
-    const { count, error: countError } = await (supabase.from("user_roles") as any)
-      .select("user_id", { count: "exact", head: true })
-      .eq("role_id", roleId);
-    if (countError) {
-      console.error("removeRole administrator count failed:", countError.message);
-      return { success: false, error: "Could not verify administrator coverage. No role was removed." };
-    }
-    if ((count ?? 0) <= 1) {
+    if (message.includes("last administrator")) {
       return { success: false, error: "Cannot remove the last administrator. Assign another admin first." };
     }
+    if (message.includes("permission")) {
+      return { success: false, error: "You don't have permission to manage staff roles." };
+    }
+    return { success: false, error: "Could not remove role. Refresh the page and try again." };
   }
 
-  const { data: removed, error } = await (supabase.from("user_roles") as any)
-    .delete()
-    .eq("user_id", userId)
-    .eq("role_id", roleId)
-    .select("user_id")
-    .maybeSingle();
-  if (error) {
-    console.error("removeRole failed:", error.message);
-    return { success: false, error: "Could not remove role." };
-  }
   if (!removed) return { success: false, error: "This user does not currently hold the selected role." };
   return { success: true };
 }
