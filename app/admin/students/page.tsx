@@ -42,7 +42,7 @@ export default async function AdminStudentsPage({
 
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table className="w-full min-w-[600px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
+          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
               <th className="p-3">Name</th>
               <th className="p-3">Institution</th>
@@ -53,7 +53,7 @@ export default async function AdminStudentsPage({
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={4} className="p-6 text-center text-gray-500">
+                <td colSpan={4} className="p-6 text-center text-slate-500">
                   No verifications found.
                 </td>
               </tr>
@@ -65,8 +65,8 @@ export default async function AdminStudentsPage({
                       {v.full_name}
                     </Link>
                   </td>
-                  <td className="p-3 text-gray-600">{v.institution}</td>
-                  <td className="p-3 text-gray-500">
+                  <td className="p-3 text-slate-600">{v.institution}</td>
+                  <td className="p-3 text-slate-500">
                     {new Date(v.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}
                   </td>
                   <td className="p-3">
