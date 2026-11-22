@@ -34,20 +34,20 @@ export default async function AdminProductsPage({
 
   return (
     <div>
-      <AdminPageHeader eyebrow="Commerce · Catalogue" title="Products" description="Manage the catalogue, product information and publication status." action={<Link href="/admin/products/new" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-slate-950 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Add product <span aria-hidden="true" className="ml-2">+</span></Link>} />
+      <AdminPageHeader eyebrow="Commerce · Catalogue" title="Products" description="Manage the catalogue, product information and publication status." action={<Link href="/admin/products/new" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Add product <span aria-hidden="true" className="ml-2">+</span></Link>} />
 
-      <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get">
+      <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get">
         <input
           type="search"
           name="q"
           defaultValue={query}
           placeholder="Search name or SKU…"
-          className="rounded-card border border-surface-border px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
         <select
           name="status"
           defaultValue={status ?? ""}
-          className="rounded-card border border-surface-border px-3 py-1.5 text-sm"
+          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         >
           <option value="">All statuses</option>
           <option value="draft">Draft</option>
@@ -66,14 +66,14 @@ export default async function AdminProductsPage({
             </option>
           ))}
         </select>
-        <button type="submit" className="rounded-card border border-surface-border px-3 py-1.5 text-sm hover:bg-surface-muted">
+        <button type="submit" className="min-h-10 rounded-card border border-surface-border bg-white px-4 text-sm font-semibold text-navy-800 transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Filter
         </button>
       </form>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm">
         <table className="w-full min-w-[700px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
+          <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
               <th className="p-3">Product</th>
               <th className="p-3">SKU</th>
@@ -108,14 +108,14 @@ export default async function AdminProductsPage({
                         ) : null}
                       </div>
                       <div>
-                        <p className="font-medium text-slate-900">{p.name}</p>
+                        <p className="font-medium text-navy-900">{p.name}</p>
                         <p className="text-xs text-slate-500">{p.brand_name ?? "—"}</p>
                       </div>
                     </Link>
                   </td>
                   <td className="p-3 text-slate-600">{p.sku}</td>
                   <td className="p-3 text-slate-600">{p.category_name ?? "—"}</td>
-                  <td className="p-3 text-slate-900">
+                  <td className="p-3 text-navy-900">
                     {formatMoney(p.sale_price ?? p.base_price)}
                     {p.sale_price ? <span className="ml-1 text-xs text-slate-400 line-through">{formatMoney(p.base_price)}</span> : null}
                   </td>
