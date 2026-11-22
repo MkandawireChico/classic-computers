@@ -38,7 +38,7 @@ export async function getAllRoles(): Promise<RoleOption[]> {
  */
 export async function listStaffUsers(): Promise<StaffUser[]> {
   const admin = createAdminClient();
-  const allUsers: Awaited<ReturnType<typeof admin.auth.admin.listUsers>>["data"]["users"] = [];
+  const allUsers: Array<{ id: string; email?: string | null; created_at: string }> = [];
   for (let page = 1; ; page += 1) {
     const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 200 });
     if (error) {
