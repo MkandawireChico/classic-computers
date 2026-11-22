@@ -156,21 +156,21 @@ Six migrations have been drafted and committed, but none has been applied to the
 2. `20261122091000_revoke_trigger_only_function_execution.sql` revokes direct API execution from 23 confirmed trigger-only functions. Their attached triggers remain in place. The list was cross-checked against live `pg_proc` and `pg_trigger` catalog results.
 3. `20261122092000_make_repair_part_removal_atomic.sql` adds scoped unique ledger indexes and a locked `remove_repair_part` RPC. The admin repair service now uses this RPC. A live duplicate scan returned no conflicting repair-part consumption or return keys.
 4. `20261122093000_serialize_rental_charge_updates.sql` adds `set_rental_charge(uuid, numeric)`. It locks the booking before reading payment/refund totals, matching the lock already taken by the payment-validation trigger. The admin rental service now calls this RPC.
-5. `20261122094000_make_rental_status_and_stock_atomic.sql` adds `update_rental_status_atomic(uuid, rental_status_enum)` and strengthens the condition-report trigger. Booking status, checkout/return stock movement and required condition-event checks now share a transaction and booking-row lock. Damage/loss transitions rely on their condition report and status audit rather than invalid zero-quantity inventory movements.\n6. `20261122095000_protect_last_admin_removal.sql` adds a transaction-scoped advisory lock in a `BEFORE DELETE` trigger on `user_roles`, enforcing the last-administrator invariant across concurrent UI requests and direct/cascade deletes. The `remove_user_role_atomic(uuid, uuid)` RPC adds authenticated permission checks and is now used by the admin service.
+5. `20261122094000_make_rental_status_and_stock_atomic.sql` adds `update_rental_status_atomic(uuid, rental_status_enum)` and strengthens the condition-report trigger. Booking status, checkout/return stock movement and required condition-event checks now share a transaction and booking-row lock. Damage/loss transitions rely on their condition report and status audit rather than invalid zero-quantity inventory movements.
+6. `20261122095000_protect_last_admin_removal.sql` adds a transaction-scoped advisory lock in a `BEFORE DELETE` trigger on `user_roles`, enforcing the last-administrator invariant across concurrent UI requests and direct/cascade deletes. The `remove_user_role_atomic(uuid, uuid)` RPC adds authenticated permission checks and is now used by the admin service.
 
-All five drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
+All six drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
 
 ## 7. Migration sequencing
 
-1. Validate the five migration drafts in a disposable/local PostgreSQL database.
+1. Validate all six migration drafts in a disposable/local PostgreSQL database.
 2. Add concurrent database tests for repair returns, rental charge/payment races, rental condition-stage races, rental checkout/return and last-admin removal.
-3. Implement atomic administrator role removal.
-4. Harden remaining mutable search paths in scoped batches.
-5. Review public RPC grants, RLS policies and the storefront security-definer view individually.
-6. Run Supabase security and performance advisors.
-7. Run database tests, app typecheck, lint, build and end-to-end regression.
-8. Apply to development only after explicit approval and successful local validation.
-9. Production remains untouched until separate release approval.
+3. Harden remaining mutable search paths in scoped batches.
+4. Review public RPC grants, RLS policies and the storefront security-definer view individually.
+5. Run Supabase security and performance advisors.
+6. Run database tests, app typecheck, lint, build and end-to-end regression.
+7. Apply to development only after explicit approval and successful local validation.
+8. Production remains untouched until separate release approval.
 
 ## 8. Current state and constraints
 
