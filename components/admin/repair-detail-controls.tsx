@@ -17,6 +17,17 @@ import {
 } from "@/app/admin/repairs/actions";
 import type { AdminRepairDetail, RepairStockOption } from "@/lib/data/admin/repairs";
 
+function getBlantyreDate(): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Blantyre",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const value = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${value("year")}-${value("month")}-${value("day")}`;
+}
+
 const NEXT_STATUS: Record<string, string[]> = {
   checked_in: ["diagnosing", "cancelled"],
   diagnosing: ["quoted", "cancelled"],
@@ -45,7 +56,7 @@ export function RepairDetailControls({
   const [quote, setQuote] = useState(repair.quote_amount ?? 0);
   const [partForm, setPartForm] = useState({ partName: "", cost: 0, quantity: 1 });
   const [stockInventoryId, setStockInventoryId] = useState("");
-  const [workLog, setWorkLog] = useState({ workDate: new Date().toISOString().slice(0, 10), durationMinutes: 30, workPerformed: "" });
+  const [workLog, setWorkLog] = useState({ workDate: getBlantyreDate(), durationMinutes: 30, workPerformed: "" });
   const selectedStockOption = stockOptions.find((option) => option.inventory_id === stockInventoryId) ?? null;
 
   function run(fn: () => Promise<{ success: boolean; error?: string }>) {
@@ -217,6 +228,7 @@ export function RepairDetailControls({
             min="0"
             step="0.01"
             value={quote}
+            disabled={isPending}
             onChange={(e) => setQuote(Number(e.target.value))}
             className="w-32 rounded-card border border-surface-border px-2 py-1.5 text-sm"
           />
@@ -230,6 +242,7 @@ export function RepairDetailControls({
         <p className="mb-1 text-xs font-medium uppercase text-gray-500">Add update</p>
         <textarea
           value={note}
+          disabled={isPending}
           onChange={(e) => setNote(e.target.value)}
           rows={3}
           maxLength={1000}
@@ -239,7 +252,7 @@ export function RepairDetailControls({
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-slate-500">{note.length}/1,000</span>
           <label className="flex items-center gap-2 text-xs text-gray-600">
-            <input type="checkbox" checked={isInternal} onChange={(e) => setIsInternal(e.target.checked)} />
+            <input type="checkbox" disabled={isPending} checked={isInternal} onChange={(e) => setIsInternal(e.target.checked)} />
             Internal only (never shown to customer)
           </label>
           <Button
@@ -306,13 +319,13 @@ export function RepairDetailControls({
         <p className="mb-2 text-xs font-medium uppercase text-gray-500">Technician work log</p>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <label className="text-xs font-medium text-slate-600">Work date
-            <input type="date" value={workLog.workDate} onChange={(e) => setWorkLog((v) => ({ ...v, workDate: e.target.value }))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+            <input type="date" disabled={isPending} value={workLog.workDate} onChange={(e) => setWorkLog((v) => ({ ...v, workDate: e.target.value }))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
           </label>
           <label className="text-xs font-medium text-slate-600">Time spent (minutes)
-            <input type="number" min="1" max="1440" step="1" value={workLog.durationMinutes} onChange={(e) => setWorkLog((v) => ({ ...v, durationMinutes: Number(e.target.value) }))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+            <input type="number" min="1" max="1440" step="1" disabled={isPending} value={workLog.durationMinutes} onChange={(e) => setWorkLog((v) => ({ ...v, durationMinutes: Number(e.target.value) }))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
           </label>
           <label className="text-xs font-medium text-slate-600 sm:col-span-3">Work performed
-            <textarea rows={3} maxLength={2000} value={workLog.workPerformed} onChange={(e) => setWorkLog((v) => ({ ...v, workPerformed: e.target.value }))} placeholder="Record diagnosis, tests, repairs and results" className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+            <textarea rows={3} maxLength={2000} disabled={isPending} value={workLog.workPerformed} onChange={(e) => setWorkLog((v) => ({ ...v, workPerformed: e.target.value }))} placeholder="Record diagnosis, tests, repairs and results" className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
           </label>
         </div>
         <div className="mt-2 flex justify-end">
@@ -361,6 +374,7 @@ export function RepairDetailControls({
             <label className="mb-1 block text-xs font-medium text-gray-700">Link to stocked item (optional)</label>
             <select
               value={stockInventoryId}
+              disabled={isPending}
               onChange={(e) => {
                 const selected = stockOptions.find((option) => option.inventory_id === e.target.value);
                 setStockInventoryId(e.target.value);
@@ -391,6 +405,7 @@ export function RepairDetailControls({
           <div className="flex flex-wrap items-end gap-2">
           <input
             placeholder="Part name"
+            disabled={isPending}
             value={partForm.partName}
             onChange={(e) => setPartForm((f) => ({ ...f, partName: e.target.value }))}
             className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
@@ -400,6 +415,7 @@ export function RepairDetailControls({
             min="0"
             step="0.01"
             placeholder="Unit cost"
+            disabled={isPending}
             value={partForm.cost}
             onChange={(e) => setPartForm((f) => ({ ...f, cost: Number(e.target.value) }))}
             className="w-24 rounded-card border border-surface-border px-2 py-1.5 text-sm"
@@ -409,6 +425,7 @@ export function RepairDetailControls({
             min="1"
             step="1"
             placeholder="Qty"
+            disabled={isPending}
             value={partForm.quantity}
             onChange={(e) => setPartForm((f) => ({ ...f, quantity: Number(e.target.value) }))}
             className="w-20 rounded-card border border-surface-border px-2 py-1.5 text-sm"
