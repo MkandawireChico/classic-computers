@@ -16,3 +16,9 @@ ALTER FUNCTION public.get_rental_available_quantity(
 
 ALTER FUNCTION public.enqueue_admin_email_outbox()
   SET search_path = '';
+
+-- Customer listing is also fully schema-qualified and performs an internal
+-- customers.read permission check before returning customer/account information.
+ALTER FUNCTION public.admin_list_customers(
+  text, date, date, text, integer, integer
+) SET search_path = '';
