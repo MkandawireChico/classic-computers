@@ -130,7 +130,7 @@ export async function getAdminRentalById(id: string): Promise<AdminRentalDetail 
     end_date: booking.end_date,
     quantity: booking.quantity,
     created_at: booking.created_at,
-    total_charge: booking.total_charge ? Number(booking.total_charge) : null,
+    total_charge: booking.total_charge !== null ? Number(booking.total_charge) : null,
     notes: booking.notes,
     internal_notes: booking.internal_notes,
     guest_name: booking.guest_name,
