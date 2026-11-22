@@ -162,15 +162,11 @@ END;
 $function$;
 
 -- Trigger functions are invoked by PostgreSQL triggers, not as RPC endpoints.
--- Generator functions remain invoker functions because they are also called by
--- trusted application/database functions. Do not change their execution identity.
+-- Their direct execution is revoked. Generator helpers retain their existing
+-- execution grants because invoker triggers and application functions call them.
 REVOKE ALL ON FUNCTION public.set_updated_at() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.generate_referral_code() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.set_referral_code() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.sync_inventory_status() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.generate_order_number() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.set_order_number() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.generate_ticket_number() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.generate_tracking_token() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.set_repair_tracking_token() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.set_rental_tracking_token() FROM PUBLIC, anon, authenticated;
