@@ -188,14 +188,23 @@ printf 'Session A lock hold: %s seconds\n' "$HOLD_SECONDS"
 PGAPPNAME=classic-computers-race-a psql "${PSQL_ARGS[@]}" "$DATABASE_URL" -f "$A" >"$A_LOG" 2>&1 &
 A_PID=$!
 
-# Session A emits this marker only after the first operation has acquired its
-# row/advisory lock. Start Session B only after observing the marker.
+# Session A reaches pg_sleep only after its first operation has acquired
+# the target row/advisory lock. Confirm this through pg_stat_activity before
+# starting Session B, avoiding timing assumptions between process launches.
 acquire_deadline=$((SECONDS + LOCK_ACQUIRE_TIMEOUT_SECONDS))
-while ! grep -Fq "SESSION_A_LOCKED" "$A_LOG" 2>/dev/null; do
+while true; do
+  holding="$(psql -X -Atq -c "
+    SELECT count(*)
+    FROM pg_catalog.pg_stat_activity
+    WHERE application_name = 'classic-computers-race-a'
+      AND state = 'active'
+      AND wait_event = 'PgSleep';
+  " "$DATABASE_URL" 2>/dev/null || true)"
+  if [[ "$holding" =~ ^[0-9]+$ ]] && (( holding > 0 )); then break; fi
   if ! kill -0 "$A_PID" 2>/dev/null; then
     wait "$A_PID" || A_STATUS=$?
     cat "$A_LOG" >&2
-    fail "Session A exited before acquiring its lock (exit code $A_STATUS)"
+    fail "Session A exited before reaching its lock-hold point (exit code $A_STATUS)"
   fi
   if (( SECONDS > acquire_deadline )); then
     kill "$A_PID" 2>/dev/null || true
