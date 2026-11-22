@@ -69,18 +69,18 @@ export default async function RentalsPage() {
 
   return (
     <main className="min-h-screen bg-white pb-16">
-      <section aria-labelledby="rentals-heading" className="overflow-hidden border-b border-slate-200 bg-[#f3f7fa] text-[#10243a]">
+      <section aria-labelledby="rentals-heading" className="overflow-hidden border-b border-slate-200 bg-surface-muted text-navy-950">
         <div className={`section-shell grid items-center gap-10 py-12 sm:py-16 lg:py-20 ${rentalMedia.length > 0 ? "lg:grid-cols-[1.02fr_0.98fr] lg:gap-14" : ""}`}>
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-700">Equipment rental · Blantyre, Malawi</p>
-            <h1 id="rentals-heading" className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-[#10243a] sm:text-5xl lg:text-6xl">
+            <h1 id="rentals-heading" className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-navy-950 sm:text-5xl lg:text-6xl">
               The right technology for the work ahead.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
               Get access to laptops and technology equipment for business, training, education and short-term projects. Browse the listed equipment, request the dates you need and let our team help with the arrangements.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="#equipment" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#123653] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200">
+              <Link href="#equipment" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-200">
                 Browse equipment
               </Link>
               <Link href="/rentals/book" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
@@ -99,12 +99,12 @@ export default async function RentalsPage() {
         <div className="section-shell py-12 sm:py-16">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">A clear process</p>
-            <h2 id="rental-process-heading" className="mt-3 text-3xl font-semibold tracking-tight text-[#102033] sm:text-4xl">From request to ready-to-use equipment.</h2>
+            <h2 id="rental-process-heading" className="mt-3 text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">From request to ready-to-use equipment.</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Tell us what you need and when you need it. We will review your request and follow up with the details.</p>
           </div>
           <ol className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {rentalSteps.map((step) => (
-              <li key={step.number} className="rounded-xl border border-slate-200 bg-[#fbfcfd] p-5 sm:p-6">
+              <li key={step.number} className="rounded-xl border border-slate-200 bg-surface-muted p-5 sm:p-6">
                 <span className="text-xs font-bold tracking-[0.16em] text-brand-700">{step.number}</span>
                 <h3 className="mt-4 text-base font-semibold text-slate-950">{step.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
@@ -114,7 +114,7 @@ export default async function RentalsPage() {
         </div>
       </section>
 
-      <section id="equipment" aria-labelledby="equipment-heading" className="scroll-mt-24 bg-[#f7f9fa]">
+      <section id="equipment" aria-labelledby="equipment-heading" className="scroll-mt-24 bg-surface-muted">
         <div className="section-shell py-12 sm:py-16">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
@@ -133,7 +133,7 @@ export default async function RentalsPage() {
                 const imageUrl = product.imagePath ? getPublicStorageUrl("product-images", product.imagePath) : null;
                 return (
                   <article key={`${product.productId}-${product.variantId ?? "default"}`} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
-                    <Link href={`/product/${product.productSlug}`} className="relative block aspect-[4/3] overflow-hidden bg-[#eef2f4]" aria-label={`View details for ${product.productName}`}>
+                    <Link href={`/product/${product.productSlug}`} className="relative block aspect-[4/3] overflow-hidden bg-surface-muted" aria-label={`View details for ${product.productName}`}>
                       {imageUrl ? (
                         <Image src={imageUrl} alt={product.productName} fill sizes="(max-width: 768px) 100vw, 25vw" className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.03]" />
                       ) : (
@@ -232,9 +232,9 @@ export default async function RentalsPage() {
       </section>
 
       <section className="section-shell mt-12">
-        <div className="rounded-2xl bg-[#102f49] px-6 py-8 text-white sm:px-9 sm:py-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
+        <div className="rounded-2xl bg-navy-900 px-6 py-8 text-white sm:px-9 sm:py-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">Need an update?</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">Need an update?</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Track your rental request.</h2>
             <p className="mt-2 text-sm leading-6 text-slate-200">Use the tracking code provided after submitting a guest request. Customers with an account can also view rental requests from their account.</p>
           </div>
