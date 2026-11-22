@@ -26,6 +26,26 @@ async function guard(permission: string): Promise<ServiceResult | null> {
   }
 }
 
+async function guardInventoryMovement(): Promise<ServiceResult | null> {
+  try {
+    await requirePermission("inventory.write");
+    return null;
+  } catch (error) {
+    if (!(error instanceof AuthorizationError)) throw error;
+  }
+
+  try {
+    await requirePermission("inventory.adjust");
+    return null;
+  } catch (error) {
+    if (!(error instanceof AuthorizationError)) throw error;
+    return {
+      success: false,
+      error: "You need inventory write or inventory adjustment permission to change stock for repair parts. Ask an administrator to update your role.",
+    };
+  }
+}
+
 /**
  * A technician may only act on repairs assigned to them — enforced here,
  * on top of the RLS policy that already scopes their SELECT the same way
@@ -213,6 +233,9 @@ export async function addRepairPart(input: unknown): Promise<ServiceResult> {
   }
 
   if (d.productId) {
+    const inventoryGuard = await guardInventoryMovement();
+    if (inventoryGuard) return inventoryGuard;
+
     const { data: product, error: productError } = await (supabase.from("products") as any)
       .select("id")
       .eq("id", d.productId)
@@ -380,6 +403,11 @@ export async function removeRepairPart(partId: string, ticketId: string): Promis
   if (!ticket) return { success: false, error: "Repair ticket not found." };
   if (["completed", "cancelled"].includes(ticket.status)) {
     return { success: false, error: "Parts cannot be removed from a completed or cancelled repair." };
+  }
+
+  if (part.product_id) {
+    const inventoryGuard = await guardInventoryMovement();
+    if (inventoryGuard) return inventoryGuard;
   }
 
   // Resolve the original ledger movement even when the part's link column
