@@ -98,7 +98,7 @@ export default async function AdminCustomersPage({
 
       <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm lg:block">
         <table className="w-full min-w-[1120px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
+          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
               <th className="p-3">Name</th>
               <th className="p-3">Email</th>
@@ -117,7 +117,7 @@ export default async function AdminCustomersPage({
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={12} className="p-6 text-center text-gray-500">
+                <td colSpan={12} className="p-6 text-center text-slate-500">
                   No customers found.
                 </td>
               </tr>
@@ -131,21 +131,21 @@ export default async function AdminCustomersPage({
                         {displayName}
                       </Link>
                     </td>
-                    <td className="p-3 text-gray-600">{c.email ?? "—"}</td>
-                    <td className="p-3 text-gray-600">{c.phone ?? "—"}</td>
+                    <td className="p-3 text-slate-600">{c.email ?? "—"}</td>
+                    <td className="p-3 text-slate-600">{c.phone ?? "—"}</td>
                     <td className="p-3"><Badge variant={c.account_status === "active" ? "success" : "warning"}>{c.account_status}</Badge></td>
-                    <td className="p-3 text-gray-900">{c.completed_order_count} completed · {c.active_order_count} active</td>
-                    <td className="p-3 text-gray-900">{c.rental_count}</td>
-                    <td className="p-3 text-gray-900">{c.repair_count}</td>
-                    <td className="p-3 text-gray-900">{c.enquiry_count}{c.completed_order_count === 0 && c.enquiry_count > 0 ? <span className="ml-1 text-xs text-amber-800">Prospect</span> : null}</td>
-                    <td className="p-3 text-gray-900">{formatMoney(c.completed_purchase_value)}</td>
+                    <td className="p-3 text-slate-900">{c.completed_order_count} completed · {c.active_order_count} active</td>
+                    <td className="p-3 text-slate-900">{c.rental_count}</td>
+                    <td className="p-3 text-slate-900">{c.repair_count}</td>
+                    <td className="p-3 text-slate-900">{c.enquiry_count}{c.completed_order_count === 0 && c.enquiry_count > 0 ? <span className="ml-1 text-xs text-amber-800">Prospect</span> : null}</td>
+                    <td className="p-3 text-slate-900">{formatMoney(c.completed_purchase_value)}</td>
                     <td className="p-3">
                       <Badge variant={c.student_status === "approved" ? "success" : "neutral"}>{c.student_status}</Badge>
                     </td>
-                    <td className="p-3 text-gray-500">
+                    <td className="p-3 text-slate-500">
                       {new Date(c.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}
                     </td>
-                    <td className="p-3 text-gray-500">{c.last_activity ? new Date(c.last_activity).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" }) : "—"}</td>
+                    <td className="p-3 text-slate-500">{c.last_activity ? new Date(c.last_activity).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" }) : "—"}</td>
                   </tr>
                 );
               })
