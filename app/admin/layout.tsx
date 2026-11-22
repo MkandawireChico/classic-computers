@@ -31,7 +31,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const notifications = await getMyAdminNotifications();
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-surface-muted">
       <AdminHeader email={user.email} notifications={notifications} />
       <div className="flex min-h-0 flex-1">
         <AdminSidebar permissions={Array.from(permissions)} />
