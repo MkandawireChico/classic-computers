@@ -396,101 +396,40 @@ export async function removeRepairPart(partId: string, ticketId: string): Promis
   if (guardResult) return guardResult;
 
   const supabase = createClient();
-  const { data: part, error: partError } = await (supabase.from("repair_parts") as any)
-    .select("ticket_id, product_id, variant_id, quantity, inventory_movement_id")
-    .eq("id", partId)
-    .eq("ticket_id", ticketId)
-    .maybeSingle();
-  if (partError) return { success: false, error: "Could not verify the repair part. No stock was changed." };
-  if (!part) return { success: false, error: "Repair part not found." };
+  // The database RPC locks the repair ticket and part, validates the original
+  // inventory deduction, restores stock once, and deletes the part in one
+  // transaction. Never split these operations across client requests.
+  const { error } = await (supabase as any).rpc("remove_repair_part", {
+    p_part_id: partId,
+    p_ticket_id: ticketId,
+  });
 
-  const { data: ticket, error: ticketError } = await (supabase.from("repair_tickets") as any)
-    .select("status")
-    .eq("id", ticketId)
-    .maybeSingle();
-  if (ticketError) return { success: false, error: "Could not verify the repair status. The part was kept." };
-  if (!ticket) return { success: false, error: "Repair ticket not found." };
-  if (["completed", "cancelled"].includes(ticket.status)) {
-    return { success: false, error: "Parts cannot be removed from a completed or cancelled repair." };
-  }
-
-  if (part.product_id) {
-    const inventoryGuard = await guardInventoryMovement();
-    if (inventoryGuard) return inventoryGuard;
-  }
-
-  // Resolve the original ledger movement even when the part's link column
-  // is empty. A previous stock deduction might have succeeded while linking
-  // the movement back to this row failed.
-  if (part.product_id) {
-    const { data: consumption, error: consumptionError } = await (supabase.from("inventory_movements") as any)
-      .select("id, inventory_id")
-      .eq("reference_type", "repair_part")
-      .eq("reference_id", partId)
-      .lt("quantity_delta", 0)
-      .maybeSingle();
-    if (consumptionError) {
-      return { success: false, error: "Could not verify the original stock deduction. The repair part was kept for reconciliation." };
-    }
-    if (!consumption) {
-      return { success: false, error: "No original stock deduction was found for this linked part. The repair part was kept for reconciliation." };
-    }
-    if (part.inventory_movement_id && part.inventory_movement_id !== consumption.id) {
-      return { success: false, error: "The linked stock movement does not match the inventory ledger. The repair part was kept for reconciliation." };
-    }
-    if (!part.inventory_movement_id) {
-      const { error: linkError } = await (supabase.from("repair_parts") as any)
-        .update({ inventory_movement_id: consumption.id })
-        .eq("id", partId);
-      if (linkError) {
-        return { success: false, error: "The original stock deduction was found, but the repair link could not be repaired. The part was kept." };
-      }
-    }
-
-    const [priorReturnResult, legacyReturnResult] = await Promise.all([
-      (supabase.from("inventory_movements") as any)
-        .select("id")
-        .eq("reference_type", "repair_part_return")
-        .eq("reference_id", partId)
-        .maybeSingle(),
-      (supabase.from("inventory_movements") as any)
-        .select("id")
-        .eq("reference_type", "repair_part")
-        .eq("reference_id", partId)
-        .eq("movement_type", "return")
-        .maybeSingle(),
-    ]);
-    if (priorReturnResult.error || legacyReturnResult.error) {
-      return { success: false, error: "Could not verify whether the part was already returned. The repair part was kept." };
-    }
-    if (!priorReturnResult.data && !legacyReturnResult.data) {
-      const { error: returnError } = await supabase.rpc("apply_inventory_movement" as any, {
-        p_inventory_id: consumption.inventory_id,
-        p_movement_type: "return",
-        p_quantity_delta: part.quantity,
-        p_reference_type: "repair_part_return",
-        p_reference_id: partId,
-        p_note: `Removed from repair ${ticketId}`,
-      } as any);
-      if (returnError) {
-        return { success: false, error: "Could not restore the part to stock. The repair part was kept." };
-      }
-    }
-  }
-
-  const { data: removed, error } = await (supabase.from("repair_parts") as any)
-    .delete()
-    .eq("id", partId)
-    .eq("ticket_id", ticketId)
-    .select("id")
-    .maybeSingle();
   if (error) {
-    console.error("removeRepairPart delete failed:", error.message);
-    return { success: false, error: "Could not remove the repair part. Check the repair and inventory records before trying again." };
+    console.error("removeRepairPart RPC failed:", {
+      partId,
+      ticketId,
+      code: error.code,
+      message: error.message,
+    });
+    const message = String(error.message ?? "").toLowerCase();
+    if (message.includes("completed or cancelled")) {
+      return { success: false, error: "Parts cannot be removed from a completed or cancelled repair." };
+    }
+    if (message.includes("original stock deduction")) {
+      return { success: false, error: "The original stock deduction could not be verified. Keep the part and ask an administrator to reconcile the inventory ledger." };
+    }
+    if (message.includes("inventory.write") || message.includes("inventory.adjust")) {
+      return { success: false, error: "You do not have permission to restore inventory for this repair part." };
+    }
+    if (message.includes("repairs.write")) {
+      return { success: false, error: "You do not have permission to remove repair parts." };
+    }
+    if (message.includes("not found") || message.includes("already removed")) {
+      return { success: false, error: "The repair part or ticket no longer exists. Refresh the repair before continuing." };
+    }
+    return { success: false, error: "Could not remove the repair part safely. No partial stock or repair changes were committed." };
   }
-  if (!removed) {
-    return { success: false, error: "The repair part was already removed or changed. Refresh the repair before continuing." };
-  }
+
   return { success: true };
 }
 
