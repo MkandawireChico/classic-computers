@@ -177,7 +177,7 @@ The advisor also confirms the two no-policy RLS tables and the security-definer 
 
 ### 5.7 Automated database test foundation
 
-Added `supabase/tests/database_security_regression.test.sql`, an initial pgTAP security contract with 19 assertions. It checks the ten search-path functions, preserves invoker security, verifies trigger-only RPC revocations, tests permission/audit helper grants, checks the intentionally public storefront RPCs, validates the security-barrier view and deny-by-default RLS tables, and verifies the five atomic workflow RPCs and critical triggers.
+Added `supabase/tests/database_security_regression.test.sql`, an initial pgTAP security contract with 17 assertions. It checks the ten search-path functions, preserves invoker security, verifies trigger-only RPC revocations, tests permission/audit helper grants, checks the intentionally public storefront RPCs, validates the security-barrier view and deny-by-default RLS tables, and verifies the five atomic workflow RPCs and critical triggers.
 
 Added `supabase/tests/README.md` with the local-only workflow:
 ```bash
