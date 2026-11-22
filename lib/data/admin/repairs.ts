@@ -236,7 +236,7 @@ export async function getAdminRepairById(id: string): Promise<AdminRepairDetail 
     serial_number: ticket.serial_number,
     problem_description: ticket.problem_description,
     accessories_received: ticket.accessories_received,
-    quote_amount: ticket.quote_amount ? Number(ticket.quote_amount) : null,
+    quote_amount: ticket.quote_amount !== null ? Number(ticket.quote_amount) : null,
     quote_approved_at: ticket.quote_approved_at,
     assigned_technician_id: ticket.assigned_technician_id,
     customer_id: ticket.customer_id,
