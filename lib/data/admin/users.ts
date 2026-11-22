@@ -17,7 +17,11 @@ export interface RoleOption {
 
 export async function getAllRoles(): Promise<RoleOption[]> {
   const supabase = createClient();
-  const { data } = await supabase.from("roles").select("id, name").order("name");
+  const { data, error } = await supabase.from("roles").select("id, name").order("name");
+  if (error) {
+    console.error("getAllRoles failed:", error.message);
+    throw new Error("Could not load staff roles. Please refresh the page and try again.");
+  }
   return data ?? [];
 }
 
@@ -34,15 +38,26 @@ export async function getAllRoles(): Promise<RoleOption[]> {
  */
 export async function listStaffUsers(): Promise<StaffUser[]> {
   const admin = createAdminClient();
-  const { data: authData, error } = await admin.auth.admin.listUsers({ perPage: 200 });
-  if (error) {
-    console.error("listStaffUsers failed:", error.message);
-    return [];
+  const allUsers: Awaited<ReturnType<typeof admin.auth.admin.listUsers>>["data"]["users"] = [];
+  for (let page = 1; ; page += 1) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 200 });
+    if (error) {
+      console.error("listStaffUsers failed:", error.message);
+      throw new Error("Could not load staff accounts. Please refresh the page and try again.");
+    }
+    allUsers.push(...data.users);
+    if (data.users.length < 200) break;
   }
 
   const supabase = createClient();
-  const { data: assignments } = await (supabase.from("user_roles") as any).select("user_id, roles ( name )");
-  const { data: profiles } = await (supabase.from("profiles") as any).select("id, full_name");
+  const [{ data: assignments, error: assignmentsError }, { data: profiles, error: profilesError }] = await Promise.all([
+    (supabase.from("user_roles") as any).select("user_id, roles ( name )"),
+    (supabase.from("profiles") as any).select("id, full_name"),
+  ]);
+  if (assignmentsError || profilesError) {
+    console.error("listStaffUsers related data failed:", assignmentsError?.message, profilesError?.message);
+    throw new Error("Could not load staff roles and profiles. Please refresh the page and try again.");
+  }
 
   const rolesByUser = new Map<string, string[]>();
   for (const row of assignments ?? []) {
@@ -52,7 +67,7 @@ export async function listStaffUsers(): Promise<StaffUser[]> {
   }
   const nameByUser = new Map<string, string | null>((profiles ?? []).map((p: any) => [p.id, p.full_name]));
 
-  return authData.users
+  return allUsers
     .map((u) => ({
       id: u.id,
       email: u.email ?? null,
