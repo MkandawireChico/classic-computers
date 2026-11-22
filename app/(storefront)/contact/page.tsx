@@ -25,7 +25,7 @@ export default async function ContactPage() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#f4f6f7]">
+    <div className="min-h-screen bg-surface-muted">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-500">
           <Link
@@ -42,7 +42,7 @@ export default async function ContactPage() {
           </span>
         </nav>
 
-        <header className="relative isolate overflow-hidden rounded-[1.75rem] border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-cyan-50 p-6 text-navy-900 shadow-lg shadow-slate-900/5 sm:p-9 lg:p-12">
+        <header className="relative isolate overflow-hidden rounded-[1.75rem] border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-surface-muted p-6 text-navy-900 shadow-lg shadow-slate-900/5 sm:p-9 lg:p-12">
           <p className="inline-flex rounded-full border border-brand-200 bg-brand-100 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-800">
             Get in touch
           </p>
@@ -206,13 +206,12 @@ function ContactDetail({
   value: string;
   href: string;
   icon: ReactNode;
-  tone: "brand" | "cyan";
+  tone: "brand";
   external?: boolean;
   compactLabel?: boolean;
 }) {
   const toneClasses = {
     brand: "bg-brand-50 text-brand-800 ring-brand-100",
-    cyan: "bg-cyan-50 text-cyan-800 ring-cyan-100",
   };
 
   return (
