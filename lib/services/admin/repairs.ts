@@ -360,6 +360,16 @@ export async function removeRepairPart(partId: string, ticketId: string): Promis
   if (partError) return { success: false, error: "Could not verify the repair part. No stock was changed." };
   if (!part) return { success: false, error: "Repair part not found." };
 
+  const { data: ticket, error: ticketError } = await (supabase.from("repair_tickets") as any)
+    .select("status")
+    .eq("id", ticketId)
+    .maybeSingle();
+  if (ticketError) return { success: false, error: "Could not verify the repair status. The part was kept." };
+  if (!ticket) return { success: false, error: "Repair ticket not found." };
+  if (["completed", "cancelled"].includes(ticket.status)) {
+    return { success: false, error: "Parts cannot be removed from a completed or cancelled repair." };
+  }
+
   // Restore consumed stock before removing the part. If the movement fails,
   // keep the part record so staff can retry without losing the audit link.
   if (part.inventory_movement_id && part.product_id) {
