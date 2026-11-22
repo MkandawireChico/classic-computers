@@ -334,8 +334,10 @@ export async function getAdminRepairTechnicianPerformance(): Promise<AdminRepair
       .order("created_at", { ascending: true }),
   ]);
 
-  if (ticketResult.error) console.error("Technician repair assignments unavailable:", ticketResult.error.message);
-  if (completionResult.error) console.error("Technician repair completions unavailable:", completionResult.error.message);
+  if (ticketResult.error || completionResult.error) {
+    console.error("Technician performance data unavailable:", ticketResult.error?.message, completionResult.error?.message);
+    throw new Error("Could not load technician performance. Please refresh the page and try again.");
+  }
 
   const activeStatuses = new Set(["checked_in", "diagnosing", "quoted", "awaiting_approval", "in_progress", "ready_for_pickup"]);
   const activeByTechnician = new Map<string, number>();
@@ -366,7 +368,7 @@ export async function getAdminRepairTechnicianPerformance(): Promise<AdminRepair
       .range(offset, offset + pageSize - 1);
     if (error) {
       console.error("Technician work logs unavailable:", error.message);
-      break;
+      throw new Error("Could not load technician work logs. Please refresh the page and try again.");
     }
     for (const log of logs ?? []) {
       minutesByTechnician.set(log.technician_id, (minutesByTechnician.get(log.technician_id) ?? 0) + Number(log.duration_minutes || 0));
@@ -402,7 +404,7 @@ export async function listRepairStockOptions(): Promise<RepairStockOption[]> {
     .limit(300);
   if (error) {
     console.error("listRepairStockOptions failed:", error.message);
-    return [];
+    throw new Error("Could not load available repair stock. Please refresh the page and try again.");
   }
   return (data ?? []).map((row: any) => ({
     inventory_id: row.id,
