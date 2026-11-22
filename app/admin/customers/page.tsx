@@ -67,7 +67,36 @@ export default async function AdminCustomersPage({
         </button>
       </form>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="grid gap-3 lg:hidden">
+        {result.items.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+            No customers match the selected filters.
+          </div>
+        ) : result.items.map((customer) => {
+          const name = (customer.full_name ?? "").trim() || customer.email || "Unnamed customer";
+          return (
+            <Link key={customer.id} href={`/admin/customers/${customer.id}`} className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-slate-900">{name}</p>
+                  <p className="mt-1 break-all text-xs text-slate-500">{customer.email ?? "No email recorded"}</p>
+                  {customer.phone ? <p className="mt-1 text-xs text-slate-500">{customer.phone}</p> : null}
+                </div>
+                <Badge variant={customer.account_status === "active" ? "success" : "warning"}>{customer.account_status}</Badge>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 text-xs">
+                <div><p className="text-slate-500">Completed purchases</p><p className="mt-1 font-semibold text-slate-900">{customer.completed_order_count}</p></div>
+                <div><p className="text-slate-500">Purchase value</p><p className="mt-1 font-semibold text-slate-900">{formatMoney(customer.completed_purchase_value)}</p></div>
+                <div><p className="text-slate-500">Rentals · Repairs</p><p className="mt-1 font-semibold text-slate-900">{customer.rental_count} · {customer.repair_count}</p></div>
+                <div><p className="text-slate-500">Last activity</p><p className="mt-1 font-semibold text-slate-900">{customer.last_activity ? new Date(customer.last_activity).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" }) : "—"}</p></div>
+              </div>
+              <p className="mt-3 text-xs font-bold text-brand-700">View customer record ↗</p>
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm lg:block">
         <table className="w-full min-w-[1120px] text-sm">
           <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
             <tr>
