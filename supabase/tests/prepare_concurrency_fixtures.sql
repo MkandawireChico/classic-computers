@@ -4,7 +4,7 @@
 -- NEVER run against the hosted development project or production.
 --
 -- Run as the local postgres role:
---   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/prepare_concurrency_fixtures.sql
+--   bash supabase/tests/prepare_concurrency_fixtures.sh
 --
 -- This script commits synthetic rows because the race runner opens separate
 -- sessions. Re-run only after another local db reset.
