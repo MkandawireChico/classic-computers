@@ -91,85 +91,85 @@ export function RepairDetailControls({
     <div className="space-y-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
-      <section className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <section className="rounded-xl border border-surface-border bg-surface-muted p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Repair cost overview</p>
-            <h3 className="mt-1 text-base font-semibold text-slate-900">Parts, labour time and selling price</h3>
+            <h3 className="mt-1 text-base font-semibold text-navy-950">Parts, labour time and selling price</h3>
           </div>
           {repair.latestQuotation ? <Badge variant={repair.latestQuotation.status === "accepted" ? "success" : "info"}>Quotation #{repair.latestQuotation.document_number} · {repair.latestQuotation.status.replace(/_/g, " ")}</Badge> : <Badge variant="warning">No quotation</Badge>}
         </div>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
+          <div className="rounded-lg border border-surface-border bg-white p-3">
             <p className="text-xs text-slate-500">Internal parts cost</p>
-            <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">{formatMoney(repair.partsCostTotal)}</p>
+            <p className="mt-1 text-lg font-semibold tabular-nums text-navy-950">{formatMoney(repair.partsCostTotal)}</p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
+          <div className="rounded-lg border border-surface-border bg-white p-3">
             <p className="text-xs text-slate-500">Technician time logged</p>
-            <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">{loggedHours}h {loggedRemainder}m</p>
+            <p className="mt-1 text-lg font-semibold tabular-nums text-navy-950">{loggedHours}h {loggedRemainder}m</p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
+          <div className="rounded-lg border border-surface-border bg-white p-3">
             <p className="text-xs text-slate-500">{repair.finalInvoice ? "Total invoiced selling price, before tax" : "Quoted selling price, before tax"}</p>
-            <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">{revenueBasis !== null ? formatMoney(revenueBasis) : "Not quoted"}</p>
+            <p className="mt-1 text-lg font-semibold tabular-nums text-navy-950">{revenueBasis !== null ? formatMoney(revenueBasis) : "Not quoted"}</p>
           </div>
         </div>
         {partsBalance !== null ? (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-sm">
-            <span className="font-medium text-slate-700">{revenueBasisLabel} less parts cost</span>
-            <span className="font-semibold tabular-nums text-slate-900">{formatMoney(partsBalance)}</span>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-surface-border pt-3 text-sm">
+            <span className="font-medium text-navy-800">{revenueBasisLabel} less parts cost</span>
+            <span className="font-semibold tabular-nums text-navy-950">{formatMoney(partsBalance)}</span>
           </div>
         ) : null}
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
+          <div className="rounded-lg border border-surface-border bg-white p-3">
             <p className="text-xs text-slate-500">Estimated internal labour cost</p>
-            <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">{labourCost !== null ? formatMoney(labourCost) : "Rate not configured"}</p>
+            <p className="mt-1 text-lg font-semibold tabular-nums text-navy-950">{labourCost !== null ? formatMoney(labourCost) : "Rate not configured"}</p>
             <p className="mt-1 text-xs text-slate-500">{repair.internalLabourRate !== null ? `Rate: ${formatMoney(repair.internalLabourRate)} per hour` : "Set an internal hourly rate in Admin Settings → Repair settings."}</p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
+          <div className="rounded-lg border border-surface-border bg-white p-3">
             <p className="text-xs text-slate-500">{repair.finalInvoice ? "Estimated contribution against invoices" : "Provisional contribution against quotation"}</p>
-            <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">{estimatedContribution !== null ? formatMoney(estimatedContribution) : "Incomplete"}</p>
+            <p className="mt-1 text-lg font-semibold tabular-nums text-navy-950">{estimatedContribution !== null ? formatMoney(estimatedContribution) : "Incomplete"}</p>
             <p className="mt-1 text-xs text-slate-500">{totalRecordedCost !== null ? `Recorded parts and labour: ${formatMoney(totalRecordedCost)} · Basis: ${revenueBasisLabel.toLowerCase()}` : "Requires a configured labour rate and quotation."}</p>
           </div>
         </div>
         <p className="mt-2 text-xs leading-5 text-slate-500">Estimate uses the combined taxable value of all repair invoices when available. Until invoicing, the quotation-based figure is provisional. Uses recorded parts and configured labour rate. Excludes overheads, unlogged work and warranty costs. Not an accounting profit figure.</p>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4">
+      <section className="rounded-xl border border-surface-border bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Invoice reconciliation</p>
-            <h3 className="mt-1 text-base font-semibold text-slate-900">Final customer billing and receipts</h3>
+            <h3 className="mt-1 text-base font-semibold text-navy-950">Final customer billing and receipts</h3>
           </div>
           {repair.finalInvoice ? <Badge variant={repair.finalInvoice.status === "paid" ? "success" : repair.finalInvoice.status === "partially_paid" ? "warning" : "info"}>Latest invoice #{repair.finalInvoice.document_number} · {repair.finalInvoice.invoice_count} invoice{repair.finalInvoice.invoice_count === 1 ? "" : "s"}</Badge> : <Badge variant="warning">No invoice issued</Badge>}
         </div>
         {repair.finalInvoice ? (
           <>
             {repair.latestQuotation ? (
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 p-3 text-sm">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface-muted p-3 text-sm">
                 <span className="text-slate-600">Quotation #{repair.latestQuotation.document_number} to invoice variance, before tax</span>
-                <span className={repair.finalInvoice.latest_taxable_amount - repair.latestQuotation.taxable_amount >= 0 ? "font-semibold tabular-nums text-slate-900" : "font-semibold tabular-nums text-rose-700"}>
+                <span className={repair.finalInvoice.latest_taxable_amount - repair.latestQuotation.taxable_amount >= 0 ? "font-semibold tabular-nums text-navy-950" : "font-semibold tabular-nums text-rose-700"}>
                   {formatMoney(repair.finalInvoice.latest_taxable_amount - repair.latestQuotation.taxable_amount)}
                 </span>
               </div>
             ) : null}
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Total invoiced before tax</p><p className="mt-1 font-semibold tabular-nums">{formatMoney(repair.finalInvoice.taxable_amount)}</p></div>
-              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Combined invoice total</p><p className="mt-1 font-semibold tabular-nums">{formatMoney(repair.finalInvoice.grand_total)}</p></div>
-              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Verified received</p><p className="mt-1 font-semibold tabular-nums">{formatMoney(repair.finalInvoice.paid)}</p></div>
-              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Refunded</p><p className="mt-1 font-semibold tabular-nums">{formatMoney(repair.finalInvoice.refunded)}</p></div>
+              <div className="rounded-lg bg-surface-muted p-3"><p className="text-xs text-slate-500">Total invoiced before tax</p><p className="mt-1 font-semibold tabular-nums">{formatMoney(repair.finalInvoice.taxable_amount)}</p></div>
+              <div className="rounded-lg bg-surface-muted p-3"><p className="text-xs text-slate-500">Combined invoice total</p><p className="mt-1 font-semibold tabular-nums">{formatMoney(repair.finalInvoice.grand_total)}</p></div>
+              <div className="rounded-lg bg-surface-muted p-3"><p className="text-xs text-slate-500">Verified received</p><p className="mt-1 font-semibold tabular-nums">{formatMoney(repair.finalInvoice.paid)}</p></div>
+              <div className="rounded-lg bg-surface-muted p-3"><p className="text-xs text-slate-500">Refunded</p><p className="mt-1 font-semibold tabular-nums">{formatMoney(repair.finalInvoice.refunded)}</p></div>
             </div>
-            <div className="mt-3 flex flex-wrap justify-between gap-2 border-t border-slate-200 pt-3 text-sm">
-              <span className="font-medium text-slate-700">Net balance due after refunds</span>
+            <div className="mt-3 flex flex-wrap justify-between gap-2 border-t border-surface-border pt-3 text-sm">
+              <span className="font-medium text-navy-800">Net balance due after refunds</span>
               <span className="font-semibold tabular-nums">{formatMoney(repair.finalInvoice.outstanding)}</span>
             </div>
             {totalRecordedCost !== null ? (
               <div className="mt-3 flex flex-wrap justify-between gap-2 text-sm">
-                <span className="font-medium text-slate-700">Total invoiced taxable amount less recorded parts and labour</span>
+                <span className="font-medium text-navy-800">Total invoiced taxable amount less recorded parts and labour</span>
                 <span className="font-semibold tabular-nums">{formatMoney(repair.finalInvoice.taxable_amount - totalRecordedCost)}</span>
               </div>
             ) : <p className="mt-3 text-xs text-slate-500">Cost comparison needs an approved internal labour rate.</p>}
             <p className="mt-2 text-xs leading-5 text-slate-500">Billing totals combine every invoice linked to this repair. The link opens the latest invoice. Payment figures include tax. Refunds increase the net balance due because refunded funds are no longer retained. Cost comparison uses taxable selling amounts before VAT and PPDA.</p>
-            <a href={`/admin/documents/${repair.finalInvoice.id}`} className="mt-3 inline-flex text-sm font-semibold text-blue-700 hover:text-blue-900">Open latest invoice and transaction ledger</a>
+            <a href={`/admin/documents/${repair.finalInvoice.id}`} className="mt-3 inline-flex text-sm font-semibold text-brand-700 transition hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30">Open latest invoice and transaction ledger</a>
           </>
         ) : (
           <p className="mt-3 text-sm text-slate-600">An invoice will appear here after an accepted repair quotation is converted into an invoice.</p>
@@ -273,7 +273,7 @@ export function RepairDetailControls({
         </div>
       </div>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4">
+      <section className="rounded-xl border border-surface-border bg-white p-4">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Status timeline</p>
         {repair.statusHistory.length === 0 ? (
           <p className="text-sm text-slate-500">No status history is available. Apply the repair status-history migration to start recording transitions.</p>
@@ -283,7 +283,7 @@ export function RepairDetailControls({
               <li key={entry.id} className="flex gap-3">
                 <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-600" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-slate-900">
+                  <p className="text-sm font-medium text-navy-950">
                     {entry.is_baseline ? "Baseline snapshot · " : entry.from_status ? entry.from_status.replace(/_/g, " ") + " → " : "Initial status · "}
                     {entry.to_status.replace(/_/g, " ")}
                   </p>
@@ -320,13 +320,13 @@ export function RepairDetailControls({
         <p className="mb-2 text-xs font-medium uppercase text-gray-500">Technician work log</p>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <label className="text-xs font-medium text-slate-600">Work date
-            <input type="date" disabled={isPending} value={workLog.workDate} onChange={(e) => setWorkLog((v) => ({ ...v, workDate: e.target.value }))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+            <input type="date" disabled={isPending} value={workLog.workDate} onChange={(e) => setWorkLog((v) => ({ ...v, workDate: e.target.value }))} className="mt-1 w-full rounded-lg border border-surface-border px-3 py-2 text-sm" />
           </label>
           <label className="text-xs font-medium text-slate-600">Time spent (minutes)
-            <input type="number" min="1" max="1440" step="1" disabled={isPending} value={workLog.durationMinutes} onChange={(e) => setWorkLog((v) => ({ ...v, durationMinutes: Number(e.target.value) }))} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+            <input type="number" min="1" max="1440" step="1" disabled={isPending} value={workLog.durationMinutes} onChange={(e) => setWorkLog((v) => ({ ...v, durationMinutes: Number(e.target.value) }))} className="mt-1 w-full rounded-lg border border-surface-border px-3 py-2 text-sm" />
           </label>
           <label className="text-xs font-medium text-slate-600 sm:col-span-3">Work performed
-            <textarea rows={3} maxLength={2000} disabled={isPending} value={workLog.workPerformed} onChange={(e) => setWorkLog((v) => ({ ...v, workPerformed: e.target.value }))} placeholder="Record diagnosis, tests, repairs and results" className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+            <textarea rows={3} maxLength={2000} disabled={isPending} value={workLog.workPerformed} onChange={(e) => setWorkLog((v) => ({ ...v, workPerformed: e.target.value }))} placeholder="Record diagnosis, tests, repairs and results" className="mt-1 w-full rounded-lg border border-surface-border px-3 py-2 text-sm" />
           </label>
         </div>
         <div className="mt-2 flex justify-end">
@@ -334,9 +334,9 @@ export function RepairDetailControls({
         </div>
         <div className="mt-3 space-y-2">
           {repair.workLogs.length === 0 ? <p className="text-sm text-slate-500">No technician work recorded yet.</p> : repair.workLogs.map((entry) => (
-            <div key={entry.id} className="rounded-xl border border-slate-200 p-3">
+            <div key={entry.id} className="rounded-xl border border-surface-border p-3">
               <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-500"><span>{entry.technician_name ?? "Technician"} · {entry.work_date}</span><span>{entry.duration_minutes} minutes</span></div>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-slate-700">{entry.work_performed}</p>
+              <p className="mt-1 whitespace-pre-wrap text-sm text-navy-800">{entry.work_performed}</p>
             </div>
           ))}
         </div>
