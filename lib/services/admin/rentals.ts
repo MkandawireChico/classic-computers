@@ -175,7 +175,12 @@ export async function updateRentalStatus(input: unknown): Promise<ServiceResult>
   }
 
   const inventoryEffect = INVENTORY_EFFECT[newStatus];
-  if (inventoryEffect && booking.rental_products?.product_id) {
+  if (inventoryEffect && !booking.rental_products?.product_id) {
+    console.error("updateRentalStatus missing rental product link:", { bookingId, rentalProductId: booking.rental_product_id });
+    return { success: false, error: "This rental is not linked to a valid product. No status change was made. Correct the rental product record before processing this transition." };
+  }
+
+  if (inventoryEffect) {
     // apply_inventory_movement enforces inventory.write or inventory.adjust
     // inside PostgreSQL. Check the same permissions here so rental staff get
     // a clear, actionable response before any stock operation is attempted.
