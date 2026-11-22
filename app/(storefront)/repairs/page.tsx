@@ -15,14 +15,14 @@ export default async function RepairsPage() {
   return (
     <main>
       {/* Hero Section */}
-      <section aria-labelledby="repairs-heading" className="border-b border-slate-200 bg-[#f4f7f9] text-[#10243a]">
+      <section aria-labelledby="repairs-heading" className="border-b border-slate-200 bg-surface-muted text-navy-950">
         
         <div className="section-shell grid items-center gap-8 py-8 sm:gap-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-16">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700 sm:text-sm">
               CLASSIC COMPUTERS REPAIR SERVICES
             </p>
-            <h1 id="repairs-heading" className="mt-3 max-w-xl text-balance text-4xl font-extrabold leading-[1.06] text-[#10243a] sm:mt-4 sm:text-5xl lg:text-6xl">
+            <h1 id="repairs-heading" className="mt-3 max-w-xl text-balance text-4xl font-extrabold leading-[1.06] text-navy-950 sm:mt-4 sm:text-5xl lg:text-6xl">
               Your device deserves a second chance.
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 sm:mt-5 sm:text-lg sm:leading-8">
@@ -31,7 +31,7 @@ export default async function RepairsPage() {
             <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center">
               <Link
                 href="/repairs/book"
-                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#123653] px-6 py-3.5 text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3.5 text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
               >
                 Request a repair
               </Link>
@@ -146,7 +146,7 @@ export default async function RepairsPage() {
               href="/repairs/book"
               className="group flex gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-slate-300 hover:shadow-md"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-cyan-100 group-hover:text-brand-800">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-brand-100 group-hover:text-brand-800">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-6 w-6">
                   <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.7" />
                   <path d="M2 17h20" stroke="currentColor" strokeWidth="1.7" />
@@ -162,7 +162,7 @@ export default async function RepairsPage() {
               href="/repairs/book"
               className="group flex gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-slate-300 hover:shadow-md"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-cyan-100 group-hover:text-brand-800">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-brand-100 group-hover:text-brand-800">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-6 w-6">
                   <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" strokeWidth="1.7" />
                   <path d="M8 6h8M8 10h8M8 14h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -178,7 +178,7 @@ export default async function RepairsPage() {
               href="/repairs/book"
               className="group flex gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-slate-300 hover:shadow-md"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-cyan-100 group-hover:text-brand-800">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-brand-100 group-hover:text-brand-800">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-6 w-6">
                   <path d="M12 2v20M2 12h20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                 </svg>
@@ -193,7 +193,7 @@ export default async function RepairsPage() {
               href="/repairs/book"
               className="group flex gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-slate-300 hover:shadow-md"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-cyan-100 group-hover:text-brand-800">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-brand-100 group-hover:text-brand-800">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-6 w-6">
                   <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -208,7 +208,7 @@ export default async function RepairsPage() {
               href="/repairs/book"
               className="group flex gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-slate-300 hover:shadow-md"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-cyan-100 group-hover:text-brand-800">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-brand-100 group-hover:text-brand-800">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-6 w-6">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2Z" stroke="currentColor" strokeWidth="1.7" />
                   <path d="M9 9h6M9 12h6M9 15h4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -224,7 +224,7 @@ export default async function RepairsPage() {
               href="/repairs/book"
               className="group flex gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-slate-300 hover:shadow-md"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-cyan-100 group-hover:text-brand-800">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-brand-100 group-hover:text-brand-800">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-6 w-6">
                   <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.7" />
                   <path d="M12 6v6l4 2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -243,7 +243,7 @@ export default async function RepairsPage() {
         <div className="section-shell grid gap-8 py-11 sm:py-14 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">Before you book</p>
-            <h2 id="repair-faq-heading" className="mt-2 text-2xl font-extrabold leading-tight text-[#10243a] sm:text-3xl">Repair questions, answered.</h2>
+            <h2 id="repair-faq-heading" className="mt-2 text-2xl font-extrabold leading-tight text-navy-950 sm:text-3xl">Repair questions, answered.</h2>
             <p className="mt-3 text-sm leading-6 text-slate-600">Here are a few things to know before sending a repair request.</p>
             <Link href="/contact" className="mt-5 inline-flex text-sm font-bold text-brand-800 underline decoration-brand-300 underline-offset-4 hover:text-brand-950">Ask our team</Link>
           </div>
@@ -295,7 +295,7 @@ export default async function RepairsPage() {
             </p>
             <Link
               href="/repairs/track"
-              className="mt-6 inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#123653] px-8 py-3.5 text-base font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300/60"
+              className="mt-6 inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-brand-700 px-8 py-3.5 text-base font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300/60"
             >
               Track my repair
             </Link>
@@ -303,15 +303,15 @@ export default async function RepairsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="repair-help-heading" className="border-t border-slate-200 bg-[#f4f7f9]">
+      <section aria-labelledby="repair-help-heading" className="border-t border-slate-200 bg-surface-muted">
         <div className="section-shell flex flex-col gap-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:py-12">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">Need help before booking?</p>
-            <h2 id="repair-help-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-[#10243a]">Tell us what your device is doing.</h2>
+            <h2 id="repair-help-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-navy-950">Tell us what your device is doing.</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">Contact our team if you are unsure which repair option to choose.</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <Link href="/repairs/book" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#123653] px-5 text-sm font-bold text-white hover:bg-brand-800">Request a repair</Link>
+            <Link href="/repairs/book" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-700 px-5 text-sm font-bold text-white hover:bg-brand-800">Request a repair</Link>
             <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-bold text-[#17344d] hover:border-brand-300 hover:bg-brand-50">Contact us</Link>
           </div>
         </div>
