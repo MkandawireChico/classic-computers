@@ -130,7 +130,7 @@ B_PID=$!
 # merely running after Session A has already committed.
 deadline=$((SECONDS + LOCK_WAIT_TIMEOUT_SECONDS))
 while (( SECONDS <= deadline )); do
-  waiting="$("psql -X -Atq -c "
+  waiting="$(psql -X -Atq "$DATABASE_URL" -c "
     SELECT count(*)
     FROM pg_catalog.pg_stat_activity
     WHERE application_name = 'classic-computers-race-b'
