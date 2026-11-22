@@ -39,16 +39,24 @@ async function assertCanActOnTicket(ticketId: string): Promise<ServiceResult | n
   } = await supabase.auth.getUser();
   if (!user) return { success: false, error: "Not signed in." };
 
-  const { data: roleCheck } = await supabase.rpc("has_permission" as any, {
+  const { data: roleCheck, error: permissionError } = await supabase.rpc("has_permission" as any, {
     uid: user.id,
     permission_key: "repairs.write",
   } as any);
+  if (permissionError) {
+    console.error("assertCanActOnTicket permission lookup failed:", permissionError.message);
+    return { success: false, error: "Could not verify your repair permissions. Refresh the page and try again." };
+  }
   if (roleCheck) return null; // staff/admin with repairs.write can act on anything
 
-  const { data: ticket } = await (supabase.from("repair_tickets") as any)
+  const { data: ticket, error: ticketError } = await (supabase.from("repair_tickets") as any)
     .select("assigned_technician_id")
     .eq("id", ticketId)
     .maybeSingle();
+  if (ticketError) {
+    console.error("assertCanActOnTicket ticket lookup failed:", ticketError.message);
+    return { success: false, error: "Could not verify this repair assignment. Refresh the page and try again." };
+  }
   if (ticket?.assigned_technician_id === user.id) return null;
 
   return { success: false, error: "This repair isn't assigned to you." };
@@ -370,16 +378,32 @@ export async function removeRepairPart(partId: string, ticketId: string): Promis
     return { success: false, error: "Parts cannot be removed from a completed or cancelled repair." };
   }
 
-  // Restore consumed stock before removing the part. If the movement fails,
-  // keep the part record so staff can retry without losing the audit link.
-  if (part.inventory_movement_id && part.product_id) {
-    const { data: inventoryRow, error: inventoryError } = await (supabase.from("inventory") as any)
-      .select("id")
-      .eq("product_id", part.product_id)
-      .is("variant_id", part.variant_id)
+  // Resolve the original ledger movement even when the part's link column
+  // is empty. A previous stock deduction might have succeeded while linking
+  // the movement back to this row failed.
+  if (part.product_id) {
+    const { data: consumption, error: consumptionError } = await (supabase.from("inventory_movements") as any)
+      .select("id, inventory_id")
+      .eq("reference_type", "repair_part")
+      .eq("reference_id", partId)
+      .lt("quantity_delta", 0)
       .maybeSingle();
-    if (inventoryError || !inventoryRow) {
-      return { success: false, error: "Could not find the linked stock record. The repair part was kept for reconciliation." };
+    if (consumptionError) {
+      return { success: false, error: "Could not verify the original stock deduction. The repair part was kept for reconciliation." };
+    }
+    if (!consumption) {
+      return { success: false, error: "No original stock deduction was found for this linked part. The repair part was kept for reconciliation." };
+    }
+    if (part.inventory_movement_id && part.inventory_movement_id !== consumption.id) {
+      return { success: false, error: "The linked stock movement does not match the inventory ledger. The repair part was kept for reconciliation." };
+    }
+    if (!part.inventory_movement_id) {
+      const { error: linkError } = await (supabase.from("repair_parts") as any)
+        .update({ inventory_movement_id: consumption.id })
+        .eq("id", partId);
+      if (linkError) {
+        return { success: false, error: "The original stock deduction was found, but the repair link could not be repaired. The part was kept." };
+      }
     }
 
     const [priorReturnResult, legacyReturnResult] = await Promise.all([
@@ -398,11 +422,9 @@ export async function removeRepairPart(partId: string, ticketId: string): Promis
     if (priorReturnResult.error || legacyReturnResult.error) {
       return { success: false, error: "Could not verify whether the part was already returned. The repair part was kept." };
     }
-    const priorReturn = priorReturnResult.data;
-    const legacyReturn = legacyReturnResult.data;
-    if (!priorReturn && !legacyReturn) {
+    if (!priorReturnResult.data && !legacyReturnResult.data) {
       const { error: returnError } = await supabase.rpc("apply_inventory_movement" as any, {
-        p_inventory_id: inventoryRow.id,
+        p_inventory_id: consumption.inventory_id,
         p_movement_type: "return",
         p_quantity_delta: part.quantity,
         p_reference_type: "repair_part_return",
