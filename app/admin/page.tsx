@@ -113,8 +113,19 @@ export default async function AdminDashboardPage() {
             </>
           ) : null}
           {canSeeCustomers ? <StatCard label="Pending enquiries" value={stats.pendingEnquiries} description="New customer enquiries" /> : null}
-          {canSeeRepairs ? <StatCard label="Open repairs" value={stats.pendingRepairs} description="Not completed or cancelled" /> : null}
-          {canSeeRentals ? <StatCard label="Active rentals" value={stats.activeRentals} description="Currently active bookings" /> : null}
+          {canSeeRepairs ? (
+            <>
+              <StatCard label="Open repairs" value={stats.pendingRepairs} description="Not completed or cancelled" />
+              <StatCard label="Unassigned repairs" value={stats.unassignedRepairs} tone={stats.unassignedRepairs > 0 ? "warning" : undefined} description="Active tickets without a technician" />
+            </>
+          ) : null}
+          {canSeeRentals ? (
+            <>
+              <StatCard label="New rental requests" value={stats.requestedRentals} tone={stats.requestedRentals > 0 ? "warning" : undefined} description="Awaiting staff review" />
+              <StatCard label="Active rentals" value={stats.activeRentals} description="Currently active bookings" />
+              <StatCard label="Overdue rentals" value={stats.overdueRentals} tone={stats.overdueRentals > 0 ? "danger" : undefined} description="Past the agreed return date" />
+            </>
+          ) : null}
           {canSeeStudents ? <StatCard label="Student verifications" value={stats.pendingStudentVerifications} description="Awaiting review" /> : null}
         </div>
       </section>
