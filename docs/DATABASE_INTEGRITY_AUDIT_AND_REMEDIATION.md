@@ -15,7 +15,7 @@ The function updates `public.inventory` and then inserts into `public.inventory_
 Implemented on the development branch in `20261122090000_harden_inventory_movement_function.sql` (not applied to any database):
 - Capture the affected UPDATE row count and raise a clear not-found error before ledger insertion.
 - Use a fully qualified table name.
-- Capture the UPDATE row with `RETURNING id INTO ...`.
+- Capture the affected row count with `GET DIAGNOSTICS ... ROW_COUNT`.
 - Raise a clear exception if no row was updated.
 - Keep the stock update and movement insert in the same transaction.
 - Change the SECURITY DEFINER function to `SET search_path = ''` and qualify every referenced object, including `public.has_permission`, `public.inventory`, `public.inventory_movements`, and the enum type.
