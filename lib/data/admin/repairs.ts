@@ -38,7 +38,8 @@ export async function listAdminRepairs(filters: RepairFilters) {
     .order("created_at", { ascending: false });
 
   if (filters.status) query = query.eq("status", filters.status);
-  if (filters.technicianId) query = query.eq("assigned_technician_id", filters.technicianId);
+  if (filters.technicianId === "unassigned") query = query.is("assigned_technician_id", null);
+  else if (filters.technicianId) query = query.eq("assigned_technician_id", filters.technicianId);
   if (filters.query && filters.query.trim()) query = query.ilike("ticket_number", `%${filters.query.trim()}%`);
 
   const { data, error, count } = await query.range(from, to);
