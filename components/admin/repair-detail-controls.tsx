@@ -195,8 +195,10 @@ export function RepairDetailControls({
         <p className="mb-1 text-xs font-medium uppercase text-gray-500">Assigned technician</p>
         <select
           defaultValue={repair.assigned_technician_id ?? ""}
+          aria-label="Assigned technician"
+          disabled={isPending}
           onChange={(e) => run(() => assignTechnicianAction({ ticketId: repair.id, technicianId: e.target.value || null }))}
-          className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
+          className="rounded-card border border-surface-border px-2 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-60"
         >
           <option value="">Unassigned</option>
           {technicians.map((t) => (
@@ -342,8 +344,11 @@ export function RepairDetailControls({
                 <button
                   type="button"
                   disabled={isPending}
-                  onClick={() => run(() => removeRepairPartAction(p.id, repair.id))}
-                  className="text-xs text-status-danger hover:underline"
+                  onClick={() => {
+                    if (!window.confirm(`Remove ${p.part_name} from this repair? Any linked stock return will be reconciled first.`)) return;
+                    run(() => removeRepairPartAction(p.id, repair.id));
+                  }}
+                  className="text-xs text-status-danger hover:underline disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Remove
                 </button>
