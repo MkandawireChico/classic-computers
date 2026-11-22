@@ -36,7 +36,7 @@ export default async function AdminReviewsPage({
 
       <div className="rounded-card border border-surface-border">
         {result.items.length === 0 ? (
-          <p className="p-6 text-center text-sm text-gray-500">No reviews found.</p>
+          <p className="p-6 text-center text-sm text-slate-500">No reviews found.</p>
         ) : (
           result.items.map((review) => <ReviewRow key={review.id} review={review} canModerate={permissions.has("reviews.moderate")} />)
         )}
