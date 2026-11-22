@@ -23,13 +23,15 @@ export interface InventoryFilters {
 
 export async function listInventory(filters: InventoryFilters) {
   const supabase = createClient();
-  const page = filters.page && filters.page > 0 ? filters.page : 1;
-  const pageSize = filters.pageSize && filters.pageSize > 0 ? filters.pageSize : 25;
+  const requestedPage = filters.page ?? 1;
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 100_000) : 1;
+  const requestedPageSize = filters.pageSize ?? 25;
+  const pageSize = Number.isSafeInteger(requestedPageSize) && requestedPageSize > 0 ? Math.min(requestedPageSize, 100) : 25;
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
   let matchingProductIds: string[] | null = null;
-  const term = filters.query?.trim();
+  const term = filters.query?.trim().slice(0, 100);
   if (term) {
     const [nameMatches, skuMatches, variantMatches] = await Promise.all([
       (supabase.from("products") as any).select("id").ilike("name", `%${term}%`),
@@ -38,7 +40,7 @@ export async function listInventory(filters: InventoryFilters) {
     ]);
     if (nameMatches.error || skuMatches.error || variantMatches.error) {
       console.error("listInventory search failed:", nameMatches.error?.message ?? skuMatches.error?.message ?? variantMatches.error?.message);
-      return { items: [] as AdminInventoryRow[], total: 0, page, pageSize };
+      throw new Error("Could not search inventory. Please refresh the page and try again.");
     }
     matchingProductIds = Array.from(new Set([
       ...(nameMatches.data ?? []).map((row: any) => row.id),
@@ -46,7 +48,7 @@ export async function listInventory(filters: InventoryFilters) {
       ...(variantMatches.data ?? []).map((row: any) => row.product_id),
     ]));
     if (matchingProductIds.length === 0) {
-      return { items: [] as AdminInventoryRow[], total: 0, page, pageSize };
+      throw new Error("Could not load inventory. Please refresh the page and try again.");
     }
   }
 
@@ -61,7 +63,7 @@ export async function listInventory(filters: InventoryFilters) {
     )
     .order("updated_at", { ascending: false });
 
-  if (filters.status) query = query.eq("status", filters.status);
+  if (filters.status && ["in_stock", "low_stock", "out_of_stock", "discontinued", "coming_soon"].includes(filters.status)) query = query.eq("status", filters.status);
   if (matchingProductIds) query = query.in("product_id", matchingProductIds);
 
   const { data, error, count } = await query.range(from, to);
