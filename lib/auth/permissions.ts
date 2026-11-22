@@ -33,7 +33,8 @@ export async function requirePermission(permissionKey: string): Promise<{ userId
   });
 
   if (error) {
-    throw new AuthorizationError(`Permission check failed: ${error.message}`);
+    console.error("requirePermission lookup failed:", { permissionKey, message: error.message });
+    throw new PermissionCheckError("Could not verify your access rights. Please refresh the page and try again.");
   }
 
   if (!data) {
@@ -41,6 +42,13 @@ export async function requirePermission(permissionKey: string): Promise<{ userId
   }
 
   return { userId: user.id };
+}
+
+export class PermissionCheckError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PermissionCheckError";
+  }
 }
 
 export class AuthorizationError extends Error {
