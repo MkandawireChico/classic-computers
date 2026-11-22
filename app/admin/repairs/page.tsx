@@ -40,16 +40,16 @@ export default async function AdminRepairsPage({
 
       <section aria-label="Repair operations overview" className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
         {[
-          { label: "Active repairs", value: overview.active, detail: "Not completed or cancelled", tone: "text-slate-950" },
+          { label: "Active repairs", value: overview.active, detail: "Not completed or cancelled", tone: "text-navy-950" },
           { label: "Awaiting approval", value: overview.awaitingApproval, detail: "Customer decision pending", tone: "text-amber-700" },
           { label: "Ready for pickup", value: overview.readyForPickup, detail: "Customer collection due", tone: "text-blue-700" },
           { label: "Unassigned", value: overview.unassigned, detail: "Active tickets without a technician", tone: "text-rose-700" },
           { label: "Older than 7 days", value: overview.agedOver7Days, detail: "Active tickets by booking date", tone: "text-amber-700" },
           { label: "Older than 14 days", value: overview.agedOver14Days, detail: "Priority ageing queue", tone: "text-rose-700" },
           { label: "Completed in 30 days", value: overview.completedLast30Days, detail: "Recorded completions", tone: "text-emerald-700" },
-          { label: "Average turnaround", value: overview.averageTurnaroundDays === null ? "—" : overview.averageTurnaroundDays + "d", detail: "From booking to completion · last 30 days", tone: "text-slate-950" },
+          { label: "Average turnaround", value: overview.averageTurnaroundDays === null ? "—" : overview.averageTurnaroundDays + "d", detail: "From booking to completion · last 30 days", tone: "text-navy-950" },
         ].map((metric) => (
-          <div key={metric.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div key={metric.label} className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{metric.label}</p>
             <p className={"mt-2 text-2xl font-bold tabular-nums " + metric.tone}>{typeof metric.value === "number" ? metric.value.toLocaleString("en-MW") : metric.value}</p>
             <p className="mt-1 text-xs text-slate-500">{metric.detail}</p>
@@ -57,9 +57,9 @@ export default async function AdminRepairsPage({
         ))}
       </section>
 
-      <section aria-label="Technician performance" className="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-100 px-4 py-4 sm:px-5">
-          <h2 className="font-semibold text-slate-950">Technician workload</h2>
+      <section aria-label="Technician performance" className="mb-5 overflow-hidden rounded-2xl border border-surface-border bg-white shadow-sm">
+        <div className="border-b border-surface-border px-4 py-4 sm:px-5">
+          <h2 className="font-semibold text-navy-950">Technician workload</h2>
           <p className="mt-1 text-xs text-slate-500">Current active assignments, repairs completed in the last 30 days, and work hours logged in the last 30 days.</p>
         </div>
         {technicianPerformance.length === 0 ? (
@@ -68,11 +68,11 @@ export default async function AdminRepairsPage({
           <>
             <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
               {technicianPerformance.map((technician) => (
-                <div key={technician.id} className="rounded-xl border border-slate-100 bg-slate-50 p-4">
-                  <p className="font-semibold text-slate-900">{technician.name ?? "Technician"}</p>
+                <div key={technician.id} className="rounded-xl border border-surface-border bg-surface-muted p-4">
+                  <p className="font-semibold text-navy-900">{technician.name ?? "Technician"}</p>
                   <div className="mt-3 grid grid-cols-3 gap-2">
                     <div>
-                      <p className="text-xl font-bold tabular-nums text-slate-950">{technician.activeTickets}</p>
+                      <p className="text-xl font-bold tabular-nums text-navy-950">{technician.activeTickets}</p>
                       <p className="text-[11px] text-slate-500">Active</p>
                     </div>
                     <div>
@@ -87,9 +87,9 @@ export default async function AdminRepairsPage({
                 </div>
               ))}
             </div>
-            <div className="overflow-x-auto border-t border-slate-100">
+            <div className="overflow-x-auto border-t border-surface-border">
               <table className="w-full min-w-[520px] text-sm">
-                <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+                <thead className="bg-surface-muted text-left text-xs uppercase tracking-wide text-slate-500">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Technician</th>
                     <th className="px-4 py-3 text-right font-semibold">Active tickets</th>
@@ -97,10 +97,10 @@ export default async function AdminRepairsPage({
                     <th className="px-4 py-3 text-right font-semibold">Logged hours · 30d</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-surface-border">
                   {technicianPerformance.map((technician) => (
                     <tr key={technician.id}>
-                      <td className="px-4 py-3 font-medium text-slate-800">{technician.name ?? "Technician"}</td>
+                      <td className="px-4 py-3 font-medium text-navy-800">{technician.name ?? "Technician"}</td>
                       <td className="px-4 py-3 text-right tabular-nums">{technician.activeTickets}</td>
                       <td className="px-4 py-3 text-right tabular-nums">{technician.completedLast30Days}</td>
                       <td className="px-4 py-3 text-right tabular-nums">{(technician.loggedMinutesLast30Days / 60).toFixed(1)}h</td>
@@ -113,9 +113,9 @@ export default async function AdminRepairsPage({
         )}
       </section>
 
-      <form aria-label="Filter repair tickets" className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get">
-        <input type="search" name="q" maxLength={100} defaultValue={query} aria-label="Search by repair ticket number" placeholder="Ticket number…" className="rounded-card border border-surface-border px-3 py-1.5 text-sm" />
-        <select id="repair-status-filter" name="status" defaultValue={status ?? ""} aria-label="Filter repairs by status" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+      <form aria-label="Filter repair tickets" className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get">
+        <input type="search" name="q" maxLength={100} defaultValue={query} aria-label="Search by repair ticket number" placeholder="Ticket number…" className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30" />
+        <select id="repair-status-filter" name="status" defaultValue={status ?? ""} aria-label="Filter repairs by status" className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30">
           <option value="">All statuses</option>
           {["checked_in", "diagnosing", "quoted", "awaiting_approval", "in_progress", "ready_for_pickup", "completed", "cancelled"].map((s) => (
             <option key={s} value={s}>
@@ -123,7 +123,7 @@ export default async function AdminRepairsPage({
             </option>
           ))}
         </select>
-        <select id="repair-technician-filter" name="technician" defaultValue={technicianId ?? ""} aria-label="Filter repairs by assigned technician" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select id="repair-technician-filter" name="technician" defaultValue={technicianId ?? ""} aria-label="Filter repairs by assigned technician" className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30">
           <option value="">All technicians</option>
           <option value="unassigned">Unassigned</option>
           {technicianPerformance.map((technician) => (
@@ -132,27 +132,27 @@ export default async function AdminRepairsPage({
             </option>
           ))}
         </select>
-        <button type="submit" className="rounded-card border border-surface-border px-3 py-1.5 text-sm hover:bg-surface-muted">
+        <button type="submit" className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30 hover:bg-surface-muted">
           Filter
         </button>
       </form>
 
       <div className="space-y-3 md:hidden">
         {result.items.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">No repairs found.</div>
+          <div className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No repairs found.</div>
         ) : result.items.map((r) => (
-          <Link key={r.id} href={`/admin/repairs/${r.id}`} className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-200">
+          <Link key={r.id} href={`/admin/repairs/${r.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-wide text-brand-700">{r.ticket_number}</p>
-                <p className="mt-1 font-semibold text-slate-950">{r.device_type}</p>
+                <p className="mt-1 font-semibold text-navy-950">{r.device_type}</p>
                 <p className="mt-1 truncate text-sm text-slate-600">{r.customer_name ?? r.guest_name ?? "Customer not recorded"}</p>
                 <p className="mt-1 text-xs text-slate-500">{r.technician_name ? `Assigned: ${r.technician_name}` : "Unassigned"}</p>
                 <p className="mt-1 text-xs font-medium text-slate-500">{Math.max(0, Math.floor((Date.now() - new Date(r.created_at).getTime()) / 86400000))} days since booking</p>
               </div>
               <Badge variant={STATUS_VARIANT[r.status] ?? "neutral"}>{r.status.replace(/_/g, " ")}</Badge>
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
+            <div className="mt-3 flex items-center justify-between border-t border-surface-border pt-3 text-xs text-slate-500">
               <span>Booked {new Date(r.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}</span>
               <span className="font-semibold text-brand-700">Open ticket →</span>
             </div>
@@ -160,7 +160,7 @@ export default async function AdminRepairsPage({
         ))}
       </div>
 
-      <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
+      <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm md:block">
         <table className="w-full min-w-[600px] text-sm">
           <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
