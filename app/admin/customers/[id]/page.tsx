@@ -5,6 +5,7 @@ import { getAdminCustomerById } from "@/lib/data/admin/customers";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatMoney } from "@/lib/format/money";
+import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 
 export default async function AdminCustomerDetailPage({ params }: { params: { id: string } }) {
   await requirePermission("customers.read");
@@ -15,15 +16,34 @@ export default async function AdminCustomerDetailPage({ params }: { params: { id
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold text-gray-900">{displayName}</h1>
-        <p className="text-sm text-gray-500">
-          Customer since {new Date(customer.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}
-        </p>
-        <Badge variant={customer.account_status === "active" ? "success" : "warning"} className="mt-2">
+      <AdminDetailHeader
+        eyebrow="Customer records · Account overview"
+        title={displayName}
+        description={`Customer since ${new Date(customer.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })} · ${customer.email ?? "No email recorded"}`}
+        backHref="/admin/customers"
+        backLabel="Back to customers"
+      />
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge variant={customer.account_status === "active" ? "success" : customer.account_status === "suspended" ? "danger" : "warning"}>
           Account: {customer.account_status}
         </Badge>
+        <Badge variant={customer.student_status === "approved" ? "success" : "neutral"}>
+          Student: {customer.student_status}
+        </Badge>
       </div>
+      <section aria-label="Customer activity summary" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {[
+          { label: "Orders", value: customer.orders.length },
+          { label: "Rentals", value: customer.rentals.length },
+          { label: "Repairs", value: customer.repairs.length },
+          { label: "Enquiries", value: customer.enquiries.length },
+        ].map((metric) => (
+          <div key={metric.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{metric.label}</p>
+            <p className="mt-2 text-2xl font-bold tabular-nums text-slate-950">{metric.value.toLocaleString("en-MW")}</p>
+          </div>
+        ))}
+      </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card>
