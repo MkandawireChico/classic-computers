@@ -9,7 +9,7 @@ export interface AdminRepairListItem {
   created_at: string;
   customer_name: string | null;
   guest_name: string | null;
-  technician_email: string | null;
+  technician_name: string | null;
 }
 
 export interface RepairFilters {
@@ -48,6 +48,13 @@ export async function listAdminRepairs(filters: RepairFilters) {
     return { items: [] as AdminRepairListItem[], total: 0, page, pageSize };
   }
 
+  const assignedIds = [...new Set((data ?? []).map((row: any) => row.assigned_technician_id).filter(Boolean))];
+  const { data: technicianProfiles, error: technicianError } = assignedIds.length
+    ? await (supabase.from("profiles") as any).select("id, full_name").in("id", assignedIds)
+    : { data: [], error: null };
+  if (technicianError) console.error("listAdminRepairs technician lookup failed:", technicianError.message);
+  const technicianNames = new Map((technicianProfiles ?? []).map((profile: any) => [profile.id, profile.full_name]));
+
   const items: AdminRepairListItem[] = (data ?? []).map((row: any) => ({
     id: row.id,
     ticket_number: row.ticket_number,
@@ -56,7 +63,7 @@ export async function listAdminRepairs(filters: RepairFilters) {
     created_at: row.created_at,
     customer_name: row.customers?.profiles?.full_name ?? null,
     guest_name: row.guest_name,
-    technician_email: null, // resolving assigned_technician_id -> email needs the admin client; deferred, see PHASE_6 report
+    technician_name: row.assigned_technician_id ? technicianNames.get(row.assigned_technician_id) ?? "Assigned technician" : null,
   }));
 
   return { items, total: count ?? items.length, page, pageSize };
