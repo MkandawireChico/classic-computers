@@ -34,8 +34,13 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
   const outstanding = rental.total_charge === null ? null : Math.max(rental.total_charge - net, 0);
   const refundable = Math.max(net, 0);
   const recordedEvents = new Set(rental.conditionReports.map((row) => row.event_type));
-  const availableEvents = ["checkout", "return", "damage", "loss"].filter((event) => !recordedEvents.has(event));
-  const selectedEvent = availableEvents.includes(eventType) ? eventType : availableEvents[0] ?? "checkout";
+  const eventsByStatus: Record<string, string[]> = {
+    ready: ["checkout"],
+    active: ["return", "damage", "loss"],
+    overdue: ["return", "damage", "loss"],
+  };
+  const availableEvents = (eventsByStatus[rental.status] ?? []).filter((event) => !recordedEvents.has(event));
+  const selectedEvent = availableEvents.includes(eventType) ? eventType : availableEvents[0] ?? "";
   const hasRefund = refunded > 0;
   const latestReport = rental.conditionReports[rental.conditionReports.length - 1];
 
@@ -126,7 +131,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
         {availableEvents.length ? (
           <form onSubmit={submitCondition} className="mt-4 space-y-3">
             <label className="block text-xs font-semibold text-slate-700">Inspection type
-              <select value={selectedEvent} onChange={(e) => setEventType(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+              <select id="rental-inspection-type" value={selectedEvent} onChange={(e) => setEventType(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
                 {availableEvents.map((event) => <option key={event} value={event}>{EVENT_LABELS[event]}</option>)}
               </select>
             </label>
@@ -140,7 +145,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
             </label>
             <Button type="submit" size="sm" isLoading={pending} disabled={pending || conditionNotes.trim().length < 3}>Save condition report</Button>
           </form>
-        ) : <p className="mt-3 text-xs text-emerald-700">All four condition report types have been recorded.</p>}
+        ) : <p className="mt-3 text-xs text-slate-600">{recordedEvents.size === 4 ? "All four condition report types have been recorded." : rental.status === "ready" ? "The handover inspection is already recorded. Complete handover before recording a return, damage or loss inspection." : rental.status === "active" || rental.status === "overdue" ? "All applicable inspections for this rental stage have been recorded." : "No inspection is available at this rental stage."}</p>}
         {latestReport ? <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">Latest: {EVENT_LABELS[latestReport.event_type]} · {latestReport.condition} · {latestReport.recorded_by_name ?? "Staff member"}</p> : null}
         <ol className="mt-3 space-y-3">
           {rental.conditionReports.map((row) => <li key={row.id} className="border-t border-slate-100 pt-3 text-xs">
