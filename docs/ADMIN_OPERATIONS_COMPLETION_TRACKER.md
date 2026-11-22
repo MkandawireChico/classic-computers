@@ -29,8 +29,9 @@ Status definitions:
 - [ ] Enforce required rental condition-event stage checks inside the same transaction as the status transition.
 - [ ] Serialize rental charge changes against payment/refund inserts so a charge cannot race with a payment.
 - [ ] Make administrator role removal and last-admin protection atomic under concurrent requests.
-- [ ] Harden `apply_inventory_movement` so a missing inventory row aborts before a movement record is inserted.
-- [ ] Review relevant RPC grants, RLS policies, trigger permissions and unique constraints after proposed schema changes.
+- [x] Draft migration to harden `apply_inventory_movement` with explicit missing-row detection, non-zero delta validation and an empty SECURITY DEFINER search path. Database application and regression tests remain outstanding.
+- [x] Identify 23 trigger-only SECURITY DEFINER functions with unnecessary direct API execution and draft a scoped revocation migration. Apply and rerun security advisor after regression testing.
+- [ ] Review remaining RPC grants, RLS policies, mutable function search paths, security-definer view and unique constraints after proposed schema changes.
 - [ ] Resolve the live security-advisor findings: 28 SECURITY DEFINER functions executable by anon, 10 mutable function search paths, one security-definer view warning, and two RLS-enabled tables with no policies.
 
 ## C. Verification and release readiness
