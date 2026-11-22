@@ -6,6 +6,15 @@ import { Badge } from "@/components/ui/badge";
 import { StockAdjustForm } from "@/components/admin/stock-adjust-form";
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 
+const REFERENCE_LABELS: Record<string, string> = {
+  rental_booking: "Rental booking",
+  rental_booking_compensation: "Rental reconciliation",
+  repair_part: "Repair part",
+  repair_part_return: "Repair part return",
+  order: "Order",
+  manual: "Manual adjustment",
+};
+
 export default async function InventoryDetailPage({ params }: { params: { id: string } }) {
   await requirePermission("inventory.read");
 
@@ -69,7 +78,7 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
                       {m.quantity_delta}
                     </td>
                     <td className="p-2 text-gray-500">
-                      <span className="block">{m.reference_type ?? "Manual"}</span>
+                      <span className="block">{m.reference_type ? REFERENCE_LABELS[m.reference_type] ?? m.reference_type.replace(/_/g, " ") : "Manual adjustment"}</span>
                       {m.reference_id ? <span className="block max-w-[150px] truncate font-mono text-[10px]" title={m.reference_id}>{m.reference_id}</span> : null}
                     </td>
                     <td className="p-2 text-gray-600">{m.actor_name ?? "Staff member"}</td>
