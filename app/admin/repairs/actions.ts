@@ -8,6 +8,8 @@ export async function updateRepairStatusAction(input: unknown) {
   if (result.success && typeof input === "object" && input && "ticketId" in input) {
     revalidatePath(`/admin/repairs/${(input as any).ticketId}`);
     revalidatePath("/admin/repairs");
+    revalidatePath(`/account/repairs/${(input as any).ticketId}`);
+    revalidatePath("/account/repairs");
   }
   return result;
 }
@@ -35,7 +37,7 @@ export async function addRepairUpdateAction(input: unknown) {
   const result = await repairService.addRepairUpdate(input);
   if (result.success && typeof input === "object" && input && "ticketId" in input) {
     revalidatePath(`/admin/repairs/${(input as any).ticketId}`);
-    if (typeof input === "object" && input && "ticketId" in input) {
+    if ((input as any).isInternal === false) {
       revalidatePath(`/account/repairs/${(input as any).ticketId}`);
     }
   }
