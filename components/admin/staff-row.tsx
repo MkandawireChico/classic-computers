@@ -13,13 +13,18 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
   const [selectedRoleId, setSelectedRoleId] = useState(allRoles.find((r) => !user.roles.includes(r.name))?.id ?? "");
 
   const availableToAdd = allRoles.filter((r) => !user.roles.includes(r.name));
+  // A successful role change refreshes the row props. Keep the controlled
+  // select on a role that is still available instead of retaining a stale ID.
+  const effectiveSelectedRoleId = availableToAdd.some((r) => r.id === selectedRoleId)
+    ? selectedRoleId
+    : availableToAdd[0]?.id ?? "";
 
   function handleAdd() {
-    if (!selectedRoleId) return;
+    if (!effectiveSelectedRoleId) return;
     setError(null);
     startTransition(async () => {
       try {
-        const result = await assignRoleAction(user.id, selectedRoleId);
+        const result = await assignRoleAction(user.id, effectiveSelectedRoleId);
         if (!result.success) setError(result.error);
         else router.refresh();
       } catch {
@@ -77,7 +82,7 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
         {availableToAdd.length > 0 ? (
           <div className="flex gap-1">
             <select
-              value={selectedRoleId}
+              value={effectiveSelectedRoleId}
               onChange={(e) => setSelectedRoleId(e.target.value)}
               disabled={isPending}
               aria-label={`Choose a role to assign to ${user.fullName ?? user.email ?? "this user"}`}
