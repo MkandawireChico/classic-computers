@@ -26,14 +26,14 @@ const services = [
     title: "Laptop rentals",
     description:
       "Rental options for organisations, training programmes, conferences, projects and other temporary needs.",
-    tone: "border-cyan-200 bg-cyan-50 text-cyan-800",
+    tone: "border-brand-200 bg-brand-50 text-brand-800",
   },
   {
     number: "03",
     title: "Desktops and accessories",
     description:
       "Desktop computers, monitors, chargers, keyboards, storage devices and other computing essentials.",
-    tone: "border-amber-200 bg-amber-50 text-amber-900",
+    tone: "border-slate-200 bg-surface-muted text-navy-800",
   },
   {
     number: "04",
@@ -46,7 +46,7 @@ const services = [
     number: "05",
     title: "Corporate ICT supply",
     description: "ICT equipment supply for businesses, institutions and organisations.",
-    tone: "border-rose-200 bg-rose-50 text-rose-800",
+    tone: "border-brand-200 bg-brand-50 text-brand-800",
   },
   {
     number: "06",
@@ -98,7 +98,7 @@ export default async function AboutPage() {
       <section aria-labelledby="what-we-do-heading">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-800">
               What we do
             </p>
             <h2
@@ -173,7 +173,7 @@ export default async function AboutPage() {
 
         <section
           aria-labelledby="visit-heading"
-          className="rounded-2xl border border-cyan-100 bg-gradient-to-br from-cyan-50 via-white to-white p-5 shadow-sm sm:p-7"
+          className="rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-white p-5 shadow-sm sm:p-7"
         >
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">Visit us</p>
           <h2 id="visit-heading" className="mt-2 text-2xl font-black text-slate-900">
