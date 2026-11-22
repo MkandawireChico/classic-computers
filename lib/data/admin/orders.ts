@@ -27,8 +27,10 @@ export interface AdminOrderFilters {
 
 export async function listAdminOrders(filters: AdminOrderFilters) {
   const supabase = createClient();
-  const page = filters.page && filters.page > 0 ? filters.page : 1;
-  const pageSize = filters.pageSize && filters.pageSize > 0 ? filters.pageSize : 25;
+  const requestedPage = filters.page ?? 1;
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 100_000) : 1;
+  const requestedPageSize = filters.pageSize ?? 25;
+  const pageSize = Number.isSafeInteger(requestedPageSize) && requestedPageSize > 0 ? Math.min(requestedPageSize, 100) : 25;
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
@@ -43,11 +45,12 @@ export async function listAdminOrders(filters: AdminOrderFilters) {
     )
     .order("created_at", { ascending: false });
 
-  if (filters.status) query = query.eq("order_status", filters.status);
-  if (filters.paymentStatus) query = query.eq("payment_status", filters.paymentStatus);
-  if (filters.fulfillmentType) query = query.eq("fulfillment_type", filters.fulfillmentType);
-  if (filters.query && filters.query.trim()) {
-    query = query.ilike("order_number", `%${filters.query.trim()}%`);
+  if (filters.status && ["pending", "confirmed", "processing", "ready_for_pickup", "out_for_delivery", "completed", "cancelled", "refunded"].includes(filters.status)) query = query.eq("order_status", filters.status);
+  if (filters.paymentStatus && ["unpaid", "paid", "partial", "partially_refunded", "refunded"].includes(filters.paymentStatus)) query = query.eq("payment_status", filters.paymentStatus);
+  if (filters.fulfillmentType && ["pickup", "delivery"].includes(filters.fulfillmentType)) query = query.eq("fulfillment_type", filters.fulfillmentType);
+  const searchTerm = filters.query?.trim().slice(0, 100);
+  if (searchTerm) {
+    query = query.ilike("order_number", `%${searchTerm}%`);
   }
 
   const { data, error, count } = await query.range(from, to);
