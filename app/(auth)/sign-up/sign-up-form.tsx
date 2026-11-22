@@ -15,7 +15,7 @@ const initialState: AuthActionState = { error: null };
 function SignUpSubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" isLoading={pending} disabled={pending} className="min-h-12 w-full rounded-2xl bg-[#0b2238] px-6 py-4 text-base font-bold text-white shadow-lg shadow-slate-900/10 transition-all duration-300 hover:bg-cyan-800 hover:shadow-xl hover:-translate-y-0.5">
+    <Button type="submit" isLoading={pending} disabled={pending} className="min-h-12 w-full rounded-2xl bg-brand-700 px-6 py-4 text-base font-bold text-white shadow-lg shadow-brand-900/15 transition-all duration-300 hover:bg-brand-800 hover:shadow-xl hover:-translate-y-0.5">
       {pending ? "Creating account..." : "Create account"}
     </Button>
   );
@@ -111,7 +111,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
         </Button>
         <Link
           href="/sign-in"
-          className="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
+          className="inline-flex w-full items-center justify-center rounded-xl border border-surface-border px-4 py-3 text-sm font-semibold text-navy-800 hover:bg-surface-muted transition-colors"
         >
           Go to sign in
         </Link>
@@ -125,7 +125,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
 
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t-2 border-slate-200" />
+          <span className="w-full border-t-2 border-surface-border" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
           <span className="bg-white px-3 text-sm font-bold text-slate-500">Or continue with email</span>
@@ -137,7 +137,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
         {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
 
       <div className="space-y-2">
-        <label htmlFor="fullName" className="text-sm font-bold text-slate-700">
+        <label htmlFor="fullName" className="text-sm font-bold text-navy-800">
           Full name
         </label>
         <input
@@ -146,12 +146,12 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
           type="text"
           autoComplete="name"
           required
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium focus:border-cyan-500 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition-all"
+          className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 transition-all"
         />
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="email" className="text-sm font-bold text-slate-700">
+        <label htmlFor="email" className="text-sm font-bold text-navy-800">
           Email
         </label>
         <input
@@ -160,12 +160,12 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
           type="email"
           autoComplete="email"
           required
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium focus:border-cyan-500 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition-all"
+          className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 transition-all"
         />
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="password" className="text-sm font-bold text-slate-700">
+        <label htmlFor="password" className="text-sm font-bold text-navy-800">
           Password
         </label>
         <input
@@ -175,13 +175,13 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
           autoComplete="new-password"
           required
           minLength={8}
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium focus:border-cyan-500 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition-all"
+          className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 transition-all"
         />
         <p className="text-sm text-slate-500">At least 8 characters.</p>
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="referralCode" className="text-sm font-bold text-slate-700">
+        <label htmlFor="referralCode" className="text-sm font-bold text-navy-800">
           Referral code (optional)
         </label>
         <input
@@ -189,7 +189,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
           name="referralCode"
           type="text"
           defaultValue={initialReferralCode}
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium focus:border-cyan-500 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition-all"
+          className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 transition-all"
         />
       </div>
 
