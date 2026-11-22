@@ -76,7 +76,7 @@ export function PromotionsManager({ media, promotions }: { media: AdminSiteMedia
             No active promotion media is available. <a href="/admin/site-media" className="cc-text-link">Upload campaign media in Site Media</a>.
           </div>
         ) : (
-          <form action={submit} className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={(event) => { event.preventDefault(); submit(new FormData(event.currentTarget)); }} className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-medium text-slate-700 sm:col-span-2">
               Promotion media
               <select name="mediaId" required defaultValue="" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">
