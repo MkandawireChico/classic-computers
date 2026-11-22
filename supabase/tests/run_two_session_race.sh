@@ -184,7 +184,7 @@ printf 'Scenario: %s\n' "$SCENARIO"
 printf 'Database host: %s (local only)\n' "$DB_HOST"
 printf 'Session A lock hold: %s seconds\n' "$HOLD_SECONDS"
 
-PGAPPNAME=classic-computers-race-a psql "${PSQL_ARGS[@]}" "$DATABASE_URL" -f "$A" >"$A_LOG" 2>&1 &
+PGAPPNAME=classic-computers-race-a psql "${PSQL_ARGS[@]}" -f "$A" "$DATABASE_URL" >"$A_LOG" 2>&1 &
 A_PID=$!
 
 # Session A reaches pg_sleep only after its first operation has acquired
@@ -214,7 +214,7 @@ while true; do
   sleep 0.1
 done
 
-PGAPPNAME=classic-computers-race-b psql "${PSQL_ARGS[@]}" "$DATABASE_URL" -f "$B" >"$B_LOG" 2>&1 &
+PGAPPNAME=classic-computers-race-b psql "${PSQL_ARGS[@]}" -f "$B" "$DATABASE_URL" >"$B_LOG" 2>&1 &
 B_PID=$!
 
 # Confirm Session B is genuinely blocked on a PostgreSQL lock, rather than
@@ -263,7 +263,7 @@ else
   fi
 fi
 
-VERIFY_RESULT="$(psql -X -v ON_ERROR_STOP=1 -Atq "${VERIFY_ARGS[@]}" "$DATABASE_URL" -f "$VERIFY")" || fail "Final-state verification query failed"
+VERIFY_RESULT="$(psql -X -v ON_ERROR_STOP=1 -Atq "${VERIFY_ARGS[@]}" -f "$VERIFY" "$DATABASE_URL")" || fail "Final-state verification query failed"
 
 [[ "$VERIFY_RESULT" == "t" ]] || fail "Final-state invariant failed; verification returned: $VERIFY_RESULT"
 
