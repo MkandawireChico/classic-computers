@@ -44,7 +44,7 @@ export function RentalDetailControls({ rental }: { rental: AdminRentalDetail }) 
 
   return (
     <div className="space-y-4">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <div>
         <p className="mb-1 text-xs font-medium uppercase text-gray-500">Status</p>
@@ -106,7 +106,7 @@ export function RentalDetailControls({ rental }: { rental: AdminRentalDetail }) 
 
       <div>
         <p className="mb-1 text-xs font-medium uppercase text-gray-500">Internal notes (staff only — never shown to the customer)</p>
-        <textarea value={internalNotes} maxLength={1000} onChange={(e) => setInternalNotes(e.target.value)} rows={4} className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm" />
+        <label htmlFor="rental-internal-notes" className="sr-only">Internal notes for staff</label>\n        <textarea id="rental-internal-notes" value={internalNotes} maxLength={1000} onChange={(e) => setInternalNotes(e.target.value)} rows={4} className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm" />
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-slate-500">{internalNotes.length}/1,000</span>
           <Button size="sm" disabled={isPending || internalNotes.length > 1000} className="mt-1" isLoading={isPending} onClick={() => run(() => updateRentalInternalNotesAction({ bookingId: rental.id, notes: internalNotes }))}>
