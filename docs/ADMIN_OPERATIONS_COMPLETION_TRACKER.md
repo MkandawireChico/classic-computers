@@ -1,0 +1,50 @@
+# Admin Operations Completion Tracker
+
+Branch: `redesign/phase-1-foundation`
+
+This is the fixed scope for the current admin-operations workstream. It does not claim the entire Classic Computers redesign is complete.
+
+Status definitions:
+- [x] Implemented in the codebase and confirmed by source review. Runtime verification remains separate.
+- [ ] Outstanding, or not yet verified.
+- Database changes remain proposals until separately approved and tested.
+
+## A. Existing implementation reviewed
+
+- [x] Repair status transitions use conditional updates to detect competing changes.
+- [x] Repair part consumption uses the inventory movement RPC rather than direct stock quantity writes.
+- [x] Repair part removal checks original deduction and prior return records before restoring stock.
+- [x] Rental lifecycle transitions validate allowed stages and required condition reports in the service layer.
+- [x] Rental payment ledger validates payment/refund limits under a booking-row lock.
+- [x] Rental payment provider references have a uniqueness constraint.
+- [x] Rental condition reports are append-only and unique by booking/event.
+- [x] Staff role removal prevents self-removal of the administrator role and checks the last-admin case.
+- [x] Inventory, staff, audit and rental list queries use bounded result sets.
+- [x] Repair, rental and quotation forms hold pending state until asynchronous server actions finish.
+
+## B. Database integrity work outstanding
+
+- [ ] Make repair-part return idempotent under concurrent requests. Current check-then-insert flow is not atomic.
+- [ ] Make rental stock movement and rental status transition one database transaction.
+- [ ] Enforce required rental condition-event stage checks inside the same transaction as the status transition.
+- [ ] Serialize rental charge changes against payment/refund inserts so a charge cannot race with a payment.
+- [ ] Make administrator role removal and last-admin protection atomic under concurrent requests.
+- [ ] Harden `apply_inventory_movement` so a missing inventory row aborts before a movement record is inserted.
+- [ ] Review relevant RPC grants, RLS policies, trigger permissions and unique constraints after proposed schema changes.
+
+## C. Verification and release readiness
+
+- [ ] Add a repeatable automated test harness for service validation and critical state transitions.
+- [ ] Add database tests for concurrent repair returns, rental transitions, charge/payment races and last-admin removal.
+- [ ] Run typecheck, lint and production build on the final branch state; record actual results.
+- [ ] Complete end-to-end admin workflows for repairs, rentals, inventory, staff roles, audit history and quotations.
+- [ ] Complete regression checks for storefront, account, checkout and payment flows affected by shared code.
+- [ ] Review accessibility, mobile layouts, error states and empty/loading states across completed admin workflows.
+- [ ] Produce a release checklist and obtain explicit approval before production deployment.
+
+## D. Verification constraints found during audit
+
+- The package scripts provide `typecheck`, `lint` and `build`, but no dedicated test script or checked-in Vitest/Playwright configuration was found.
+- Recent GitHub Actions runs were cancelled or queued. A green build has not been established by this audit.
+- No database migration in this tracker has been applied. Schema changes require a reviewed migration and explicit approval.
+- Source-level completion does not equal successful runtime or production verification.
