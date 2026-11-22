@@ -138,7 +138,7 @@ Live inspection confirmed all ten are ordinary PL/pgSQL/SQL trigger helpers or i
 - Sets an empty search path on all ten functions and qualifies relation, sequence and built-in function references.
 - Preserves the original SECURITY INVOKER execution model. The functions only manipulate trigger rows, generate identifiers, or read the referral-code collision check; this remediation does not elevate their privileges.
 - Revokes direct API execution from six trigger wrapper functions. Four generator helpers retain their existing execution grants because invoker trigger/application functions call them.
-- Preserves the current referral, inventory status, order number, repair ticket number and tracking-token generation logic.
+- Preserves referral, inventory status, order number and repair ticket number generation. Tracking tokens now use `extensions.gen_random_bytes(16)` encoded as 32 lowercase hexadecimal characters. Live inspection confirmed `pgcrypto` 1.3 is installed in the `extensions` schema and both tracking-token columns are unbounded `text`, so the existing 32-character format is preserved while providing 128 bits of cryptographic randomness.
 
 This is a draft only. Validate sequence/table privileges and trigger behavior in a disposable database before applying. The existing tracking-token generator uses MD5 over PostgreSQL pseudo-random/time inputs; review replacing this with cryptographically secure random bytes as a separate security improvement.
 
