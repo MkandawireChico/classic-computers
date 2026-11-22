@@ -391,7 +391,7 @@ async function consumeRepairPartInventoryInternal(
   return { success: true };
 }
 
-export async function removeRepairPart(partId: string, ticketId: string): Promise<ServiceResult> {
+export export async function removeRepairPart(partId: string, ticketId: string): Promise<ServiceResult> {
   const guardResult = await guard("repairs.write");
   if (guardResult) return guardResult;
 
