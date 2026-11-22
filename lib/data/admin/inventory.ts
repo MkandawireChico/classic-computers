@@ -86,6 +86,38 @@ export async function listInventory(filters: InventoryFilters) {
   return { items, total: count ?? items.length, page, pageSize };
 }
 
+export interface InventoryOverview {
+  totalRecords: number;
+  inStock: number;
+  lowStock: number;
+  outOfStock: number;
+  discontinued: number;
+}
+
+export async function getInventoryOverview(): Promise<InventoryOverview> {
+  const supabase = createClient();
+  const count = async (status?: string) => {
+    let query = (supabase.from("inventory") as any).select("id", { count: "exact", head: true });
+    if (status) query = query.eq("status", status);
+    const { count: total, error } = await query;
+    if (error) {
+      console.error("getInventoryOverview failed:", error.message);
+      throw new Error("Could not load inventory overview. Please refresh the page and try again.");
+    }
+    return total ?? 0;
+  };
+
+  const [totalRecords, inStock, lowStock, outOfStock, discontinued] = await Promise.all([
+    count(),
+    count("in_stock"),
+    count("low_stock"),
+    count("out_of_stock"),
+    count("discontinued"),
+  ]);
+
+  return { totalRecords, inStock, lowStock, outOfStock, discontinued };
+}
+
 export interface MovementRow {
   id: string;
   movement_type: string;
