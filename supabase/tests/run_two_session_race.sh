@@ -51,7 +51,6 @@ fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 [[ -n "$SCENARIO" ]] || { usage; exit 2; }
 [[ -n "$DATABASE_URL" ]] || { usage; fail "DATABASE_URL is required"; }
 command -v psql >/dev/null 2>&1 || fail "psql is required"
-command -v awk >/dev/null 2>&1 || fail "awk is required"
 command -v node >/dev/null 2>&1 || fail "Node.js is required to validate the database URL"
 
 case "$SCENARIO" in
