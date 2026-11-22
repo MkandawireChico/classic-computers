@@ -134,7 +134,13 @@ The advisor reports ten functions:
 - `set_repair_tracking_token`
 - `set_rental_tracking_token`
 
-Inspect each definition and dependencies. For SECURITY DEFINER functions, use an empty search path and fully qualified references. For trigger functions, revoke direct client execution where appropriate. Do not bulk alter functions without checking SQL-language bodies, extension references and trigger dependencies.
+Live inspection confirmed all ten are ordinary PL/pgSQL/SQL trigger helpers or internal generators. Their definitions, attached triggers, sequence dependencies and repository call sites were reviewed. Migration `20261122100000_harden_mutable_search_path_functions.sql` now:
+- Sets an empty search path on all ten functions and qualifies relation, sequence and built-in function references.
+- Uses SECURITY DEFINER only for these internal trigger/generator functions, with the empty search path as a fixed boundary.
+- Revokes direct execution from PUBLIC, anon and authenticated. Existing triggers remain attached; nested generator calls run under the trusted trigger/function owner.
+- Preserves the current referral, inventory status, order number, repair ticket number and tracking-token generation logic.
+
+This is a draft only. Validate function-owner assumptions and trigger behavior in a disposable database before applying. The existing tracking-token generator uses MD5 over PostgreSQL pseudo-random/time inputs; review replacing this with cryptographically secure random bytes as a separate security improvement.
 
 ### 5.4 Security-definer view
 
@@ -150,7 +156,7 @@ No policies means ordinary API roles are denied by default. This might be intent
 
 ## 6. Migration drafts committed to the development branch
 
-Six migrations have been drafted and committed, but none has been applied to the database:
+Seven migrations have been drafted and committed, but none has been applied to the database:
 
 1. `20261122090000_harden_inventory_movement_function.sql` explicitly detects a missing inventory row, rejects zero deltas, checks authentication, uses an empty search path and preserves the authenticated-only RPC grant.
 2. `20261122091000_revoke_trigger_only_function_execution.sql` revokes direct API execution from 23 confirmed trigger-only functions. Their attached triggers remain in place. The list was cross-checked against live `pg_proc` and `pg_trigger` catalog results.
@@ -158,14 +164,15 @@ Six migrations have been drafted and committed, but none has been applied to the
 4. `20261122093000_serialize_rental_charge_updates.sql` adds `set_rental_charge(uuid, numeric)`. It locks the booking before reading payment/refund totals, matching the lock already taken by the payment-validation trigger. The admin rental service now calls this RPC.
 5. `20261122094000_make_rental_status_and_stock_atomic.sql` adds `update_rental_status_atomic(uuid, rental_status_enum)` and strengthens the condition-report trigger. Booking status, checkout/return stock movement and required condition-event checks now share a transaction and booking-row lock. Damage/loss transitions rely on their condition report and status audit rather than invalid zero-quantity inventory movements.
 6. `20261122095000_protect_last_admin_removal.sql` adds a transaction-scoped advisory lock in a `BEFORE DELETE` trigger on `user_roles`, enforcing the last-administrator invariant across concurrent UI requests and direct/cascade deletes. The `remove_user_role_atomic(uuid, uuid)` RPC adds authenticated permission checks and is now used by the admin service.
+7. `20261122100000_harden_mutable_search_path_functions.sql` hardens all ten advisor-flagged functions with empty search paths and qualified references, and revokes direct API execution from internal trigger/generator functions. Existing trigger attachments are preserved.
 
 All six drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
 
 ## 7. Migration sequencing
 
 1. Validate all six migration drafts in a disposable/local PostgreSQL database.
-2. Add concurrent database tests for repair returns, rental charge/payment races, rental condition-stage races, rental checkout/return and last-admin removal.
-3. Harden remaining mutable search paths in scoped batches.
+2. Validate all seven migration drafts, including function-owner and trigger-call behavior, in a disposable/local PostgreSQL database.
+3. Add concurrent database tests for repair returns, rental charge/payment races, rental condition-stage races, rental checkout/return and last-admin removal.
 4. Review public RPC grants, RLS policies and the storefront security-definer view individually.
 5. Run Supabase security and performance advisors.
 6. Run database tests, app typecheck, lint, build and end-to-end regression.
@@ -175,7 +182,7 @@ All six drafts require execution in a disposable/local database and regression t
 ## 8. Current state and constraints
 
 - Database inspection was read-only. The rental payment trigger definition was inspected to confirm its booking-row lock and ledger validation semantics.
-- Six migration drafts are committed to the development branch. None has been applied to any database.
+- Seven migration drafts are committed to the development branch. None has been applied to any database.
 - No live data was changed.
 - No permissions were changed.
 - The live development database runs PostgreSQL 17.6.
