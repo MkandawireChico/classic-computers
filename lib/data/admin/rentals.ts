@@ -85,7 +85,7 @@ export async function getAdminRentalOverview(): Promise<AdminRentalOverview> {
   const dueSoonDate = dueSoon.toISOString().slice(0, 10);
 
   const count = async (configure: (query: any) => any) => {
-    let query = (supabase.from("rental_bookings") as any).select("id", { count: "exact", head: true });
+    const query = (supabase.from("rental_bookings") as any).select("id", { count: "exact", head: true });
     const { count: total, error } = await configure(query);
     if (error) {
       console.error("getAdminRentalOverview failed:", error.message);
