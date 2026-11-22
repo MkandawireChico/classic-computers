@@ -65,15 +65,15 @@ export default async function AdminEmailNotificationsPage() {
 
   return (
     <div className="space-y-5">
-      <header className="border-b border-slate-200 pb-4">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-800">Operations</p>
+      <header className="border-b border-surface-border pb-4">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Operations</p>
         <AdminPageHeader eyebrow="Administration · Communications" title="Email notifications" description="Monitor and manage automated email delivery and notification settings." />
         <p className="mt-2 text-sm leading-6 text-slate-600">Delivery status for saved customer requests. Failed or pending messages can be retried here.</p>
       </header>
 
       {notifications.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center">
-          <h2 className="font-bold text-slate-950">No email notifications yet</h2>
+        <div className="rounded-xl border border-dashed border-surface-border bg-white p-6 text-center">
+          <h2 className="font-bold text-navy-950">No email notifications yet</h2>
           <p className="mt-1 text-sm text-slate-600">New request notifications will appear here after customers submit a request.</p>
         </div>
       ) : (
@@ -84,11 +84,11 @@ export default async function AdminEmailNotificationsPage() {
             const reference = value(payload, "reference") || notification.request_id;
             const label = value(payload, "organisation_name") || value(payload, "customer_name") || value(payload, "student_name") || value(payload, "name") || TYPE_LABEL[type];
             return (
-              <article key={notification.id} className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+              <article key={notification.id} className="rounded-xl border border-surface-border bg-white p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{TYPE_LABEL[type]}</p>
-                    <h2 className="mt-1 break-words text-base font-bold text-slate-950">{label}</h2>
+                    <h2 className="mt-1 break-words text-base font-bold text-navy-950">{label}</h2>
                     <p className="mt-1 text-sm text-slate-600">Reference {reference}</p>
                     <p className="mt-2 text-xs text-slate-500">Created {new Date(notification.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "medium", timeStyle: "short" })} · Attempts {notification.attempt_count}</p>
                     {notification.last_attempt_at ? <p className="mt-1 text-xs text-slate-500">Last attempt {new Date(notification.last_attempt_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "medium", timeStyle: "short" })}</p> : null}
@@ -100,8 +100,8 @@ export default async function AdminEmailNotificationsPage() {
                   </div>
                   <Badge variant={STATUS_VARIANT[notification.status] ?? "neutral"}>{notification.status}</Badge>
                 </div>
-                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
-                  <Link href={requestLink(type, notification.request_id)} className="inline-flex min-h-10 items-center text-sm font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700">Open request</Link>
+                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-surface-border pt-4">
+                  <Link href={requestLink(type, notification.request_id)} className="inline-flex min-h-10 items-center text-sm font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Open request</Link>
                   {notification.status === "failed" || notification.status === "pending" ? <RetryAdminEmailButton notificationId={notification.id} /> : null}
                   {notification.status === "sent" && notification.sent_at ? <span className="text-xs text-slate-500">Sent {new Date(notification.sent_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "medium", timeStyle: "short" })}</span> : null}
                 </div>
