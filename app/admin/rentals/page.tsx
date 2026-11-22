@@ -87,7 +87,7 @@ export default async function AdminRentalsPage({
 
       <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
         <table className="w-full min-w-[600px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
+          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
               <th className="p-3">Product</th>
               <th className="p-3">Customer</th>
@@ -98,7 +98,7 @@ export default async function AdminRentalsPage({
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={4} className="p-6 text-center text-gray-500">
+                <td colSpan={4} className="p-6 text-center text-slate-500">
                   No rentals found.
                 </td>
               </tr>
@@ -110,8 +110,8 @@ export default async function AdminRentalsPage({
                       {r.product_name ?? "Rental"}
                     </Link>
                   </td>
-                  <td className="p-3 text-gray-700">{r.customer_name ?? r.guest_name ?? "—"}</td>
-                  <td className="p-3 text-gray-600">
+                  <td className="p-3 text-slate-700">{r.customer_name ?? r.guest_name ?? "—"}</td>
+                  <td className="p-3 text-slate-600">
                     <span>{r.start_date} – {r.end_date}</span> (×{r.quantity})
                   </td>
                   <td className="p-3">
