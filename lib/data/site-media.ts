@@ -32,14 +32,11 @@ export const getSiteMedia = cache(async function getSiteMedia(
 export const getActivePromotions = cache(async function getActivePromotions(): Promise<PublicPromotion[]> {
   try {
     const supabase = createClient();
-    const now = new Date().toISOString();
     const { data, error } = await (supabase.from("site_promotions") as any)
       .select("id, title, description, cta_label, cta_url, display_order, media:site_media!inner(id, storage_path, alt_text, title, media_type, mime_type)")
       .eq("is_active", true)
       .eq("media.is_active", true)
       .eq("media.placement", "promotions")
-      .or(`starts_at.is.null,starts_at.lte.${now}`)
-      .or(`ends_at.is.null,ends_at.gt.${now}`)
       .order("display_order", { ascending: true });
 
     if (error) {
