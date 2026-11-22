@@ -16,6 +16,7 @@ export async function assignTechnicianAction(input: unknown) {
   const result = await repairService.assignTechnician(input);
   if (result.success && typeof input === "object" && input && "ticketId" in input) {
     revalidatePath(`/admin/repairs/${(input as any).ticketId}`);
+    revalidatePath("/admin/repairs");
   }
   return result;
 }
@@ -24,6 +25,8 @@ export async function setRepairQuoteAction(input: unknown) {
   const result = await repairService.setRepairQuote(input);
   if (result.success && typeof input === "object" && input && "ticketId" in input) {
     revalidatePath(`/admin/repairs/${(input as any).ticketId}`);
+    revalidatePath(`/account/repairs/${(input as any).ticketId}`);
+    revalidatePath("/account/repairs");
   }
   return result;
 }
@@ -32,6 +35,9 @@ export async function addRepairUpdateAction(input: unknown) {
   const result = await repairService.addRepairUpdate(input);
   if (result.success && typeof input === "object" && input && "ticketId" in input) {
     revalidatePath(`/admin/repairs/${(input as any).ticketId}`);
+    if (typeof input === "object" && input && "ticketId" in input) {
+      revalidatePath(`/account/repairs/${(input as any).ticketId}`);
+    }
   }
   return result;
 }
