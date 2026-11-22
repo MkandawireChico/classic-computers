@@ -138,153 +138,45 @@ export async function updateRentalStatus(input: unknown): Promise<ServiceResult>
 
   const parsed = statusSchema.safeParse(input);
   if (!parsed.success) return { success: false, error: "Invalid status." };
-  const { bookingId, newStatus } = parsed.data;
 
   const supabase = createClient();
-  const { data: booking, error: bookingError } = await (supabase.from("rental_bookings") as any)
-    .select("status, quantity, rental_product_id, rental_products ( product_id, variant_id )")
-    .eq("id", bookingId)
-    .maybeSingle();
-  if (bookingError) {
-    console.error("updateRentalStatus booking lookup failed:", bookingError.message);
-    return { success: false, error: "Could not verify the current rental status. No change was made. Refresh and try again." };
-  }
-  if (!booking) return { success: false, error: "Rental not found." };
+  const { error } = await (supabase as any).rpc("update_rental_status_atomic", {
+    p_booking_id: parsed.data.bookingId,
+    p_new_status: parsed.data.newStatus,
+  });
 
-  const allowed = RENTAL_STATUS_TRANSITIONS[booking.status] ?? [];
-  if (!allowed.includes(newStatus)) {
-    return { success: false, error: `Cannot move from "${booking.status}" to "${newStatus}".` };
-  }
-
-  const requiredConditionEvent: Record<string, string> = {
-    active: "checkout",
-    returned: "return",
-    damaged: "damage",
-    lost: "loss",
-  };
-  const conditionEvent = requiredConditionEvent[newStatus];
-  if (conditionEvent) {
-    const { data: report, error: reportError } = await ((supabase as any).from("rental_condition_reports") as any)
-      .select("id")
-      .eq("booking_id", bookingId)
-      .eq("event_type", conditionEvent)
-      .limit(1)
-      .maybeSingle();
-    if (reportError) return { success: false, error: "Could not verify the required equipment condition report. No status change was made." };
-    if (!report) return { success: false, error: `Record the equipment ${conditionEvent} condition before changing this rental status.` };
-  }
-
-  const inventoryEffect = INVENTORY_EFFECT[newStatus];
-  if (inventoryEffect && !booking.rental_products?.product_id) {
-    console.error("updateRentalStatus missing rental product link:", { bookingId, rentalProductId: booking.rental_product_id });
-    return { success: false, error: "This rental is not linked to a valid product. No status change was made. Correct the rental product record before processing this transition." };
-  }
-
-  if (inventoryEffect) {
-    // apply_inventory_movement enforces inventory.write or inventory.adjust
-    // inside PostgreSQL. Check the same permissions here so rental staff get
-    // a clear, actionable response before any stock operation is attempted.
-    try {
-      await requirePermission("inventory.write");
-    } catch (error) {
-      if (!(error instanceof AuthorizationError)) throw error;
-      try {
-        await requirePermission("inventory.adjust");
-      } catch (adjustError) {
-        if (!(adjustError instanceof AuthorizationError)) throw adjustError;
-        return { success: false, error: "You need inventory write or inventory adjustment permission to process this rental stock movement. Ask an administrator to update your role." };
-      }
-    }
-
-    let inventoryRowQuery = (supabase.from("inventory") as any)
-      .select("id")
-      .eq("product_id", booking.rental_products.product_id);
-
-    if (booking.rental_products.variant_id) {
-      inventoryRowQuery = inventoryRowQuery.eq("variant_id", booking.rental_products.variant_id);
-    } else {
-      inventoryRowQuery = inventoryRowQuery.is("variant_id", null);
-    }
-
-    const { data: inventoryRow, error: inventoryLookupError } = await inventoryRowQuery.maybeSingle();
-    if (inventoryLookupError) {
-      return { success: false, error: "Could not verify the rental stock record. No status change was made." };
-    }
-    if (!inventoryRow) {
-      return { success: false, error: "This rental has no matching inventory record. Add or correct its stock record before processing handover or return." };
-    }
-
-    const delta = inventoryEffect.sign * booking.quantity;
-    const { error: movementError } = await supabase.rpc("apply_inventory_movement" as any, {
-      p_inventory_id: inventoryRow.id,
-      p_movement_type: inventoryEffect.movementType,
-      p_quantity_delta: delta,
-      p_reference_type: "rental_booking",
-      p_reference_id: bookingId,
-      p_note: `Rental ${newStatus} (booking ${bookingId})`,
-    } as any);
-    if (movementError) {
-      return { success: false, error: movementError.message.includes("check constraint")
-        ? "There is not enough available stock to complete this rental handover."
-        : "Could not record the inventory movement. No status change was made." };
-    }
-
-    // The stock movement and status update use separate existing database
-    // operations. Use a conditional status update to prevent two staff
-    // members processing the same transition at once. If another update
-    // wins the race, compensate the stock movement before returning.
-    const { data: updatedBooking, error: statusError } = await (supabase.from("rental_bookings") as any)
-      .update({ status: newStatus })
-      .eq("id", bookingId)
-      .eq("status", booking.status)
-      .select("id")
-      .maybeSingle();
-
-    if (statusError) {
-      // A database/network error does not prove the UPDATE failed to commit.
-      // Compensating stock here risks reversing a checkout/return whose status
-      // change succeeded but whose response was lost. Leave the ledger intact
-      // and require reconciliation against the booking status.
-      console.error("Rental status update outcome is uncertain after stock movement:", statusError.message);
-      return { success: false, error: "The stock movement was recorded, but the rental status update could not be confirmed. Do not retry this transition. Check the booking status and inventory ledger, then reconcile before proceeding." };
-    }
-
-    if (!updatedBooking) {
-      // A confirmed compare-and-set miss means another staff member changed
-      // the status first. Only this unambiguous case is safe to compensate.
-      if (inventoryEffect.sign !== 0) {
-        const compensationType = inventoryEffect.sign < 0 ? "rental_return" : "rental_checkout";
-        const { error: compensationError } = await supabase.rpc("apply_inventory_movement" as any, {
-          p_inventory_id: inventoryRow.id,
-          p_movement_type: compensationType,
-          p_quantity_delta: -delta,
-          p_reference_type: "rental_booking_compensation",
-          p_reference_id: bookingId,
-          p_note: `Compensation for unsuccessful ${newStatus} transition`,
-        } as any);
-        if (compensationError) {
-          console.error("Rental stock compensation failed:", compensationError.message);
-          return { success: false, error: "Another staff member updated this rental, but stock compensation failed. Stop processing this booking and reconcile its inventory ledger." };
-        }
-      }
-      return { success: false, error: "Another staff member updated this rental. Refresh the page before trying again." };
-    }
-    return { success: true };
-  }
-
-  const { data: updatedBooking, error } = await (supabase.from("rental_bookings") as any)
-    .update({ status: newStatus })
-    .eq("id", bookingId)
-    .eq("status", booking.status)
-    .select("id")
-    .maybeSingle();
   if (error) {
-    console.error("updateRentalStatus update failed:", error.message);
-    return { success: false, error: "Could not save the rental status. No change was confirmed. Refresh and try again." };
+    console.error("updateRentalStatus failed:", {
+      bookingId: parsed.data.bookingId,
+      newStatus: parsed.data.newStatus,
+      code: error.code,
+      message: error.message,
+    });
+    const message = error.message.toLowerCase();
+    if (message.includes("rental booking not found")) {
+      return { success: false, error: "Rental not found." };
+    }
+    if (message.includes("cannot move from")) {
+      return { success: false, error: error.message };
+    }
+    if (message.includes("record the equipment")) {
+      return { success: false, error: error.message };
+    }
+    if (message.includes("inventory permission")) {
+      return { success: false, error: "You need inventory write or inventory adjustment permission to process this rental stock movement. Ask an administrator to update your role." };
+    }
+    if (message.includes("matching inventory record") || message.includes("linked to a valid product")) {
+      return { success: false, error: "This rental has no valid matching inventory record. Correct its rental product and stock records before proceeding." };
+    }
+    if (message.includes("check constraint") || message.includes("inventory_quantity_on_hand_check")) {
+      return { success: false, error: "There is not enough available stock to complete this rental handover." };
+    }
+    if (message.includes("permission")) {
+      return { success: false, error: "You don't have permission to manage rentals." };
+    }
+    return { success: false, error: "Could not update the rental. Refresh and verify its current status before trying again." };
   }
-  if (!updatedBooking) {
-    return { success: false, error: "Another staff member updated this rental. Refresh the page before trying again." };
-  }
+
   return { success: true };
 }
 
