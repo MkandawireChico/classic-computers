@@ -131,7 +131,7 @@ export interface MovementRow {
 
 export async function getInventoryDetail(inventoryId: string) {
   const supabase = createClient();
-  const { data } = await (supabase.from("inventory") as any)
+  const { data, error } = await (supabase.from("inventory") as any)
     .select(`
       id, product_id, variant_id, quantity_on_hand, low_stock_threshold, status,
       products ( name, sku ),
@@ -139,22 +139,34 @@ export async function getInventoryDetail(inventoryId: string) {
     `)
     .eq("id", inventoryId)
     .maybeSingle();
+  if (error) {
+    console.error("getInventoryDetail failed:", error.message);
+    throw new Error("Could not load this inventory record. Please refresh the page and try again.");
+  }
   return data;
 }
 
 export async function getInventoryMovements(inventoryId: string, limit = 50): Promise<MovementRow[]> {
   const supabase = createClient();
-  const { data } = await (supabase.from("inventory_movements") as any)
+  const { data, error } = await (supabase.from("inventory_movements") as any)
     .select("id, movement_type, quantity_delta, reference_type, reference_id, note, created_at, created_by")
     .eq("inventory_id", inventoryId)
     .order("created_at", { ascending: false })
     .limit(limit);
+  if (error) {
+    console.error("getInventoryMovements failed:", error.message);
+    throw new Error("Could not load stock movement history. Please refresh the page and try again.");
+  }
 
   const rows = data ?? [];
   const actorIds = Array.from(new Set(rows.map((row: any) => row.created_by).filter(Boolean)));
-  const { data: profiles } = actorIds.length
+  const { data: profiles, error: profileError } = actorIds.length
     ? await (supabase.from("profiles") as any).select("id, full_name").in("id", actorIds)
-    : { data: [] };
+    : { data: [], error: null };
+  if (profileError) {
+    console.error("getInventoryMovements profile lookup failed:", profileError.message);
+    throw new Error("Could not load stock movement staff details. Please refresh the page and try again.");
+  }
   const actorNames = new Map((profiles ?? []).map((profile: any) => [profile.id, profile.full_name]));
 
   return rows.map((row: any) => ({
