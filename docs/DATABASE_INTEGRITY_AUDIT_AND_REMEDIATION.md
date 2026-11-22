@@ -1,0 +1,164 @@
+# Database Integrity Audit and Remediation Design
+
+Branch: `redesign/phase-1-foundation`
+Database inspected: `classic-computers-dev` (PostgreSQL 17.6)
+Audit date: 2026-11-22
+
+This document records read-only findings and proposed remediation. No database schema, data, grants, functions, views or policies were changed during this audit.
+
+## 1. Confirmed inventory movement defect
+
+Live definition of `public.apply_inventory_movement(uuid, movement_type_enum, integer, text, uuid, text)` matches migration `0015_inventory_movements.sql`.
+
+The function updates `public.inventory` and then inserts into `public.inventory_movements`, but it does not check whether the UPDATE affected a row. A nonexistent inventory ID therefore does not raise an error from the UPDATE, while the following ledger INSERT is attempted. The foreign key may reject the insert, but the function should fail explicitly at the missing-row boundary rather than relying on a later constraint error.
+
+Proposed correction:
+- Use a fully qualified table name.
+- Capture the UPDATE row with `RETURNING id INTO ...`.
+- Raise a clear exception if no row was updated.
+- Keep the stock update and movement insert in the same transaction.
+- Change the SECURITY DEFINER function to `SET search_path = ''` and qualify every referenced object, including `public.has_permission`, `public.inventory`, `public.inventory_movements`, and the enum type.
+- Preserve the existing execute grant for authenticated users only.
+- Add SQL tests for valid movement, nonexistent inventory ID, negative-stock constraint, insufficient permission and rollback of ledger insertion.
+
+Current function has execute for authenticated and not anon. This grant is correct in principle and must be preserved.
+
+## 2. Rental payment and condition integrity
+
+The payment trigger locks the booking row with `FOR UPDATE` before checking paid/refunded totals. The charge-update application path does not perform the corresponding locked transaction. This leaves a race between changing the agreed charge and recording a payment.
+
+Proposed correction:
+- Move charge update into a database function that locks the booking row.
+- Re-read paid and refunded totals only after acquiring the same booking lock.
+- Reject a new charge below the net amount already paid, and define explicit treatment for refunds.
+- Make status transition and its required condition report checks operate under the same booking lock.
+- For stock-affecting rental transitions, perform the booking transition and stock movement within one database function/transaction.
+- Preserve audit and status-history triggers, and add idempotency protection for retryable requests.
+
+## 3. Repair part return concurrency
+
+Application code checks whether a return movement exists before restoring stock. Two concurrent requests can both pass the check.
+
+Proposed correction:
+- Enforce a unique idempotency key at the database level for repair-part return movements.
+- Prefer a single database function that locks the repair part row, validates the original consumption movement, checks for an existing return, creates the stock movement, and records the return link atomically.
+- Test simultaneous requests against the same repair part and verify exactly one stock restoration.
+
+Do not add a unique constraint on generic `(reference_type, reference_id)` without first checking all movement types and historical duplicates. Scope the constraint to the specific return event semantics.
+
+## 4. Administrator role removal concurrency
+
+The current application-level last-admin check is vulnerable to two administrators removing each other's admin role concurrently.
+
+Proposed correction:
+- Move the check and delete into one transaction-scoped database function.
+- Serialize admin-role removals using a transaction-level advisory lock or a dedicated singleton guard row.
+- Recount active administrators after acquiring the lock.
+- Reject removal when the target is the final active administrator.
+- Preserve self-removal prevention and audit logging.
+- Test two concurrent removal requests.
+
+## 5. Live Supabase security advisor findings
+
+Security advisor snapshot observed on 2026-11-22:
+
+| Finding | Count | Assessment |
+|---|---:|---|
+| SECURITY DEFINER functions executable by anon | 28 | Requires per-function review |
+| Functions with mutable search_path | 10 | Requires hardening and regression tests |
+| Security-definer view warning | 1 | Inspect view access semantics |
+| RLS enabled with no policies | 2 | Confirm intentional deny-all or add narrow policies |
+
+### 5.1 Trigger-only SECURITY DEFINER functions exposed as RPC
+
+Catalog inspection found trigger-bound functions that are executable by anon and authenticated even though their purpose is trigger execution. Confirmed examples include:
+- `audit_discount_change`
+- `audit_inventory_adjustment`
+- `audit_order_status_change`
+- `audit_products`
+- `audit_rental_status_change`
+- `audit_repair_ticket_change`
+- `audit_review_moderation`
+- `audit_site_settings_change`
+- `audit_student_verification_change`
+- `audit_user_roles_change`
+- `enqueue_admin_email_outbox`
+- `enqueue_admin_review_email`
+- `handle_new_user`
+- `handle_referral_signup`
+- `notify_customer_order_status`
+- `notify_referral_status_change`
+- `notify_rental_status_change`
+- `notify_repair_status_change`
+- `notify_student_verification_decision`
+- `prevent_duplicate_review`
+- `set_ticket_number`
+- `sync_customer_student_status`
+- `verify_review_purchase`
+
+These are attached to table triggers. Direct RPC execution should be revoked from `PUBLIC`, `anon` and `authenticated` after verifying each has no application call site. PostgreSQL triggers invoke their trigger functions without the caller needing EXECUTE permission on the trigger function.
+
+Some trigger functions were already revoked in the latest migration; retain those protections.
+
+### 5.2 SECURITY DEFINER functions needing individual API review
+
+These functions have a direct call surface and must not be blindly revoked:
+- `get_rental_available_quantity(uuid, date, date)`: likely public availability lookup; inspect function body for input bounds, data disclosure and date validation.
+- `record_customer_interest_event(...)`: public analytics ingestion may be intentional; inspect validation, payload limits and abuse controls.
+- `has_permission(uuid, text)` and `has_role(uuid, text)`: exposed helpers accept an arbitrary user UUID. Review whether callers can probe other users' assignments. Prefer deriving identity from `auth.uid()` or restricting direct RPC access while retaining internal policy/function use.
+- `log_audit_event(text, text, uuid, jsonb)`: direct execution permits callers to attempt audit-log writes. Review caller authorization and ensure audit rows cannot be forged.
+- `enqueue_admin_email_outbox()` and `enqueue_admin_review_email()`: trigger-only; revoke direct API execution.
+- `admin_list_customers(...)`, `get_admin_customer_interest_analytics(...)`: authenticated-only administrative RPCs; verify permission checks inside each function, not merely EXECUTE grants.
+- `apply_inventory_movement(...)`, `create_order(...)`: authenticated-only application RPCs; preserve intended grants and inspect internal authorization and input validation.
+
+A blanket revoke of every SECURITY DEFINER function would break intentional application RPCs and is not an acceptable remediation.
+
+### 5.3 Mutable search_path
+
+The advisor reports ten functions:
+- `set_updated_at`
+- `generate_referral_code`
+- `set_referral_code`
+- `sync_inventory_status`
+- `generate_order_number`
+- `set_order_number`
+- `generate_ticket_number`
+- `generate_tracking_token`
+- `set_repair_tracking_token`
+- `set_rental_tracking_token`
+
+Inspect each definition and dependencies. For SECURITY DEFINER functions, use an empty search path and fully qualified references. For trigger functions, revoke direct client execution where appropriate. Do not bulk alter functions without checking SQL-language bodies, extension references and trigger dependencies.
+
+### 5.4 Security-definer view
+
+The advisor flags `public.storefront_inventory_status`. Its live definition is a simple select of `product_id`, `variant_id` and `status` from `public.inventory`. Inspect the view's grants and intended public visibility. If it should respect the caller's policies, recreate it with `WITH (security_invoker = true)` on supported PostgreSQL versions, then verify storefront queries and RLS behavior.
+
+### 5.5 RLS enabled with no policies
+
+The advisor identifies:
+- `public.admin_email_outbox`
+- `public.customer_interest_events`
+
+No policies means ordinary API roles are denied by default. This might be intentional for server-only tables. Verify service-role and backend access patterns. Do not add permissive policies just to silence the advisor.
+
+## 6. Migration sequencing
+
+1. Add tests and inspect all dependent application RPC call sites.
+2. Correct inventory movement function and its grants.
+3. Implement atomic repair return and rental lifecycle functions.
+4. Implement locked rental charge update and admin-role removal.
+5. Harden trigger-only function execute grants and mutable search paths in scoped batches.
+6. Review public RPCs individually and the storefront view.
+7. Run Supabase security and performance advisors.
+8. Run database tests, app typecheck, lint, build and end-to-end regression.
+9. Apply to a disposable/local test database first, then development only after explicit approval.
+10. Production remains untouched until separate release approval.
+
+## 7. Current state and constraints
+
+- Database inspection was read-only.
+- No migrations were created or applied.
+- No live data was changed.
+- No permissions were changed.
+- The live development database runs PostgreSQL 17.6.
+- Supabase documentation recommends empty `search_path` for SECURITY DEFINER functions and explicit grants. The design follows those recommendations.
