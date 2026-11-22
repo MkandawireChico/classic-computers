@@ -101,8 +101,8 @@ export default async function AdminDashboardPage() {
           {canSeeOrders ? (
             <>
               <StatCard label="Total orders" value={stats.totalOrders} description="All recorded orders" />
-              <StatCard label="Pending orders" value={stats.pendingOrders} tone={stats.pendingOrders > 0 ? "warning" : undefined} description="Awaiting initial action" />
-              <StatCard label="Awaiting action" value={stats.ordersAwaitingAction} description="Confirmed or processing" />
+              <StatCard label="Pending orders" value={stats.pendingOrders} tone={stats.pendingOrders > 0 ? "warning" : undefined} description="Awaiting initial action · Open queue" href="/admin/orders?status=pending" />
+              <StatCard label="Awaiting action" value={stats.ordersAwaitingAction} description="Confirmed or processing · Open queue" href="/admin/orders?status=confirmed" />\n              <StatCard label="Ready for pickup" value={stats.readyForPickupOrders} description="Customer collection pending · Open queue" href="/admin/orders?status=ready_for_pickup" />\n              <StatCard label="Out for delivery" value={stats.outForDeliveryOrders} description="Delivery completion pending · Open queue" href="/admin/orders?status=out_for_delivery" />
             </>
           ) : null}
           {canSeeSales ? <StatCard label="Completed sales" value={formatMoney(stats.salesTotalMwk)} description="Completed orders · MWK" /> : null}
