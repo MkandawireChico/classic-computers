@@ -41,10 +41,11 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-2">
-      {error ? <p className="w-full text-xs text-status-danger">{error}</p> : null}
+      {error ? <p role="alert" aria-live="assertive" className="w-full text-xs text-status-danger">{error}</p> : null}
       <div className="space-y-1">
-        <label className="text-xs font-medium text-gray-700">Reason</label>
+        <label htmlFor="stock-movement-reason" className="text-xs font-medium text-gray-700">Reason</label>
         <select
+          id="stock-movement-reason"
           value={movementType}
           onChange={(e) => setMovementType(e.target.value)}
           className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
@@ -57,18 +58,22 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
         </select>
       </div>
       <div className="space-y-1">
-        <label className="text-xs font-medium text-gray-700">Change (+/-)</label>
+        <label htmlFor="stock-movement-quantity" className="text-xs font-medium text-gray-700">Change (+/-)</label>
         <input
+          id="stock-movement-quantity"
           type="number"
           step="1"
+          min="-2147483647"
+          max="2147483647"
           value={delta}
           onChange={(e) => setDelta(Number(e.target.value))}
           className="w-24 rounded-card border border-surface-border px-2 py-1.5 text-sm"
         />
       </div>
       <div className="space-y-1">
-        <label className="text-xs font-medium text-gray-700">Note</label>
+        <label htmlFor="stock-movement-note" className="text-xs font-medium text-gray-700">Note</label>
         <input
+          id="stock-movement-note"
           value={note}
           required
           placeholder="Reason for this stock change"
