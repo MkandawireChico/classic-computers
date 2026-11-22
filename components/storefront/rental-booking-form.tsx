@@ -356,7 +356,7 @@ export function RentalBookingForm({
                     if (nextEndDate !== endDate) setEndDate(nextEndDate);
                     void checkAvailability(nextStartDate, nextEndDate);
                   }}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 {validationErrors.startDate && (
                   <p id="rental-start-error" className="text-sm text-rose-600">{validationErrors.startDate}</p>
@@ -378,7 +378,7 @@ export function RentalBookingForm({
                     setEndDate(e.target.value);
                     void checkAvailability(startDate, e.target.value);
                   }}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 {validationErrors.endDate && (
                   <p id="rental-end-error" className="text-sm text-rose-600">{validationErrors.endDate}</p>
@@ -400,7 +400,7 @@ export function RentalBookingForm({
                 value={quantity}
                 onChange={(e) => setQuantity(Math.min(10, Math.max(1, Number(e.target.value) || 1)))}
                 placeholder="e.g. 1"
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
               {validationErrors.quantity && (
                 <p id="rental-quantity-error" className="text-sm text-rose-600">{validationErrors.quantity}</p>
@@ -447,7 +447,7 @@ export function RentalBookingForm({
                   value={formData.guestName}
                   onChange={(e) => setFormData({ ...formData, guestName: e.target.value })}
                   autoComplete="name"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 {validationErrors.guestName && (
                   <p id="rental-guest-name-error" className="text-sm text-rose-600">{validationErrors.guestName}</p>
@@ -467,7 +467,7 @@ export function RentalBookingForm({
                   onChange={(e) => setFormData({ ...formData, guestPhone: e.target.value })}
                   autoComplete="tel"
                   placeholder="+265..."
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 {validationErrors.guestPhone && (
                   <p id="rental-guest-phone-error" className="text-sm text-rose-600">{validationErrors.guestPhone}</p>
@@ -486,7 +486,7 @@ export function RentalBookingForm({
                 onChange={(e) => setFormData({ ...formData, guestEmail: e.target.value })}
                 autoComplete="email"
                 placeholder="your@email.com"
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -542,7 +542,7 @@ export function RentalBookingForm({
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 rows={3}
                 placeholder="Any special requirements or notes"
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
               <p className="text-right text-xs text-slate-400">{formData.notes.length}/500 characters</p>
             </div>
