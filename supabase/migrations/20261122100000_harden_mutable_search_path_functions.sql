@@ -125,12 +125,7 @@ LANGUAGE sql
 SECURITY INVOKER
 SET search_path = ''
 AS $function$
-  SELECT pg_catalog.md5(
-    pg_catalog.random()::text ||
-    pg_catalog.clock_timestamp()::text ||
-    pg_catalog.random()::text ||
-    pg_catalog.random()::text
-  );
+  SELECT pg_catalog.encode(extensions.gen_random_bytes(16), 'hex');
 $function$;
 
 CREATE OR REPLACE FUNCTION public.set_repair_tracking_token()
