@@ -163,20 +163,29 @@ export async function assignTechnician(input: unknown): Promise<ServiceResult> {
   return { success: true };
 }
 
-const quoteSchema = z.object({ ticketId: z.string().uuid(), quoteAmount: z.coerce.number().min(0) });
+const quoteSchema = z.object({
+  ticketId: z.string().uuid(),
+  quoteAmount: z.coerce.number().finite().min(0).max(1_000_000_000),
+});
 
 export async function setRepairQuote(input: unknown): Promise<ServiceResult> {
-  const actionGuard = await assertCanActOnTicket((input as any)?.ticketId);
+  const parsed = quoteSchema.safeParse(input);
+  if (!parsed.success) return { success: false, error: "Enter a valid repair quotation amount." };
+
+  const actionGuard = await assertCanActOnTicket(parsed.data.ticketId);
   if (actionGuard) return actionGuard;
 
-  const parsed = quoteSchema.safeParse(input);
-  if (!parsed.success) return { success: false, error: "Invalid quote amount." };
-
   const supabase = createClient();
-  const { error } = await (supabase.from("repair_tickets") as any)
+  const { data: updated, error } = await (supabase.from("repair_tickets") as any)
     .update({ quote_amount: parsed.data.quoteAmount })
-    .eq("id", parsed.data.ticketId);
-  if (error) return { success: false, error: "Could not set quote." };
+    .eq("id", parsed.data.ticketId)
+    .select("id")
+    .maybeSingle();
+  if (error) {
+    console.error("setRepairQuote failed:", error.message);
+    return { success: false, error: "Could not save the repair quotation. Refresh and try again." };
+  }
+  if (!updated) return { success: false, error: "Repair ticket not found or unavailable for updates." };
   return { success: true };
 }
 
@@ -469,8 +478,19 @@ export async function removeRepairPart(partId: string, ticketId: string): Promis
     }
   }
 
-  const { error } = await (supabase.from("repair_parts") as any).delete().eq("id", partId).eq("ticket_id", ticketId);
-  if (error) return { success: false, error: "Could not remove part." };
+  const { data: removed, error } = await (supabase.from("repair_parts") as any)
+    .delete()
+    .eq("id", partId)
+    .eq("ticket_id", ticketId)
+    .select("id")
+    .maybeSingle();
+  if (error) {
+    console.error("removeRepairPart delete failed:", error.message);
+    return { success: false, error: "Could not remove the repair part. Check the repair and inventory records before trying again." };
+  }
+  if (!removed) {
+    return { success: false, error: "The repair part was already removed or changed. Refresh the repair before continuing." };
+  }
   return { success: true };
 }
 
