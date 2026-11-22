@@ -43,12 +43,12 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
               const active = item.href === "/admin" ? pathname === "/admin" : pathname === item.href || pathname.startsWith(item.href + "/");
               return (
                 <Link key={item.href} href={item.href} onClick={() => mobile && setMobileOpen(false)} aria-current={active ? "page" : undefined}
-                  className={"group relative flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 " + (active ? "bg-white text-slate-950 shadow-lg" : "text-slate-300 hover:bg-white/[0.08] hover:text-white")}>
-                  <span aria-hidden="true" className={"flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-black tracking-wide " + (active ? "bg-cyan-100 text-cyan-800" : "bg-white/[0.08] text-slate-300 group-hover:bg-white/[0.13] group-hover:text-white")}>
+                  className={"group relative flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 " + (active ? "bg-white text-slate-950 shadow-lg" : "text-slate-300 hover:bg-white/[0.08] hover:text-white")}>
+                  <span aria-hidden="true" className={"flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-black tracking-wide " + (active ? "bg-brand-100 text-brand-800" : "bg-white/[0.08] text-slate-300 group-hover:bg-white/[0.13] group-hover:text-white")}>
                     {item.label.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
                   </span>
                   <span className="min-w-0 flex-1">{item.label}</span>
-                  {active ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cyan-600" /> : null}
+                  {active ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-600" /> : null}
                 </Link>
               );
             })}
@@ -67,7 +67,7 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
             <p className="truncate text-sm font-bold text-slate-900">{getCurrentSection(pathname)}</p>
           </div>
           <button type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-admin-navigation"
-            className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl bg-slate-950 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2">
+            className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl bg-slate-950 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <span aria-hidden="true" className="flex w-4 flex-col gap-1"><span className="h-0.5 w-4 rounded bg-current" /><span className="h-0.5 w-3 rounded bg-current" /><span className="h-0.5 w-4 rounded bg-current" /></span>
             Menu
           </button>
@@ -81,7 +81,7 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-400 text-sm font-black text-slate-950">CC</span>
-                <div className="min-w-0"><p className="truncate text-sm font-extrabold text-white">Classic Computers</p><p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.17em] text-cyan-300">Admin workspace</p></div>
+                <div className="min-w-0"><p className="truncate text-sm font-extrabold text-white">Classic Computers</p><p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.17em] text-brand-300">Admin workspace</p></div>
               </div>
               <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 text-xl text-slate-300 transition hover:bg-white/10 hover:text-white">×</button>
             </div>
