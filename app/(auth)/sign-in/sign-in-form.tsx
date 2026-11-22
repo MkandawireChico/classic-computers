@@ -14,7 +14,7 @@ const initialState: AuthActionState = { error: null };
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" isLoading={pending} className="min-h-12 w-full rounded-2xl bg-[#0b2238] px-6 py-4 text-base font-bold text-white shadow-lg shadow-slate-900/10 transition-all duration-300 hover:bg-cyan-800 hover:shadow-xl hover:-translate-y-0.5">
+    <Button type="submit" isLoading={pending} className="min-h-12 w-full rounded-2xl bg-brand-700 px-6 py-4 text-base font-bold text-white shadow-lg shadow-brand-900/15 transition-all duration-300 hover:bg-brand-800 hover:shadow-xl hover:-translate-y-0.5">
       Sign in
     </Button>
   );
@@ -85,7 +85,7 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
 
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t-2 border-slate-200" />
+          <span className="w-full border-t-2 border-surface-border" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
           <span className="bg-white px-3 text-sm font-bold text-slate-500">Or continue with email</span>
@@ -112,7 +112,7 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
         ) : null}
 
         <div className="space-y-2">
-          <label htmlFor="email" className="text-sm font-bold text-slate-700">
+          <label htmlFor="email" className="text-sm font-bold text-navy-800">
             Email
           </label>
           <input
@@ -122,16 +122,16 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
             type="email"
             autoComplete="email"
             required
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium focus:border-cyan-500 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition-all"
+            className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
           />
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label htmlFor="password" className="text-sm font-bold text-slate-700">
+            <label htmlFor="password" className="text-sm font-bold text-navy-800">
               Password
             </label>
-            <a href="/reset-password" className="text-sm font-bold text-cyan-800 hover:text-cyan-600 transition-colors">
+            <a href="/reset-password" className="text-sm font-bold text-brand-700 hover:text-brand-900 transition-colors">
               Forgot password?
             </a>
           </div>
@@ -141,7 +141,7 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
             type="password"
             autoComplete="current-password"
             required
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium focus:border-cyan-500 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition-all"
+            className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
           />
         </div>
 
