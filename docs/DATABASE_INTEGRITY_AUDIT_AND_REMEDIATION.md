@@ -155,6 +155,26 @@ The advisor identifies `public.admin_email_outbox` and `public.customer_interest
 
 These no-policy findings are intentional deny-by-default controls, not missing customer-facing policies. Do not add broad policies to silence the advisor. Continue reviewing the RPC's authorization and abuse resistance separately. Migration `20261122102000_empty_search_path_for_public_rpc_helpers.sql` also pins the analytics ingestion RPC, admin analytics RPC, public rental availability RPC and admin email outbox trigger to an empty search path after confirming their relation and auth references are schema-qualified.
 
+### 5.6 Latest advisor snapshot
+
+A fresh security-advisor run on 2026-11-22 returned the same live database findings because none of the proposed migrations has been applied:
+
+| Finding | Count | Current interpretation |
+|---|---:|---|
+| Anonymous execution of SECURITY DEFINER functions | 28 | 23 trigger-only functions plus five individually reviewed RPC/helper functions |
+| Authenticated execution of SECURITY DEFINER functions | 32 | Includes the 23 trigger-only functions plus intended authenticated RPCs |
+| Mutable function search path not explicitly set | 10 | Addressed in draft migration 7 |
+| Security-definer view | 1 | Narrow public storefront availability view; accepted exception pending replacement design |
+| RLS enabled with no policies | 2 | Both intentionally deny direct API access |
+| Leaked-password protection disabled | 1 | Auth dashboard configuration follow-up |
+| Extension installed in public schema | 1 | `citext`; assess migration to a non-exposed extension schema |
+
+The 28 anonymous SECURITY DEFINER functions separate into 23 trigger-only functions and five functions with intentional or separately reviewed call surfaces: `get_rental_available_quantity`, `has_permission`, `has_role`, `log_audit_event` and `record_customer_interest_event`. Draft migrations 2 and 8 address the 23 trigger-only functions and three helper functions. The two remaining anonymous RPCs are intentional public interfaces: computed rental availability and validated customer-interest event ingestion.
+
+The 32 authenticated findings include the trigger-only functions plus six intended application RPCs: `admin_list_customers`, `apply_inventory_movement`, `create_order`, `get_admin_customer_interest_analytics`, `get_rental_available_quantity` and `record_customer_interest_event`. Each requires its own permission, ownership or input-validation checks. The definitions reviewed for the first four contain internal authorization/ownership checks; the latter two intentionally support public storefront availability and analytics ingestion.
+
+The advisor also confirms the two no-policy RLS tables and the security-definer view. These are not being changed blindly. No live database change has been made.
+
 ## 6. Migration drafts committed to the development branch
 
 Nine migrations have been drafted and committed, but none has been applied to the database:
