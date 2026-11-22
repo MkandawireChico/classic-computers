@@ -61,11 +61,11 @@ function BusinessInfoForm({ initial }: { initial: Record<string, string | null> 
       <div className="grid max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
         {(["name", "address", "phone", "whatsapp", "email"] as const).map((field) => (
           <div key={field} className="space-y-1 sm:col-span-2">
-            <label className="text-xs font-medium capitalize text-gray-700">{field}</label>
+            <label className="text-xs font-medium capitalize text-slate-700">{field}</label>
             <input
               value={form.values[field] ?? ""}
               onChange={(e) => form.setValues((v) => ({ ...v, [field]: e.target.value }))}
-              className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+              className="w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
           </div>
         ))}
@@ -86,12 +86,12 @@ function HoursForm({ initial }: { initial: { enabled: boolean; schedule: string 
       </CardHeader>
       {form.error ? <Alert variant="danger">{form.error}</Alert> : null}
       {form.saved ? <Alert variant="success">Saved.</Alert> : null}
-      <label className="mb-2 flex items-center gap-2 text-sm text-gray-700">
+      <label className="mb-2 flex items-center gap-2 text-sm text-slate-700">
         <input
           type="checkbox"
           checked={form.values.enabled}
           onChange={(e) => form.setValues((v) => ({ ...v, enabled: e.target.checked }))}
-          className="h-4 w-4 rounded border-surface-border text-brand-500"
+          className="h-4 w-4 rounded border-surface-border text-brand-700 focus:ring-brand-500"
         />
         Show hours publicly
       </label>
@@ -99,7 +99,7 @@ function HoursForm({ initial }: { initial: { enabled: boolean; schedule: string 
         value={form.values.schedule ?? ""}
         onChange={(e) => form.setValues((v) => ({ ...v, schedule: e.target.value }))}
         placeholder="e.g. Mon-Sat 8:00-18:00, closed Sunday"
-        className="w-full max-w-md rounded-card border border-surface-border px-2 py-1.5 text-sm"
+        className="w-full max-w-md rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
       />
       <Button size="sm" className="mt-3 block" onClick={form.save} isLoading={form.isPending}>
         Save
@@ -118,13 +118,13 @@ function PaymentMethodsForm({ initial }: { initial: Record<string, boolean> }) {
       </CardHeader>
       {form.error ? <Alert variant="danger">{form.error}</Alert> : null}
       {form.saved ? <Alert variant="success">Saved.</Alert> : null}
-      <p className="mb-2 text-xs text-gray-500">
+      <p className="mb-2 text-xs text-slate-500">
         Only enabled methods appear as options at checkout — no payment credentials are stored
         here.
       </p>
       <div className="space-y-1">
         {methods.map((m) => (
-          <label key={m} className="flex items-center gap-2 text-sm text-gray-700">
+          <label key={m} className="flex items-center gap-2 text-sm text-slate-700">
             <input
               type="checkbox"
               checked={Boolean(form.values[m])}
@@ -151,11 +151,11 @@ function StatisticsForm({ initial }: { initial: { enabled: boolean; products: nu
       </CardHeader>
       {form.error ? <Alert variant="danger">{form.error}</Alert> : null}
       {form.saved ? <Alert variant="success">Saved.</Alert> : null}
-      <p className="mb-2 text-xs text-gray-500">
+      <p className="mb-2 text-xs text-slate-500">
         Disabled by default — these are never shown until you enable them AND fill in real,
         verified numbers.
       </p>
-      <label className="mb-2 flex items-center gap-2 text-sm text-gray-700">
+      <label className="mb-2 flex items-center gap-2 text-sm text-slate-700">
         <input
           type="checkbox"
           checked={form.values.enabled}
@@ -167,12 +167,12 @@ function StatisticsForm({ initial }: { initial: { enabled: boolean; products: nu
       <div className="grid max-w-md grid-cols-3 gap-2">
         {(["products", "years", "happy_clients"] as const).map((field) => (
           <div key={field} className="space-y-1">
-            <label className="text-xs font-medium capitalize text-gray-700">{field.replace("_", " ")}</label>
+            <label className="text-xs font-medium capitalize text-slate-700">{field.replace("_", " ")}</label>
             <input
               type="number"
               value={form.values[field] ?? ""}
               onChange={(e) => form.setValues((v) => ({ ...v, [field]: e.target.value ? Number(e.target.value) : null }))}
-              className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+              className="w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
           </div>
         ))}
@@ -199,11 +199,11 @@ function RepairSettingsForm({ initial }: { initial: Record<string, unknown> }) {
       </CardHeader>
       {form.error ? <Alert variant="danger">{form.error}</Alert> : null}
       {form.saved ? <Alert variant="success">Saved.</Alert> : null}
-      <p className="mb-3 max-w-2xl text-sm text-gray-600">
+      <p className="mb-3 max-w-2xl text-sm text-slate-600">
         Set the internal labour cost per technician hour in MWK. This rate is used for repair cost estimates only. Leave the field blank until management confirms a rate. No default wage is assumed.
       </p>
       <div className="max-w-sm space-y-1">
-        <label className="text-xs font-medium text-gray-700">Internal labour cost per hour (MWK)</label>
+        <label className="text-xs font-medium text-slate-700">Internal labour cost per hour (MWK)</label>
         <input
           type="number"
           min="0"
@@ -212,9 +212,9 @@ function RepairSettingsForm({ initial }: { initial: Record<string, unknown> }) {
           value={rate}
           onChange={(e) => form.setValues((v) => ({ ...v, internal_labour_rate_mwk_per_hour: e.target.value === "" ? "" : Number(e.target.value) }))}
           placeholder="Enter approved hourly cost"
-          className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+          className="w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
-        <p className="text-xs text-gray-500">Use the company’s internal cost per hour, not the customer billing rate.</p>
+        <p className="text-xs text-slate-500">Use the company’s internal cost per hour, not the customer billing rate.</p>
       </div>
       <Button size="sm" className="mt-3" onClick={form.save} isLoading={form.isPending} disabled={!valid}>
         Save repair settings
