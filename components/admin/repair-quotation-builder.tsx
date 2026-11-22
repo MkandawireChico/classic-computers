@@ -72,20 +72,20 @@ export function RepairQuotationBuilder({ ticketId }: { ticketId: string }) {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">Discount authorised by Classic Computers (MWK)</label>
-          <input type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+          <label htmlFor="repair-quotation-discount" className="mb-1 block text-xs font-medium text-slate-600">Discount authorised by Classic Computers (MWK)</label>
+          <input id="repair-quotation-discount" type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">Reason for discount</label>
-          <input value={discountReason} maxLength={300} onChange={(e) => setDiscountReason(e.target.value)} placeholder="Required when a discount is applied" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+          <label htmlFor="repair-quotation-discount-reason" className="mb-1 block text-xs font-medium text-slate-600">Reason for discount</label>
+          <input id="repair-quotation-discount-reason" value={discountReason} maxLength={300} onChange={(e) => setDiscountReason(e.target.value)} placeholder="Required when a discount is applied" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">Quotation valid until</label>
-          <input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+          <label htmlFor="repair-quotation-valid-until" className="mb-1 block text-xs font-medium text-slate-600">Quotation valid until</label>
+          <input id="repair-quotation-valid-until" type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">Customer notes / terms</label>
-          <input value={notes} maxLength={2000} onChange={(e) => setNotes(e.target.value)} placeholder="Optional" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+          <label htmlFor="repair-quotation-notes" className="mb-1 block text-xs font-medium text-slate-600">Customer notes / terms</label>
+          <input id="repair-quotation-notes" value={notes} maxLength={2000} onChange={(e) => setNotes(e.target.value)} placeholder="Optional" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
         </div>
       </div>
 
