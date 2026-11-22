@@ -1,4 +1,4 @@
-import { Card } from "@/components/ui/card";
+import Link from "next/link";\nimport { Card } from "@/components/ui/card";
 
 export function StatCard({
   label,
