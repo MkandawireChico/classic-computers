@@ -18,12 +18,23 @@ Scenarios:
   rental-payment-wins
   rental-charge-wins
   last-admin-wins
+  inventory-decrement-wins
+  rental-checkout-wins
+  rental-return-wins
+  repair-part-removal-wins
+  condition-report-wins
 
 Required environment variables:
   Rental scenarios:
     RENTAL_USER_ID, BOOKING_ID, PAYMENT_REFERENCE
   Last-admin scenario:
     OPERATOR_USER_ID, ADMIN_A_USER_ID, ADMIN_B_USER_ID, ADMIN_ROLE_ID
+  Inventory scenario:
+    INVENTORY_USER_ID, INVENTORY_ID, MOVEMENT_A_ID, MOVEMENT_B_ID
+  Rental lifecycle scenarios:
+    RENTAL_USER_ID, BOOKING_ID
+  Repair scenario:
+    REPAIR_USER_ID, PART_ID, TICKET_ID
 
 Optional:
   HOLD_SECONDS (default 5)
@@ -65,6 +76,41 @@ case "$SCENARIO" in
     EXPECTED_ERROR="Cannot remove the last administrator. Assign another admin first"
     REQUIRED=(OPERATOR_USER_ID ADMIN_A_USER_ID ADMIN_B_USER_ID ADMIN_ROLE_ID)
     ;;
+  inventory-decrement-wins)
+    A="$TEST_DIR/inventory_decrement_wins.session_a.sql"
+    B="$TEST_DIR/inventory_decrement_wins.session_b.sql"
+    VERIFY="$TEST_DIR/inventory_decrement_wins.verify.sql"
+    EXPECTED_ERROR="violates check constraint"
+    REQUIRED=(INVENTORY_USER_ID INVENTORY_ID MOVEMENT_A_ID MOVEMENT_B_ID)
+    ;;
+  rental-checkout-wins)
+    A="$TEST_DIR/rental_checkout_wins.session_a.sql"
+    B="$TEST_DIR/rental_checkout_wins.session_b.sql"
+    VERIFY="$TEST_DIR/rental_checkout_wins.verify.sql"
+    EXPECTED_ERROR='Cannot move from "active" to "active"'
+    REQUIRED=(RENTAL_USER_ID BOOKING_ID)
+    ;;
+  rental-return-wins)
+    A="$TEST_DIR/rental_return_wins.session_a.sql"
+    B="$TEST_DIR/rental_return_wins.session_b.sql"
+    VERIFY="$TEST_DIR/rental_return_wins.verify.sql"
+    EXPECTED_ERROR='Cannot move from "returned" to "returned"'
+    REQUIRED=(RENTAL_USER_ID BOOKING_ID)
+    ;;
+  repair-part-removal-wins)
+    A="$TEST_DIR/repair_part_removal_wins.session_a.sql"
+    B="$TEST_DIR/repair_part_removal_wins.session_b.sql"
+    VERIFY="$TEST_DIR/repair_part_removal_wins.verify.sql"
+    EXPECTED_ERROR="Repair part not found or already removed."
+    REQUIRED=(REPAIR_USER_ID PART_ID TICKET_ID)
+    ;;
+  condition-report-wins)
+    A="$TEST_DIR/condition_report_wins.session_a.sql"
+    B="$TEST_DIR/condition_report_wins.session_b.sql"
+    VERIFY="$TEST_DIR/condition_report_wins.verify.sql"
+    B_EXPECT_SUCCESS=1
+    REQUIRED=(RENTAL_USER_ID BOOKING_ID)
+    ;;
   *) usage; fail "Unknown scenario: $SCENARIO" ;;
 esac
 
@@ -97,13 +143,33 @@ trap cleanup EXIT
 
 PSQL_ARGS=(-X -v ON_ERROR_STOP=1 -Atq -v hold_seconds="$HOLD_SECONDS")
 VERIFY_ARGS=()
-if [[ "$SCENARIO" == rental-* ]]; then
+if [[ "$SCENARIO" == rental-* || "$SCENARIO" == condition-report-wins ]]; then
   PSQL_ARGS+=(
     -v rental_user_id="$RENTAL_USER_ID"
     -v booking_id="$BOOKING_ID"
     -v payment_reference="$PAYMENT_REFERENCE"
   )
-  VERIFY_ARGS=(-v booking_id="$BOOKING_ID" -v payment_reference="$PAYMENT_REFERENCE")
+  if [[ "$SCENARIO" == rental-payment-wins || "$SCENARIO" == rental-charge-wins ]]; then
+    PSQL_ARGS+=(-v payment_reference="$PAYMENT_REFERENCE")
+    VERIFY_ARGS=(-v booking_id="$BOOKING_ID" -v payment_reference="$PAYMENT_REFERENCE")
+  else
+    VERIFY_ARGS=(-v booking_id="$BOOKING_ID")
+  fi
+elif [[ "$SCENARIO" == inventory-decrement-wins ]]; then
+  PSQL_ARGS+=(
+    -v inventory_user_id="$INVENTORY_USER_ID"
+    -v inventory_id="$INVENTORY_ID"
+    -v movement_a_id="$MOVEMENT_A_ID"
+    -v movement_b_id="$MOVEMENT_B_ID"
+  )
+  VERIFY_ARGS=(-v inventory_id="$INVENTORY_ID")
+elif [[ "$SCENARIO" == repair-part-removal-wins ]]; then
+  PSQL_ARGS+=(
+    -v repair_user_id="$REPAIR_USER_ID"
+    -v part_id="$PART_ID"
+    -v ticket_id="$TICKET_ID"
+  )
+  VERIFY_ARGS=(-v part_id="$PART_ID")
 else
   PSQL_ARGS+=(
     -v operator_user_id="$OPERATOR_USER_ID"
@@ -156,13 +222,20 @@ if (( LOCK_SEEN != 1 )); then
   cat "$B_LOG" >&2
   fail "Session B was not observed waiting on a PostgreSQL lock"
 fi
-if (( B_STATUS == 0 )); then
-  cat "$B_LOG" >&2
-  fail "Session B unexpectedly succeeded; expected rejection: $EXPECTED_ERROR"
-fi
-if ! grep -Fq "$EXPECTED_ERROR" "$B_LOG"; then
-  cat "$B_LOG" >&2
-  fail "Session B failed, but not with the expected error: $EXPECTED_ERROR"
+if [[ "${B_EXPECT_SUCCESS:-0}" == "1" ]]; then
+  if (( B_STATUS != 0 )); then
+    cat "$B_LOG" >&2
+    fail "Session B was expected to succeed but exited with code $B_STATUS"
+  fi
+else
+  if (( B_STATUS == 0 )); then
+    cat "$B_LOG" >&2
+    fail "Session B unexpectedly succeeded; expected rejection: $EXPECTED_ERROR"
+  fi
+  if ! grep -Fq "$EXPECTED_ERROR" "$B_LOG"; then
+    cat "$B_LOG" >&2
+    fail "Session B failed, but not with the expected error: $EXPECTED_ERROR"
+  fi
 fi
 
 VERIFY_RESULT="$(psql -X -v ON_ERROR_STOP=1 -Atq "${VERIFY_ARGS[@]}" "$DATABASE_URL" -f "$VERIFY")" || fail "Final-state verification query failed"
