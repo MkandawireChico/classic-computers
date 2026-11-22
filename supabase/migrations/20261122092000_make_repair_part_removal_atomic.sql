@@ -128,5 +128,5 @@ begin
 end;
 $function$;
 
-revoke all on function public.remove_repair_part(uuid, uuid) from public, anon;
+revoke all on function public.remove_repair_part(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.remove_repair_part(uuid, uuid) to authenticated;
