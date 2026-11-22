@@ -150,31 +150,32 @@ No policies means ordinary API roles are denied by default. This might be intent
 
 ## 6. Migration drafts committed to the development branch
 
-Four migrations have been drafted and committed, but none has been applied to the database:
+Five migrations have been drafted and committed, but none has been applied to the database:
 
 1. `20261122090000_harden_inventory_movement_function.sql` explicitly detects a missing inventory row, rejects zero deltas, checks authentication, uses an empty search path and preserves the authenticated-only RPC grant.
 2. `20261122091000_revoke_trigger_only_function_execution.sql` revokes direct API execution from 23 confirmed trigger-only functions. Their attached triggers remain in place. The list was cross-checked against live `pg_proc` and `pg_trigger` catalog results.
-3. `20261122092000_make_repair_part_removal_atomic.sql` adds scoped unique ledger indexes and a locked `remove_repair_part` RPC. The admin repair service now uses this RPC. A live duplicate scan returned no conflicting repair-part consumption or return keys.\n4. `20261122093000_serialize_rental_charge_updates.sql` adds `set_rental_charge(uuid, numeric)`. It locks the booking before reading payment/refund totals, matching the lock already taken by the payment-validation trigger. The admin rental service now calls this RPC instead of reading the ledger before updating the booking.
+3. `20261122092000_make_repair_part_removal_atomic.sql` adds scoped unique ledger indexes and a locked `remove_repair_part` RPC. The admin repair service now uses this RPC. A live duplicate scan returned no conflicting repair-part consumption or return keys.
+4. `20261122093000_serialize_rental_charge_updates.sql` adds `set_rental_charge(uuid, numeric)`. It locks the booking before reading payment/refund totals, matching the lock already taken by the payment-validation trigger. The admin rental service now calls this RPC.
+5. `20261122094000_make_rental_status_and_stock_atomic.sql` adds `update_rental_status_atomic(uuid, rental_status_enum)` and strengthens the condition-report trigger. Booking status, checkout/return stock movement and required condition-event checks now share a transaction and booking-row lock. Damage/loss transitions rely on their condition report and status audit rather than invalid zero-quantity inventory movements.
 
-All four drafts still require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; this migration addresses only the confirmed trigger-only subset.
+All five drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
 
 ## 7. Migration sequencing
 
-1. Add tests and inspect all dependent application RPC call sites.
-2. Correct inventory movement function and its grants.
-3. Implement atomic repair return (draft committed); implement rental lifecycle functions.\n4. Serialize rental charge updates with payment/refund inserts (draft committed); add concurrent database tests.
-4. Implement locked rental charge update and admin-role removal.
-5. Harden trigger-only function execute grants and mutable search paths in scoped batches.
-6. Review public RPCs individually and the storefront view.
-7. Run Supabase security and performance advisors.
-8. Run database tests, app typecheck, lint, build and end-to-end regression.
-9. Apply to a disposable/local test database first, then development only after explicit approval.
-10. Production remains untouched until separate release approval.
+1. Validate the five migration drafts in a disposable/local PostgreSQL database.
+2. Add concurrent database tests for repair returns, rental charge/payment races, rental condition-stage races, rental checkout/return and last-admin removal.
+3. Implement atomic administrator role removal.
+4. Harden remaining mutable search paths in scoped batches.
+5. Review public RPC grants, RLS policies and the storefront security-definer view individually.
+6. Run Supabase security and performance advisors.
+7. Run database tests, app typecheck, lint, build and end-to-end regression.
+8. Apply to development only after explicit approval and successful local validation.
+9. Production remains untouched until separate release approval.
 
 ## 8. Current state and constraints
 
 - Database inspection was read-only. The rental payment trigger definition was inspected to confirm its booking-row lock and ledger validation semantics.
-- Four migration drafts are committed to the development branch. None has been applied to any database.
+- Five migration drafts are committed to the development branch. None has been applied to any database.
 - No live data was changed.
 - No permissions were changed.
 - The live development database runs PostgreSQL 17.6.
