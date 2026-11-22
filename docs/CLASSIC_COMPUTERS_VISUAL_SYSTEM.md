@@ -71,6 +71,32 @@ Promotions are a separate content capability, not another hero placement. Each p
 
 Only active promotions inside their configured date window should appear publicly.
 
+## Whole-project coverage
+
+These rules apply to every route and component, not only the homepage:
+- Storefront, product detail, search, cart and checkout.
+- Sign-in, registration, password recovery and customer account pages.
+- Admin dashboard, navigation, data tables, editors, settings and reporting.
+- Rental, repair, corporate, student, contact and review journeys.
+- Shared dialogs, menus, form fields, alerts, badges, buttons, pagination, loading states and empty states.
+- Desktop, tablet and mobile breakpoints.
+
+## Component standards
+
+- Prefer shared components in components/ui for buttons, cards, badges and alerts.
+- Use the shared brand palette for primary actions, links, focus indicators and active navigation.
+- Use navy for structural emphasis and neutral surfaces for page content.
+- Use semantic status tokens only for success, warning, danger and information.
+- Avoid introducing page-specific hex colours or one-off brand hues.
+- Form fields must have visible labels, clear validation feedback, keyboard focus and consistent sizing.
+- Data tables must remain readable on narrow screens and provide a deliberate overflow or responsive layout.
+- Loading, empty, error and success states must use the same spacing and status language.
+- Keep reduced-motion support and practical touch targets across all routes.
+
+## Audit completion criteria
+
+The project-wide audit is complete only after every route group has been reviewed, shared components have been standardised, responsive layouts have been checked, and typecheck, lint, build and browser regression checks have been run. Code review alone does not count as visual verification.
+
 ## Delivery sequence
 
 1. Establish and document shared design tokens and semantic interaction classes.
