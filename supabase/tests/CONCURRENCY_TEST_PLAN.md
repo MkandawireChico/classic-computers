@@ -1,9 +1,62 @@
 # Database concurrency verification
 
-Status: test plan authored; scenarios have NOT been executed.
+Status: three two-session scenarios have executable local runner scripts; none have been executed. Four additional scenarios remain procedure-only.
 
 Run only against a disposable local Supabase database. Never use the hosted development
 project or production for destructive concurrency tests.
+
+## Runnable two-session scenarios
+
+The repository now includes `run_two_session_race.sh` and independent SQL session files under
+`supabase/tests/concurrency/`. The runner starts two separate `psql` processes, checks
+`pg_stat_activity` to confirm Session B is waiting on a PostgreSQL lock, checks the expected
+business-rule rejection, and runs a final-state assertion.
+
+Prepare committed local fixtures before running a scenario. Do not reuse IDs from the pgTAP
+files because their test transactions roll back.
+
+Rental scenarios require:
+- A booking with `total_charge = 100`, not cancelled, and no payment rows for the
+  `rental-charge-wins` scenario.
+- A test user with `rentals.write`.
+- A unique payment provider reference for each run.
+- For `rental-payment-wins`, the final state must start with no payment rows and
+  Session A inserts 60 MWK.
+- For `rental-charge-wins`, the final state must start with no payment rows and
+  Session A changes the charge to 50 MWK.
+
+Administrator scenario requires:
+- Exactly two rows in `user_roles` assigned the `admin` role.
+- A separate operator user with `users.manage`.
+- Both target administrator user IDs and the actual admin role ID.
+
+Example invocations from the repository root:
+
+```bash
+DATABASE_URL='postgresql://postgres:postgres@127.0.0.1:54322/postgres' \
+RENTAL_USER_ID='<user-uuid>' BOOKING_ID='<booking-uuid>' \
+PAYMENT_REFERENCE='race-payment-001' \
+bash supabase/tests/run_two_session_race.sh rental-payment-wins
+
+DATABASE_URL='postgresql://postgres:postgres@127.0.0.1:54322/postgres' \
+RENTAL_USER_ID='<user-uuid>' BOOKING_ID='<booking-uuid>' \
+PAYMENT_REFERENCE='race-payment-002' \
+bash supabase/tests/run_two_session_race.sh rental-charge-wins
+
+DATABASE_URL='postgresql://postgres:postgres@127.0.0.1:54322/postgres' \
+OPERATOR_USER_ID='<operator-uuid>' ADMIN_A_USER_ID='<admin-a-uuid>' \
+ADMIN_B_USER_ID='<admin-b-uuid>' ADMIN_ROLE_ID='<admin-role-uuid>' \
+bash supabase/tests/run_two_session_race.sh last-admin-wins
+```
+
+The runner rejects non-loopback database hosts. It does not create fixtures, reset databases,
+apply migrations, or clean up fixture rows. Prepare and clean up fixtures manually on the
+disposable local database. Never supply a hosted project URL.
+
+The runner currently automates three of the seven scenarios: payment-first/charge-second,
+charge-first/payment-second, and concurrent last-admin removal. Inventory, rental checkout,
+rental return, repair-part removal, and condition-report/status races remain documented
+procedures and still need dedicated fixture SQL and runner cases.
 
 ## Preconditions
 
