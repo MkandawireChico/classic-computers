@@ -37,7 +37,7 @@ SELECT
   'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'::uuid,
   p.id
 FROM public.permissions p
-WHERE p.key = 'inventory.write';
+WHERE p.key IN ('inventory.write', 'inventory.read');
 
 INSERT INTO public.user_roles (user_id, role_id)
 VALUES (
