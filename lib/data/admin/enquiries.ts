@@ -25,7 +25,7 @@ export async function listGeneralEnquiries(status?: string, page = 1, pageSize =
   const { data, error, count } = await query.range(from, to);
   if (error) {
     console.error("listGeneralEnquiries failed:", error.message);
-    return { items: [] as AdminGeneralEnquiry[], total: 0, page, pageSize };
+    throw new Error("Could not load general enquiries. Please refresh the page and try again.");
   }
   return { items: (data ?? []) as AdminGeneralEnquiry[], total: count ?? 0, page, pageSize };
 }
@@ -70,7 +70,7 @@ export async function listCorporateEnquiries(status?: string, page = 1, pageSize
   const { data, error, count } = await query.range(from, to);
   if (error) {
     console.error("listCorporateEnquiries failed:", error.message);
-    return { items: [] as AdminCorporateEnquiry[], total: 0, page, pageSize };
+    throw new Error("Could not load corporate enquiries. Please refresh the page and try again.");
   }
   return {
     items: (data ?? []).map((row: any) => ({ ...row, budget: row.budget ? Number(row.budget) : null })) as AdminCorporateEnquiry[],
