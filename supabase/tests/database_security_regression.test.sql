@@ -5,7 +5,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(18);
+SELECT extensions.plan(17);
 
 -- 1. All ten mutable-search_path functions exist and have a pinned empty path.
 SELECT extensions.ok(
