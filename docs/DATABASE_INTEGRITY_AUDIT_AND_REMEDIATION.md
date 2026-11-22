@@ -154,7 +154,7 @@ Two migrations have been drafted and committed, but neither has been applied to 
 
 1. `20261122090000_harden_inventory_movement_function.sql` explicitly detects a missing inventory row, rejects zero deltas, checks authentication, uses an empty search path and preserves the authenticated-only RPC grant.
 2. `20261122091000_revoke_trigger_only_function_execution.sql` revokes direct API execution from 23 confirmed trigger-only functions. Their attached triggers remain in place. The list was cross-checked against live `pg_proc` and `pg_trigger` catalog results.
-3. `20261122092000_make_repair_part_removal_atomic.sql` adds scoped unique ledger indexes and a locked `remove_repair_part` RPC. The admin repair service now uses this RPC. A live duplicate scan returned no conflicting repair-part consumption or return keys.
+3. `20261122092000_make_repair_part_removal_atomic.sql` adds scoped unique ledger indexes and a locked `remove_repair_part` RPC. The admin repair service now uses this RPC. A live duplicate scan returned no conflicting repair-part consumption or return keys.\n4. `20261122093000_serialize_rental_charge_updates.sql` adds `set_rental_charge(uuid, numeric)`. It locks the booking before reading payment/refund totals, matching the lock already taken by the payment-validation trigger. The admin rental service now calls this RPC instead of reading the ledger before updating the booking.
 
 All three drafts still require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; this migration addresses only the confirmed trigger-only subset.
 
@@ -162,7 +162,7 @@ All three drafts still require execution in a disposable/local database and regr
 
 1. Add tests and inspect all dependent application RPC call sites.
 2. Correct inventory movement function and its grants.
-3. Implement atomic repair return (draft committed); implement rental lifecycle functions.
+3. Implement atomic repair return (draft committed); implement rental lifecycle functions.\n4. Serialize rental charge updates with payment/refund inserts (draft committed); add concurrent database tests.
 4. Implement locked rental charge update and admin-role removal.
 5. Harden trigger-only function execute grants and mutable search paths in scoped batches.
 6. Review public RPCs individually and the storefront view.
@@ -173,8 +173,8 @@ All three drafts still require execution in a disposable/local database and regr
 
 ## 8. Current state and constraints
 
-- Database inspection was read-only.
-- Three migration drafts are committed to the development branch. None has been applied to any database.
+- Database inspection was read-only. The rental payment trigger definition was inspected to confirm its booking-row lock and ledger validation semantics.
+- Four migration drafts are committed to the development branch. None has been applied to any database.
 - No live data was changed.
 - No permissions were changed.
 - The live development database runs PostgreSQL 17.6.
