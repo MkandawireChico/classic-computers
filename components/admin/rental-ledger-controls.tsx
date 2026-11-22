@@ -121,7 +121,10 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
         {rental.paymentTransactions.length ? (
           <ol className="mt-4 space-y-2 border-t border-slate-100 pt-3">
             {rental.paymentTransactions.map((row) => <li key={row.id} className="flex flex-wrap justify-between gap-2 text-xs">
-              <span className="text-slate-600">{row.transaction_type} · {row.provider}{row.provider_reference ? ` · ${row.provider_reference}` : ""} · {row.recorded_by_name ?? "Staff member"}</span>
+              <span className="min-w-0 text-slate-600">
+                <span className="block font-medium text-slate-800">{row.transaction_type === "refund" ? "Refund" : "Payment"} · {row.provider}</span>
+                <span className="mt-0.5 block break-all text-slate-500">{new Date(row.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })} · {row.recorded_by_name ?? "Staff member"}{row.provider_reference ? ` · Ref: ${row.provider_reference}` : ""}</span>
+              </span>
               <strong className={row.transaction_type === "refund" ? "text-rose-700" : "text-emerald-700"}>{row.transaction_type === "refund" ? "−" : "+"}{formatMoney(row.amount)}</strong>
             </li>)}
           </ol>
