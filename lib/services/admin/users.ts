@@ -40,11 +40,22 @@ export async function removeRole(userId: string, roleId: string): Promise<Servic
 
   const supabase = createClient();
 
-  const { data: role } = await (supabase.from("roles") as any).select("name").eq("id", roleId).maybeSingle();
-  if (role?.name === "admin") {
-    const { count } = await (supabase.from("user_roles") as any)
+  const { data: role, error: roleError } = await (supabase.from("roles") as any)
+    .select("name")
+    .eq("id", roleId)
+    .maybeSingle();
+  if (roleError || !role) {
+    console.error("removeRole role lookup failed:", roleError?.message ?? "Role not found");
+    return { success: false, error: "Could not verify this role. Refresh the page and try again." };
+  }
+  if (role.name === "admin") {
+    const { count, error: countError } = await (supabase.from("user_roles") as any)
       .select("user_id", { count: "exact", head: true })
       .eq("role_id", roleId);
+    if (countError) {
+      console.error("removeRole administrator count failed:", countError.message);
+      return { success: false, error: "Could not verify administrator coverage. No role was removed." };
+    }
     if ((count ?? 0) <= 1) {
       return { success: false, error: "Cannot remove the last administrator. Assign another admin first." };
     }
