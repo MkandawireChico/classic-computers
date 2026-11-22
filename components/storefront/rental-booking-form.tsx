@@ -323,9 +323,7 @@ export function RentalBookingForm({
                   {!selected.dailyRate && !selected.weeklyRate && !selected.monthlyRate
                     ? " · Pricing to be confirmed — this is a rental enquiry"
                     : ""}
-                  {selected.availableQuantity > 0
-                    ? ` · ${selected.availableQuantity} available`
-                    : " · Currently unavailable"}
+                  {" · Availability is checked for your requested dates"}
                 </p>
               ) : null}
               {validationErrors.rentalProductId && (
