@@ -22,14 +22,14 @@ export default async function AdminReviewsPage({
       <AdminPageHeader eyebrow="Commerce · Customer feedback" title="Reviews" description="Moderate product reviews and maintain storefront trust." />
 
       <form className="mb-4 flex gap-2" method="get">
-        <select name="status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select name="status" defaultValue={status ?? ""} className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30">
           <option value="">All statuses</option>
           <option value="pending">Pending</option>
           <option value="approved">Approved</option>
           <option value="rejected">Rejected</option>
           <option value="hidden">Hidden</option>
         </select>
-        <button type="submit" className="rounded-card border border-surface-border px-3 py-1.5 text-sm hover:bg-surface-muted">
+        <button type="submit" className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30 hover:bg-surface-muted">
           Filter
         </button>
       </form>
