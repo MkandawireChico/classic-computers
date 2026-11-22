@@ -70,6 +70,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
   async function submitCondition(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
+    if (!window.confirm(`Save the ${EVENT_LABELS[selectedEvent]?.toLowerCase() ?? "equipment"} report as an append-only audit record?`)) return;
     setPending(true); setError(null);
     try {
       const result = await recordRentalConditionAction({
@@ -96,22 +97,22 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
         <form onSubmit={submitPayment} className="mt-4 space-y-3 border-t border-slate-100 pt-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="text-xs font-semibold text-slate-700">Transaction
-              <select id="rental-transaction-type" value={type} onChange={(e) => { setType(e.target.value as "payment" | "refund"); setVerified(false); }} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+              <select id="rental-transaction-type" disabled={pending} value={type} onChange={(e) => { setType(e.target.value as "payment" | "refund"); setVerified(false); }} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
                 <option value="payment">Payment received</option><option value="refund">Refund processed</option>
               </select>
             </label>
             <label className="text-xs font-semibold text-slate-700">Provider
-              <input required maxLength={80} value={provider} onChange={(e) => setProvider(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Cash, bank, TNM Mpamba..." />
+              <input required disabled={pending} disabled={pending} maxLength={80} disabled={pending} value={provider} onChange={(e) => setProvider(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Cash, bank, TNM Mpamba..." />
             </label>
             <label className="text-xs font-semibold text-slate-700">Amount (MWK)
-              <input required type="number" min="0.01" step="0.01" max={type === "payment" ? outstanding ?? 0 : refundable} value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" />
+              <input required disabled={pending} type="number" min="0.01" step="0.01" max={type === "payment" ? outstanding ?? 0 : refundable} value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" />
             </label>
             <label className="text-xs font-semibold text-slate-700">Provider reference
-              <input maxLength={120} value={reference} onChange={(e) => setReference(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Optional" />
+              <input disabled={pending} maxLength={120} disabled={pending} value={reference} onChange={(e) => setReference(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Optional" />
             </label>
           </div>
           <label className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-950">
-            <input type="checkbox" checked={verified} onChange={(e) => setVerified(e.target.checked)} className="mt-0.5 h-4 w-4" />
+            <input type="checkbox" disabled={pending} checked={verified} onChange={(e) => setVerified(e.target.checked)} className="mt-0.5 h-4 w-4" />
             <span>I checked the provider account and confirmed this {type === "payment" ? "payment was received" : "refund was processed"}.</span>
           </label>
           <Button type="submit" size="sm" isLoading={pending} disabled={pending || !verified || (type === "payment" ? outstanding === null || outstanding <= 0 || hasRefund : refundable <= 0)}>{type === "payment" ? "Record verified payment" : "Record verified refund"}</Button>
@@ -137,12 +138,12 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
         {availableEvents.length ? (
           <form onSubmit={submitCondition} className="mt-4 space-y-3">
             <label className="block text-xs font-semibold text-slate-700">Inspection type
-              <select id="rental-inspection-type" value={selectedEvent} onChange={(e) => setEventType(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+              <select id="rental-inspection-type" disabled={pending} value={selectedEvent} onChange={(e) => setEventType(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
                 {availableEvents.map((event) => <option key={event} value={event}>{EVENT_LABELS[event]}</option>)}
               </select>
             </label>
             <label className="block text-xs font-semibold text-slate-700">Overall condition
-              <select id="rental-inspection-condition" value={condition} onChange={(e) => setCondition(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+              <select id="rental-inspection-condition" disabled={pending} value={condition} onChange={(e) => setCondition(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
                 <option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option><option value="damaged">Damaged</option><option value="missing">Missing</option>
               </select>
             </label>
