@@ -73,7 +73,7 @@ export default async function AdminProductsPage({
 
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table className="w-full min-w-[700px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
+          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
               <th className="p-3">Product</th>
               <th className="p-3">SKU</th>
@@ -87,7 +87,7 @@ export default async function AdminProductsPage({
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-gray-500">
+                <td colSpan={7} className="p-6 text-center text-slate-500">
                   No products found.
                 </td>
               </tr>
@@ -108,22 +108,22 @@ export default async function AdminProductsPage({
                         ) : null}
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">{p.name}</p>
-                        <p className="text-xs text-gray-500">{p.brand_name ?? "—"}</p>
+                        <p className="font-medium text-slate-900">{p.name}</p>
+                        <p className="text-xs text-slate-500">{p.brand_name ?? "—"}</p>
                       </div>
                     </Link>
                   </td>
-                  <td className="p-3 text-gray-600">{p.sku}</td>
-                  <td className="p-3 text-gray-600">{p.category_name ?? "—"}</td>
-                  <td className="p-3 text-gray-900">
+                  <td className="p-3 text-slate-600">{p.sku}</td>
+                  <td className="p-3 text-slate-600">{p.category_name ?? "—"}</td>
+                  <td className="p-3 text-slate-900">
                     {formatMoney(p.sale_price ?? p.base_price)}
-                    {p.sale_price ? <span className="ml-1 text-xs text-gray-400 line-through">{formatMoney(p.base_price)}</span> : null}
+                    {p.sale_price ? <span className="ml-1 text-xs text-slate-400 line-through">{formatMoney(p.base_price)}</span> : null}
                   </td>
                   <td className="p-3">
                     <Badge variant={STATUS_VARIANT[p.status] ?? "neutral"}>{p.status}</Badge>
                     {p.is_featured ? <Badge variant="info" className="ml-1">Featured</Badge> : null}
                   </td>
-                  <td className="p-3 text-gray-500">
+                  <td className="p-3 text-slate-500">
                     {new Date(p.updated_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}
                   </td>
                   <td className="p-3 text-right">
