@@ -85,7 +85,7 @@ export default async function BookRentalPage({
                     {selectedProduct.depositAmount ? <p className="border-t border-slate-100 pt-2 text-xs text-slate-500">Listed deposit: {formatMoney(selectedProduct.depositAmount)}</p> : null}
                   </div>
                   <p className="mt-4 rounded-lg bg-brand-50 px-3 py-2 text-xs leading-5 text-brand-900">
-                    {selectedProduct.availableQuantity} {selectedProduct.availableQuantity === 1 ? "unit is" : "units are"} currently listed as available. Dates and final quantities are confirmed by our team.
+Availability depends on your requested dates and quantity. Our team will confirm the final details before approving the rental.
                   </p>
                 </div>
               </div>
