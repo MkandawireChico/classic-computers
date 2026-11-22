@@ -6,4 +6,8 @@ SELECT (
   (SELECT count(*) = 1 FROM public.inventory_movements
    WHERE reference_type = 'repair_part_return' AND reference_id = :'part_id'::uuid
      AND quantity_delta > 0)
+  AND
+  (SELECT count(*) = 1 FROM public.inventory_movements
+   WHERE reference_type = 'repair_part' AND reference_id = :'part_id'::uuid
+     AND quantity_delta < 0)
 )::text;
