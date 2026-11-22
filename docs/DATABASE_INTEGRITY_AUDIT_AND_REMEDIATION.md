@@ -144,15 +144,16 @@ This is a draft only. Validate function-owner assumptions and trigger behavior i
 
 ### 5.4 Security-definer view
 
-The advisor flags `public.storefront_inventory_status`. Its live definition is a simple select of `product_id`, `variant_id` and `status` from `public.inventory`. Inspect the view's grants and intended public visibility. If it should respect the caller's policies, recreate it with `WITH (security_invoker = true)` on supported PostgreSQL versions, then verify storefront queries and RLS behavior.
+The advisor flags `public.storefront_inventory_status`. Live inspection and migration `0054_storefront_inventory_status_view.sql` confirm the view is deliberately a narrow public storefront interface: it exposes only `product_id`, `variant_id` and `status`, while withholding `quantity_on_hand` and other inventory columns. `anon` and `authenticated` have SELECT on the view, but anon has no SELECT policy on the base inventory table. Changing this view to `security_invoker = true` would therefore hide every inventory row from the anonymous storefront and break product availability, cart, comparison and wishlist reads. The existing `security_barrier = true` is present. Keep the definer view as an explicitly accepted, narrowly scoped exception unless a replacement endpoint is designed and regression-tested. The advisor warning is expected to remain until the view architecture changes.
 
 ### 5.5 RLS enabled with no policies
 
-The advisor identifies:
-- `public.admin_email_outbox`
-- `public.customer_interest_events`
+The advisor identifies `public.admin_email_outbox` and `public.customer_interest_events`. Live inspection confirms both have RLS enabled and no policies, so ordinary API roles are denied by default.
 
-No policies means ordinary API roles are denied by default. This might be intentional for server-only tables. Verify service-role and backend access patterns. Do not add permissive policies just to silence the advisor.
+- `admin_email_outbox` grants data access to `service_role` for the server-side notification worker. Its trigger function `enqueue_admin_email_outbox()` inserts notification payloads. The table is not intended for direct browser access.
+- `customer_interest_events` has no direct CRUD grant for anon/authenticated/service_role. The public analytics ingestion path is the SECURITY DEFINER RPC `record_customer_interest_event(...)`, which validates the event allowlist, payload shape and size, and applies a per-visitor transaction lock/rate limit before inserting. Direct table access remains denied.
+
+These no-policy findings are intentional deny-by-default controls, not missing customer-facing policies. Do not add broad policies to silence the advisor. Continue reviewing the RPC's authorization, abuse resistance and search-path configuration separately.
 
 ## 6. Migration drafts committed to the development branch
 
@@ -166,7 +167,7 @@ Seven migrations have been drafted and committed, but none has been applied to t
 6. `20261122095000_protect_last_admin_removal.sql` adds a transaction-scoped advisory lock in a `BEFORE DELETE` trigger on `user_roles`, enforcing the last-administrator invariant across concurrent UI requests and direct/cascade deletes. The `remove_user_role_atomic(uuid, uuid)` RPC adds authenticated permission checks and is now used by the admin service.
 7. `20261122100000_harden_mutable_search_path_functions.sql` hardens all ten advisor-flagged functions with empty search paths and qualified references, and revokes direct API execution from internal trigger/generator functions. Existing trigger attachments are preserved.
 
-All six drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
+All seven drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
 
 ## 7. Migration sequencing
 
