@@ -42,7 +42,7 @@ export default async function AdminRentalsPage({
           { label: "Overdue", value: overview.overdue, detail: "Past the agreed return date", tone: "text-rose-700" },
           { label: "Returns due soon", value: overview.returnsDueSoon, detail: "Active rentals due within 3 days", tone: "text-emerald-700" },
         ].map((metric) => (
-          <div key={metric.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div key={metric.label} className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{metric.label}</p>
             <p className={"mt-2 text-2xl font-bold tabular-nums " + metric.tone}>{metric.value.toLocaleString("en-MW")}</p>
             <p className="mt-1 text-xs text-slate-500">{metric.detail}</p>
@@ -50,9 +50,9 @@ export default async function AdminRentalsPage({
         ))}
       </section>
 
-      <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get" aria-label="Filter rental bookings">
+      <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get" aria-label="Filter rental bookings">
         <label htmlFor="rental-status-filter" className="sr-only">Filter rentals by status</label>
-        <select id="rental-status-filter" name="status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select id="rental-status-filter" name="status" defaultValue={status ?? ""} className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
           <option value="">All statuses</option>
           {["requested", "approved", "ready", "active", "returned", "overdue", "damaged", "lost", "cancelled"].map((s) => (
             <option key={s} value={s}>
@@ -60,16 +60,16 @@ export default async function AdminRentalsPage({
             </option>
           ))}
         </select>
-        <button type="submit" className="rounded-card border border-surface-border px-3 py-1.5 text-sm hover:bg-surface-muted">
+        <button type="submit" className="min-h-10 rounded-card border border-surface-border bg-white px-4 text-sm font-semibold text-navy-800 transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Filter
         </button>
       </form>
 
       <div className="space-y-3 md:hidden">
         {result.items.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">No rentals found.</div>
+          <div className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No rentals found.</div>
         ) : result.items.map((r) => (
-          <Link key={r.id} href={`/admin/rentals/${r.id}`} className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-200">
+          <Link key={r.id} href={`/admin/rentals/${r.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold text-slate-950">{r.product_name ?? "Rental booking"}</p>
@@ -85,9 +85,9 @@ export default async function AdminRentalsPage({
         ))}
       </div>
 
-      <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
+      <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm md:block">
         <table className="w-full min-w-[600px] text-sm">
-          <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
+          <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
               <th className="p-3">Product</th>
               <th className="p-3">Customer</th>
