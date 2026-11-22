@@ -24,6 +24,10 @@ export function PromotionsManager({ media, promotions }: { media: AdminSiteMedia
   const availableMedia = media.filter((item) => item.placement === "promotions" && item.is_active);
 
   function submit(formData: FormData) {
+    for (const field of ["startsAt", "endsAt"]) {
+      const value = formData.get(field)?.toString() ?? "";
+      if (value) formData.set(field, new Date(value).toISOString());
+    }
     setError(null);
     setSuccess(null);
     startTransition(async () => {
