@@ -27,7 +27,7 @@ Status definitions:
 - [x] Draft atomic, idempotent repair-part removal with row locks and scoped unique ledger indexes. Database application and concurrent-request tests remain outstanding.
 - [ ] Make rental stock movement and rental status transition one database transaction.
 - [ ] Enforce required rental condition-event stage checks inside the same transaction as the status transition.
-- [ ] Serialize rental charge changes against payment/refund inserts so a charge cannot race with a payment.
+- [x] Draft a locked rental-charge RPC and switch the admin service to it. The RPC takes the booking-row lock before reading payment/refund totals, matching the payment-insert trigger. Database application and concurrent-request tests remain outstanding.
 - [ ] Make administrator role removal and last-admin protection atomic under concurrent requests.
 - [x] Draft migration to harden `apply_inventory_movement` with explicit missing-row detection, non-zero delta validation and an empty SECURITY DEFINER search path. Database application and regression tests remain outstanding.
 - [x] Identify 23 trigger-only SECURITY DEFINER functions with unnecessary direct API execution and draft a scoped revocation migration. Apply and rerun security advisor after regression testing.
@@ -37,7 +37,7 @@ Status definitions:
 ## C. Verification and release readiness
 
 - [ ] Add a repeatable automated test harness for service validation and critical state transitions.
-- [ ] Add database tests for concurrent repair returns, rental transitions, charge/payment races and last-admin removal. The repair RPC and its unique indexes are drafted but not runtime-tested.
+- [ ] Add database tests for concurrent repair returns, rental transitions, charge/payment races and last-admin removal. Repair-part removal and rental charge serialization are drafted but not runtime-tested.
 - [ ] Run typecheck, lint and production build on the final branch state; record actual results.
 - [ ] Complete end-to-end admin workflows for repairs, rentals, inventory, staff roles, audit history and quotations.
 - [ ] Complete regression checks for storefront, account, checkout and payment flows affected by shared code.
@@ -48,5 +48,5 @@ Status definitions:
 
 - The package scripts provide `typecheck`, `lint` and `build`, but no dedicated test script or checked-in Vitest/Playwright configuration was found.
 - Recent GitHub Actions runs were cancelled or queued. A green build has not been established by this audit.
-- No database migration in this tracker has been applied. Schema changes require a reviewed migration and explicit approval.
+- Four database migration drafts are committed on the development branch. None has been applied. Schema changes require a reviewed migration and explicit approval.
 - Source-level completion does not equal successful runtime or production verification.
