@@ -107,7 +107,7 @@ export default async function AdminDashboardPage() {
               <StatCard label="Out for delivery" value={stats.outForDeliveryOrders} description="Delivery completion pending · Open queue" href="/admin/orders?status=out_for_delivery" />
             </>
           ) : null}
-          {canSeeSales ? <StatCard label="Completed sales" value={formatMoney(stats.salesTotalMwk)} description="Completed orders · MWK" /> : null}
+          {canSeeSales ? <StatCard label="Completed order value" value={formatMoney(stats.salesTotalMwk)} description="Total value of completed orders · Not verified cash received" /> : null}
           {canSeeInventory ? (
             <>
               <StatCard label="Low stock" value={stats.lowStockCount} tone={stats.lowStockCount > 0 ? "warning" : undefined} description="Below the stock threshold" />
