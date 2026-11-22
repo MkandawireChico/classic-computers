@@ -6,7 +6,7 @@
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS trigger
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
 BEGIN
@@ -18,7 +18,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.generate_referral_code()
 RETURNS text
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
 DECLARE
@@ -47,7 +47,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.set_referral_code()
 RETURNS trigger
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
 BEGIN
@@ -61,7 +61,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.sync_inventory_status()
 RETURNS trigger
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
 BEGIN
@@ -84,7 +84,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.generate_order_number()
 RETURNS text
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
 BEGIN
@@ -96,7 +96,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.set_order_number()
 RETURNS trigger
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
 BEGIN
@@ -110,7 +110,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.generate_ticket_number()
 RETURNS text
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
 BEGIN
@@ -122,7 +122,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.generate_tracking_token()
 RETURNS text
 LANGUAGE sql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
   SELECT pg_catalog.md5(
@@ -136,7 +136,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.set_repair_tracking_token()
 RETURNS trigger
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
 BEGIN
@@ -150,7 +150,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.set_rental_tracking_token()
 RETURNS trigger
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $function$
 BEGIN
@@ -162,8 +162,8 @@ END;
 $function$;
 
 -- Trigger functions are invoked by PostgreSQL triggers, not as RPC endpoints.
--- Internal generator functions are called by SECURITY DEFINER trigger/application
--- functions owned by the same trusted database owner.
+-- Generator functions remain invoker functions because they are also called by
+-- trusted application/database functions. Do not change their execution identity.
 REVOKE ALL ON FUNCTION public.set_updated_at() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.generate_referral_code() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.set_referral_code() FROM PUBLIC, anon, authenticated;
