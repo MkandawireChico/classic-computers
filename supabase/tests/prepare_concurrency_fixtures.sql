@@ -183,6 +183,85 @@ WHERE ur.role_id = r.id
     'a2000000-0000-4000-8000-000000000006'::uuid
   );
 
+
+-- Fail closed if any fixture is incomplete or the local admin invariant is
+-- not isolated as expected. Any exception rolls the entire setup transaction back.
+DO $
+BEGIN
+  IF (
+    SELECT count(*) FROM auth.users
+    WHERE id IN (
+      'a2000000-0000-4000-8000-000000000001'::uuid,
+      'a2000000-0000-4000-8000-000000000002'::uuid,
+      'a2000000-0000-4000-8000-000000000003'::uuid,
+      'a2000000-0000-4000-8000-000000000004'::uuid,
+      'a2000000-0000-4000-8000-000000000005'::uuid,
+      'a2000000-0000-4000-8000-000000000006'::uuid
+    )
+  ) <> 6 THEN
+    RAISE EXCEPTION 'Concurrency fixture users are incomplete';
+  END IF;
+
+  IF (SELECT count(*) FROM public.rental_bookings
+      WHERE id BETWEEN 'a7000000-0000-4000-8000-000000000001'::uuid
+                   AND 'a7000000-0000-4000-8000-000000000005'::uuid) <> 5 THEN
+    RAISE EXCEPTION 'Expected five independent rental bookings';
+  END IF;
+
+  IF (SELECT count(*) FROM public.rental_condition_reports
+      WHERE booking_id IN (
+        'a7000000-0000-4000-8000-000000000003'::uuid,
+        'a7000000-0000-4000-8000-000000000004'::uuid
+      )) <> 2 THEN
+    RAISE EXCEPTION 'Checkout/return condition fixtures are incomplete';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM public.rental_condition_reports
+    WHERE booking_id = 'a7000000-0000-4000-8000-000000000005'::uuid
+  ) THEN
+    RAISE EXCEPTION 'Condition-report race fixture must start without a report';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM public.rental_payment_transactions
+    WHERE booking_id IN (
+      'a7000000-0000-4000-8000-000000000001'::uuid,
+      'a7000000-0000-4000-8000-000000000002'::uuid
+    )
+  ) THEN
+    RAISE EXCEPTION 'Payment race fixtures must start without payment rows';
+  END IF;
+
+  IF (SELECT quantity_on_hand FROM public.inventory
+      WHERE id = 'a5000000-0000-4000-8000-000000000001'::uuid) <> 1
+     OR (SELECT quantity_on_hand FROM public.inventory
+         WHERE id = 'a5000000-0000-4000-8000-000000000004'::uuid) <> 1
+     OR (SELECT quantity_on_hand FROM public.inventory
+         WHERE id = 'a5000000-0000-4000-8000-000000000005'::uuid) <> 0
+     OR (SELECT quantity_on_hand FROM public.inventory
+         WHERE id = 'a5000000-0000-4000-8000-000000000006'::uuid) <> 1
+     OR (SELECT quantity_on_hand FROM public.inventory
+         WHERE id = 'a5000000-0000-4000-8000-000000000007'::uuid) <> 0 THEN
+    RAISE EXCEPTION 'One or more inventory fixture quantities are incorrect';
+  END IF;
+
+  IF (SELECT count(*) FROM public.user_roles ur
+      JOIN public.roles r ON r.id = ur.role_id
+      WHERE r.name = 'admin') <> 2 THEN
+    RAISE EXCEPTION 'Last-admin fixture must contain exactly two administrators';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM public.repair_parts
+    WHERE id = 'a9000000-0000-4000-8000-000000000001'::uuid
+      AND inventory_movement_id = 'aa000000-0000-4000-8000-000000000001'::uuid
+  ) THEN
+    RAISE EXCEPTION 'Repair-part fixture is missing its linked original stock deduction';
+  END IF;
+END;
+$;
+
 COMMIT;
 
 -- IDs supplied to run_two_session_race.sh.
