@@ -130,12 +130,20 @@ export async function getAdminRentalById(id: string): Promise<AdminRentalDetail 
     `)
     .eq("id", id)
     .maybeSingle();
-  if (error || !booking) return null;
+  if (error) {
+    console.error("getAdminRentalById booking lookup failed:", error.message);
+    throw new Error("Could not load this rental booking. Please refresh the page and try again.");
+  }
+  if (!booking) return null;
 
-  const { data: history } = await (supabase.from("rental_status_history") as any)
+  const { data: history, error: historyError } = await (supabase.from("rental_status_history") as any)
     .select("from_status, to_status, created_at, changed_by, note")
     .eq("booking_id", id)
     .order("created_at", { ascending: true });
+  if (historyError) {
+    console.error("getAdminRentalById history lookup failed:", historyError.message);
+    throw new Error("Could not load rental status history. Please refresh the page and try again.");
+  }
 
   const [paymentResult, conditionResult] = await Promise.all([
     ((supabase as any).from("rental_payment_transactions") as any)
@@ -153,17 +161,25 @@ export async function getAdminRentalById(id: string): Promise<AdminRentalDetail 
   }
   const historyRows = history ?? [];
   const actorIds = Array.from(new Set(historyRows.map((entry: any) => entry.changed_by).filter(Boolean)));
-  const { data: profiles } = actorIds.length
+  const { data: profiles, error: profileError } = actorIds.length
     ? await (supabase.from("profiles") as any).select("id, full_name").in("id", actorIds)
-    : { data: [] };
+    : { data: [], error: null };
+  if (profileError) {
+    console.error("getAdminRentalById status actor lookup failed:", profileError.message);
+    throw new Error("Could not load rental staff history. Please refresh the page and try again.");
+  }
   const paymentActorIds = (paymentResult.data ?? []).map((entry: any) => entry.created_by).filter(Boolean);
   const reportActorIds = Array.from(new Set([
     ...(conditionResult.data ?? []).map((entry: any) => entry.recorded_by),
     ...paymentActorIds,
   ].filter(Boolean)));
-  const { data: reportProfiles } = reportActorIds.length
+  const { data: reportProfiles, error: reportProfileError } = reportActorIds.length
     ? await (supabase.from("profiles") as any).select("id, full_name").in("id", reportActorIds)
-    : { data: [] };
+    : { data: [], error: null };
+  if (reportProfileError) {
+    console.error("getAdminRentalById ledger actor lookup failed:", reportProfileError.message);
+    throw new Error("Could not load rental record staff details. Please refresh the page and try again.");
+  }
   const reportActorNames = new Map((reportProfiles ?? []).map((profile: any) => [profile.id, profile.full_name]));
   const actorNames = new Map((profiles ?? []).map((profile: any) => [profile.id, profile.full_name]));
 
