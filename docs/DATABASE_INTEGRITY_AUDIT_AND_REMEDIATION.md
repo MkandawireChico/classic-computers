@@ -142,7 +142,16 @@ The advisor identifies:
 
 No policies means ordinary API roles are denied by default. This might be intentional for server-only tables. Verify service-role and backend access patterns. Do not add permissive policies just to silence the advisor.
 
-## 6. Migration sequencing
+## 6. Migration drafts committed to the development branch
+
+Two migrations have been drafted and committed, but neither has been applied to the database:
+
+1. `20261122090000_harden_inventory_movement_function.sql` explicitly detects a missing inventory row, rejects zero deltas, checks authentication, uses an empty search path and preserves the authenticated-only RPC grant.
+2. `20261122091000_revoke_trigger_only_function_execution.sql` revokes direct API execution from 23 confirmed trigger-only functions. Their attached triggers remain in place. The list was cross-checked against live `pg_proc` and `pg_trigger` catalog results.
+
+These drafts still require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; this migration addresses only the confirmed trigger-only subset.
+
+## 7. Migration sequencing
 
 1. Add tests and inspect all dependent application RPC call sites.
 2. Correct inventory movement function and its grants.
@@ -155,7 +164,7 @@ No policies means ordinary API roles are denied by default. This might be intent
 9. Apply to a disposable/local test database first, then development only after explicit approval.
 10. Production remains untouched until separate release approval.
 
-## 7. Current state and constraints
+## 8. Current state and constraints
 
 - Database inspection was read-only.
 - No migrations were created or applied.
