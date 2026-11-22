@@ -6,5 +6,6 @@ INSERT INTO public.rental_condition_reports (
 ) VALUES (
   :'booking_id'::uuid, 'checkout', 'good', 'Concurrency checkout inspection'
 );
+\echo SESSION_A_LOCKED
 SELECT pg_sleep(:hold_seconds);
 COMMIT;
