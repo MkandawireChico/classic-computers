@@ -112,8 +112,8 @@ Some trigger functions were already revoked in the latest migration; retain thos
 These functions have a direct call surface and must not be blindly revoked:
 - `get_rental_available_quantity(uuid, date, date)`: likely public availability lookup; inspect function body for input bounds, data disclosure and date validation.
 - `record_customer_interest_event(...)`: public analytics ingestion may be intentional; inspect validation, payload limits and abuse controls.
-- `has_permission(uuid, text)` and `has_role(uuid, text)`: exposed helpers accept an arbitrary user UUID. Review whether callers can probe other users' assignments. Prefer deriving identity from `auth.uid()` or restricting direct RPC access while retaining internal policy/function use.
-- `log_audit_event(text, text, uuid, jsonb)`: direct execution permits callers to attempt audit-log writes. Review caller authorization and ensure audit rows cannot be forged.
+- `has_permission(uuid, text)` and `has_role(uuid, text)`: the live helpers accepted an arbitrary user UUID and were executable by anon/authenticated, allowing cross-user role/permission probing. Migration `20261122101000_restrict_audit_and_permission_helpers.sql` now returns false unless the supplied UUID matches `auth.uid()`, revokes anon/PUBLIC execution, and retains authenticated execution for RLS policies.
+- `log_audit_event(text, text, uuid, jsonb)`: the live function had default PUBLIC execution and inserted audit rows without checking caller permissions. Catalog and source review show its intended callers are SECURITY DEFINER audit triggers. Migration `20261122101000_restrict_audit_and_permission_helpers.sql` revokes direct execution from PUBLIC, anon and authenticated and sets an empty search path. Trigger callers remain owned by postgres and retain execution.
 - `enqueue_admin_email_outbox()` and `enqueue_admin_review_email()`: trigger-only; revoke direct API execution.
 - `admin_list_customers(...)`, `get_admin_customer_interest_analytics(...)`: authenticated-only administrative RPCs; verify permission checks inside each function, not merely EXECUTE grants.
 - `apply_inventory_movement(...)`, `create_order(...)`: authenticated-only application RPCs; preserve intended grants and inspect internal authorization and input validation.
@@ -157,7 +157,7 @@ These no-policy findings are intentional deny-by-default controls, not missing c
 
 ## 6. Migration drafts committed to the development branch
 
-Seven migrations have been drafted and committed, but none has been applied to the database:
+Eight migrations have been drafted and committed, but none has been applied to the database:
 
 1. `20261122090000_harden_inventory_movement_function.sql` explicitly detects a missing inventory row, rejects zero deltas, checks authentication, uses an empty search path and preserves the authenticated-only RPC grant.
 2. `20261122091000_revoke_trigger_only_function_execution.sql` revokes direct API execution from 23 confirmed trigger-only functions. Their attached triggers remain in place. The list was cross-checked against live `pg_proc` and `pg_trigger` catalog results.
@@ -166,8 +166,9 @@ Seven migrations have been drafted and committed, but none has been applied to t
 5. `20261122094000_make_rental_status_and_stock_atomic.sql` adds `update_rental_status_atomic(uuid, rental_status_enum)` and strengthens the condition-report trigger. Booking status, checkout/return stock movement and required condition-event checks now share a transaction and booking-row lock. Damage/loss transitions rely on their condition report and status audit rather than invalid zero-quantity inventory movements.
 6. `20261122095000_protect_last_admin_removal.sql` adds a transaction-scoped advisory lock in a `BEFORE DELETE` trigger on `user_roles`, enforcing the last-administrator invariant across concurrent UI requests and direct/cascade deletes. The `remove_user_role_atomic(uuid, uuid)` RPC adds authenticated permission checks and is now used by the admin service.
 7. `20261122100000_harden_mutable_search_path_functions.sql` hardens all ten advisor-flagged functions with empty search paths and qualified references, and revokes direct API execution from internal trigger/generator functions. Existing trigger attachments are preserved.
+8. `20261122101000_restrict_audit_and_permission_helpers.sql` binds `has_permission` and `has_role` to `auth.uid()` to prevent cross-user UUID probing, removes anon execution while retaining authenticated RLS use, and revokes direct API execution from the trigger-only `log_audit_event` helper.
 
-All seven drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
+All eight drafts require execution in a disposable/local database and regression tests. The security advisor's count will not change until the grants migration is applied and the advisor is rerun. The 28-function finding includes both trigger-only functions and functions with intentional API call surfaces; the revocation migration addresses only the confirmed trigger-only subset.
 
 ## 7. Migration sequencing
 
