@@ -113,9 +113,9 @@ export default async function AdminRepairsPage({
         )}
       </section>
 
-      <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get">
+      <form aria-label="Filter repair tickets" className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" method="get">
         <input type="search" name="q" maxLength={100} defaultValue={query} aria-label="Search by repair ticket number" placeholder="Ticket number…" className="rounded-card border border-surface-border px-3 py-1.5 text-sm" />
-        <select name="status" defaultValue={status ?? ""} aria-label="Filter repairs by status" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select id="repair-status-filter" name="status" defaultValue={status ?? ""} aria-label="Filter repairs by status" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">All statuses</option>
           {["checked_in", "diagnosing", "quoted", "awaiting_approval", "in_progress", "ready_for_pickup", "completed", "cancelled"].map((s) => (
             <option key={s} value={s}>
@@ -123,7 +123,7 @@ export default async function AdminRepairsPage({
             </option>
           ))}
         </select>
-        <select name="technician" defaultValue={technicianId ?? ""} aria-label="Filter repairs by assigned technician" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select id="repair-technician-filter" name="technician" defaultValue={technicianId ?? ""} aria-label="Filter repairs by assigned technician" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
           <option value="">All technicians</option>
           <option value="unassigned">Unassigned</option>
           {technicianPerformance.map((technician) => (
