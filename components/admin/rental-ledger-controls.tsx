@@ -105,7 +105,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
               <input required disabled={pending} maxLength={80} value={provider} onChange={(e) => setProvider(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Cash, bank, TNM Mpamba..." />
             </label>
             <label className="text-xs font-semibold text-slate-700">Amount (MWK)
-              <input required disabled={pending} type="number" min="0.01" step="0.01" max={type === "payment" ? outstanding ?? 0 : refundable} disabled={pending} value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" />
+              <input required disabled={pending} type="number" min="0.01" step="0.01" max={type === "payment" ? outstanding ?? 0 : refundable} value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" />
             </label>
             <label className="text-xs font-semibold text-slate-700">Provider reference
               <input disabled={pending} maxLength={120} value={reference} onChange={(e) => setReference(e.target.value)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" placeholder="Optional" />
