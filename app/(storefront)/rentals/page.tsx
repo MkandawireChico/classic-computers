@@ -7,6 +7,7 @@ import { ReviewCategorySection } from "@/components/storefront/review-category-s
 import { formatMoney } from "@/lib/format/money";
 import { getPublicStorageUrl } from "@/lib/storage";
 import { getSiteMedia } from "@/lib/data/site-media";
+import { SiteMediaGallery } from "@/components/storefront/site-media-gallery";
 
 export const metadata: Metadata = {
   title: "Laptop & Equipment Rentals",
@@ -63,17 +64,13 @@ const rentalFaqs = [
 export default async function RentalsPage() {
   const [products, rentalMedia] = await Promise.all([
     getRentableProducts(),
-    getSiteMedia("rental_promo", 1),
+    getSiteMedia("rental_promo", 4),
   ]);
-  const rentalPromo = rentalMedia[0] ?? null;
-  const rentalPromoUrl = rentalPromo
-    ? getPublicStorageUrl("site-media", rentalPromo.storage_path)
-    : null;
 
   return (
     <main className="min-h-screen bg-white pb-16">
       <section aria-labelledby="rentals-heading" className="overflow-hidden border-b border-slate-200 bg-[#f3f7fa] text-[#10243a]">
-        <div className={`section-shell grid items-center gap-10 py-12 sm:py-16 lg:py-20 ${rentalPromoUrl ? "lg:grid-cols-[1.02fr_0.98fr] lg:gap-14" : ""}`}>
+        <div className={`section-shell grid items-center gap-10 py-12 sm:py-16 lg:py-20 ${rentalMedia.length > 0 ? "lg:grid-cols-[1.02fr_0.98fr] lg:gap-14" : ""}`}>
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-700">Equipment rental · Blantyre, Malawi</p>
             <h1 id="rentals-heading" className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-[#10243a] sm:text-5xl lg:text-6xl">
@@ -92,22 +89,8 @@ export default async function RentalsPage() {
             </div>
             <p className="mt-4 text-xs leading-5 text-slate-500">No booking is confirmed until our team has reviewed and confirmed your request.</p>
           </div>
-          {rentalPromoUrl ? (
-            <div className="relative aspect-[5/4] w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <Image
-                src={rentalPromoUrl}
-                alt={rentalPromo?.alt_text ?? "Technology equipment available from Classic Computers"}
-                fill
-                priority
-                sizes="(max-width: 1023px) 100vw, 44vw"
-                className="object-cover"
-              />
-              {rentalPromo?.title ? (
-                <p className="absolute bottom-4 left-4 rounded-lg border border-slate-200 bg-white/95 px-4 py-2 text-xs font-bold text-slate-700 shadow-sm">
-                  {rentalPromo.title}
-                </p>
-              ) : null}
-            </div>
+          {rentalMedia.length > 0 ? (
+            <SiteMediaGallery items={rentalMedia} priority className="w-full" sizes="(max-width: 1023px) 100vw, 44vw" />
           ) : null}
         </div>
       </section>
