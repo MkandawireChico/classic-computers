@@ -74,6 +74,9 @@ export async function createPromotion(input: {
   if (title.length < 2 || title.length > 120) return fail("Promotion title must contain 2 to 120 characters.");
   if (!input.mediaId) return fail("Choose an image or video from Site Media.");
   if ((ctaLabel && !ctaUrl) || (!ctaLabel && ctaUrl)) return fail("Enter both a call-to-action label and destination, or leave both empty.");
+  if (ctaLabel.length > 40) return fail("The call-to-action label must be 40 characters or fewer.");
+  if (input.description.trim().length > 500) return fail("The promotion description must be 500 characters or fewer.");
+  if (!Number.isInteger(input.displayOrder) || input.displayOrder < 0) return fail("Display order must be zero or a positive whole number.");
   if (ctaUrl && !validDestination(ctaUrl)) return fail("Use a local path or a valid HTTP/HTTPS destination.");
   const startsAt = input.startsAt ? new Date(input.startsAt) : null;
   const endsAt = input.endsAt ? new Date(input.endsAt) : null;
