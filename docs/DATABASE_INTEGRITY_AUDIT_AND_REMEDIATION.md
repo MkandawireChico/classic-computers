@@ -140,7 +140,7 @@ Live inspection confirmed all ten are ordinary PL/pgSQL/SQL trigger helpers or i
 - Revokes direct API execution from six trigger wrapper functions. Four generator helpers retain their existing execution grants because invoker trigger/application functions call them.
 - Preserves referral, inventory status, order number and repair ticket number generation. Tracking tokens now use `extensions.gen_random_bytes(16)` encoded as 32 lowercase hexadecimal characters. Live inspection confirmed `pgcrypto` 1.3 is installed in the `extensions` schema and both tracking-token columns are unbounded `text`, so the existing 32-character format is preserved while providing 128 bits of cryptographic randomness.
 
-This is a draft only. Validate sequence/table privileges and trigger behavior in a disposable database before applying. The existing tracking-token generator uses MD5 over PostgreSQL pseudo-random/time inputs; review replacing this with cryptographically secure random bytes as a separate security improvement.
+This remains a migration draft. The replacement uses `extensions.gen_random_bytes(16)` and preserves the existing 32-character hexadecimal token format. Live catalog inspection confirmed `pgcrypto` is installed in `extensions` and the function is executable by the invoker. Validate extension privileges, sequence/table access and trigger behavior in a disposable database before applying.
 
 ### 5.4 Security-definer view
 
@@ -177,7 +177,7 @@ The advisor also confirms the two no-policy RLS tables and the security-definer 
 
 ### 5.7 Automated database test foundation
 
-Added `supabase/tests/database_security_regression.test.sql`, an initial pgTAP security contract with 18 assertions. It checks the ten search-path functions, preserves invoker security, verifies trigger-only RPC revocations, tests permission/audit helper grants, checks the intentionally public storefront RPCs, validates the security-barrier view and deny-by-default RLS tables, and verifies the five atomic workflow RPCs and critical triggers.
+Added `supabase/tests/database_security_regression.test.sql`, a pgTAP security contract with 19 assertions. It checks the ten search-path functions, preserves invoker security, verifies trigger-only RPC revocations, tests permission/audit helper grants, checks the intentionally public storefront RPCs, validates the security-barrier view and deny-by-default RLS tables, and verifies the five atomic workflow RPCs and critical triggers.
 
 Added `supabase/tests/README.md` with the local-only workflow:
 ```bash
@@ -187,7 +187,7 @@ npx supabase db reset
 npx supabase test db
 ```
 
-The local reset and test commands have not been run. No hosted database was linked or changed. The test suite is a catalog-level foundation, not behavioral or concurrency coverage. Add transactional behavior tests for stock rollback, repair-part restoration, rental payment/charge races, rental status/stock atomicity and last-admin concurrency before considering the migration set validated.
+The seven pgTAP suites now contain 67 assertions: 19 catalog/security, 10 workflow authorization, 6 inventory behavior, 7 repair-part behavior, 10 rental lifecycle, 9 rental charge/payment and 6 last-administrator assertions. Eight two-session runner cases cover seven workflow categories, with rental payment/charge tested in both lock orders. A guarded local fixture bootstrap creates the required synthetic users and rows. None of these tests or fixtures has been executed. No hosted database was linked or changed. The test suite is not evidence of passing migrations or runtime behavior.
 
 ### 5.8 PostgreSQL minor-version security update
 
@@ -230,8 +230,8 @@ All nine drafts require execution in a disposable/local database and regression 
 
 ## 8. Current state and constraints
 
-- Database inspection was read-only. The rental payment trigger definition was inspected to confirm its booking-row lock and ledger validation semantics.
-- Seven migration drafts are committed to the development branch. None has been applied to any database.
+- Database inspection was read-only. The rental payment trigger and original definitions for the ten mutable-search-path functions and five empty-search-path helpers were inspected. Migration 7 was checked against the original generator/trigger definitions; migrations 8 and 9 were checked against live signatures and caller patterns.
+- Nine migration drafts are committed to the development branch. None has been applied to any database.
 - No live data was changed.
 - No permissions were changed.
 - The live development database runs PostgreSQL 17.6.
