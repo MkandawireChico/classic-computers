@@ -8,7 +8,7 @@ import { requirePermission, AuthorizationError } from "@/lib/auth/permissions";
 const adjustSchema = z.object({
   inventoryId: z.string().uuid(),
   movementType: z.enum(["opening", "adjustment", "damage", "lost", "correction", "return"]),
-  quantityDelta: z.coerce.number().int().refine((v) => v !== 0, "Quantity change cannot be zero"),
+  quantityDelta: z.coerce.number().int().safe().min(-2147483647).max(2147483647).refine((v) => v !== 0, "Quantity change cannot be zero"),
   note: z.string().trim().min(3, "Add a short reason for the stock movement.").max(500),
 }).superRefine((value, ctx) => {
   if (["opening", "return"].includes(value.movementType) && value.quantityDelta < 0) {
@@ -59,5 +59,6 @@ export async function adjustInventoryAction(input: unknown) {
   }
 
   revalidatePath("/admin/inventory");
+  revalidatePath(`/admin/inventory/${d.inventoryId}`);
   return { success: true as const };
 }
