@@ -32,14 +32,14 @@ export function CorporateEnquiryRow({ enquiry }: { enquiry: AdminCorporateEnquir
     <div className="border-b border-surface-border p-3 text-sm">
       <div className="flex items-center justify-between">
         <div>
-          <span className="font-medium text-gray-900">{enquiry.organisation_name}</span>
-          <span className="ml-2 text-xs text-gray-500">{enquiry.contact_person}</span>
+          <span className="font-medium text-navy-950">{enquiry.organisation_name}</span>
+          <span className="ml-2 text-xs text-slate-500">{enquiry.contact_person}</span>
         </div>
         <select
           value={enquiry.status}
           onChange={(e) => updateStatus(e.target.value)}
           disabled={isPending}
-          className="rounded-card border border-surface-border px-2 py-1 text-xs"
+          className="h-9 rounded-card border border-surface-border bg-white px-3 text-xs text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
         >
           {STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -48,8 +48,8 @@ export function CorporateEnquiryRow({ enquiry }: { enquiry: AdminCorporateEnquir
           ))}
         </select>
       </div>
-      {enquiry.products_required ? <p className="mt-1 text-gray-600">{enquiry.products_required}</p> : null}
-      <p className="mt-1 text-xs text-gray-400">
+      {enquiry.products_required ? <p className="mt-1 text-slate-600">{enquiry.products_required}</p> : null}
+      <p className="mt-1 text-xs text-slate-400">
         {enquiry.phone} · {enquiry.email}
         {enquiry.quantity ? ` · Qty ${enquiry.quantity}` : ""}
         {enquiry.budget ? ` · Budget ${formatMoney(enquiry.budget)}` : ""}
@@ -60,8 +60,8 @@ export function CorporateEnquiryRow({ enquiry }: { enquiry: AdminCorporateEnquir
       </button>
       {showNotes ? (
         <div className="mt-1 flex gap-2">
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="flex-1 rounded-card border border-surface-border px-2 py-1 text-xs" />
-          <button type="button" disabled={isPending} onClick={saveNotes} className="self-start rounded-card border border-surface-border px-2 py-1 text-xs hover:bg-surface-muted">
+          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="flex-1 h-9 rounded-card border border-surface-border bg-white px-3 text-xs text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30" />
+          <button type="button" disabled={isPending} onClick={saveNotes} className="self-start h-9 rounded-card border border-surface-border bg-white px-3 text-xs text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30 hover:bg-surface-muted">
             Save
           </button>
         </div>
