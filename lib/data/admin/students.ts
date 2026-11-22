@@ -31,7 +31,7 @@ export async function listAdminStudentVerifications(status?: string, page = 1, p
   const { data, error, count } = await query.range(from, to);
   if (error) {
     console.error("listAdminStudentVerifications failed:", error.message);
-    return { items: [] as AdminStudentVerification[], total: 0, page, pageSize };
+    throw new Error("Could not load student verification applications. Please refresh the page and try again.");
   }
   return { items: (data ?? []) as AdminStudentVerification[], total: count ?? 0, page, pageSize };
 }
