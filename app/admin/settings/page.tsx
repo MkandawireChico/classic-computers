@@ -8,7 +8,7 @@ export default async function AdminSettingsPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-xl font-semibold text-gray-900">Settings</h1>
+      <h1 className="mb-4 text-xl font-semibold text-slate-900">Settings</h1>
       <SettingsEditor settings={settings} />
     </div>
   );
