@@ -7,7 +7,7 @@ TEST_DIR="$ROOT/supabase/tests/concurrency"
 DATABASE_URL="${DATABASE_URL:-}"
 HOLD_SECONDS="${HOLD_SECONDS:-5}"
 LOCK_WAIT_TIMEOUT_SECONDS="${LOCK_WAIT_TIMEOUT_SECONDS:-4}"
-START_DELAY_SECONDS="${START_DELAY_SECONDS:-0.25}"
+LOCK_ACQUIRE_TIMEOUT_SECONDS="${LOCK_ACQUIRE_TIMEOUT_SECONDS:-10}"
 
 usage() {
   cat <<'USAGE'
@@ -38,7 +38,7 @@ Required environment variables:
 
 Optional:
   HOLD_SECONDS (default 5)
-  START_DELAY_SECONDS (default 0.25)
+  LOCK_ACQUIRE_TIMEOUT_SECONDS (default 10)
   LOCK_WAIT_TIMEOUT_SECONDS (default 4)
 
 The database URL must point to the local disposable Supabase database.
@@ -188,7 +188,23 @@ printf 'Session A lock hold: %s seconds\n' "$HOLD_SECONDS"
 PGAPPNAME=classic-computers-race-a psql "${PSQL_ARGS[@]}" "$DATABASE_URL" -f "$A" >"$A_LOG" 2>&1 &
 A_PID=$!
 
-sleep "$START_DELAY_SECONDS"
+# Session A emits this marker only after the first operation has acquired its
+# row/advisory lock. Start Session B only after observing the marker.
+acquire_deadline=$((SECONDS + LOCK_ACQUIRE_TIMEOUT_SECONDS))
+while ! grep -Fq "SESSION_A_LOCKED" "$A_LOG" 2>/dev/null; do
+  if ! kill -0 "$A_PID" 2>/dev/null; then
+    wait "$A_PID" || A_STATUS=$?
+    cat "$A_LOG" >&2
+    fail "Session A exited before acquiring its lock (exit code $A_STATUS)"
+  fi
+  if (( SECONDS > acquire_deadline )); then
+    kill "$A_PID" 2>/dev/null || true
+    wait "$A_PID" 2>/dev/null || true
+    cat "$A_LOG" >&2
+    fail "Timed out waiting for Session A to acquire its lock"
+  fi
+  sleep 0.1
+done
 
 PGAPPNAME=classic-computers-race-b psql "${PSQL_ARGS[@]}" "$DATABASE_URL" -f "$B" >"$B_LOG" 2>&1 &
 B_PID=$!
