@@ -95,7 +95,7 @@ LOCK_SEEN=0
 cleanup() { rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
 
-PSQL_ARGS=(-X -v ON_ERROR_STOP=1 -Atq "$DATABASE_URL" -v hold_seconds="$HOLD_SECONDS")
+PSQL_ARGS=(-X -v ON_ERROR_STOP=1 -Atq -v hold_seconds="$HOLD_SECONDS")
 VERIFY_ARGS=()
 if [[ "$SCENARIO" == rental-* ]]; then
   PSQL_ARGS+=(
@@ -118,19 +118,19 @@ printf 'Scenario: %s\n' "$SCENARIO"
 printf 'Database host: %s (local only)\n' "$DB_HOST"
 printf 'Session A lock hold: %s seconds\n' "$HOLD_SECONDS"
 
-PGAPPNAME=classic-computers-race-a psql "${PSQL_ARGS[@]}" -f "$A" >"$A_LOG" 2>&1 &
+PGAPPNAME=classic-computers-race-a psql "${PSQL_ARGS[@]}" "$DATABASE_URL" -f "$A" >"$A_LOG" 2>&1 &
 A_PID=$!
 
 sleep "$START_DELAY_SECONDS"
 
-PGAPPNAME=classic-computers-race-b psql "${PSQL_ARGS[@]}" -f "$B" >"$B_LOG" 2>&1 &
+PGAPPNAME=classic-computers-race-b psql "${PSQL_ARGS[@]}" "$DATABASE_URL" -f "$B" >"$B_LOG" 2>&1 &
 B_PID=$!
 
 # Confirm Session B is genuinely blocked on a PostgreSQL lock, rather than
 # merely running after Session A has already committed.
 deadline=$((SECONDS + LOCK_WAIT_TIMEOUT_SECONDS))
 while (( SECONDS <= deadline )); do
-  waiting="$(psql -X -Atq "$DATABASE_URL" -c "
+  waiting="$("psql -X -Atq -c "
     SELECT count(*)
     FROM pg_catalog.pg_stat_activity
     WHERE application_name = 'classic-computers-race-b'
@@ -165,7 +165,7 @@ if ! grep -Fq "$EXPECTED_ERROR" "$B_LOG"; then
   fail "Session B failed, but not with the expected error: $EXPECTED_ERROR"
 fi
 
-VERIFY_RESULT="$(psql -X -v ON_ERROR_STOP=1 -Atq "$DATABASE_URL" "${VERIFY_ARGS[@]}" -f "$VERIFY")" || fail "Final-state verification query failed"
+VERIFY_RESULT="$(psql -X -v ON_ERROR_STOP=1 -Atq "${VERIFY_ARGS[@]}" "$DATABASE_URL" -f "$VERIFY")" || fail "Final-state verification query failed"
 
 [[ "$VERIFY_RESULT" == "t" ]] || fail "Final-state invariant failed; verification returned: $VERIFY_RESULT"
 
