@@ -40,8 +40,11 @@ Important safeguards:
 
 `database_repair_part_behavior.test.sql` creates disposable repair, inventory, movement, user and permission fixtures. It verifies successful part removal, stock restoration, a single dedicated return movement, preservation of the original consumption ledger, and rejection of a linked part with no matching stock deduction. The seven assertions are written for local execution and have not been run.
 
+
+`database_rental_lifecycle_behavior.test.sql` creates disposable rental, product, inventory, user and permission fixtures. It covers approval and readiness, rejection without a checkout inspection, checkout stock deduction, duplicate checkout rejection, return inspection and stock restoration. The ten assertions are written for local execution and have not been run.
+
 `database_workflow_auth.test.sql` adds ten negative behavior tests. Each of the five critical workflow RPCs must reject both an unauthenticated request and an authenticated user with no relevant permission before accessing or changing business data. The test uses synthetic UUIDs and performs no writes.
 
 `CONCURRENCY_TEST_PLAN.md` documents seven two-session race scenarios. These scenarios still require implementation as executable local tests and repeated execution. These SQL test files have not been executed yet. These tests are not evidence of successful migrations or runtime behavior.
 
-The inventory and repair-part fixture tests still need local execution. Fixture-backed transactional tests are still required for rental payment/charge races, rental status and stock transitions, and concurrent administrator removal.
+The inventory, repair-part and rental lifecycle fixture tests still need local execution. Fixture-backed transactional tests are still required for rental payment/charge races and concurrent administrator removal. Multi-session race scenarios remain separately outstanding.
