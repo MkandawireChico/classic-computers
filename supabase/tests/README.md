@@ -23,6 +23,8 @@ Important safeguards:
 
 ## Current coverage
 
+Seven pgTAP suites now contain 67 assertions: 19 catalog/security, 10 workflow authorization, 6 inventory behavior, 7 repair-part behavior, 10 rental lifecycle, 9 rental charge/payment behavior and 6 last-administrator behavior. All remain unexecuted until the migration drafts are reviewed and local test execution is approved.
+
 `database_security_regression.test.sql` is the initial catalog-level security contract with 19 assertions. It checks:
 
 - Empty search paths and preserved invoker security for the ten mutable-search-path functions.
