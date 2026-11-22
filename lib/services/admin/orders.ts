@@ -97,11 +97,16 @@ export async function updateInternalNotes(orderId: string, internalNotes: string
   const supabase = createClient();
   // internal_notes (0035) — separate from orders.notes, which is the
   // customer's own checkout notes and must never be overwritten here.
-  const { error } = await (supabase.from("orders") as any).update({ internal_notes: internalNotes }).eq("id", orderId);
+  const { data: updated, error } = await (supabase.from("orders") as any)
+    .update({ internal_notes: internalNotes })
+    .eq("id", orderId)
+    .select("id")
+    .maybeSingle();
   if (error) {
     console.error("Order internal notes update failed:", { orderId, code: error.code, message: error.message });
     return { success: false, error: "Could not update internal notes. Check database permissions and try again." };
   }
+  if (!updated) return { success: false, error: "Order not found or no longer available for updates." };
   return { success: true };
 }
 
