@@ -159,11 +159,12 @@ export async function getDashboardStats(access: DashboardAccess): Promise<Dashbo
 }
 
 export async function getRecentOrders(limit = 5): Promise<RecentOrder[]> {
+  const safeLimit = Number.isSafeInteger(limit) && limit > 0 ? Math.min(limit, 50) : 5;
   const supabase = createClient();
   const { data, error } = await (supabase.from("orders") as any)
     .select("id, order_number, created_at, order_status, total")
     .order("created_at", { ascending: false })
-    .limit(limit);
+    .limit(safeLimit);
   if (error) {
     console.error("getRecentOrders failed:", error.message);
     throw new Error("Could not load recent orders. Please refresh the page and try again.");
@@ -172,11 +173,12 @@ export async function getRecentOrders(limit = 5): Promise<RecentOrder[]> {
 }
 
 export async function getRecentReviews(limit = 5): Promise<RecentReview[]> {
+  const safeLimit = Number.isSafeInteger(limit) && limit > 0 ? Math.min(limit, 50) : 5;
   const supabase = createClient();
   const { data, error } = await (supabase.from("reviews") as any)
     .select("id, rating, status, created_at, products ( name )")
     .order("created_at", { ascending: false })
-    .limit(limit);
+    .limit(safeLimit);
   if (error) {
     console.error("getRecentReviews failed:", error.message);
     throw new Error("Could not load recent reviews. Please refresh the page and try again.");
@@ -191,11 +193,12 @@ export async function getRecentReviews(limit = 5): Promise<RecentReview[]> {
 }
 
 export async function getRecentInventoryMovements(limit = 5): Promise<RecentMovement[]> {
+  const safeLimit = Number.isSafeInteger(limit) && limit > 0 ? Math.min(limit, 50) : 5;
   const supabase = createClient();
   const { data, error } = await (supabase.from("inventory_movements") as any)
     .select("id, movement_type, quantity_delta, created_at, inventory ( products ( name ) )")
     .order("created_at", { ascending: false })
-    .limit(limit);
+    .limit(safeLimit);
   if (error) {
     console.error("getRecentInventoryMovements failed:", error.message);
     throw new Error("Could not load recent inventory movements. Please refresh the page and try again.");
