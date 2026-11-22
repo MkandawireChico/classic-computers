@@ -141,10 +141,14 @@ export async function updateRentalStatus(input: unknown): Promise<ServiceResult>
   const { bookingId, newStatus } = parsed.data;
 
   const supabase = createClient();
-  const { data: booking } = await (supabase.from("rental_bookings") as any)
+  const { data: booking, error: bookingError } = await (supabase.from("rental_bookings") as any)
     .select("status, quantity, rental_product_id, rental_products ( product_id, variant_id )")
     .eq("id", bookingId)
     .maybeSingle();
+  if (bookingError) {
+    console.error("updateRentalStatus booking lookup failed:", bookingError.message);
+    return { success: false, error: "Could not verify the current rental status. No change was made. Refresh and try again." };
+  }
   if (!booking) return { success: false, error: "Rental not found." };
 
   const allowed = RENTAL_STATUS_TRANSITIONS[booking.status] ?? [];
@@ -243,7 +247,11 @@ export async function updateRentalStatus(input: unknown): Promise<ServiceResult>
     .eq("status", booking.status)
     .select("id")
     .maybeSingle();
-  if (error || !updatedBooking) {
+  if (error) {
+    console.error("updateRentalStatus update failed:", error.message);
+    return { success: false, error: "Could not save the rental status. No change was confirmed. Refresh and try again." };
+  }
+  if (!updatedBooking) {
     return { success: false, error: "Another staff member updated this rental. Refresh the page before trying again." };
   }
   return { success: true };
@@ -349,6 +357,26 @@ export async function recordRentalCondition(input: unknown): Promise<ServiceResu
   if (!parsed.success) return { success: false, error: "Choose a condition and enter notes of at least 3 characters." };
   const value = parsed.data;
   const supabase = createClient();
+  const { data: booking, error: bookingError } = await (supabase.from("rental_bookings") as any)
+    .select("status")
+    .eq("id", value.bookingId)
+    .maybeSingle();
+  if (bookingError) {
+    console.error("recordRentalCondition booking lookup failed:", bookingError.message);
+    return { success: false, error: "Could not verify the rental status. The condition report was not saved." };
+  }
+  if (!booking) return { success: false, error: "Rental booking not found." };
+
+  const allowedStatuses: Record<string, string[]> = {
+    checkout: ["ready"],
+    return: ["active", "overdue"],
+    damage: ["active", "overdue"],
+    loss: ["active", "overdue"],
+  };
+  if (!allowedStatuses[value.eventType].includes(booking.status)) {
+    return { success: false, error: `A ${value.eventType} inspection is not valid while this rental is ${booking.status.replaceAll("_", " ")}.` };
+  }
+
   const { error } = await ((supabase as any).from("rental_condition_reports") as any).insert({
     booking_id: value.bookingId,
     event_type: value.eventType,
