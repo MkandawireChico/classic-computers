@@ -5,14 +5,17 @@ import { getBusinessInfo, getHours } from "@/lib/data/site-settings";
 import { getPublicStorageUrl } from "@/lib/storage";
 
 export async function LocationSection() {
-  const [[storePhoto], businessInfo, hours] = await Promise.all([
-    getSiteMedia("store_photo", 1),
+  const [locationMedia, storeMedia, businessInfo, hours] = await Promise.all([
+    getSiteMedia("location", 4),
+    getSiteMedia("store_photo", 2),
     getBusinessInfo(),
     getHours(),
   ]);
 
   if (!businessInfo) return null;
 
+  const gallery = locationMedia.length > 0 ? locationMedia : storeMedia;
+  const storePhoto = gallery[0] ?? null;
   const storePhotoUrl = storePhoto ? getPublicStorageUrl("site-media", storePhoto.storage_path) : null;
   const directionsUrl = businessInfo.address.trim() !== ""
     ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${businessInfo.name}, ${businessInfo.address}`)}`
@@ -22,20 +25,24 @@ export async function LocationSection() {
     <section aria-labelledby="location-heading" className="border-t border-slate-200 bg-white">
       <div className="section-shell grid gap-8 py-14 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
         {storePhotoUrl ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-            <Image
-              src={storePhotoUrl}
-              alt={storePhoto?.alt_text?.trim() || "Classic Computers store in Blantyre"}
-              fill
-              sizes="(max-width: 1023px) 100vw, 52vw"
-              className="object-cover"
-            />
+          <div className="grid grid-cols-2 gap-3">
+            {gallery.slice(0, 4).map((photo, index) => (
+              <div key={photo.id} className={"relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 " + (index === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]")}>
+                <Image
+                  src={getPublicStorageUrl("site-media", photo.storage_path)}
+                  alt={photo.alt_text?.trim() || "Classic Computers store in Blantyre"}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 52vw"
+                  className="object-cover transition-transform duration-700 hover:scale-[1.035]"
+                />
+              </div>
+            ))}
           </div>
         ) : (
           <div className="flex min-h-[260px] flex-col justify-between rounded-xl border border-slate-200 bg-surface-muted p-7 sm:min-h-[340px] sm:p-9">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">Classic Computers</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">Classic Computers</p>
             <div>
-              <h3 className="max-w-md text-3xl font-extrabold leading-tight tracking-tight text-navy-900">Your local technology shop in Blantyre.</h3>
+              <h3 className="max-w-md text-3xl font-bold leading-tight tracking-tight text-navy-950">Your local technology shop in Blantyre.</h3>
               <p className="mt-3 text-sm leading-6 text-slate-600">Visit us for product enquiries and service support.</p>
             </div>
           </div>
