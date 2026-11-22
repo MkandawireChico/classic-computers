@@ -455,7 +455,7 @@ export function CheckoutForm({
             !selectedProvider) ||
           (fulfillmentType === "delivery" && isAuthenticated && addresses.length === 0)
         }
-        className="min-h-14 w-full rounded-2xl bg-[#123653] px-8 py-4 text-base font-extrabold text-white shadow-sm transition-colors hover:bg-brand-800"
+        className="min-h-14 w-full rounded-2xl bg-brand-700 px-8 py-4 text-base font-extrabold text-white shadow-sm transition-colors hover:bg-brand-800"
       >
         Place order
       </Button>
