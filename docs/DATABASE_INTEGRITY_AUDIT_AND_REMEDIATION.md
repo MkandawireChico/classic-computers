@@ -44,6 +44,7 @@ Implemented as a development-branch draft in `20261122092000_make_repair_part_re
 - Lock the repair ticket and repair part rows in a consistent order.
 - Enforce one negative consumption movement and one dedicated return movement per repair part with scoped unique indexes. A live duplicate scan found no existing collisions for these keys.
 - Verify the original deduction and any legacy/current return before restoring stock.
+- Verify the original movement is an `adjustment` and its negative quantity exactly matches the part quantity. Mismatches stop for manual reconciliation.
 - Restore stock through `public.apply_inventory_movement(...)` and delete the part in the same transaction.
 - Preserve inventory permission checks for stocked parts and repair permission checks for every removal.
 - Preserve the exported service function and map database errors to safe user-facing messages.
