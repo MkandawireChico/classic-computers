@@ -45,14 +45,17 @@ export async function listAdminRepairs(filters: RepairFilters) {
   const { data, error, count } = await query.range(from, to);
   if (error) {
     console.error("listAdminRepairs failed:", error.message);
-    return { items: [] as AdminRepairListItem[], total: 0, page, pageSize };
+    throw new Error("Could not load the repair queue. Please refresh the page and try again.");
   }
 
   const assignedIds = [...new Set((data ?? []).map((row: any) => row.assigned_technician_id).filter(Boolean))];
   const { data: technicianProfiles, error: technicianError } = assignedIds.length
     ? await (supabase.from("profiles") as any).select("id, full_name").in("id", assignedIds)
     : { data: [], error: null };
-  if (technicianError) console.error("listAdminRepairs technician lookup failed:", technicianError.message);
+  if (technicianError) {
+    console.error("listAdminRepairs technician lookup failed:", technicianError.message);
+    throw new Error("Could not load technician assignments. Please refresh the page and try again.");
+  }
   const technicianNames = new Map((technicianProfiles ?? []).map((profile: any) => [profile.id, profile.full_name]));
 
   const items: AdminRepairListItem[] = (data ?? []).map((row: any) => ({
@@ -91,7 +94,7 @@ export async function getAdminRepairOverview(): Promise<AdminRepairOverview> {
     const { count: total, error } = await query;
     if (error) {
       console.error("getAdminRepairOverview failed:", error.message);
-      return 0;
+      throw new Error("Could not load repair overview metrics. Please refresh the page and try again.");
     }
     return total ?? 0;
   };
@@ -126,6 +129,7 @@ export async function getAdminRepairOverview(): Promise<AdminRepairOverview> {
       : null;
   } else if (completionError) {
     console.error("getAdminRepairOverview status history unavailable:", completionError.message);
+    throw new Error("Could not load repair completion metrics. Please refresh the page and try again.");
   }
   return { active, awaitingApproval, readyForPickup, unassigned, agedOver7Days, agedOver14Days, completedLast30Days, averageTurnaroundDays };
 }
