@@ -234,15 +234,15 @@ BEGIN
   END IF;
 
   IF (SELECT quantity_on_hand FROM public.inventory
-      WHERE id = 'a5000000-0000-4000-8000-000000000001'::uuid) <> 1
+      WHERE id = 'a5000000-0000-4000-8000-000000000001'::uuid) IS DISTINCT FROM 1
      OR (SELECT quantity_on_hand FROM public.inventory
-         WHERE id = 'a5000000-0000-4000-8000-000000000004'::uuid) <> 1
+         WHERE id = 'a5000000-0000-4000-8000-000000000004'::uuid) IS DISTINCT FROM 1
      OR (SELECT quantity_on_hand FROM public.inventory
-         WHERE id = 'a5000000-0000-4000-8000-000000000005'::uuid) <> 0
+         WHERE id = 'a5000000-0000-4000-8000-000000000005'::uuid) IS DISTINCT FROM 0
      OR (SELECT quantity_on_hand FROM public.inventory
-         WHERE id = 'a5000000-0000-4000-8000-000000000006'::uuid) <> 1
+         WHERE id = 'a5000000-0000-4000-8000-000000000006'::uuid) IS DISTINCT FROM 1
      OR (SELECT quantity_on_hand FROM public.inventory
-         WHERE id = 'a5000000-0000-4000-8000-000000000007'::uuid) <> 0 THEN
+         WHERE id = 'a5000000-0000-4000-8000-000000000007'::uuid) IS DISTINCT FROM 0 THEN
     RAISE EXCEPTION 'One or more inventory fixture quantities are incorrect';
   END IF;
 
