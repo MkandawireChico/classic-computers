@@ -54,7 +54,7 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
                   disabled={isPending}
                   onClick={() => handleRemove(r)}
                   aria-label={`Remove ${r} role`}
-                  className="ml-1 text-brand-900 hover:text-status-danger"
+                  className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded text-brand-900 hover:bg-white/70 hover:text-status-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   ×
                 </button>
@@ -62,7 +62,7 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
             ))
           )}
         </div>
-        {error ? <p className="mt-1 text-xs text-status-danger">{error}</p> : null}
+        {error ? <p role="alert" aria-live="assertive" className="mt-2 text-xs font-medium text-status-danger">{error}</p> : null}
       </td>
       <td className="p-3">
         {availableToAdd.length > 0 ? (
@@ -70,7 +70,9 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
             <select
               value={selectedRoleId}
               onChange={(e) => setSelectedRoleId(e.target.value)}
-              className="rounded-card border border-surface-border px-2 py-1 text-xs"
+              disabled={isPending}
+              aria-label={`Choose a role to assign to ${user.fullName ?? user.email ?? "this user"}`}
+              className="min-h-9 min-w-0 rounded-card border border-surface-border px-2 py-1 text-xs disabled:cursor-not-allowed disabled:opacity-60"
             >
               {availableToAdd.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -82,9 +84,9 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
               type="button"
               disabled={isPending}
               onClick={handleAdd}
-              className="rounded-card border border-surface-border px-2 py-1 text-xs hover:bg-surface-muted"
+              className="min-h-9 rounded-card border border-surface-border px-3 py-1 text-xs font-semibold hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Add
+              {isPending ? "Saving…" : "Add"}
             </button>
           </div>
         ) : (
