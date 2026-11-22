@@ -18,20 +18,29 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
     if (!selectedRoleId) return;
     setError(null);
     startTransition(async () => {
-      const result = await assignRoleAction(user.id, selectedRoleId);
-      if (!result.success) setError(result.error);
-      else router.refresh();
+      try {
+        const result = await assignRoleAction(user.id, selectedRoleId);
+        if (!result.success) setError(result.error);
+        else router.refresh();
+      } catch {
+        setError("Could not assign this role. Refresh the page and try again.");
+      }
     });
   }
 
   function handleRemove(roleName: string) {
     const role = allRoles.find((r) => r.name === roleName);
     if (!role) return;
+    if (!window.confirm(`Remove the ${roleName} role from ${user.fullName ?? user.email ?? "this user"}?`)) return;
     setError(null);
     startTransition(async () => {
-      const result = await removeRoleAction(user.id, role.id);
-      if (!result.success) setError(result.error);
-      else router.refresh();
+      try {
+        const result = await removeRoleAction(user.id, role.id);
+        if (!result.success) setError(result.error);
+        else router.refresh();
+      } catch {
+        setError("Could not remove this role. Refresh the page and try again.");
+      }
     });
   }
 
