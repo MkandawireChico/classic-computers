@@ -36,7 +36,7 @@ export default async function BookRentalPage({
   const defaultRentalProductId = selectedProduct?.rentalProductId ?? products[0]?.rentalProductId ?? "";
 
   return (
-    <main className="min-h-screen bg-[#f5f7f8]">
+    <main className="min-h-screen bg-surface-muted">
       <div className="section-shell max-w-6xl py-8 sm:py-12">
         <Link href="/rentals" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 transition-colors hover:text-brand-950">
           <span aria-hidden="true">←</span> Back to equipment rentals
@@ -44,7 +44,7 @@ export default async function BookRentalPage({
 
         <div className="mt-6 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Rental request</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#10243a] sm:text-4xl">Tell us what you need.</h1>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">Tell us what you need.</h1>
           <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
             Choose your equipment, select your dates and send your details. You can submit a request as a guest or while signed in.
           </p>
@@ -71,7 +71,7 @@ export default async function BookRentalPage({
           <aside className="space-y-5 lg:sticky lg:top-24">
             {selectedProduct ? (
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                <div className="border-b border-slate-100 bg-[#f7f9fa] px-5 py-4">
+                <div className="border-b border-slate-100 bg-surface-muted px-5 py-4">
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Selected equipment</p>
                 </div>
                 <div className="p-5">
@@ -116,10 +116,10 @@ Availability depends on your requested dates and quantity. Our team will confirm
               <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">Submitting this form does not reserve equipment or confirm a booking.</p>
             </div>
 
-            <div className="rounded-2xl bg-[#102f49] p-5 text-white">
+            <div className="rounded-2xl bg-navy-900 p-5 text-white">
               <h2 className="text-base font-semibold">Need help choosing?</h2>
               <p className="mt-2 text-sm leading-6 text-slate-200">Contact the team if you are unsure which equipment suits your project or training needs.</p>
-              <Link href="/contact" className="mt-4 inline-flex items-center text-sm font-bold text-cyan-200 underline decoration-cyan-200/50 underline-offset-4 hover:text-white">Contact Classic Computers</Link>
+              <Link href="/contact" className="mt-4 inline-flex items-center text-sm font-bold text-brand-200 underline decoration-brand-200/50 underline-offset-4 hover:text-white">Contact Classic Computers</Link>
             </div>
           </aside>
         </div>
