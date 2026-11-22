@@ -6,5 +6,6 @@ SELECT public.remove_user_role_atomic(
   :'admin_a_user_id'::uuid,
   :'admin_role_id'::uuid
 );
+\echo SESSION_A_LOCKED
 SELECT pg_sleep(:hold_seconds);
 COMMIT;
