@@ -55,13 +55,13 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
     : null;
 
   return (
-    <main className="min-h-screen bg-[#f5f7fa]">
+    <main className="min-h-screen bg-surface-muted">
       <div className="section-shell max-w-5xl py-8 sm:py-12">
         <header className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Order received</p>
           <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight text-[#102033] sm:text-4xl">Thank you for your order.</h1>
+              <h1 className="text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">Thank you for your order.</h1>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 Your order has been recorded. Keep the order number below for reference.
               </p>
@@ -80,11 +80,11 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
         </header>
 
         {paymentStatus !== "paid" && paymentStatus !== "refunded" && paymentProvider && copyDetails && amountDue !== null && amountDue > 0 ? (
-          <section className="mt-6 rounded-2xl border border-cyan-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-instructions-heading">
+          <section className="mt-6 rounded-2xl border border-brand-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-instructions-heading">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">Action required</p>
-                <h2 id="payment-instructions-heading" className="mt-1 text-xl font-bold text-[#102033]">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-800">Action required</p>
+                <h2 id="payment-instructions-heading" className="mt-1 text-xl font-bold text-navy-950">
                   {paymentStatus === "partial" ? "Pay the outstanding balance" : "Complete payment"} with {paymentProvider.name}
                 </h2>
               </div>
@@ -117,7 +117,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
 
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-status-heading">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="payment-status-heading" className="text-base font-bold text-[#102033]">Payment status</h2>
+            <h2 id="payment-status-heading" className="text-base font-bold text-navy-950">Payment status</h2>
             <span className={`rounded-full px-3 py-1 text-xs font-bold ${paymentStatus === "paid" ? "bg-emerald-50 text-emerald-800" : paymentStatus === "refunded" || paymentStatus === "partially_refunded" ? "bg-slate-100 text-slate-700" : "bg-amber-50 text-amber-800"}`}>
               {paymentStatusLabel[paymentStatus] ?? String(order.payment_status).replace(/_/g, " ")}
             </span>
@@ -138,7 +138,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
 
         {order.fulfillment_type === "delivery" && order.delivery_snapshot ? (
           <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="delivery-heading">
-            <h2 id="delivery-heading" className="text-base font-bold text-[#102033]">Delivery address</h2>
+            <h2 id="delivery-heading" className="text-base font-bold text-navy-950">Delivery address</h2>
             <div className="mt-3 text-sm leading-6 text-slate-600">
               {order.delivery_snapshot.full_name ? <p>{order.delivery_snapshot.full_name}</p> : null}
               {order.delivery_snapshot.line1 ? <p>{order.delivery_snapshot.line1}</p> : null}
@@ -151,7 +151,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
 
         <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="items-heading">
           <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
-            <h2 id="items-heading" className="text-lg font-bold text-[#102033]">Items in your order</h2>
+            <h2 id="items-heading" className="text-lg font-bold text-navy-950">Items in your order</h2>
             <p className="mt-1 text-xs text-slate-500">{order.items.length} product line{order.items.length === 1 ? "" : "s"}</p>
           </div>
           <div className="divide-y divide-slate-100">
@@ -161,7 +161,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
                   <p className="font-semibold text-slate-900">{item.product_name_snapshot}</p>
                   <p className="mt-1 text-xs text-slate-500">{item.quantity} × {formatMoney(item.unit_price)}</p>
                 </div>
-                <p className="font-bold tabular-nums text-[#102033]">{formatMoney(item.line_total)}</p>
+                <p className="font-bold tabular-nums text-navy-950">{formatMoney(item.line_total)}</p>
               </div>
             ))}
           </div>
@@ -174,26 +174,26 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
                 <span>Discount</span><span className="tabular-nums">−{formatMoney(order.discount_total)}</span>
               </div>
             ) : null}
-            <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-extrabold text-[#102033]">
+            <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-extrabold text-navy-950">
               <span>Order total</span><span className="tabular-nums">{formatMoney(order.total)}</span>
             </div>
           </div>
         </section>
 
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-          <h2 className="text-base font-bold text-[#102033]">What happens next?</h2>
+          <h2 className="text-base font-bold text-navy-950">What happens next?</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             Our team will contact you using the details supplied at checkout to coordinate your order. Payment status changes only after our team records the relevant payment confirmation.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             {!order.guest_name ? (
-              <Link href="/account/orders" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#123653] px-5 text-sm font-bold text-white transition hover:bg-cyan-800">
+              <Link href="/account/orders" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white transition hover:bg-brand-800">
                 View your orders
               </Link>
             ) : (
               <p className="text-xs leading-5 text-slate-500">Keep this page and your order number for your records.</p>
             )}
-            <Link href="/shop" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 transition hover:border-cyan-700 hover:text-cyan-800">
+            <Link href="/shop" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 transition hover:border-brand-700 hover:text-brand-800">
               Continue shopping
             </Link>
           </div>
