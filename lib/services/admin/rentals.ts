@@ -315,7 +315,7 @@ export async function updateRentalInternalNotes(input: unknown): Promise<Service
 
 const chargeSchema = z.object({
   bookingId: z.string().uuid(),
-  totalCharge: z.coerce.number().min(0).finite()
+  totalCharge: z.coerce.number().finite().min(0).max(1_000_000_000)
     .refine((value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-7, "Charge must have no more than two decimal places."),
 });
 
