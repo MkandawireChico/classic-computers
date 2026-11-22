@@ -12,9 +12,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-[0_14px_26px_-18px_rgba(31,86,240,0.9)] hover:bg-brand-700 active:bg-brand-800 focus-visible:ring-brand-500 disabled:bg-brand-300",
+    "bg-brand-600 text-white shadow-[0_14px_26px_-18px_rgba(22,139,206,0.28)] hover:bg-brand-700 active:bg-brand-800 focus-visible:ring-brand-500 disabled:bg-brand-300",
   secondary:
-    "bg-slate-900 text-white shadow-[0_14px_26px_-20px_rgba(15,23,42,0.8)] hover:bg-slate-800 active:bg-slate-950 focus-visible:ring-slate-700",
+    "bg-navy-900 text-white shadow-[0_14px_26px_-20px_rgba(9,20,38,0.35)] hover:bg-navy-800 active:bg-navy-950 focus-visible:ring-brand-500",
   outline:
     "border border-surface-border bg-white text-slate-800 shadow-sm hover:border-brand-300 hover:bg-brand-50 focus-visible:ring-brand-500",
   ghost: "bg-slate-100 text-slate-700 hover:bg-slate-200 active:bg-slate-300 focus-visible:ring-brand-500",
