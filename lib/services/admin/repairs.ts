@@ -75,10 +75,14 @@ export async function updateRepairStatus(input: unknown): Promise<ServiceResult>
   if (actionGuard) return actionGuard;
 
   const supabase = createClient();
-  const { data: ticket } = await (supabase.from("repair_tickets") as any)
+  const { data: ticket, error: ticketError } = await (supabase.from("repair_tickets") as any)
     .select("status,quote_amount,quote_approved_at")
     .eq("id", parsed.data.ticketId)
     .maybeSingle();
+  if (ticketError) {
+    console.error("updateRepairStatus ticket lookup failed:", ticketError.message);
+    return { success: false, error: "Could not verify the repair status. Refresh the page and try again." };
+  }
   if (!ticket) return { success: false, error: "Repair not found." };
 
   const allowed = REPAIR_STATUS_TRANSITIONS[ticket.status] ?? [];
@@ -458,10 +462,14 @@ export async function addRepairWorkLog(input: unknown): Promise<ServiceResult> {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { success: false, error: "Not signed in." };
-  const { data: ticket } = await (supabase.from("repair_tickets") as any)
+  const { data: ticket, error: ticketError } = await (supabase.from("repair_tickets") as any)
     .select("status,assigned_technician_id")
     .eq("id", parsed.data.ticketId)
     .maybeSingle();
+  if (ticketError) {
+    console.error("addRepairWorkLog ticket lookup failed:", ticketError.message);
+    return { success: false, error: "Could not verify the repair status. The work log was not saved." };
+  }
   if (!ticket) return { success: false, error: "Repair ticket not found." };
   if (["completed", "cancelled"].includes(ticket.status)) {
     return { success: false, error: "Work cannot be logged against a completed or cancelled repair." };
