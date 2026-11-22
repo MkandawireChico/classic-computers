@@ -190,28 +190,31 @@ export async function addRepairPart(input: unknown): Promise<ServiceResult> {
   const d = parsed.data;
 
   const supabase = createClient();
-  const { data: ticket } = await (supabase.from("repair_tickets") as any)
+  const { data: ticket, error: ticketError } = await (supabase.from("repair_tickets") as any)
     .select("id, status, ticket_number")
     .eq("id", d.ticketId)
     .maybeSingle();
+  if (ticketError) return { success: false, error: "Could not verify the repair ticket. No part was added." };
   if (!ticket) return { success: false, error: "Repair ticket not found." };
   if (["completed", "cancelled"].includes(ticket.status)) {
     return { success: false, error: "Parts cannot be added to a completed or cancelled repair." };
   }
 
   if (d.productId) {
-    const { data: product } = await (supabase.from("products") as any)
+    const { data: product, error: productError } = await (supabase.from("products") as any)
       .select("id")
       .eq("id", d.productId)
       .maybeSingle();
+    if (productError) return { success: false, error: "Could not verify the selected stock product." };
     if (!product) return { success: false, error: "The selected stock product was not found." };
 
     if (d.variantId) {
-      const { data: variant } = await (supabase.from("product_variants") as any)
+      const { data: variant, error: variantError } = await (supabase.from("product_variants") as any)
         .select("id")
         .eq("id", d.variantId)
         .eq("product_id", d.productId)
         .maybeSingle();
+      if (variantError) return { success: false, error: "Could not verify the selected product variant." };
       if (!variant) return { success: false, error: "The selected variant does not belong to this product." };
     }
 
@@ -270,12 +273,15 @@ async function consumeRepairPartInventoryInternal(
 ): Promise<ServiceResult> {
   const supabase = createClient();
 
-  const { data: existingMovement } = await (supabase.from("inventory_movements") as any)
+  const { data: existingMovement, error: existingMovementError } = await (supabase.from("inventory_movements") as any)
     .select("id")
     .eq("reference_type", "repair_part")
     .eq("reference_id", repairPartId)
     .lt("quantity_delta", 0)
     .maybeSingle();
+  if (existingMovementError) {
+    return { success: false, error: "Could not verify prior stock consumption. Do not retry this part until the inventory ledger is checked." };
+  }
   if (existingMovement) {
     const { error: linkError } = await (supabase.from("repair_parts") as any)
       .update({ inventory_movement_id: existingMovement.id })
@@ -285,14 +291,16 @@ async function consumeRepairPartInventoryInternal(
       : { success: true };
   }
 
-  const { data: inventoryRow } = await (supabase.from("inventory") as any)
+  const { data: inventoryRow, error: inventoryError } = await (supabase.from("inventory") as any)
     .select("id")
     .eq("product_id", productId)
     .is("variant_id", variantId)
     .maybeSingle();
+  if (inventoryError) return { success: false, error: "Could not verify the stock record. No stock movement was attempted." };
   if (!inventoryRow) return { success: false, error: "No matching inventory record exists for this repair part." };
 
-  const { data: ticket } = await (supabase.from("repair_tickets") as any).select("ticket_number").eq("id", ticketId).maybeSingle();
+  const { data: ticket, error: ticketError } = await (supabase.from("repair_tickets") as any).select("ticket_number").eq("id", ticketId).maybeSingle();
+  if (ticketError || !ticket) return { success: false, error: "Could not verify the repair reference. No stock movement was attempted." };
 
   // apply_inventory_movement() does its own inventory.write/adjust
   // permission check and the atomic decrement + ledger insert — this is
@@ -316,13 +324,13 @@ async function consumeRepairPartInventoryInternal(
     };
   }
 
-  const { data: movement } = await (supabase.from("inventory_movements") as any)
+  const { data: movement, error: movementLookupError } = await (supabase.from("inventory_movements") as any)
     .select("id")
     .eq("reference_type", "repair_part")
     .eq("reference_id", repairPartId)
     .lt("quantity_delta", 0)
     .maybeSingle();
-  if (!movement) {
+  if (movementLookupError || !movement) {
     return { success: false, error: "Stock was deducted, but its movement record could not be linked. Do not retry this part; ask an administrator to reconcile it." };
   }
 
@@ -340,11 +348,12 @@ export async function removeRepairPart(partId: string, ticketId: string): Promis
   if (guardResult) return guardResult;
 
   const supabase = createClient();
-  const { data: part } = await (supabase.from("repair_parts") as any)
+  const { data: part, error: partError } = await (supabase.from("repair_parts") as any)
     .select("ticket_id, product_id, variant_id, quantity, inventory_movement_id")
     .eq("id", partId)
     .eq("ticket_id", ticketId)
     .maybeSingle();
+  if (partError) return { success: false, error: "Could not verify the repair part. No stock was changed." };
   if (!part) return { success: false, error: "Repair part not found." };
 
   // Restore consumed stock before removing the part. If the movement fails,
