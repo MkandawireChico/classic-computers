@@ -114,7 +114,7 @@ export default async function AdminRepairsPage({
       </section>
 
       <form aria-label="Filter repair tickets" className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get">
-        <input type="search" name="q" maxLength={100} defaultValue={query} aria-label="Search by repair ticket number" placeholder="Ticket number…" className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30" />
+        <input type="search" name="q" maxLength={100} defaultValue={query} aria-label="Search by repair ticket number" placeholder="Ticket number…" className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition-colors hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
         <select id="repair-status-filter" name="status" defaultValue={status ?? ""} aria-label="Filter repairs by status" className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30">
           <option value="">All statuses</option>
           {["checked_in", "diagnosing", "quoted", "awaiting_approval", "in_progress", "ready_for_pickup", "completed", "cancelled"].map((s) => (
@@ -132,7 +132,7 @@ export default async function AdminRepairsPage({
             </option>
           ))}
         </select>
-        <button type="submit" className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30 hover:bg-surface-muted">
+        <button type="submit" className="min-h-10 rounded-card border border-surface-border bg-white px-4 text-sm font-semibold text-navy-900 outline-none transition-colors hover:border-slate-300 hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Filter
         </button>
       </form>
@@ -141,7 +141,7 @@ export default async function AdminRepairsPage({
         {result.items.length === 0 ? (
           <div className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No repairs found.</div>
         ) : result.items.map((r) => (
-          <Link key={r.id} href={`/admin/repairs/${r.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200">
+          <Link key={r.id} href={`/admin/repairs/${r.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200 hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-wide text-brand-700">{r.ticket_number}</p>
