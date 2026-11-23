@@ -8,7 +8,7 @@ const variantStyles: Record<BadgeVariant, string> = {
   success: "bg-emerald-100 text-emerald-800 ring-1 ring-inset ring-emerald-200",
   warning: "bg-amber-100 text-amber-800 ring-1 ring-inset ring-amber-200",
   danger: "bg-rose-100 text-rose-800 ring-1 ring-inset ring-rose-200",
-  info: "bg-brand-50 text-brand-800 ring-1 ring-inset ring-brand-200",
+  info: "bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200",
 };
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
