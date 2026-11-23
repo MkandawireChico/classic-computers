@@ -17,7 +17,7 @@ function entityHref(notification: AdminNotification): string | null {
     return "/admin/procurement-budgets";
   }
   if (notification.related_entity_type === "supplier_contract" || notification.related_entity_type === "supplier_compliance") {
-    return "/admin/supplier-lifecycle";
+    return notification.related_entity_type === "supplier_contract" ? "/admin/procurement-analytics" : "/admin/supplier-lifecycle";
   }
   return null;
 }
