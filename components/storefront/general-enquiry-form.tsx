@@ -75,7 +75,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
         <Button
           type="button"
           variant="outline"
-          className="w-full"
+          className="min-h-11 w-full"
           onClick={() => {
             submissionKey.current = renewSubmissionKey("general-enquiry");
             setSubmitted(false);
@@ -88,7 +88,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-8">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Your Information Section */}
@@ -102,6 +102,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             <input
               id="enquiry-name"
               name="name"
+              disabled={isPending}
               required
               autoComplete="name"
               className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
@@ -114,6 +115,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             <input
               id="enquiry-phone"
               name="phone"
+              disabled={isPending}
               type="tel"
               autoComplete="tel"
               aria-describedby="enquiry-contact-requirement"
@@ -129,6 +131,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
           <input
             id="enquiry-email"
             name="email"
+            disabled={isPending}
             type="email"
             autoComplete="email"
             aria-describedby="enquiry-contact-requirement"
@@ -151,6 +154,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
           <select
             id="enquiry-topic"
             name="topic"
+            disabled={isPending}
             defaultValue="product"
             className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
           >
@@ -171,6 +175,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
           <textarea
             id="enquiry-message"
             name="message"
+            disabled={isPending}
             required
             rows={5}
             maxLength={2000}
