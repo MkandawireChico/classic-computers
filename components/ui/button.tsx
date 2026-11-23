@@ -39,7 +39,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-card font-semibold tracking-[0.01em] transition-all duration-150",
+          "inline-flex items-center justify-center gap-2 rounded-card font-semibold tracking-[0.01em] transition-all duration-150 motion-reduce:transition-none",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
           "disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none",
           variantStyles[variant],
@@ -50,10 +50,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {isLoading ? (
-          <span
-            className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
-            aria-hidden="true"
-          />
+          <>
+            <span
+              className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none"
+              aria-hidden="true"
+            />
+            <span className="sr-only">Loading</span>
+          </>
         ) : null}
         {children}
       </button>
