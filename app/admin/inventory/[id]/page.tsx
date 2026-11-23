@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requirePermission } from "@/lib/auth/permissions";
+import { getMyPermissions, requirePermission } from "@/lib/auth/permissions";
 import { getInventoryDetail, getInventoryMovements, INVENTORY_MOVEMENT_TYPES } from "@/lib/data/admin/inventory";
 import { Pagination } from "@/components/storefront/pagination";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,10 +19,12 @@ const REFERENCE_LABELS: Record<string, string> = {
   manual: "Manual adjustment",
   manual_admin_adjustment: "Manual adjustment",
   variant_initial_stock: "Variant opening stock",
+  inventory_reconciliation: "Opening balance reconciliation",
 };
 
 export default async function InventoryDetailPage({ params, searchParams }: { params: { id: string }; searchParams: Record<string, string | string[] | undefined> }) {
   await requirePermission("inventory.read");
+  const permissions = await getMyPermissions();
 
   const movementPage = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
   const movementType = typeof searchParams.type === "string" ? searchParams.type : undefined;
@@ -92,10 +94,16 @@ export default async function InventoryDetailPage({ params, searchParams }: { pa
               <p role="alert" className="text-sm text-status-danger">
                 The physical quantity does not match the movement ledger. Review the opening balance and historical movements before making further adjustments. Do not correct the difference by editing the stock quantity directly.
               </p>
-              <InventoryReconciliationForm
-                inventoryId={inventory.id}
-                difference={inventory.reconciliation.difference}
-              />
+              {permissions.has("inventory.adjust") ? (
+                <InventoryReconciliationForm
+                  inventoryId={inventory.id}
+                  difference={inventory.reconciliation.difference}
+                />
+              ) : (
+                <p className="mt-4 text-xs text-gray-600">
+                  A staff member with inventory adjustment permission must verify and record the opening-balance correction.
+                </p>
+              )}
             </>
           )}
           {inventory.reconciliation.last_movement_at ? (
