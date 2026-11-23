@@ -54,7 +54,7 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-sm">
-              <thead className="text-left text-xs uppercase text-gray-500">
+              <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
                   <th className="p-2">Date</th>
                   <th className="p-2">Type</th>
@@ -66,7 +66,7 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
               </thead>
               <tbody className="divide-y divide-surface-border">
                 {movements.map((m) => (
-                  <tr key={m.id}>
+                  <tr key={m.id} className="transition-colors hover:bg-surface-muted">
                     <td className="p-2 text-gray-500">
                       {new Date(m.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}
                     </td>
@@ -82,7 +82,7 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
                       {m.reference_id ? <span className="block max-w-[150px] truncate font-mono text-[10px]" title={m.reference_id}>{m.reference_id}</span> : null}
                     </td>
                     <td className="p-2 text-gray-600">{m.actor_name ?? "Staff member"}</td>
-                    <td className="p-2 text-gray-600">{m.note ?? "—"}</td>
+                    <td className="max-w-[260px] whitespace-normal break-words p-2 text-gray-600">{m.note ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>
