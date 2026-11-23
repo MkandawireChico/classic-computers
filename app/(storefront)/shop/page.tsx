@@ -88,8 +88,8 @@ export default async function ShopPage({
           </section>
         ) : null}
 
-        <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[245px_minmax(0,1fr)] lg:gap-8">
-          <aside aria-label="Shop filters" className="h-fit rounded-2xl border border-surface-border bg-white p-4 shadow-sm lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto lg:overscroll-contain lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+        <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-7 xl:gap-9">
+          <aside aria-label="Shop filters" className="h-fit rounded-2xl border border-surface-border bg-white p-4 shadow-sm lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:p-5">
             <ShopFilters brands={brands} categories={categories} />
           </aside>
 
