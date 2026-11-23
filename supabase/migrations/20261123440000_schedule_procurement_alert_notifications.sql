@@ -166,4 +166,28 @@ select cron.schedule(
   'select public.generate_procurement_alert_notifications();'
 );
 
+create or replace function public.notify_purchase_order_approvers()
+returns trigger language plpgsql security definer set search_path=''
+as $function$
+begin
+  if new.status='submitted' and (tg_op='INSERT' or old.status is distinct from new.status) then
+    insert into public.notifications(recipient_role_id,type,title,body,related_entity_type,related_entity_id,dedupe_key)
+    select r.id,'procurement.purchase_order.awaiting_approval','Purchase order awaiting approval',
+      new.order_number||' · '||new.supplier_name_snapshot||' · '||new.currency_code,
+      'purchase_order',new.id,'purchase-order:approval:'||new.id::text
+    from public.roles r
+    where exists(
+      select 1 from public.role_permissions rp join public.permissions p on p.id=rp.permission_id
+      where rp.role_id=r.id and p.key='procurement.orders.approve'
+    )
+    on conflict (recipient_role_id,dedupe_key) where recipient_role_id is not null and dedupe_key is not null do nothing;
+  end if;
+  return new;
+end;
+$function$;
+revoke all on function public.notify_purchase_order_approvers() from public,anon,authenticated;
+create trigger purchase_order_approval_notifications
+after insert or update of status on public.purchase_orders
+for each row execute function public.notify_purchase_order_approvers();
+
 comment on column public.notifications.dedupe_key is 'Optional idempotency key for generated role-targeted notifications.';
