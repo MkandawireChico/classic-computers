@@ -50,10 +50,10 @@ export default async function AdminCustomersPage({
           defaultValue={query}
           placeholder="Search name, email or phone"
           aria-label="Search customers"
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          className="min-h-11 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         />
         <input type="date" name="from" aria-label="Registered from" defaultValue={fromValue} className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
-        <input type="date" name="to" aria-label="Registered to" defaultValue={toValue} className="min-h-10 rounded-card border border-surface-border px-3 py-1.5 text-sm" />
+        <input type="date" name="to" aria-label="Registered to" defaultValue={toValue} className="min-h-11 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
         <select name="activity" aria-label="Filter by customer activity" defaultValue={activity} className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="all">All registered customers</option>
           <option value="purchases">Completed purchases</option>
@@ -97,21 +97,21 @@ export default async function AdminCustomersPage({
       </div>
 
       <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm lg:block">
-        <table className="w-full min-w-[1120px] text-sm">
+        <table aria-label="Customer accounts and activity" className="w-full min-w-[1120px] text-sm">
           <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
-              <th className="p-3">Name</th>
-              <th className="p-3">Email</th>
-              <th className="p-3">Phone</th>
-              <th className="p-3">Account</th>
-              <th className="p-3">Orders</th>
-              <th className="p-3">Rentals</th>
-              <th className="p-3">Repairs</th>
-              <th className="p-3">Enquiries</th>
-              <th className="p-3">Completed purchases</th>
-              <th className="p-3">Student</th>
-              <th className="p-3">Joined</th>
-              <th className="p-3">Last activity</th>
+              <th scope="col" className="p-3">Name</th>
+              <th scope="col" className="p-3">Email</th>
+              <th scope="col" className="p-3">Phone</th>
+              <th scope="col" className="p-3">Account</th>
+              <th scope="col" className="p-3">Orders</th>
+              <th scope="col" className="p-3">Rentals</th>
+              <th scope="col" className="p-3">Repairs</th>
+              <th scope="col" className="p-3">Enquiries</th>
+              <th scope="col" className="p-3">Completed purchases</th>
+              <th scope="col" className="p-3">Student</th>
+              <th scope="col" className="p-3">Joined</th>
+              <th scope="col" className="p-3">Last activity</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
