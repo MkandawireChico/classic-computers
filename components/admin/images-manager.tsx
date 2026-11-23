@@ -176,12 +176,12 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div aria-busy={isPending} className="space-y-4">
       {error ? <Alert variant="danger">{error}</Alert> : null}
       {notice ? <Alert variant="success">{notice}</Alert> : null}
 
       {imageGroups.length === 0 ? (
-        <p className="text-sm text-gray-500">No images yet.</p>
+        <p role="status" className="text-sm text-gray-500">No images yet.</p>
       ) : (
         <div className="space-y-6">
           {imageGroups.map((group) => (
@@ -222,7 +222,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
                           type="button"
                           disabled={isPending}
                           onClick={() => handleSetPrimary(image.id)}
-                          className="min-h-10 rounded px-3 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="min-h-11 rounded px-3 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           Set primary
                         </button>
@@ -232,7 +232,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
                         disabled={isPending || index === 0}
                         onClick={() => handleMove(group.images, index, -1, group.variantId)}
                         aria-label={`Move image ${index + 1} earlier`}
-                        className="min-h-10 rounded px-3 text-xs font-medium text-gray-700 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="min-h-11 rounded px-3 text-xs font-medium text-gray-700 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Move earlier
                       </button>
@@ -241,7 +241,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
                         disabled={isPending || index === group.images.length - 1}
                         onClick={() => handleMove(group.images, index, 1, group.variantId)}
                         aria-label={`Move image ${index + 1} later`}
-                        className="min-h-9 rounded px-2 text-xs text-gray-700 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-40"
+                        className="min-h-11 rounded px-3 text-xs text-gray-700 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-40"
                       >
                         Move later
                       </button>
@@ -258,7 +258,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
                         type="button"
                         disabled={isPending}
                         onClick={() => handleDelete(image.id)}
-                        className="ml-auto min-h-10 rounded px-3 text-xs font-semibold text-status-danger transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="ml-auto min-h-11 rounded px-3 text-xs font-semibold text-status-danger transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Delete
                       </button>
@@ -271,7 +271,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
         </div>
       )}
 
-      <form onSubmit={handleUpload} className="max-w-xl space-y-3 rounded-card border border-dashed border-surface-border p-4">
+      <form onSubmit={handleUpload} aria-busy={isPending} className="max-w-xl space-y-3 rounded-card border border-dashed border-surface-border p-4">
         <h3 className="text-sm font-semibold text-gray-900">Upload images</h3>
         {product.variants.length > 0 ? (
           <label className="block space-y-1 text-xs font-medium text-gray-700">
