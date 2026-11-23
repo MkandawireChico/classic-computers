@@ -27,8 +27,8 @@ export default function GlobalError({
         <div>
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-status-danger">Application error</p>
           <Alert variant="danger">
-          Something went wrong on our end. Please try again, or contact us if the problem
-          continues.
+            Something went wrong on our end. Please try again, or contact us if the problem
+            continues.
           </Alert>
         </div>
         <Button onClick={reset} className="min-h-11 w-full">
