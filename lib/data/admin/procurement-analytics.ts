@@ -37,7 +37,7 @@ export async function getProcurementAnalytics(permissions:Set<string>){
   receivedValue+=lines.reduce((s:number,l:Row)=>s+Number(l.unit_cost??0)*Number(l.quantity_received??0),0);
   const key=o.supplier_id+"::"+o.currency_code;const item=suppliers.get(key)??{supplier_id:o.supplier_id,supplier:o.supplier_name_snapshot,currency:o.currency_code,orders:0,committed:0,received:0,invoiced:0,outstanding:0,paid:0,overdue:0};item.orders++;item.committed+=approved?amount:0;item.received+=lines.reduce((s:number,l:Row)=>s+Number(l.unit_cost??0)*Number(l.quantity_received??0),0);suppliers.set(key,item);
   if(approved&&monthSet.has(monthKey(o.created_at)))add(monthlyCommitments,monthKey(o.created_at)+"::"+o.currency_code,amount);
-  if(o.status!=="received"&&o.expected_delivery_date&&o.expected_delivery_date<today)lateOrders++;
+  if(["approved","partially_received"].includes(o.status)&&o.expected_delivery_date&&o.expected_delivery_date<today)lateOrders++;
  }
  for(const i of invoices){const currency=i.currency_code;invoiceValue+=Number(i.total_amount);outstanding+=Number(i.balance_due);if(Number(i.balance_due)>0)openInvoices++;if(i.payment_status==="overdue"&&Number(i.balance_due)>0){overdueInvoices++;overdueValue+=Number(i.balance_due);}
   add(invoiceTotals,currency,Number(i.total_amount));const key=i.supplier_id+"::"+currency;const item=suppliers.get(key)??{supplier_id:i.supplier_id,supplier:i.supplier_name_snapshot,currency,orders:0,committed:0,received:0,invoiced:0,outstanding:0,paid:0,overdue:0};item.invoiced+=Number(i.total_amount);item.outstanding+=Number(i.balance_due);item.overdue+=i.payment_status==="overdue"?Number(i.balance_due):0;
