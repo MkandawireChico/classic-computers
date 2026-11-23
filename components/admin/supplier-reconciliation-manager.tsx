@@ -31,8 +31,7 @@ export function SupplierReconciliationManager({suppliers,reconciliations,candida
  const [notice,setNotice]=useState<string|null>(null);
  const [pending,startTransition]=useTransition();
  const active=reconciliations.find((r:any)=>r.id===selectedId);
- const availableCandidates=useMemo(()=>active?candidates.filter(c=>c.supplier_id===active.supplier_id&&c.currency_code===active.currency_code):[],[active,candidates]);
- const selectedCandidate=availableCandidates.find(c=>c.id===matchedId&&c.record_type===targetType(documentType));
+ const availableCandidates=useMemo(()=>active?candidates.filter(c=>c.supplier_id===active.supplier_id&&c.currency_code===active.currency_code&&c.transaction_date>=active.statement_period_start&&c.transaction_date<=active.statement_period_end):[],[active,candidates]);
  const filteredCandidates=availableCandidates.filter(c=>c.record_type===targetType(documentType));
  function create(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();setError(null);setNotice(null);
@@ -88,7 +87,7 @@ export function SupplierReconciliationManager({suppliers,reconciliations,candida
       <label className="space-y-1"><span className="text-xs font-semibold">Transaction date</span><input required type="date" min={active.statement_period_start} max={active.statement_period_end} value={transactionDate} onChange={e=>setTransactionDate(e.target.value)} className={field}/></label>
       <label className="space-y-1"><span className="text-xs font-semibold">Direction</span><select value={direction} onChange={e=>setDirection(e.target.value)} className={field}><option value="charge">Charge (increases payable)</option><option value="credit">Credit (reduces payable)</option></select></label>
       <label className="space-y-1"><span className="text-xs font-semibold">Amount ({active.currency_code})</span><input required type="number" min="0.01" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} className={field}/></label>
-      <label className="space-y-1 sm:col-span-2"><span className="text-xs font-semibold">Match internal document (optional)</span><select value={matchedId} onChange={e=>{setMatchedId(e.target.value);const c=filteredCandidates.find(x=>x.id===e.target.value);if(c){setAmount(String(c.amount));setDirection(c.direction);setReference(c.label);setTransactionDate(c.transaction_date<active.statement_period_start?active.statement_period_start:c.transaction_date>active.statement_period_end?active.statement_period_end:c.transaction_date);}}} className={field}><option value="">Leave unmatched / investigate</option>{filteredCandidates.map(c=><option key={c.id} value={c.id}>{c.label} · {money(c.amount,c.currency_code)}</option>)}</select></label>
+      <label className="space-y-1 sm:col-span-2"><span className="text-xs font-semibold">Match internal document (optional)</span><select value={matchedId} onChange={e=>{setMatchedId(e.target.value);const c=filteredCandidates.find(x=>x.id===e.target.value);if(c){setAmount(String(c.amount));setDirection(c.direction);setReference(c.label);setTransactionDate(c.transaction_date);}}} className={field}><option value="">Leave unmatched / investigate</option>{filteredCandidates.map(c=><option key={c.id} value={c.id}>{c.label} · {money(c.amount,c.currency_code)}</option>)}</select></label>
       <label className="space-y-1 sm:col-span-2"><span className="text-xs font-semibold">Investigation notes</span><input value={lineNotes} onChange={e=>setLineNotes(e.target.value)} className={field} maxLength={500}/></label>
      </div>
      <div className="flex justify-end"><button disabled={pending||!reference||!amount} className="min-h-9 rounded-lg bg-brand-700 px-4 text-xs font-bold text-white disabled:opacity-50">Add statement line</button></div>
