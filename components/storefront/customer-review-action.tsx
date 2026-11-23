@@ -41,8 +41,8 @@ export function CustomerReviewAction({
             {STATUS_LABEL[review.status]}
           </span>
           {review.admin_response ? (
-            <p className="mt-2 text-sm leading-5 text-slate-600">
-              <span className="font-semibold text-slate-800">Response from Classic Computers:</span>{" "}
+            <p className="mt-2 text-sm leading-5 text-navy-700">
+              <span className="font-semibold text-navy-950">Response from Classic Computers:</span>{" "}
               {review.admin_response}
             </p>
           ) : null}
@@ -53,7 +53,7 @@ export function CustomerReviewAction({
           ) : null}
         </div>
       ) : eligible ? (
-        <Link href={reviewUrl} className="inline-flex min-h-10 items-center rounded-lg border border-brand-700 px-3 text-sm font-semibold text-brand-800 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+        <Link href={reviewUrl} className="inline-flex min-h-10 items-center rounded-lg border border-brand-700 px-3 text-sm font-semibold text-brand-800 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Review this {label}
         </Link>
       ) : (
