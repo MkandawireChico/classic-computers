@@ -146,7 +146,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                 disabled={isPending}
                 value={form.type}
                 onChange={(e) => setForm((f) => ({ ...f, type: e.target.value as "percentage" | "fixed" }))}
-                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               >
                 <option value="percentage">Percentage</option>
                 <option value="fixed">Fixed amount</option>
@@ -161,7 +161,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                 type="number"
                 value={form.value}
                 onChange={(e) => setForm((f) => ({ ...f, value: Number(e.target.value) }))}
-                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
           </div>
@@ -171,7 +171,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
               disabled={isPending}
               value={form.scope}
               onChange={(e) => setForm((f) => ({ ...f, scope: e.target.value as any }))}
-              className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+              className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
             >
               <option value="all">All products</option>
               <option value="category">Specific category (assign after creating)</option>
@@ -215,7 +215,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                 type="number"
                 value={form.minQuantity}
                 onChange={(e) => setForm((f) => ({ ...f, minQuantity: e.target.value }))}
-                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
             <div className="space-y-1">
@@ -225,7 +225,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                 type="number"
                 value={form.minOrderTotal}
                 onChange={(e) => setForm((f) => ({ ...f, minOrderTotal: e.target.value }))}
-                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
             <div className="space-y-1">
@@ -235,7 +235,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                 type="number"
                 value={form.maxDiscountAmount}
                 onChange={(e) => setForm((f) => ({ ...f, maxDiscountAmount: e.target.value }))}
-                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
           </div>
@@ -247,7 +247,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                 type="date"
                 value={form.startsAt}
                 onChange={(e) => setForm((f) => ({ ...f, startsAt: e.target.value }))}
-                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
             <div className="space-y-1">
@@ -257,7 +257,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                 type="date"
                 value={form.endsAt}
                 onChange={(e) => setForm((f) => ({ ...f, endsAt: e.target.value }))}
-                className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
               />
             </div>
           </div>
