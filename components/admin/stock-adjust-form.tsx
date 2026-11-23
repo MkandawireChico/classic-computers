@@ -60,7 +60,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
           disabled={isPending}
           value={movementType}
           onChange={(e) => setMovementType(e.target.value)}
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+          className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none transition-colors hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
         >
           {Object.entries(MOVEMENT_LABELS).map(([key, label]) => (
             <option key={key} value={key}>
@@ -75,6 +75,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
           id="stock-movement-quantity"
           disabled={isPending}
           type="number"
+          inputMode="numeric"
           step="1"
           min="-2147483647"
           max="2147483647"
@@ -93,11 +94,13 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
           placeholder="Reason for this stock change"
           maxLength={500}
           onChange={(e) => setNote(e.target.value)}
-          className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
+          className="min-h-10 min-w-[220px] rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
         />
       </div>
       <button
         type="submit"
+        aria-disabled={isPending || delta === 0 || note.trim().length < 3}
+        aria-busy={isPending}
         disabled={isPending || delta === 0 || note.trim().length < 3}
         className="min-h-10 rounded-card bg-brand-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
       >
