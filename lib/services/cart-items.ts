@@ -27,148 +27,33 @@ export async function addToCart(input: unknown): Promise<CartActionResult> {
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid request." };
   }
+
   const { productId, variantId, quantity } = parsed.data;
-
   const client = await getCartClient();
-
-  // Validate against the database, never trust the client further than the
-  // productId/variantId it supplied — existence and publication status are
-  // re-checked here, and again authoritatively at checkout.
-  const { data: product, error: productError } = await (client
-    .from("products") as any)
-    .select("id, status")
-    .eq("id", productId)
-    .maybeSingle();
-  if (productError || !product || product.status !== "published") {
-    if (productError) console.error("addToCart product lookup failed:", productError.message);
-    return { success: false, error: "This product is not currently available." };
-  }
-
-  if (variantId) {
-    const { data: variant, error: variantError } = await (client
-      .from("product_variants") as any)
-      .select("id, status")
-      .eq("id", variantId)
-      .eq("product_id", productId)
-      .maybeSingle();
-    if (variantError || !variant || variant.status !== "active") {
-      if (variantError) console.error("addToCart variant lookup failed:", variantError.message);
-      return { success: false, error: "This configuration is not currently available." };
-    }
-  }
-
-  let stockQuery = (client.from("storefront_inventory_status" as any) as any)
-    .select("status")
-    .eq("product_id", productId);
-  stockQuery = variantId ? stockQuery.eq("variant_id", variantId) : stockQuery.is("variant_id", null);
-  const { data: inventory, error: inventoryError } = await stockQuery.maybeSingle();
-  if (inventoryError) console.error("addToCart inventory lookup failed:", inventoryError.message);
-  if (inventoryError || !inventory || !["in_stock", "low_stock"].includes(inventory.status)) {
-    return { success: false, error: "This item is currently out of stock. Please contact us to check availability." };
-  }
-
   const cartId = await getOrCreateCartId();
 
-  // Upsert-by-hand: cart_items has a UNIQUE(cart_id, product_id, variant_id)
-  // constraint, so we check for an existing row and add to its quantity
-  // rather than risk a constraint violation or a silent duplicate.
-  const existingItemQuery = (client.from("cart_items") as any)
-    .select("id, quantity")
-    .eq("cart_id", cartId)
-    .eq("product_id", productId);
-  const { data: existing, error: lookupError } = await (
-    variantId ? existingItemQuery.eq("variant_id", variantId) : existingItemQuery.is("variant_id", null)
-  ).maybeSingle();
-
-  if (lookupError) {
-    console.error("addToCart existing item lookup failed:", {
-      operation: "cart_items.lookup",
-      code: lookupError.code,
-      message: lookupError.message,
-      details: lookupError.details,
-      hint: lookupError.hint,
-      productId,
-      variantId,
-      cartId,
-    });
-    return { success: false, error: "Could not add to your cart. Please try again." };
-  }
-
-  if (existing) {
-    if (existing.quantity + quantity > 20) {
-      return { success: false, error: "Maximum 20 of this item per cart. Adjust the quantity in your cart before adding more." };
-    }
-    const newQuantity = existing.quantity + quantity;
-    const { error } = await (client.from("cart_items") as any)
-      .update({ quantity: newQuantity })
-      .eq("id", existing.id);
-    if (error) {
-      console.error("addToCart update failed:", error.message);
-      return { success: false, error: "Could not update your cart. Please try again." };
-    }
-    return { success: true };
-  }
-
-  const { error: insertError } = await (client.from("cart_items") as any).insert({
-    cart_id: cartId,
-    product_id: productId,
-    variant_id: variantId ?? null,
-    quantity,
+  const { error } = await (client as any).rpc("add_cart_item_quantity", {
+    p_cart_id: cartId,
+    p_product_id: productId,
+    p_variant_id: variantId ?? null,
+    p_quantity: quantity,
   });
-  if (insertError) {
-    if (insertError.code === "23505") {
-      const duplicateItemQuery = (client.from("cart_items") as any)
-        .select("id, quantity")
-        .eq("cart_id", cartId)
-        .eq("product_id", productId);
-      const { data: racedItem, error: retryLookupError } = await (
-        variantId ? duplicateItemQuery.eq("variant_id", variantId) : duplicateItemQuery.is("variant_id", null)
-      ).maybeSingle();
 
-      if (racedItem && !retryLookupError) {
-        if (racedItem.quantity + quantity > 20) {
-          return { success: false, error: "Maximum 20 of this item per cart. Adjust the quantity in your cart before adding more." };
-        }
-        const { error: retryUpdateError } = await (client.from("cart_items") as any)
-          .update({ quantity: racedItem.quantity + quantity })
-          .eq("id", racedItem.id);
-        if (!retryUpdateError) return { success: true };
-        console.error("addToCart duplicate-item recovery update failed:", {
-          operation: "cart_items.update",
-          code: retryUpdateError.code,
-          message: retryUpdateError.message,
-          details: retryUpdateError.details,
-          hint: retryUpdateError.hint,
-          productId,
-          variantId,
-          cartId,
-        });
-      } else if (retryLookupError) {
-        console.error("addToCart duplicate-item recovery lookup failed:", {
-          operation: "cart_items.lookup",
-          code: retryLookupError.code,
-          message: retryLookupError.message,
-          details: retryLookupError.details,
-          hint: retryLookupError.hint,
-          productId,
-          variantId,
-          cartId,
-        });
-      }
+  if (error) {
+    const message = error.message ?? "";
+    if (message.includes("Maximum 20")) {
+      return { success: false, error: "Maximum 20 of this item per cart. Adjust the quantity before adding more." };
     }
-
-    console.error("addToCart insert failed:", {
-      operation: "cart_items.insert",
-      code: insertError.code,
-      message: insertError.message,
-      details: insertError.details,
-      hint: insertError.hint,
-      productId,
-      variantId,
-      cartId,
-    });
+    if (message.includes("exceeds available stock") || message.includes("out of stock")) {
+      return { success: false, error: "The requested quantity is not currently available." };
+    }
+    if (message.includes("not currently available") || message.includes("No inventory record")) {
+      return { success: false, error: "This product or configuration is no longer available." };
+    }
+    console.error("Atomic add-to-cart failed:", { code: error.code, message: error.message });
     return { success: false, error: "Could not add to your cart. Please try again." };
   }
+
   return { success: true };
 }
 
@@ -177,15 +62,28 @@ export async function updateCartItemQuantity(input: unknown): Promise<CartAction
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid request." };
   }
+
   const client = await getCartClient();
+  const cartId = await getCartIdReadOnly();
+  if (!cartId) return { success: false, error: "Item not found in your cart." };
 
-  const owns = await assertOwnsCartItem(client, parsed.data.cartItemId);
-  if (!owns) return { success: false, error: "Item not found in your cart." };
+  const { error } = await (client as any).rpc("set_cart_item_quantity", {
+    p_cart_id: cartId,
+    p_cart_item_id: parsed.data.cartItemId,
+    p_quantity: parsed.data.quantity,
+  });
 
-  const { error } = await (client.from("cart_items") as any)
-    .update({ quantity: parsed.data.quantity })
-    .eq("id", parsed.data.cartItemId);
-  if (error) return { success: false, error: "Could not update quantity. Please try again." };
+  if (error) {
+    if (error.message?.includes("exceeds available stock")) {
+      return { success: false, error: "The requested quantity exceeds available stock." };
+    }
+    if (error.message?.includes("not found") || error.message?.includes("not available")) {
+      return { success: false, error: "Item not found in your cart." };
+    }
+    console.error("Atomic cart quantity update failed:", { code: error.code, message: error.message });
+    return { success: false, error: "Could not update quantity. Please try again." };
+  }
+
   return { success: true };
 }
 
@@ -194,13 +92,24 @@ export async function removeCartItem(input: unknown): Promise<CartActionResult> 
   if (!parsed.success) {
     return { success: false, error: "Invalid request." };
   }
+
   const client = await getCartClient();
+  const cartId = await getCartIdReadOnly();
+  if (!cartId) return { success: false, error: "Item not found in your cart." };
 
-  const owns = await assertOwnsCartItem(client, parsed.data.cartItemId);
-  if (!owns) return { success: false, error: "Item not found in your cart." };
+  const { error } = await (client as any).rpc("remove_cart_item", {
+    p_cart_id: cartId,
+    p_cart_item_id: parsed.data.cartItemId,
+  });
 
-  const { error } = await (client.from("cart_items") as any).delete().eq("id", parsed.data.cartItemId);
-  if (error) return { success: false, error: "Could not remove item. Please try again." };
+  if (error) {
+    if (error.message?.includes("not found") || error.message?.includes("not available")) {
+      return { success: false, error: "Item not found in your cart." };
+    }
+    console.error("Atomic cart item removal failed:", { code: error.code, message: error.message });
+    return { success: false, error: "Could not remove item. Please try again." };
+  }
+
   return { success: true };
 }
 
