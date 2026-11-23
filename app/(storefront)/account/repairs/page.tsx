@@ -29,7 +29,7 @@ export default async function AccountRepairsPage() {
       />
 
       {repairs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm sm:p-9">
+        <div role="status" className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm sm:p-9">
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-4 text-slate-300">
             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
           </svg>
@@ -45,7 +45,7 @@ export default async function AccountRepairsPage() {
               key={r.id}
               className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition-shadow hover:shadow-panel sm:p-5"
             >
-              <Link href={`/account/repairs/${r.id}`} className="group flex items-start justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+              <Link href={`/account/repairs/${r.id}`} aria-label={`View repair ${r.ticket_number}`} className="group flex min-h-11 items-start justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="break-all text-base font-bold text-navy-950">{r.ticket_number}</p>
@@ -53,10 +53,10 @@ export default async function AccountRepairsPage() {
                       {status.label}
                     </Badge>
                   </div>
-                  <p className="mt-2 text-sm text-navy-700">{r.device_type}</p>
+                  <p className="mt-2 break-words text-sm text-navy-700">{r.device_type}</p>
                   <p className="mt-1 text-xs text-slate-500">Submitted {formatDate(r.created_at)}</p>
                 </div>
-                <span className="text-xs font-semibold text-brand-700 transition-colors group-hover:text-brand-900">View details</span>
+                <span className="shrink-0 text-xs font-semibold text-brand-700 transition-colors group-hover:text-brand-900">View details</span>
               </Link>
               <CustomerReviewAction
                 type="repair"
