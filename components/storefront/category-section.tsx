@@ -34,7 +34,7 @@ export function CategorySection({
           </Link>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {categories.map((category, index) => {
             const name = formatCategoryName(category.name);
             const matchingProduct = featuredProducts.find((product) => product.category?.id === category.id && product.primary_image);
@@ -46,7 +46,7 @@ export function CategorySection({
               <Link
                 key={category.id}
                 href={`/shop/${category.slug}`}
-                className="group grid min-h-[132px] grid-cols-[minmax(0,1fr)_112px] items-center gap-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:min-h-[150px] sm:grid-cols-[minmax(0,1fr)_124px] sm:p-5"
+                className="group grid min-h-[124px] grid-cols-[minmax(0,1fr)_88px] items-center gap-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:min-h-[142px] sm:grid-cols-[minmax(0,1fr)_104px] sm:p-4 lg:min-h-[156px] lg:grid-cols-[minmax(0,1fr)_88px] xl:grid-cols-[minmax(0,1fr)_104px] xl:p-5"
                 aria-label={`Browse ${name}`}
               >
                 <span className="min-w-0">
@@ -55,7 +55,7 @@ export function CategorySection({
                     View products <span aria-hidden="true">↗</span>
                   </span>
                 </span>
-                <span aria-hidden="true" className="relative flex h-24 w-24 items-center justify-center justify-self-end overflow-hidden rounded-lg bg-surface-muted sm:h-28 sm:w-28">
+                <span aria-hidden="true" className="relative flex h-[76px] w-[76px] items-center justify-center justify-self-end overflow-hidden rounded-lg bg-surface-muted sm:h-24 sm:w-24 lg:h-[76px] lg:w-[76px] xl:h-24 xl:w-24">
                   {imageUrl ? (
                     <Image
                       src={imageUrl}
