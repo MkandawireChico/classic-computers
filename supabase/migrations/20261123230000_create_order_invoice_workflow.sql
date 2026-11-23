@@ -29,8 +29,10 @@ begin
     from public.business_documents d where d.source_type='order' and d.source_id=p_order_id and d.document_type='invoice' limit 1;
   if v_document_id is not null then return query select v_document_id, v_document_number; return; end if;
   if not exists(select 1 from public.order_items where order_id=p_order_id) then raise exception 'Order has no items to invoice.'; end if;
-  insert into public.business_documents (document_type, document_number, source_type, source_id, customer_id, customer_name, customer_email, customer_phone, currency, status, vat_rate, ppda_rate, notes, issued_at)
-  values ('invoice', 0, 'order', p_order_id, v_order.customer_id, v_customer_name, v_order.guest_email, v_customer_phone, 'MWK', 'draft', 0, 0, 'Order ' || v_order.order_number || '. Fulfilment: ' || v_order.fulfillment_type::text || '.', now())
+  insert into public.business_documents (document_type, document_number, source_type, source_id, customer_id, customer_name, customer_email, customer_phone, currency, status, subtotal, discount_amount, discount_reason, vat_rate, ppda_rate, notes, issued_at)
+  values ('invoice', 0, 'order', p_order_id, v_order.customer_id, v_customer_name, v_order.guest_email, v_customer_phone, 'MWK', 'draft', v_order.subtotal, v_order.discount_total,
+    case when v_order.discount_total > 0 then 'Discounts applied at checkout' else null end,
+    0, 0, 'Order ' || v_order.order_number || '. Fulfilment: ' || v_order.fulfillment_type::text || '.', now())
   returning id, business_documents.document_number into v_document_id, v_document_number;
   insert into public.business_document_items (document_id, description, quantity, unit_price, line_total, product_id, variant_id, sort_order)
   select v_document_id, oi.product_name_snapshot || case when nullif(oi.sku_snapshot,'') is null then '' else ' (SKU ' || oi.sku_snapshot || ')' end,
