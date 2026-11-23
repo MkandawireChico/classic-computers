@@ -55,7 +55,7 @@ export default async function AdminOrdersPage({
           placeholder="Search order number…"
           className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
-        <select name="status" aria-label="Filter orders by fulfilment status" defaultValue={status ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select name="status" aria-label="Filter orders by fulfilment status" defaultValue={status ?? ""} className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="">All statuses</option>
           {["pending", "confirmed", "processing", "ready_for_pickup", "out_for_delivery", "completed", "cancelled", "refunded"].map((s) => (
             <option key={s} value={s}>
@@ -79,7 +79,7 @@ export default async function AdminOrdersPage({
         <button type="submit" className="min-h-10 rounded-card bg-brand-700 px-4 text-sm font-semibold text-white transition hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Apply filters
         </button>
-        <Link href="/admin/orders" className="min-h-10 rounded-card px-3 text-sm font-semibold text-slate-600 transition hover:bg-surface-muted hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+        <Link href="/admin/orders" className="inline-flex min-h-10 items-center rounded-card px-3 text-sm font-semibold text-slate-600 transition hover:bg-surface-muted hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Clear
         </Link>
       </form>
@@ -139,7 +139,7 @@ export default async function AdminOrdersPage({
               result.items.map((o) => (
                 <tr key={o.id} className="hover:bg-surface-muted">
                   <td className="p-3">
-                    <Link href={`/admin/orders/${o.id}`} className="font-medium text-brand-600 hover:underline">
+                    <Link href={`/admin/orders/${o.id}`} className="rounded-sm font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                       {o.order_number}
                     </Link>
                     <p className="mt-1 text-[11px] text-slate-500">{ageInDays(o.created_at)} days since order</p>
