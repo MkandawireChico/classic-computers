@@ -2,7 +2,7 @@
 import {revalidatePath} from "next/cache";
 import {z} from "zod";
 import {createClient} from "@/lib/supabase/server";
-import {requirePermission,AuthorizationError,getMyPermissions} from "@/lib/auth/permissions";
+import {requirePermission,AuthorizationError} from "@/lib/auth/permissions";
 const route="/admin/supplier-lifecycle";
 const contractSchema=z.object({supplierId:z.string().uuid(),title:z.string().trim().min(3).max(180),contractType:z.enum(["supply_agreement","service_agreement","framework_agreement","maintenance","rental","other"]),effectiveDate:z.string().date(),expiryDate:z.string().date(),renewalNoticeDays:z.number().int().min(0).max(365),currencyCode:z.string().regex(/^[A-Z]{3}$/),contractValue:z.number().finite().nonnegative().max(999999999999.99).nullable(),summary:z.string().trim().max(2000).optional().default("")});
 export async function createSupplierContractAction(input:unknown){
