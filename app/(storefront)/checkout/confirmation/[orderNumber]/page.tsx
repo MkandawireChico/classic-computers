@@ -68,7 +68,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
             </div>
             <div className="shrink-0 rounded-2xl bg-emerald-50 px-5 py-4">
               <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Order number</p>
-              <p className="mt-1 text-lg font-extrabold tracking-wide text-emerald-950">{order.order_number}</p>
+              <p className="mt-1 break-all text-lg font-extrabold tracking-wide text-emerald-950">{order.order_number}</p>
             </div>
           </div>
           <div className="mt-6 grid gap-3 border-t border-slate-100 pt-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -158,7 +158,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
             {order.items.map((item) => (
               <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm sm:px-6">
                 <div>
-                  <p className="font-semibold text-slate-900">{item.product_name_snapshot}</p>
+                  <p className="break-words font-semibold text-slate-900">{item.product_name_snapshot}</p>
                   <p className="mt-1 text-xs text-slate-500">{item.quantity} × {formatMoney(item.unit_price)}</p>
                 </div>
                 <p className="font-bold tabular-nums text-navy-950">{formatMoney(item.line_total)}</p>
@@ -187,13 +187,13 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             {!order.guest_name ? (
-              <Link href="/account/orders" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white transition hover:bg-brand-800">
+              <Link href="/account/orders" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                 View your orders
               </Link>
             ) : (
               <p className="text-xs leading-5 text-slate-500">Keep this page and your order number for your records.</p>
             )}
-            <Link href="/shop" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 transition hover:border-brand-700 hover:text-brand-800">
+            <Link href="/shop" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-700 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
               Continue shopping
             </Link>
           </div>
