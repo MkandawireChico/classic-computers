@@ -6,7 +6,8 @@ import type {SupplierFinanceSupplier,UnmatchedReceipt,SupplierInvoiceRow} from "
 
 const field="min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60";
 const money=(amount:number,currency:string)=>currency+" "+Number(amount).toLocaleString("en-MW",{minimumFractionDigits:2,maximumFractionDigits:2});
-const dateLabel=(value:string)=>new Date(value+"T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});\nconst todayInMalawi=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Blantyre",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const dateLabel=(value:string)=>new Date(value+"T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+const todayInMalawi=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Blantyre",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 
 export function SupplierFinanceManager({suppliers,receipts,invoices,canManage}:{suppliers:SupplierFinanceSupplier[];receipts:UnmatchedReceipt[];invoices:SupplierInvoiceRow[];canManage:boolean}){
  const router=useRouter();
