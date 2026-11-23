@@ -37,7 +37,7 @@ export function SearchBox({ initialQuery = "" }: { initialQuery?: string }) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Search laptops, phones, printers…"
-          className="w-full rounded-full border border-surface-border bg-white py-2.5 pl-11 pr-4 text-sm text-navy-900 shadow-sm transition-all placeholder:text-slate-500 hover:border-brand-300 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          className="w-full rounded-full border border-surface-border bg-white py-2.5 pl-11 pr-4 text-sm text-navy-900 shadow-sm transition-all placeholder:text-navy-500 hover:border-brand-300 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
       </div>
     </form>
