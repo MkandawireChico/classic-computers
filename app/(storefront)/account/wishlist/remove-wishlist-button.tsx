@@ -34,7 +34,7 @@ export function RemoveWishlistButton({ productId, variantId }: { productId: stri
         disabled={isPending}
         onClick={handleRemove}
         aria-label="Remove product from wishlist"
-        className="min-h-10 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-600 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="min-h-10 rounded-lg border border-surface-border px-3 text-sm font-semibold text-navy-700 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? "Removing…" : "Remove"}
       </button>
