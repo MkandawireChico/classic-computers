@@ -380,3 +380,26 @@ export async function issueRentalInvoice(input: unknown): Promise<ServiceResult 
   if (!invoice?.document_id) return { success: false, error: "The invoice was not returned. Refresh and check the document list before retrying." };
   return { success: true, documentId: invoice.document_id, documentNumber: Number(invoice.document_number) };
 }
+
+export async function issueOrderInvoice(input: unknown): Promise<ServiceResult & { documentId?: string; documentNumber?: number }> {
+  const parsed = z.object({ orderId: z.string().uuid() }).safeParse(input);
+  if (!parsed.success) return { success: false, error: "Invalid order reference." };
+  try { await requirePermission("orders.write"); }
+  catch (error) {
+    if (error instanceof AuthorizationError) return { success: false, error: "You don't have permission to issue order invoices." };
+    throw error;
+  }
+  const supabase = createClient();
+  const { data, error } = await (supabase as any).rpc("issue_order_invoice", { p_order_id: parsed.data.orderId });
+  if (error) {
+    console.error("issueOrderInvoice failed:", { code: error.code, message: error.message });
+    const message = error.message.toLowerCase();
+    if (message.includes("order has no items")) return { success: false, error: "This order has no items to invoice." };
+    if (message.includes("order not found")) return { success: false, error: "Order not found." };
+    if (message.includes("permission")) return { success: false, error: "You don't have permission to issue order invoices." };
+    return { success: false, error: "Could not issue the order invoice. Check the invoice workflow migration and refresh the page." };
+  }
+  const invoice = Array.isArray(data) ? data[0] : data;
+  if (!invoice?.document_id) return { success: false, error: "The invoice was not returned. Check the invoice list before retrying." };
+  return { success: true, documentId: invoice.document_id, documentNumber: Number(invoice.document_number) };
+}
