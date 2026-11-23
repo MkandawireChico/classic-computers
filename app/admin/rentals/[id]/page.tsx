@@ -21,7 +21,7 @@ export default async function AdminRentalDetailPage({ params }: { params: { id: 
         backLabel="Back to rentals"
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <section aria-label="Rental record and customer details" className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Manage rental</CardTitle>
@@ -30,8 +30,8 @@ export default async function AdminRentalDetailPage({ params }: { params: { id: 
 
           {rental.statusHistory.length > 0 ? (
             <div className="mt-6">
-              <p className="mb-2 text-xs font-medium uppercase text-gray-500">History</p>
-              <ol className="space-y-1 border-l border-surface-border pl-4 text-sm text-gray-600">
+              <h3 className="mb-2 text-xs font-medium uppercase text-gray-500">Rental status history</h3>
+              <ol aria-label="Rental status history" className="space-y-1 border-l border-surface-border pl-4 text-sm text-gray-600">
                 {rental.statusHistory.map((e, i) => (
                   <li key={i} className="py-1">
                     <p className="font-medium text-slate-800">
@@ -41,24 +41,24 @@ export default async function AdminRentalDetailPage({ params }: { params: { id: 
                       {new Date(e.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}
                       {" · "}{e.changed_by_name ?? "System"}
                     </p>
-                    {e.note ? <p className="mt-1 text-sm text-slate-600">{e.note}</p> : null}
+                    {e.note ? <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-600">{e.note}</p> : null}
                   </li>
                 ))}
               </ol>
             </div>
-          ) : null}
+          ) : <p role="status" className="mt-6 text-sm text-slate-500">No rental status history has been recorded.</p>}
         </Card>
 
         <Card>
           <CardHeader>
             <CardTitle>Customer</CardTitle>
           </CardHeader>
-          <p className="font-semibold text-slate-950">{rental.customer_name ?? rental.guest_name ?? "Customer details unavailable"}</p>
-          {rental.guest_phone ? <a href={`tel:${rental.guest_phone}`} className="mt-2 inline-flex min-h-9 items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-brand-700 hover:border-brand-300">{rental.guest_phone}</a> : <p className="mt-1 text-xs text-slate-500">No phone number recorded.</p>}
-          {rental.guest_email ? <a href={`mailto:${rental.guest_email}`} className="mt-2 block break-all text-sm font-medium text-brand-700 hover:text-brand-900">{rental.guest_email}</a> : null}
+          <p className="break-words font-semibold text-slate-950">{rental.customer_name ?? rental.guest_name ?? "Customer details unavailable"}</p>
+          {rental.guest_phone ? <a href={`tel:${rental.guest_phone}`} className="mt-2 inline-flex min-h-11 items-center rounded-lg border border-surface-border px-3 py-2 text-sm font-semibold text-brand-700 transition hover:border-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">{rental.guest_phone}</a> : <p className="mt-1 text-xs text-slate-500">No phone number recorded.</p>}
+          {rental.guest_email ? <a href={`mailto:${rental.guest_email}`} className="mt-2 inline-flex min-h-11 max-w-full items-center break-all text-sm font-medium text-brand-700 transition hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">{rental.guest_email}</a> : null}
           {!rental.customer_id ? <p className="mt-2 text-xs text-slate-500">Guest booking</p> : <p className="mt-2 text-xs text-slate-500">Registered customer</p>}
         </Card>
-      </div>
+      </section>
 
       <RentalLedgerControls rental={rental} />
     </div>
