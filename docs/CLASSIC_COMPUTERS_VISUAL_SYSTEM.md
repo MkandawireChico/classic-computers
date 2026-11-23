@@ -145,3 +145,12 @@ This is a route-level and component-level implementation in progress, not a comp
 - Shop filters now use the shared navy text scale for headings, labels, category links and filter summaries. Brand blue remains the active and interactive accent.
 - These changes are styling-only. Filter query behaviour, repair lookup and review submission logic were not changed.
 - No local typecheck, lint, build or browser regression test has been run as part of this pass.
+
+## Shared storefront interaction pass
+
+- Mobile navigation panel, account area and link groups now use shared surface borders, muted panels and navy text. Existing overlay, focus trapping, Escape handling and account access logic were left unchanged.
+- Header search and shop search now share consistent placeholder, text and focus treatments.
+- Catalogue sorting now uses the shared navy text scale and brand focus treatment.
+- Cart quantity controls now use shared surface borders, muted hover surfaces and navy text. Removal errors retain their danger styling.
+- These changes standardise presentation only. Search URLs, sort parameters, cart actions and navigation behaviour were not intentionally changed.
+- Browser and device-width verification is still pending.
