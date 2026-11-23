@@ -74,10 +74,8 @@ export async function listAdminOrders(filters: AdminOrderFilters) {
 
   const totals = new Map<string, number>();
   const ledgerOrders = new Set<string>();
-  const refundedOrders = new Set<string>();
   for (const transaction of transactionResult.data ?? []) {
     ledgerOrders.add(transaction.order_id);
-    if (transaction.transaction_type === "refund") refundedOrders.add(transaction.order_id);
     const amount = Number(transaction.amount) * (transaction.transaction_type === "refund" ? -1 : 1);
     totals.set(transaction.order_id, (totals.get(transaction.order_id) ?? 0) + amount);
   }
@@ -89,7 +87,7 @@ export async function listAdminOrders(filters: AdminOrderFilters) {
     // Their actual balance is unknown until staff reconcile verified evidence.
     const outstandingBalance = !ledgerRecorded && row.payment_status !== "unpaid"
       ? null
-      : refundedOrders.has(row.id)
+      : row.payment_status === "refunded" || row.payment_status === "partially_refunded"
         ? 0
         : Math.max(Number(row.total) - verifiedReceived, 0);
 
