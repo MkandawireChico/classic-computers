@@ -2,7 +2,7 @@ import "server-only";
 import {createClient} from "@/lib/supabase/server";
 import {requirePermission} from "@/lib/auth/permissions";
 
-export type SupplierDocumentRecordType="supplier"|"purchase_order"|"stock_receipt"|"supplier_invoice"|"supplier_reconciliation"|"supplier_invoice_adjustment"|"supplier_invoice_payment";
+export type SupplierDocumentRecordType="supplier"|"purchase_order"|"stock_receipt"|"supplier_invoice"|"supplier_reconciliation"|"supplier_invoice_adjustment"|"supplier_invoice_payment"|"supplier_contract";
 export type SupplierDocumentItem={id:string;supplier_id:string;supplier_name:string;record_type:SupplierDocumentRecordType;record_id:string;document_type:string;document_reference:string|null;original_file_name:string;mime_type:string;file_size_bytes:number;description:string|null;uploaded_by:string;created_at:string};
 export async function getSupplierDocumentsWorkspace(){
  await requirePermission("suppliers.documents.read");
