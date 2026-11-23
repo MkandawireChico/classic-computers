@@ -31,7 +31,7 @@ export default async function AccountQuotationDetailPage({ params }: { params: {
           <div className="text-right"><p className="text-xs uppercase tracking-wide text-slate-500">Status</p><p className="mt-1 font-bold capitalize text-navy-950">{document.status.replaceAll("_", " ")}</p>{expired ? <p className="text-xs text-rose-700">Expired</p> : null}</div>
         </div>
         <div className="mt-5 overflow-x-auto">
-          <table className="w-full min-w-[480px] text-left text-sm">
+          <table aria-label="Quotation line items" className="w-full min-w-[480px] text-left text-sm">
             <thead><tr className="border-b border-surface-border text-xs uppercase text-slate-500"><th scope="col" className="py-2">Description</th><th scope="col" className="px-2 py-2 text-right">Qty</th><th scope="col" className="px-2 py-2 text-right">Unit price</th><th scope="col" className="py-2 text-right">Total</th></tr></thead>
             <tbody>{(items ?? []).map((item: any) => <tr key={item.sort_order} className="border-b border-surface-border"><td className="break-words py-3 pr-2">{item.description}</td><td className="px-2 py-3 text-right">{item.quantity}</td><td className="px-2 py-3 text-right">{formatMoney(Number(item.unit_price))}</td><td className="py-3 text-right font-medium">{formatMoney(Number(item.line_total))}</td></tr>)}</tbody>
           </table>
