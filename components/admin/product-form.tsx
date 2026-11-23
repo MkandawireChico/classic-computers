@@ -102,13 +102,13 @@ export function ProductForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-2xl space-y-4">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="max-w-2xl space-y-4">
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-1 sm:col-span-2">
-          <label className="text-sm font-medium text-slate-700">Name</label>
-          <input
+          <label htmlFor="product-name" className="text-sm font-medium text-slate-700">Name</label>
+          <input\n            id="product-name"
             required
             maxLength={160}
             disabled={isPending}
@@ -122,8 +122,8 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Slug</label>
-          <input
+          <label htmlFor="product-slug" className="text-sm font-medium text-slate-700">Slug</label>
+          <input\n            id="product-slug"
             required
             maxLength={180}
             disabled={isPending}
@@ -137,8 +137,8 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">SKU</label>
-          <input
+          <label htmlFor="product-sku" className="text-sm font-medium text-slate-700">SKU</label>
+          <input\n            id="product-sku"
             required
             maxLength={80}
             disabled={isPending}
@@ -149,7 +149,7 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Brand</label>
+          <label htmlFor="product-brand" className="text-sm font-medium text-slate-700">Brand</label>
           <select
             disabled={isPending}
             value={values.brandId ?? ""}
@@ -166,7 +166,7 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Category</label>
+          <label htmlFor="product-category" className="text-sm font-medium text-slate-700">Category</label>
           <select
             required
             disabled={isPending}
@@ -183,7 +183,7 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Product type</label>
+          <label htmlFor="product-type" className="text-sm font-medium text-slate-700">Product type</label>
           <select
             disabled={isPending}
             value={values.productType}
@@ -199,7 +199,7 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Condition</label>
+          <label htmlFor="product-condition" className="text-sm font-medium text-slate-700">Condition</label>
           <select
             disabled={isPending}
             value={values.condition}
@@ -213,7 +213,7 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Status</label>
+          <label htmlFor="product-status" className="text-sm font-medium text-slate-700">Status</label>
           <select
             disabled={isPending}
             value={values.status}
@@ -227,8 +227,8 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Base price (MWK)</label>
-          <input
+          <label htmlFor="product-base-price" className="text-sm font-medium text-slate-700">Base price (MWK)</label>
+          <input\n            id="product-base-price"
             required
             type="number"
             min={0}
@@ -241,8 +241,8 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Sale price (optional)</label>
-          <input
+          <label htmlFor="product-sale-price" className="text-sm font-medium text-slate-700">Sale price (optional)</label>
+          <input\n            id="product-sale-price"
             type="number"
             min={0}
             disabled={isPending}
@@ -264,8 +264,8 @@ export function ProductForm({
         </label>
 
         <div className="space-y-1 sm:col-span-2">
-          <label className="text-sm font-medium text-slate-700">Description</label>
-          <textarea
+          <label htmlFor="product-description" className="text-sm font-medium text-slate-700">Description</label>
+          <textarea\n            id="product-description"
             disabled={isPending}
             rows={4}
             value={values.description ?? ""}
@@ -275,8 +275,8 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1 sm:col-span-2">
-          <label className="text-sm font-medium text-slate-700">Warranty</label>
-          <input
+          <label htmlFor="product-warranty" className="text-sm font-medium text-slate-700">Warranty</label>
+          <input\n            id="product-warranty"
             maxLength={500}
             disabled={isPending}
             value={values.warrantyText ?? ""}
@@ -286,8 +286,8 @@ export function ProductForm({
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">SEO title (optional)</label>
-          <input
+          <label htmlFor="product-seo-title" className="text-sm font-medium text-slate-700">SEO title (optional)</label>
+          <input\n            id="product-seo-title"
             maxLength={200}
             disabled={isPending}
             value={values.seoTitle ?? ""}
@@ -296,8 +296,8 @@ export function ProductForm({
           />
         </div>
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">SEO description (optional)</label>
-          <input
+          <label htmlFor="product-seo-description" className="text-sm font-medium text-slate-700">SEO description (optional)</label>
+          <input\n            id="product-seo-description"
             maxLength={300}
             disabled={isPending}
             value={values.seoDescription ?? ""}
