@@ -94,15 +94,15 @@ export default async function AdminInventoryPage({
       </div>
 
       <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm md:block">
-        <table className="w-full min-w-[700px] text-sm">
+        <table aria-label="Inventory stock levels" className="w-full min-w-[700px] text-sm">
           <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
-              <th className="p-3">Product</th>
-              <th className="p-3">SKU</th>
-              <th className="p-3">On hand</th>
-              <th className="p-3">Threshold</th>
-              <th className="p-3">Status</th>
-              <th className="p-3" />
+              <th scope="col" className="p-3">Product</th>
+              <th scope="col" className="p-3">SKU</th>
+              <th scope="col" className="p-3">On hand</th>
+              <th scope="col" className="p-3">Threshold</th>
+              <th scope="col" className="p-3">Status</th>
+              <th scope="col" className="p-3"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
