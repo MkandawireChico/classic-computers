@@ -87,7 +87,7 @@ export function SpecificationsManager({
 
   if (specDefinitions.length === 0) {
     return (
-      <p className="text-sm text-gray-500">
+      <p role="status" className="text-sm text-gray-500">
         No specification fields are defined for this product type yet — add them via a migration
         (specification_definitions) or the future spec-definition admin screen.
       </p>
@@ -95,14 +95,14 @@ export function SpecificationsManager({
   }
 
   return (
-    <div className="space-y-3">
-      {saveError ? <Alert variant="danger">{saveError}</Alert> : null}
-      {saveMessage ? <Alert variant="success">{saveMessage}</Alert> : null}
+    <div aria-busy={isSaving} className="space-y-3">
+      {saveError ? <div role="alert" aria-live="assertive"><Alert variant="danger">{saveError}</Alert></div> : null}
+      {saveMessage ? <div role="status" aria-live="polite"><Alert variant="success">{saveMessage}</Alert></div> : null}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {specDefinitions.map((def) => (
           <div key={def.id} className="space-y-1">
-            <label className="text-sm font-medium text-gray-700">
+            <label htmlFor={`product-spec-${def.id}`} className="text-sm font-medium text-gray-700">
               {def.label} {def.unit ? <span className="text-xs text-gray-400">({def.unit})</span> : null}
             </label>
             <input
