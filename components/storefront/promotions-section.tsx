@@ -14,7 +14,7 @@ export async function PromotionsSection() {
           <div>
             <p className="section-kicker">Offers and updates</p>
             <h2 id="promotions-heading" className="section-heading mt-3">Promotions at Classic Computers.</h2>
-            <p className="section-description mt-3">See our latest offers, featured products and service updates.</p>
+            <p className="section-description mt-3">See current offers and important service announcements from our team.</p>
           </div>
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">{promotions.length} current {promotions.length === 1 ? "promotion" : "promotions"}</span>
         </div>
