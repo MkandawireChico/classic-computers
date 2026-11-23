@@ -93,6 +93,13 @@ create policy "compliance readers can read compliance events" on public.supplier
 create trigger supplier_compliance_events_append_only before update or delete on public.supplier_compliance_events
  for each row execute function public.reject_supplier_finance_mutation();
 
+create policy "compliance readers can read suppliers" on public.suppliers for select to authenticated
+ using(public.has_permission(auth.uid(),'suppliers.compliance.read'));
+create policy "compliance readers can read supplier documents" on public.supplier_documents for select to authenticated
+ using(public.has_permission(auth.uid(),'suppliers.compliance.read'));
+create policy "compliance readers can download supplier evidence" on storage.objects for select to authenticated
+ using(bucket_id='supplier-documents' and public.has_permission(auth.uid(),'suppliers.compliance.read'));
+
 create table public.supplier_compliance_profiles(
  supplier_id uuid primary key references public.suppliers(id) on delete restrict,
  status text not null default 'pending' check(status in ('pending','approved','suspended')),
@@ -111,7 +118,7 @@ alter table public.supplier_compliance_profiles enable row level security;
 create policy "contract readers can read supplier contracts" on public.supplier_contracts for select to authenticated
  using(public.has_permission(auth.uid(),'suppliers.contracts.read'));
 create policy "document readers can read supplier contracts" on public.supplier_contracts for select to authenticated
- using(public.has_permission(auth.uid(),'suppliers.documents.read'));
+ using(public.has_permission(auth.uid(),'suppliers.documents.read') or public.has_permission(auth.uid(),'suppliers.documents.manage'));
 create policy "compliance readers can read supplier compliance records" on public.supplier_compliance_records for select to authenticated
  using(public.has_permission(auth.uid(),'suppliers.compliance.read'));
 create policy "compliance readers can read supplier compliance profiles" on public.supplier_compliance_profiles for select to authenticated
