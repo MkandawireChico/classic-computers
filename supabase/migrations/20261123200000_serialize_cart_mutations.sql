@@ -203,9 +203,34 @@ begin
 end;
 $function$;
 
+create or replace function public.clear_cart_items(p_cart_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_cart public.carts%rowtype;
+begin
+  select * into v_cart from public.carts where id = p_cart_id for update;
+  if not found or v_cart.status::text <> 'active' then
+    raise exception 'Cart is not available';
+  end if;
+  if auth.role() <> 'service_role'
+     and v_cart.customer_id is distinct from auth.uid() then
+    raise exception 'Not authorized for this cart';
+  end if;
+
+  delete from public.cart_items where cart_id = p_cart_id;
+end;
+$function$;
+
 revoke all on function public.add_cart_item_quantity(uuid, uuid, uuid, integer) from public, anon;
 revoke all on function public.set_cart_item_quantity(uuid, uuid, integer) from public, anon;
 revoke all on function public.remove_cart_item(uuid, uuid) from public, anon;
 grant execute on function public.add_cart_item_quantity(uuid, uuid, uuid, integer) to authenticated, service_role;
 grant execute on function public.set_cart_item_quantity(uuid, uuid, integer) to authenticated, service_role;
 grant execute on function public.remove_cart_item(uuid, uuid) to authenticated, service_role;
+
+revoke all on function public.clear_cart_items(uuid) from public, anon;
+grant execute on function public.clear_cart_items(uuid) to authenticated, service_role;
