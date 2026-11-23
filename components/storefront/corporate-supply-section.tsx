@@ -6,7 +6,7 @@ import { getPublicStorageUrl } from "@/lib/storage";
 const OFFERINGS = [
   { number: "01", title: "Equipment supply", detail: "Computers and ICT equipment for teams and organisations." },
   { number: "02", title: "Quotation requests", detail: "Share your requirements with our team for a tailored quotation." },
-  { number: "03", title: "Rental enquiries", detail: "Ask about equipment rental options for your organisation." },
+  { number: "03", title: "Institutional requirements", detail: "Discuss equipment quantities, specifications and delivery requirements for your organisation." },
 ];
 
 export async function CorporateSupplySection() {
