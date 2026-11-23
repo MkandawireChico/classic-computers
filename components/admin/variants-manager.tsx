@@ -110,7 +110,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                         type="button"
                         disabled={isPending}
                         onClick={() => handleMakeDefault(v.id)}
-                        className="text-xs text-brand-600 hover:underline"
+                        className="min-h-9 rounded px-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Make default
                       </button>
@@ -120,7 +120,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                         type="button"
                         disabled={isPending}
                         onClick={() => handleDeactivate(v.id)}
-                        className="text-xs text-status-danger hover:underline"
+                        className="min-h-9 rounded px-2 text-xs font-semibold text-status-danger hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Deactivate
                       </button>
@@ -151,7 +151,8 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
               placeholder="e.g. 8 GB RAM / 512 GB SSD"
               value={newVariant.name}
               onChange={(e) => setNewVariant((v) => ({ ...v, name: e.target.value }))}
-              className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+              disabled={isPending}
+              className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
             />
           </div>
           <div className="space-y-1">
@@ -161,7 +162,8 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
               required
               value={newVariant.sku}
               onChange={(e) => setNewVariant((v) => ({ ...v, sku: e.target.value }))}
-              className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+              disabled={isPending}
+                className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
             />
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
