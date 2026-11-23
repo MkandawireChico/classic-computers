@@ -66,6 +66,12 @@ create table public.supplier_reconciliation_events (
 );
 create index supplier_reconciliation_events_parent_idx
  on public.supplier_reconciliation_events(reconciliation_id,created_at,id);
+create trigger supplier_reconciliation_lines_append_only
+ before update or delete on public.supplier_reconciliation_lines
+ for each row execute function public.reject_supplier_finance_mutation();
+create trigger supplier_reconciliation_events_append_only
+ before update or delete on public.supplier_reconciliation_events
+ for each row execute function public.reject_supplier_finance_mutation();
 
 alter table public.supplier_reconciliations enable row level security;
 alter table public.supplier_reconciliation_lines enable row level security;
@@ -111,8 +117,22 @@ begin
  if p_notes is not null and length(btrim(p_notes))>1000 then raise exception 'Statement notes are too long' using errcode='22023'; end if;
  select * into v_supplier from public.suppliers where id=p_supplier_id for share;
  if not found then raise exception 'Supplier not found' using errcode='P0002'; end if;
- select coalesce(sum(balance_due),0)::numeric(14,2) into v_internal
- from public.supplier_invoice_balances where supplier_id=p_supplier_id and currency_code=p_currency_code;
+ select coalesce(sum(i.total_amount
+   +coalesce(a.debit_total,0)-coalesce(a.credit_total,0)
+   -coalesce(pay.net_paid,0)),0)::numeric(14,2) into v_internal
+ from public.supplier_invoices i
+ left join lateral (
+  select sum(case when adjustment_type='debit_note' then amount else 0 end) as debit_total,
+         sum(case when adjustment_type='credit_note' then amount else 0 end) as credit_total
+  from public.supplier_invoice_adjustments
+  where supplier_invoice_id=i.id and (recorded_at at time zone 'Africa/Blantyre')::date<=p_statement_date
+ ) a on true
+ left join lateral (
+  select sum(case when transaction_type='payment' then amount else -amount end) as net_paid
+  from public.supplier_invoice_payments
+  where supplier_invoice_id=i.id and (recorded_at at time zone 'Africa/Blantyre')::date<=p_statement_date
+ ) pay on true
+ where i.supplier_id=p_supplier_id and i.currency_code=p_currency_code and i.invoice_date<=p_statement_date;
  v_number:='SR-'||to_char(clock_timestamp(),'YYYYMMDD')||'-'||lpad(nextval('public.supplier_reconciliation_number_seq')::text,6,'0');
  insert into public.supplier_reconciliations(reconciliation_number,supplier_id,supplier_name_snapshot,currency_code,statement_period_start,statement_period_end,statement_date,supplier_statement_balance,internal_ledger_balance,notes,created_by)
  values(v_number,p_supplier_id,v_supplier.name,p_currency_code,p_period_start,p_period_end,p_statement_date,round(p_supplier_statement_balance,2),v_internal,nullif(btrim(p_notes),''),v_user)
@@ -192,13 +212,14 @@ $function$;
 create or replace function public.submit_supplier_reconciliation(p_reconciliation_id uuid)
 returns void language plpgsql security definer set search_path=''
 as $function$
-declare v_user uuid:=auth.uid();v_rec public.supplier_reconciliations%rowtype;v_unmatched integer;v_variance numeric(14,2);
+declare v_user uuid:=auth.uid();v_rec public.supplier_reconciliations%rowtype;v_unresolved integer;v_unmatched integer;v_variance numeric(14,2);v_line_count integer;
 begin
  if v_user is null or not public.has_permission(v_user,'suppliers.finance.manage') then raise exception 'Missing permission: suppliers.finance.manage' using errcode='42501'; end if;
  select * into v_rec from public.supplier_reconciliations where id=p_reconciliation_id for update;
  if not found or v_rec.status<>'draft' then raise exception 'Only draft reconciliations can be submitted' using errcode='55000'; end if;
- select count(*) filter(where match_status='unmatched'),coalesce(sum(variance_amount),0)
- into v_unmatched,v_variance from public.supplier_reconciliation_lines where reconciliation_id=p_reconciliation_id;
+ select count(*),count(*) filter(where match_status<>'matched'),coalesce(sum(variance_amount),0)
+ into v_line_count,v_unmatched,v_variance from public.supplier_reconciliation_lines where reconciliation_id=p_reconciliation_id;
+ if v_line_count=0 then raise exception 'Add at least one supplier statement line before submission' using errcode='22023'; end if;
  update public.supplier_reconciliations set status='submitted',submitted_by=v_user,submitted_at=now()
  where id=p_reconciliation_id;
  insert into public.supplier_reconciliation_events(reconciliation_id,event_type,actor_id,event_data)
@@ -217,6 +238,12 @@ begin
  if not found or v_rec.status<>'submitted' then raise exception 'Only submitted reconciliations can be decided' using errcode='55000'; end if;
  if v_rec.created_by=v_user or v_rec.submitted_by=v_user then raise exception 'A different authorised approver must review this reconciliation' using errcode='42501'; end if;
  if not p_approve and (p_reason is null or length(btrim(p_reason))<3 or length(p_reason)>1000) then raise exception 'A rejection reason is required' using errcode='22023'; end if;
+ select count(*) into v_unresolved from public.supplier_reconciliation_lines
+ where reconciliation_id=p_reconciliation_id and match_status<>'matched';
+ if p_approve and (v_rec.balance_variance<>0 or v_unresolved>0)
+   and (p_reason is null or length(btrim(p_reason))<3 or length(p_reason)>1000) then
+  raise exception 'Document the reason for approving a reconciliation with unresolved differences' using errcode='22023';
+ end if;
  update public.supplier_reconciliations set status=case when p_approve then 'approved' else 'rejected' end,
   rejection_reason=case when p_approve then null else btrim(p_reason) end,decided_by=v_user,decided_at=now()
  where id=p_reconciliation_id;
