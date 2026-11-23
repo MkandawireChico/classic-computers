@@ -11,10 +11,17 @@ export default async function AccountInvoiceDetailPage({ params }: { params: { i
     .eq("id", params.id).eq("document_type", "invoice").eq("customer_id", user?.id ?? "00000000-0000-0000-0000-000000000000").maybeSingle();
   if (!invoice) notFound();
 
-  const [{ data: items }, { data: transactions }] = await Promise.all([
+  const [
+    { data: items, error: itemsError },
+    { data: transactions, error: transactionsError },
+  ] = await Promise.all([
     ((supabase as any).from("business_document_items") as any).select("id,description,quantity,unit_price,line_total").eq("document_id", invoice.id).order("created_at", { ascending: true }),
     ((supabase as any).from("business_document_transactions") as any).select("id,transaction_type,amount,provider,provider_reference,created_at").eq("document_id", invoice.id).order("created_at", { ascending: true }),
   ]);
+  if (itemsError || transactionsError) {
+    console.error("Account invoice detail query failed:", { itemsError: itemsError?.message, transactionsError: transactionsError?.message });
+    throw new Error("Could not load the invoice payment history. Please refresh the page and try again.");
+  }
   const paid = (transactions ?? []).filter((x: any) => x.transaction_type === "payment").reduce((sum: number, x: any) => sum + Number(x.amount), 0);
   const refunded = (transactions ?? []).filter((x: any) => x.transaction_type === "refund").reduce((sum: number, x: any) => sum + Number(x.amount), 0);
   const netReceived = Math.max(0, paid - refunded);
