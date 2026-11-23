@@ -3,28 +3,18 @@ import { getBusinessInfo, getHours, getPaymentMethods } from "@/lib/data/site-se
 
 const FOOTER_COLUMNS = [
   {
-    title: "Company",
-    description: "Learn more about Classic Computers.",
-    links: [
-      { href: "/about", label: "About us" },
-      { href: "/contact", label: "Contact our team" },
-      { href: "/reviews", label: "Customer reviews" },
-    ],
-  },
-  {
-    title: "Shop",
-    description: "Find the technology you need.",
+    title: "Explore",
     links: [
       { href: "/shop", label: "All products" },
       { href: "/shop?q=laptop", label: "Laptops" },
       { href: "/shop?q=desktop", label: "Desktop computers" },
       { href: "/shop?q=printer", label: "Printers" },
       { href: "/shop?q=accessories", label: "Accessories" },
+      { href: "/about", label: "About us" },
     ],
   },
   {
-    title: "Services",
-    description: "Technology for work, study and business.",
+    title: "Our services",
     links: [
       { href: "/repairs", label: "Repairs and support" },
       { href: "/repairs/track", label: "Track a repair" },
@@ -35,24 +25,13 @@ const FOOTER_COLUMNS = [
   },
   {
     title: "Customer support",
-    description: "Help with orders and after-sales care.",
     links: [
       { href: "/faq", label: "Frequently asked questions" },
       { href: "/delivery", label: "Delivery and collection" },
       { href: "/warranty", label: "Warranty information" },
       { href: "/returns", label: "Returns and refunds" },
-      { href: "/privacy", label: "Privacy policy" },
-      { href: "/terms", label: "Terms and conditions" },
-    ],
-  },
-  {
-    title: "My account",
-    description: "Manage your customer account.",
-    links: [
-      { href: "/account", label: "Account overview" },
-      { href: "/account/orders", label: "My orders" },
-      { href: "/account/invoices", label: "Invoices" },
-      { href: "/account/wishlist", label: "Saved products" },
+      { href: "/account", label: "My account" },
+      { href: "/contact", label: "Contact our team" },
     ],
   },
 ];
@@ -100,7 +79,7 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <div className="section-shell grid grid-cols-1 gap-x-8 gap-y-10 py-10 sm:grid-cols-2 sm:py-12 lg:grid-cols-[1.2fr_repeat(3,minmax(0,0.8fr))] xl:grid-cols-[1.25fr_repeat(5,minmax(0,0.8fr))] xl:gap-x-7 xl:py-14">
+      <div className="section-shell grid grid-cols-1 gap-x-10 gap-y-9 py-9 sm:grid-cols-2 sm:py-11 lg:grid-cols-[1.25fr_repeat(3,minmax(0,1fr))] lg:gap-x-8 xl:py-12">
         <section className="min-w-0 sm:col-span-2 lg:col-span-1">
           <Link href="/" aria-label="Classic Computers home" className="inline-flex items-center text-xl font-extrabold tracking-tight text-white">
             Classic <span className="ml-1.5 text-cyan-300">Computers</span>
@@ -109,7 +88,7 @@ export async function SiteFooter() {
             Computers, ICT equipment and practical technology support for individuals, students and organisations.
           </p>
 
-          <div className="mt-6 space-y-5 border-t border-white/10 pt-5 text-sm">
+          <div className="mt-5 space-y-4 border-t border-white/10 pt-4 text-sm">
             {businessInfo?.address ? (
               <div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-cyan-300">Visit our shop</p>
@@ -151,7 +130,7 @@ export async function SiteFooter() {
         {FOOTER_COLUMNS.map((column) => (
           <nav key={column.title} aria-label={column.title} className="min-w-0">
             <h2 className="text-xs font-extrabold uppercase tracking-[0.16em] text-white">{column.title}</h2>
-            <p className="mt-2 min-h-10 text-xs leading-5 text-slate-400">{column.description}</p>
+            <p >{column.description}</p>
             <ul className="mt-3 space-y-1.5">
               {column.links.map((link) => (
                 <li key={link.href}>
@@ -177,7 +156,10 @@ export async function SiteFooter() {
           ) : null}
           <div className="flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} Classic Computers LLC. Blantyre, Malawi.</p>
-            <p className="text-slate-400">Technology for work, study and everyday life.</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              <Link href="/privacy" className="transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">Privacy policy</Link>
+              <Link href="/terms" className="transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">Terms and conditions</Link>
+            </div>
           </div>
         </div>
       </div>
