@@ -115,7 +115,7 @@ export default async function AccountOverviewPage() {
             </svg>
           </div>
           {summary.recentOrders.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-6 text-center">
+            <div role="status" className="flex flex-col items-center justify-center py-6 text-center">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-3 text-slate-300">
                 <circle cx="9" cy="21" r="1" />
                 <circle cx="20" cy="21" r="1" />
@@ -125,7 +125,7 @@ export default async function AccountOverviewPage() {
               <p className="mt-1 text-xs text-slate-400">Your order history will appear here</p>
               <Link
                 href="/shop"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
               >
                 Browse Shop
               </Link>
@@ -172,7 +172,7 @@ export default async function AccountOverviewPage() {
               <p className="mt-1 text-xs text-slate-400">Track your repair requests here</p>
               <Link
                 href="/repairs/book"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
               >
                 Book a Repair
               </Link>
@@ -183,7 +183,7 @@ export default async function AccountOverviewPage() {
                 <Link
                   key={r.id}
                   href={`/account/repairs/${r.id}`}
-                  className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:bg-slate-100 hover:border-surface-border"
+                  className="flex min-h-16 flex-col items-start justify-between gap-3 rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:border-brand-300 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:flex-row sm:items-center"
                 >
                   <div className="min-w-0">
                     <p className="break-all font-semibold text-navy-950">{r.ticket_number}</p>
@@ -236,7 +236,7 @@ export default async function AccountOverviewPage() {
                   className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:bg-slate-100 hover:border-surface-border"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-semibold text-navy-950">{r.product_name ?? "Rental"}</p>
+                    <p className="break-words font-semibold text-navy-950">{r.product_name ?? "Rental"}</p>
                     <p className="mt-1 text-xs text-slate-600">{r.start_date} to {r.end_date} · Qty {r.quantity}</p>
                   </div>
                   <Badge variant="info" className="shrink-0 text-xs">{r.status.replace(/_/g, " ")}</Badge>
@@ -261,7 +261,7 @@ export default async function AccountOverviewPage() {
             </svg>
           </div>
           <div className="space-y-3">
-            <div className="flex items-center justify-between rounded-xl bg-surface-muted p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface-muted p-3">
               <span className="text-sm font-medium text-slate-600">Student status</span>
               <Badge variant={studentStatus === "approved" ? "success" : studentStatus === "pending" ? "warning" : studentStatus === "rejected" ? "danger" : "neutral"} className="text-xs">
                 {studentStatus.replace(/_/g, " ")}
@@ -275,10 +275,10 @@ export default async function AccountOverviewPage() {
               </div>
             ) : null}
           </div>
-          <div className="mt-4 flex gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             <Link
               href="/account/student-verification"
-              className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200"
+              className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
             >
               Verify Student
             </Link>
@@ -308,7 +308,7 @@ export default async function AccountOverviewPage() {
               <p className="mt-1 text-xs text-slate-400">Request quotes and ask questions</p>
               <Link
                 href="/contact"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-100"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
               >
                 Contact Us
               </Link>
@@ -316,7 +316,7 @@ export default async function AccountOverviewPage() {
           ) : (
             <div className="space-y-2">
               {summary.recentEnquiries.map((e) => (
-                <div key={e.id} className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-muted p-3 text-sm">
+                <div key={e.id} className="flex flex-col gap-2 rounded-xl border border-surface-border bg-surface-muted p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
                   <span className="min-w-0"><span className="block font-semibold capitalize text-navy-950">{e.topic}</span><span className="mt-1 block text-xs text-slate-500">{new Date(e.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", day: "numeric", month: "short", year: "numeric" })}</span></span>
                   <Badge variant="neutral" className="text-xs">
                     {e.status}
