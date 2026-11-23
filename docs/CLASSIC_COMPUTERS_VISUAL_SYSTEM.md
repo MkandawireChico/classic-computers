@@ -135,3 +135,5 @@ This is a route-level and component-level implementation in progress, not a comp
 - Rental progress and review panels use shared muted surfaces; the form container uses the shared panel border and shadow.
 - Validation errors, availability warnings and success feedback retain their semantic status colours.
 - These changes cover styling only. Form submission and availability behaviour were not changed.
+
+- Corporate supply page: replaced remaining hardcoded hero and action colours with shared surface, navy and brand tokens. Standardised corporate section borders and contact action focus treatment while retaining the dark navy process section.
