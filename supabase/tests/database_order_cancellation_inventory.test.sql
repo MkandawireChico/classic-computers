@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(33);
+SELECT extensions.plan(34);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -509,6 +509,31 @@ SELECT extensions.is(
   5,
   'Ledger reconciliation does not change physical stock'
 );
+
+-- The writer-only account attempts the same manual reference used by the
+-- admin action. The database must reject the call before stock or ledger
+-- changes, even though inventory.write is sufficient for other workflows.
+SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-bbbbbbbbbbbb';
+SET LOCAL ROLE authenticated;
+
+SELECT extensions.throws_ok(
+  $SELECT public.apply_inventory_movement(
+    'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid,
+    'adjustment'::public.movement_type_enum,
+    1,
+    'manual_admin_adjustment',
+    null,
+    'Attempted direct manual adjustment'
+  )$,
+  '42501',
+  'Missing permission: inventory.adjust',
+  'Inventory writers cannot bypass the dedicated manual-adjustment permission'
+);
+
+RESET ROLE;
+SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+
+
 
 SELECT extensions.is(
   (SELECT net_quantity_delta::integer FROM public.inventory_movement_totals
