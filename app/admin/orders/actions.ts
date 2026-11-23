@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import * as orderService from "@/lib/services/admin/orders";
+import { issueOrderInvoice } from "@/lib/services/admin/business-documents";
 
 export async function updateOrderStatusAction(input: unknown) {
   const result = await orderService.updateOrderStatus(input);
@@ -23,6 +24,17 @@ export async function recordPaymentTransactionAction(input: unknown) {
   if (result.success && typeof input === "object" && input && "orderId" in input) {
     revalidatePath(`/admin/orders/${(input as any).orderId}`);
     revalidatePath("/admin/orders");
+  }
+  return result;
+}
+
+export async function issueOrderInvoiceAction(input: unknown) {
+  const result = await issueOrderInvoice(input);
+  if (result.success && typeof input === "object" && input && "orderId" in input) {
+    const orderId = (input as any).orderId;
+    revalidatePath(`/admin/orders/${orderId}`);
+    revalidatePath("/admin/invoices");
+    revalidatePath("/account/invoices");
   }
   return result;
 }
