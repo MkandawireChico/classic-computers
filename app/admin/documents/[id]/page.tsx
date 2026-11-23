@@ -38,12 +38,16 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
       .eq("document_id", document.id)
       .maybeSingle()
     : { data: null };
-  const { data: transactions } = document.document_type === "invoice"
+  const { data: transactions, error: transactionsError } = document.document_type === "invoice"
     ? await ((supabase as any).from("business_document_transactions") as any)
       .select("id,transaction_type,amount,provider,provider_reference,notes,created_at")
       .eq("document_id", document.id)
       .order("created_at", { ascending: false })
-    : { data: [] };
+    : { data: [], error: null };
+  if (transactionsError) {
+    console.error("Admin invoice transaction query failed:", transactionsError.message);
+    throw new Error("Could not load invoice transactions. Please refresh the page and try again.");
+  }
   const paid = (transactions ?? []).filter((row: any) => row.transaction_type === "payment").reduce((sum: number, row: any) => sum + Number(row.amount), 0);
   const refunded = (transactions ?? []).filter((row: any) => row.transaction_type === "refund").reduce((sum: number, row: any) => sum + Number(row.amount), 0);
   const outstanding = refunded > 0 ? 0 : Math.max(0, Number(document.grand_total) - paid);
