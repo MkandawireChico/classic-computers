@@ -133,13 +133,13 @@ export function ShopFilters({ brands, categories = [] }: { brands: BrandSummary[
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="hidden text-base font-semibold text-gray-900 lg:block">Filters</h2>
+        <h2 className="hidden text-base font-semibold text-navy-950 lg:block">Filters</h2>
         <button
           type="button"
           aria-expanded={filtersOpen}
           aria-controls="shop-filter-controls"
           onClick={() => setFiltersOpen((open) => !open)}
-          className="flex min-h-11 flex-1 items-center justify-between rounded-md border border-surface-border bg-white px-3 text-sm font-semibold text-gray-900 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
+          className="flex min-h-11 flex-1 items-center justify-between rounded-md border border-surface-border bg-white px-3 text-sm font-semibold text-navy-950 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
         >
           <span>Filters{selectedFacetCount > 0 ? ` (${selectedFacetCount})` : ""}</span>
           <svg
@@ -165,7 +165,7 @@ export function ShopFilters({ brands, categories = [] }: { brands: BrandSummary[
       <div id="shop-filter-controls" className={`${filtersOpen ? "block" : "hidden"} space-y-4 lg:block`}>
       {activeFilterCount > 0 ? (
         <div className="space-y-2 border-b border-surface-border pb-4">
-          <p className="text-xs font-medium text-gray-500">Active filters</p>
+          <p className="text-xs font-medium text-navy-500">Active filters</p>
           <div className="flex flex-wrap gap-2">
             {activeQuery ? (
               <FilterChip label={`Search: ${activeQuery}`} onRemove={() => removeParam("q")} />
@@ -186,8 +186,8 @@ export function ShopFilters({ brands, categories = [] }: { brands: BrandSummary[
       ) : null}
 
       <fieldset className="border-b border-surface-border pb-4">
-        <legend className="mb-2 text-sm font-semibold text-gray-900">Availability</legend>
-        <label className="flex min-h-10 items-center gap-2 text-sm text-gray-700">
+        <legend className="mb-2 text-sm font-semibold text-navy-950">Availability</legend>
+        <label className="flex min-h-10 items-center gap-2 text-sm text-navy-700">
           <input
             type="checkbox"
             checked={availableOnly}
@@ -200,8 +200,8 @@ export function ShopFilters({ brands, categories = [] }: { brands: BrandSummary[
 
       {categories.length > 0 ? (
         <details open={pathname !== "/shop"} className="group border-b border-surface-border pb-4">
-          <summary className="cursor-pointer list-none text-sm font-semibold text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-            <span className="flex items-center justify-between">Category <span aria-hidden="true" className="text-gray-400 transition-transform group-open:rotate-180">⌄</span></span>
+          <summary className="cursor-pointer list-none text-sm font-semibold text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+            <span className="flex items-center justify-between">Category <span aria-hidden="true" className="text-navy-400 transition-transform group-open:rotate-180">⌄</span></span>
           </summary>
           <nav aria-label="Shop categories" className="mt-3 max-h-48 space-y-1 overflow-y-auto">
             {categories.map((category) => (
@@ -212,7 +212,7 @@ export function ShopFilters({ brands, categories = [] }: { brands: BrandSummary[
                 className={`block rounded px-2 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                   pathname === `/shop/${category.slug}`
                     ? "bg-brand-50 font-semibold text-brand-800"
-                    : "text-gray-700 hover:bg-surface-muted hover:text-brand-700"
+                    : "text-navy-700 hover:bg-surface-muted hover:text-brand-700"
                 }`}
               >
                 {formatCategoryName(category.name)}
@@ -224,13 +224,13 @@ export function ShopFilters({ brands, categories = [] }: { brands: BrandSummary[
 
       {brands.length > 0 ? (
         <details open={selectedBrands.size > 0} className="group border-b border-surface-border pb-4">
-          <summary className="cursor-pointer list-none text-sm font-semibold text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-            <span className="flex items-center justify-between">Brand <span aria-hidden="true" className="text-gray-400 transition-transform group-open:rotate-180">⌄</span></span>
+          <summary className="cursor-pointer list-none text-sm font-semibold text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+            <span className="flex items-center justify-between">Brand <span aria-hidden="true" className="text-navy-400 transition-transform group-open:rotate-180">⌄</span></span>
           </summary>
           <fieldset className="mt-3 max-h-48 space-y-1 overflow-y-auto">
             <legend className="sr-only">Brand</legend>
             {brands.map((brand) => (
-              <label key={brand.id} className="flex min-h-9 items-center gap-2 text-sm text-gray-700">
+              <label key={brand.id} className="flex min-h-9 items-center gap-2 text-sm text-navy-700">
                 <input
                   type="checkbox"
                   checked={selectedBrands.has(brand.slug)}
@@ -245,12 +245,12 @@ export function ShopFilters({ brands, categories = [] }: { brands: BrandSummary[
       ) : null}
 
       <details open={Boolean(searchParams.get("min") || searchParams.get("max"))} className="group pb-2">
-        <summary className="cursor-pointer list-none text-sm font-semibold text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-          <span className="flex items-center justify-between">Starting price (MWK) <span aria-hidden="true" className="text-gray-400 transition-transform group-open:rotate-45">+</span></span>
+        <summary className="cursor-pointer list-none text-sm font-semibold text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+          <span className="flex items-center justify-between">Starting price (MWK) <span aria-hidden="true" className="text-navy-400 transition-transform group-open:rotate-45">+</span></span>
         </summary>
         <form onSubmit={submitPriceRange} className="mt-3 space-y-3">
           <div className="grid grid-cols-2 gap-2">
-            <label className="space-y-1 text-xs text-gray-500">
+            <label className="space-y-1 text-xs text-navy-500">
               <span>Minimum</span>
               <input
                 id="shop-min-price"
@@ -266,10 +266,10 @@ export function ShopFilters({ brands, categories = [] }: { brands: BrandSummary[
                   setMinPrice(e.target.value);
                   setPriceError("");
                 }}
-                className="h-10 w-full rounded-md border border-surface-border bg-white px-2 text-sm text-gray-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                className="h-10 w-full rounded-md border border-surface-border bg-white px-2 text-sm text-navy-950 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
               />
             </label>
-            <label className="space-y-1 text-xs text-gray-500">
+            <label className="space-y-1 text-xs text-navy-500">
               <span>Maximum</span>
               <input
                 id="shop-max-price"
@@ -285,7 +285,7 @@ export function ShopFilters({ brands, categories = [] }: { brands: BrandSummary[
                   setMaxPrice(e.target.value);
                   setPriceError("");
                 }}
-                className="h-10 w-full rounded-md border border-surface-border bg-white px-2 text-sm text-gray-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                className="h-10 w-full rounded-md border border-surface-border bg-white px-2 text-sm text-navy-950 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
               />
             </label>
           </div>
