@@ -206,7 +206,7 @@ begin
     raise exception 'Each inventory item must appear once per receipt' using errcode = '22023';
   end if;
 
-  select coalesce(sum(x.quantity::numeric * x.unit_cost), 0)
+  select coalesce(sum(x.quantity::numeric * round(x.unit_cost, 2)), 0)
   into v_total
   from jsonb_to_recordset(p_lines) as x(
     inventory_id uuid,
