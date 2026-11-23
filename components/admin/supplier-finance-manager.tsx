@@ -69,7 +69,12 @@ export function SupplierFinanceManager({suppliers,receipts,invoices,canManage}:{
 
 function InvoiceStatement({invoice,canManage}:{invoice:SupplierInvoiceRow;canManage:boolean}){
  const router=useRouter();
- const [showPayment,setShowPayment]=useState(false);\n const [showAdjustment,setShowAdjustment]=useState(false);\n const [adjustmentType,setAdjustmentType]=useState("credit_note");\n const [adjustmentReference,setAdjustmentReference]=useState("");\n const [adjustmentAmount,setAdjustmentAmount]=useState("");\n const [adjustmentReason,setAdjustmentReason]=useState("");
+ const [showPayment,setShowPayment]=useState(false);
+ const [showAdjustment,setShowAdjustment]=useState(false);
+ const [adjustmentType,setAdjustmentType]=useState("credit_note");
+ const [adjustmentReference,setAdjustmentReference]=useState("");
+ const [adjustmentAmount,setAdjustmentAmount]=useState("");
+ const [adjustmentReason,setAdjustmentReason]=useState("");
  const [amount,setAmount]=useState(String(invoice.balance_due));
  const [method,setMethod]=useState("bank_transfer");
  const [provider,setProvider]=useState("");
