@@ -52,7 +52,7 @@ export default async function AdminRentalsPage({
 
       <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get" aria-label="Filter rental bookings">
         <label htmlFor="rental-status-filter" className="sr-only">Filter rentals by status</label>
-        <select id="rental-status-filter" name="status" defaultValue={status ?? ""} className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+        <select id="rental-status-filter" name="status" defaultValue={status ?? ""} className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition-colors hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="">All statuses</option>
           {["requested", "approved", "ready", "active", "returned", "overdue", "damaged", "lost", "cancelled"].map((s) => (
             <option key={s} value={s}>
@@ -69,7 +69,7 @@ export default async function AdminRentalsPage({
         {result.items.length === 0 ? (
           <div className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No rentals found.</div>
         ) : result.items.map((r) => (
-          <Link key={r.id} href={`/admin/rentals/${r.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200">
+          <Link key={r.id} href={`/admin/rentals/${r.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200 hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold text-slate-950">{r.product_name ?? "Rental booking"}</p>
@@ -106,7 +106,7 @@ export default async function AdminRentalsPage({
               result.items.map((r) => (
                 <tr key={r.id} className="hover:bg-surface-muted">
                   <td className="p-3">
-                    <Link href={`/admin/rentals/${r.id}`} className="font-medium text-brand-600 hover:underline">
+                    <Link href={`/admin/rentals/${r.id}`} className="rounded-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                       {r.product_name ?? "Rental"}
                     </Link>
                   </td>
