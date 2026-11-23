@@ -9,6 +9,8 @@ export interface AdminInventoryRow {
   variant_name: string | null;
   sku: string;
   quantity_on_hand: number;
+  quantity_reserved: number;
+  quantity_available: number;
   low_stock_threshold: number;
   status: string;
   updated_at: string;
@@ -56,7 +58,7 @@ export async function listInventory(filters: InventoryFilters) {
   let query = (supabase.from("inventory") as any)
     .select(
       `
-      id, product_id, variant_id, quantity_on_hand, low_stock_threshold, status, updated_at,
+      id, product_id, variant_id, quantity_on_hand, quantity_reserved, low_stock_threshold, status, updated_at,
       products ( name, sku ),
       product_variants ( name, sku )
     `,
@@ -81,6 +83,8 @@ export async function listInventory(filters: InventoryFilters) {
     variant_name: row.product_variants?.name ?? null,
     sku: row.product_variants?.sku ?? row.products?.sku ?? "",
     quantity_on_hand: row.quantity_on_hand,
+    quantity_reserved: row.quantity_reserved,
+    quantity_available: row.quantity_on_hand - row.quantity_reserved,
     low_stock_threshold: row.low_stock_threshold,
     status: row.status,
     updated_at: row.updated_at,
@@ -136,7 +140,7 @@ export async function getInventoryDetail(inventoryId: string) {
   const supabase = createClient();
   const { data, error } = await (supabase.from("inventory") as any)
     .select(`
-      id, product_id, variant_id, quantity_on_hand, low_stock_threshold, status,
+      id, product_id, variant_id, quantity_on_hand, quantity_reserved, low_stock_threshold, status,
       products ( name, sku ),
       product_variants ( name, sku )
     `)
