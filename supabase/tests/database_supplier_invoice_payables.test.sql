@@ -1,6 +1,6 @@
 -- Supplier invoices must match immutable GRNs and payments must never overrun balances.
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(38);
+select extensions.plan(39);
 
 insert into auth.users(id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
 values('31313131-3131-4131-8131-313131313131','authenticated','authenticated','supplier-finance-test@example.invalid','',now(),
@@ -147,6 +147,13 @@ select extensions.throws_ok(
  '23505',null,'A supplier adjustment reference cannot be duplicated on an invoice'
 );
 
+select extensions.throws_ok(
+ $$select public.record_supplier_invoice_payment(
+ (select id from public.supplier_invoices where supplier_invoice_reference='SUP-INV-001'),
+ 226,'bank_transfer','Test Bank','SFIN-PAY-AFTER-CREDIT',true,'Exceeds adjusted balance')$$,
+ '22023','Payment exceeds the outstanding adjusted supplier invoice balance',
+ 'Supplier payment validation respects credit and debit note adjustments'
+);
 select extensions.lives_ok(
  $$select public.create_supplier_reconciliation(
  '35353535-3535-4535-8535-353535353535','MWK',current_date,current_date,current_date,225,'April supplier statement')$$,
