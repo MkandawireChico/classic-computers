@@ -18,18 +18,18 @@ async function readAll(build:(from:number,to:number)=>any,label:string){
 export async function getSupplierReconciliationWorkspace(){
  const db=createClient();
  const [suppliers,reconciliations,invoices,receipts,orders]=await Promise.all([
-  readAll((from,to)=>(db.from("suppliers" as any) as any).select("id,name,is_active").order("name").range(from,to),"suppliers"),
-  readAll((from,to)=>(db.from("supplier_reconciliations" as any) as any).select("*").order("statement_date",{ascending:false}).order("created_at",{ascending:false}).range(from,to),"reconciliations"),
+  readAll((from,to)=>(db.from("suppliers" as any) as any).select("id,name,is_active").order("name").order("id").range(from,to),"suppliers"),
+  readAll((from,to)=>(db.from("supplier_reconciliations" as any) as any).select("*").order("statement_date",{ascending:false}).order("created_at",{ascending:false}).order("id").range(from,to),"reconciliations"),
   readAll((from,to)=>(db.from("supplier_invoice_balances" as any) as any).select("*").order("invoice_date",{ascending:false}).order("id",{ascending:false}).range(from,to),"supplier invoices"),
-  readAll((from,to)=>(db.from("stock_receipts" as any) as any).select("id,receipt_number,supplier_id,currency_code,total_cost,received_at").order("received_at",{ascending:false}).range(from,to),"goods-received notes"),
-  readAll((from,to)=>(db.from("purchase_orders" as any) as any).select("id,order_number,supplier_id,supplier_name_snapshot,currency_code,status,created_at,expected_delivery_date,purchase_order_items(line_total,quantity_ordered,quantity_received,unit_cost),purchase_order_receipts(stock_receipt_id)").order("created_at",{ascending:false}).range(from,to),"purchase orders")
+  readAll((from,to)=>(db.from("stock_receipts" as any) as any).select("id,receipt_number,supplier_id,currency_code,total_cost,received_at").order("received_at",{ascending:false}).order("id",{ascending:false}).range(from,to),"goods-received notes"),
+  readAll((from,to)=>(db.from("purchase_orders" as any) as any).select("id,order_number,supplier_id,supplier_name_snapshot,currency_code,status,created_at,expected_delivery_date,purchase_order_items(line_total,quantity_ordered,quantity_received,unit_cost),purchase_order_receipts(stock_receipt_id)").order("created_at",{ascending:false}).order("id",{ascending:false}).range(from,to),"purchase orders")
  ]);
  const reconciliationIds=reconciliations.map((r:any)=>r.id);
  const invoiceIds=invoices.map((i:any)=>i.id);
  const [lines,events,payments,adjustments,matches]=await Promise.all([
-  readAll((from,to)=>(db.from("supplier_reconciliation_lines" as any) as any).select("*").order("transaction_date",{ascending:false}).range(from,to),"statement lines"),
-  readAll((from,to)=>(db.from("supplier_reconciliation_events" as any) as any).select("*").order("created_at",{ascending:true}).range(from,to),"reconciliation events"),
-  readAll((from,to)=>(db.from("supplier_invoice_payments" as any) as any).select("id,supplier_invoice_id,transaction_type,amount,currency_code,recorded_at,provider_reference").order("recorded_at",{ascending:false}).range(from,to),"supplier payments"),
+  readAll((from,to)=>(db.from("supplier_reconciliation_lines" as any) as any).select("*").order("transaction_date",{ascending:false}).order("id",{ascending:false}).range(from,to),"statement lines"),
+  readAll((from,to)=>(db.from("supplier_reconciliation_events" as any) as any).select("*").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to),"reconciliation events"),
+  readAll((from,to)=>(db.from("supplier_invoice_payments" as any) as any).select("id,supplier_invoice_id,transaction_type,amount,currency_code,recorded_at,provider_reference").order("recorded_at",{ascending:false}).order("id",{ascending:false}).range(from,to),"supplier payments"),
   readAll((from,to)=>(db.from("supplier_invoice_adjustments" as any) as any).select("id,supplier_invoice_id,adjustment_type,amount,currency_code,recorded_at,adjustment_reference").order("recorded_at",{ascending:false}).range(from,to),"supplier adjustments"),
   readAll((from,to)=>(db.from("supplier_invoice_receipts" as any) as any).select("supplier_invoice_id,stock_receipt_id").order("supplier_invoice_id").order("stock_receipt_id").range(from,to),"invoice receipt matches")
  ]);
