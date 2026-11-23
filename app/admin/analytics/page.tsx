@@ -181,7 +181,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
             type="date"
             name="to"
             defaultValue={firstString(searchParams.to)}
-            className="min-h-10 w-full rounded-card border border-surface-border px-3"
+            className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           />
         </label>
         <Button type="submit" size="md" className="mt-auto w-full sm:w-auto">
