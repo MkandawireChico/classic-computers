@@ -143,22 +143,22 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm font-medium text-slate-700">
             Website placement
-            <select value={placement} onChange={(e) => setPlacement(e.target.value as SiteMediaPlacement)} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">
+            <select value={placement} onChange={(e) => setPlacement(e.target.value as SiteMediaPlacement)} className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
               {PLACEMENTS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
             </select>
           </label>
           <label className="block text-sm font-medium text-slate-700">
             Media file
-            <input ref={fileRef} type="file" accept={placement === "promotions" ? "image/jpeg,image/png,image/webp,video/mp4,video/webm" : "image/jpeg,image/png,image/webp"} required className="mt-1.5 block w-full rounded-xl border border-slate-200 p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-800" />
+            <input ref={fileRef} type="file" accept={placement === "promotions" ? "image/jpeg,image/png,image/webp,video/mp4,video/webm" : "image/jpeg,image/png,image/webp"} required className="mt-1.5 block min-h-11 w-full rounded-xl border border-surface-border bg-white p-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-800" />
           </label>
         </div>
         <label className="block text-sm font-medium text-slate-700">
           Accessible description
-          <input value={altText} onChange={(e) => setAltText(e.target.value)} placeholder="Describe what the image or video shows" required maxLength={300} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
+          <input value={altText} onChange={(e) => setAltText(e.target.value)} placeholder="Describe what the image or video shows" required maxLength={300} className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
         </label>
         <label className="block text-sm font-medium text-slate-700">
           Internal title <span className="font-normal text-slate-400">(optional)</span>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Main store exterior, November campaign" maxLength={120} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
+          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Main store exterior, November campaign" maxLength={120} className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
         </label>
         <Button type="submit" isLoading={isPending}>{isPending ? "Uploading media..." : "Upload media"}</Button>
       </form>
@@ -194,12 +194,12 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
                             <p className="truncate text-sm font-semibold text-slate-900">{item.title || item.alt_text}</p>
                             <p className="mt-1 text-xs text-slate-500">{item.media_type === "video" ? "Video" : "Image"} · {formatSize(item.file_size_bytes)}</p>
                           </div>
-                          <button type="button" disabled={isPending} onClick={() => handleToggle(item.id, !item.is_active)} aria-label={item.is_active ? "Deactivate media" : "Activate media"}>
+                          <button type="button" disabled={isPending} onClick={() => handleToggle(item.id, !item.is_active)} className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-50" aria-label={item.is_active ? "Deactivate media" : "Activate media"}>
                             <Badge variant={item.is_active ? "success" : "neutral"}>{item.is_active ? "Active" : "Inactive"}</Badge>
                           </button>
                         </div>
                         <p className="line-clamp-2 text-xs leading-5 text-slate-500">{item.alt_text}</p>
-                        <button type="button" disabled={isPending} onClick={() => handleDelete(item.id)} className="text-xs font-semibold text-red-700 hover:underline disabled:opacity-50">Delete media</button>
+                        <button type="button" disabled={isPending} onClick={() => handleDelete(item.id)} className="inline-flex min-h-11 items-center rounded-md px-3 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:opacity-50">Delete media</button>
                       </div>
                     </article>
                   );
