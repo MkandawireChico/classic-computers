@@ -59,12 +59,12 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       <div className="overflow-x-auto rounded-card border border-surface-border">
-        <table className="w-full min-w-[400px] text-sm">
+        <table aria-label="Product brands" className="w-full min-w-[400px] text-sm">
           <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
-              <th className="p-2">Name</th>
-              <th className="p-2">Slug</th>
-              <th className="p-2" />
+              <th scope="col" className="p-2">Name</th>
+              <th scope="col" className="p-2">Slug</th>
+              <th scope="col" className="p-2"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
@@ -107,18 +107,20 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
 
       <form onSubmit={handleCreate} className="flex max-w-md flex-wrap items-end gap-2">
         <div className="space-y-1">
-          <label className="text-xs font-medium text-navy-800">Name</label>
+          <label htmlFor="new-brand-name" className="text-xs font-medium text-navy-800">Name</label>
           <input
+            id="new-brand-name"
             required
             disabled={isPending}
             value={newBrand.name}
             onChange={(e) => setNewBrand((v) => ({ ...v, name: e.target.value, slug: v.slug || slugify(e.target.value) }))}
-            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-medium text-navy-800">Slug</label>
+          <label htmlFor="new-brand-slug" className="text-xs font-medium text-navy-800">Slug</label>
           <input
+            id="new-brand-slug"
             disabled={isPending}
             value={newBrand.slug}
             onChange={(e) => setNewBrand((v) => ({ ...v, slug: e.target.value }))}
