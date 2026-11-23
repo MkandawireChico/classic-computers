@@ -13,7 +13,8 @@ export default async function AdminEnquiriesPage({
 }) {
   await requirePermission("customers.read");
 
-  const tab = typeof searchParams.tab === "string" ? searchParams.tab : "general";
+  const requestedTab = typeof searchParams.tab === "string" ? searchParams.tab : "general";
+  const tab = requestedTab === "corporate" ? "corporate" : "general";
   const status = typeof searchParams.status === "string" ? searchParams.status : undefined;
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
 
@@ -24,20 +25,20 @@ export default async function AdminEnquiriesPage({
     <div>
       <AdminPageHeader eyebrow="Operations · Customer requests" title="Enquiries" description="Review incoming customer and corporate requests." />
 
-      <div className="mb-4 flex gap-2 border-b border-surface-border">
-        <Link href="/admin/enquiries?tab=general" className={`px-3 py-2 text-sm ${tab === "general" ? "border-b-2 border-brand-500 font-medium text-gray-900" : "text-gray-500"}`}>
+      <nav aria-label="Enquiry type" className="mb-4 flex flex-wrap gap-2 border-b border-surface-border">
+        <Link href="/admin/enquiries?tab=general" aria-current={tab === "general" ? "page" : undefined} className={`inline-flex min-h-11 items-center rounded-t-md px-3 py-2 text-sm outline-none transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-brand-500 ${tab === "general" ? "border-b-2 border-brand-500 font-semibold text-navy-950" : "text-slate-500"}`}>
           General
         </Link>
-        <Link href="/admin/enquiries?tab=corporate" className={`px-3 py-2 text-sm ${tab === "corporate" ? "border-b-2 border-brand-500 font-medium text-gray-900" : "text-gray-500"}`}>
+        <Link href="/admin/enquiries?tab=corporate" aria-current={tab === "corporate" ? "page" : undefined} className={`inline-flex min-h-11 items-center rounded-t-md px-3 py-2 text-sm outline-none transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-brand-500 ${tab === "corporate" ? "border-b-2 border-brand-500 font-semibold text-navy-950" : "text-slate-500"}`}>
           Corporate
         </Link>
-      </div>
+      </nav>
 
       {tab === "general" && generalResult ? (
         <>
-          <div className="rounded-card border border-surface-border">
+          <div className="rounded-card border border-surface-border bg-white">
             {generalResult.items.length === 0 ? (
-              <p className="p-6 text-center text-sm text-gray-500">No enquiries found.</p>
+              <p role="status" className="p-6 text-center text-sm text-slate-500">No general enquiries found.</p>
             ) : (
               generalResult.items.map((e) => <GeneralEnquiryRow key={e.id} enquiry={e} />)
             )}
@@ -50,7 +51,7 @@ export default async function AdminEnquiriesPage({
         <>
           <div className="rounded-card border border-surface-border">
             {corporateResult.items.length === 0 ? (
-              <p className="p-6 text-center text-sm text-gray-500">No corporate enquiries found.</p>
+              <p role="status" className="p-6 text-center text-sm text-slate-500">No corporate enquiries found.</p>
             ) : (
               corporateResult.items.map((e) => <CorporateEnquiryRow key={e.id} enquiry={e} />)
             )}
