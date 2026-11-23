@@ -5,7 +5,7 @@ import {createClient} from "@/lib/supabase/server";
 import {requirePermission,AuthorizationError} from "@/lib/auth/permissions";
 
 const schema=z.object({
- supplierId:z.string().uuid(),recordType:z.enum(["supplier","purchase_order","stock_receipt","supplier_invoice","supplier_reconciliation","supplier_invoice_adjustment","supplier_invoice_payment"]),
+ supplierId:z.string().uuid(),recordType:z.enum(["supplier","purchase_order","stock_receipt","supplier_invoice","supplier_reconciliation","supplier_invoice_adjustment","supplier_invoice_payment","supplier_contract"]),
  recordId:z.string().uuid(),documentType:z.enum(["supplier_invoice","supplier_statement","purchase_order","delivery_note","goods_received_note","credit_note","debit_note","payment_proof","reconciliation_evidence","tax_document","correspondence","other"]),
  documentReference:z.string().trim().max(120).optional().default(""),originalFileName:z.string().trim().min(1).max(255),
  storagePath:z.string().min(40).max(220),mimeType:z.enum(["application/pdf","image/jpeg","image/png","image/webp","text/csv","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]),
