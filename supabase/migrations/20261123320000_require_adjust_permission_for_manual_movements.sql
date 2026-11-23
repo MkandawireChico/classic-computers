@@ -1,6 +1,6 @@
--- Manual adjustments submitted through the admin inventory workflow
--- require the dedicated inventory.adjust permission at the database boundary.
--- Other trusted stock workflows retain the existing inventory.write path.
+-- The general stock movement RPC permits inventory.write for opening stock
+-- only. Changes to existing stock require inventory.adjust, regardless of
+-- caller-supplied reference metadata.
 create or replace function public.apply_inventory_movement(
   p_inventory_id uuid,
   p_movement_type public.movement_type_enum,
@@ -94,4 +94,4 @@ grant execute on function public.apply_inventory_movement(
 comment on function public.apply_inventory_movement(
   uuid, public.movement_type_enum, integer, text, uuid, text
 ) is
-  'Atomically changes physical stock and appends an attributed movement. Manual admin adjustments require inventory.adjust; other approved stock workflows accept inventory.write or inventory.adjust.';
+  'Atomically changes physical stock and appends an attributed movement. Opening stock accepts inventory.write or inventory.adjust; all other movements require inventory.adjust.';
