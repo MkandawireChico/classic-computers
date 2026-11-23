@@ -17,7 +17,7 @@ export default async function AdminReferralsPage({
       <AdminPageHeader eyebrow="Marketing · Referrals" title="Referrals" description="Review referral activity and programme settings." />
       <section aria-label="Referral records" className="rounded-card border border-surface-border bg-white">
         {referrals.length === 0 ? (
-          <p className="p-6 text-center text-sm text-gray-500">No referrals found.</p>
+          <p role="status" className="p-6 text-center text-sm text-gray-500">No referrals found.</p>
         ) : (
           referrals.map((r) => <ReferralRow key={r.id} referral={r} />)
         )}
