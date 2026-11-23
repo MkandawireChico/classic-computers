@@ -57,7 +57,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
   }
 
   return (
-    <div className="flex flex-col items-end gap-1.5">
+    <div className="flex min-w-0 flex-col items-end gap-1.5">
       <div role="group" aria-label={`Quantity for ${productName}`} className="flex items-center rounded-xl border border-surface-border bg-white" aria-busy={isPending}>
         <button
           type="button"
@@ -90,7 +90,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
       >
         Remove
       </button>
-      {error ? <p role="alert" className="max-w-40 text-right text-xs font-medium text-rose-700">{error}</p> : null}
+      {error ? <p role="alert" className="max-w-48 break-words text-right text-xs font-medium text-rose-700">{error}</p> : null}
       {isPending ? <span className="text-[11px] text-navy-500" aria-live="polite">Updating…</span> : null}
     </div>
   );
