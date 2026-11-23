@@ -37,15 +37,47 @@ begin
   select d.id, d.document_number into v_document_id, v_document_number
   from public.business_documents d where d.source_type = 'rental' and d.source_id = p_booking_id and d.document_type = 'invoice' limit 1;
   if v_document_id is not null then return query select v_document_id, v_document_number; return; end if;
-  insert into public.business_documents (document_type, document_number, source_type, source_id, customer_id, customer_name, customer_email, customer_phone, currency, status, notes, issued_at)
-  values ('invoice', 0, 'rental', p_booking_id, v_booking.customer_id, v_customer_name, v_booking.guest_email, v_booking.guest_phone, 'MWK', 'draft',
+  insert into public.business_documents (document_type, document_number, source_type, source_id, customer_id, customer_name, customer_email, customer_phone, currency, status, vat_rate, ppda_rate, notes, issued_at)
+  values ('invoice', 0, 'rental', p_booking_id, v_booking.customer_id, v_customer_name, v_booking.guest_email, v_booking.guest_phone, 'MWK', 'draft', 0, 0,
     'Rental period: ' || v_booking.start_date::text || ' to ' || v_booking.end_date::text || '. Quantity: ' || v_booking.quantity::text || '.', now())
   returning id, business_documents.document_number into v_document_id, v_document_number;
   insert into public.business_document_items (document_id, description, quantity, unit_price, line_total, sort_order)
   values (v_document_id, v_product_name || ' rental (' || v_booking.start_date::text || ' to ' || v_booking.end_date::text || ', quantity ' || v_booking.quantity::text || ')', 1, v_booking.total_charge, v_booking.total_charge, 0);
   update public.business_documents set status = 'issued', issued_at = now() where id = v_document_id and status = 'draft';
+
+  -- Bring earlier rental payments and refunds into the invoice ledger.
+  insert into public.business_document_transactions (document_id, transaction_type, amount, currency, provider, provider_reference, provider_checked, recorded_by, created_at)
+  select v_document_id, t.transaction_type, t.amount, 'MWK', t.provider,
+    coalesce(nullif(trim(t.provider_reference), ''), 'rental-' || t.id::text), true, t.created_by, t.created_at
+  from public.rental_payment_transactions t
+  where t.booking_id = p_booking_id
+  order by t.created_at, t.id;
+
   return query select v_document_id, v_document_number;
 end;
 $$;
 revoke all on function public.issue_rental_invoice(uuid) from public, anon;
 grant execute on function public.issue_rental_invoice(uuid) to authenticated;
+-- Mirror future rental ledger entries into the issued invoice ledger.
+create or replace function public.mirror_rental_payment_to_business_invoice()
+returns trigger language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_document_id uuid;
+begin
+  select d.id into v_document_id from public.business_documents d
+  where d.source_type = 'rental' and d.source_id = new.booking_id and d.document_type = 'invoice'
+  limit 1;
+  if v_document_id is null then return new; end if;
+  insert into public.business_document_transactions (document_id, transaction_type, amount, currency, provider, provider_reference, provider_checked, recorded_by, created_at)
+  values (v_document_id, new.transaction_type, new.amount, 'MWK', new.provider,
+    coalesce(nullif(trim(new.provider_reference), ''), 'rental-' || new.id::text), true, new.created_by, new.created_at);
+  return new;
+end;
+$$;
+
+drop trigger if exists mirror_rental_payment_to_business_invoice_trigger on public.rental_payment_transactions;
+create trigger mirror_rental_payment_to_business_invoice_trigger
+after insert on public.rental_payment_transactions
+for each row execute function public.mirror_rental_payment_to_business_invoice();
+revoke all on function public.mirror_rental_payment_to_business_invoice() from public, anon, authenticated;
