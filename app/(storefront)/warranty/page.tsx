@@ -16,22 +16,22 @@ export default function WarrantyPage() {
       description="Warranty coverage depends on the product, its condition and the terms shown for that specific item. Keep your proof of purchase and contact us if you experience a fault."
     >
       <section aria-label="Laptop warranty coverage" className="grid gap-4 md:grid-cols-2">
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <article className="rounded-xl border border-surface-border bg-white p-5 shadow-sm sm:p-7">
           <span className="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-800">
             New, sealed laptops
           </span>
-          <h2 className="mt-4 text-2xl font-black text-slate-900">Manufacturer warranty</h2>
+          <h2 className="mt-4 text-2xl font-black text-navy-950">Manufacturer warranty</h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
             New, sealed laptops are covered by the manufacturer warranty stated for the product. The
             applicable coverage and duration can vary by model; check the product listing or ask us
             before purchase.
           </p>
         </article>
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-          <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-700">
+        <article className="rounded-xl border border-surface-border bg-white p-5 shadow-sm sm:p-7">
+          <span className="inline-flex rounded-full bg-surface-muted px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy-800">
             Pre-owned laptops
           </span>
-          <h2 className="mt-4 text-2xl font-black text-slate-900">Three-month coverage</h2>
+          <h2 className="mt-4 text-2xl font-black text-navy-950">Three-month coverage</h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
             The published policy provides three months of warranty coverage for certified
             refurbished and ex-UK laptops. Product-specific terms shown on the listing should also
@@ -47,13 +47,13 @@ export default function WarrantyPage() {
           other external causes.
         </p>
         <ul className="grid gap-2 sm:grid-cols-2">
-          <li className="rounded-xl bg-slate-50 p-4">
-            <strong className="text-slate-800">Keep your proof of purchase.</strong>
+          <li className="rounded-xl bg-surface-muted p-4">
+            <strong className="text-navy-800">Keep your proof of purchase.</strong>
             <br />
             It helps us confirm the product and applicable coverage.
           </li>
-          <li className="rounded-xl bg-slate-50 p-4">
-            <strong className="text-slate-800">Check product-specific details.</strong>
+          <li className="rounded-xl bg-surface-muted p-4">
+            <strong className="text-navy-800">Check product-specific details.</strong>
             <br />
             Listings may include additional warranty information for an individual item.
           </li>
@@ -83,7 +83,7 @@ export default function WarrantyPage() {
           ].map((step, index) => (
             <li
               key={step}
-              className="flex items-start gap-3 rounded-xl border border-slate-200 p-4"
+              className="flex items-start gap-3 rounded-xl border border-surface-border p-4"
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">
                 {index + 1}
@@ -95,13 +95,13 @@ export default function WarrantyPage() {
         <div className="flex flex-wrap gap-3 pt-1">
           <Link
             href="/contact"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           >
             Contact support
           </Link>
           <Link
             href="/returns"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-surface-border bg-white px-5 text-sm font-bold text-navy-800 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           >
             Return information
           </Link>
