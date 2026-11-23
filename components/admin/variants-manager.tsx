@@ -13,12 +13,14 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [showNew, setShowNew] = useState(false);
   const [newVariant, setNewVariant] = useState({ sku: "", name: "", price: product.base_price, salePrice: "", initialQuantity: 0, isDefault: product.variants.length === 0 });
 
   function handleCreate(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setNotice(null);
     startTransition(async () => {
       const result = await createVariantAction({
         productId: product.id,
@@ -34,6 +36,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
         setError(result.error);
         return;
       }
+      setNotice("Variant added successfully.");
       setShowNew(false);
       setNewVariant({ sku: "", name: "", price: product.base_price, salePrice: "", initialQuantity: 0, isDefault: false });
       router.refresh();
@@ -41,17 +44,26 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
   }
 
   function handleDeactivate(id: string) {
+    setError(null);
+    setNotice(null);
     startTransition(async () => {
-      await deactivateVariantAction(id, product.id);
+      const result = await deactivateVariantAction(id, product.id);
+      if (!result.success) {
+        setError(result.error);
+        return;
+      }
+      setNotice("Variant deactivated.");
       router.refresh();
     });
   }
 
   function handleMakeDefault(variantId: string) {
+    setError(null);
+    setNotice(null);
     startTransition(async () => {
       const v = product.variants.find((x) => x.id === variantId);
       if (!v) return;
-      await updateVariantAction({
+      const result = await updateVariantAction({
         id: v.id,
         productId: product.id,
         sku: v.sku,
@@ -61,13 +73,19 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
         status: v.status,
         isDefault: true,
       });
+      if (!result.success) {
+        setError(result.error);
+        return;
+      }
+      setNotice("Default variant updated.");
       router.refresh();
     });
   }
 
   return (
-    <div className="space-y-3">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+    <div aria-busy={isPending} className="space-y-3">
+      {error ? <div role="alert"><Alert variant="danger">{error}</Alert></div> : null}
+      {notice ? <div role="status" aria-live="polite"><Alert variant="success">{notice}</Alert></div> : null}
 
       <p className="text-xs leading-5 text-gray-500">The storefront uses the lowest-priced active configuration as the product starting price. Product base price applies only when no active configurations exist.</p>
 
@@ -176,6 +194,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                 min={0}
                 value={newVariant.price}
                 onChange={(e) => setNewVariant((v) => ({ ...v, price: Number(e.target.value) }))}
+                disabled={isPending}
                 className="min-h-11 w-full rounded-card border border-surface-border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
               />
             </div>
@@ -187,7 +206,8 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                 min={0}
                 value={newVariant.salePrice}
                 onChange={(e) => setNewVariant((v) => ({ ...v, salePrice: e.target.value }))}
-                className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+                disabled={isPending}
+                className="min-h-11 w-full rounded-card border border-surface-border px-3 py-2 text-sm text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
               />
             </div>
             <div className="space-y-1">
@@ -198,7 +218,8 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                 min={0}
                 value={newVariant.initialQuantity}
                 onChange={(e) => setNewVariant((v) => ({ ...v, initialQuantity: Number(e.target.value) }))}
-                className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+                disabled={isPending}
+                className="min-h-11 w-full rounded-card border border-surface-border px-3 py-2 text-sm text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
               />
             </div>
           </div>
