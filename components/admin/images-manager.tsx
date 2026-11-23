@@ -177,8 +177,8 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
 
   return (
     <div aria-busy={isPending} className="space-y-4">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
-      {notice ? <Alert variant="success">{notice}</Alert> : null}
+      {error ? <div role="alert"><Alert variant="danger">{error}</Alert></div> : null}
+      {notice ? <div role="status" aria-live="polite"><Alert variant="success">{notice}</Alert></div> : null}
 
       {imageGroups.length === 0 ? (
         <p role="status" className="text-sm text-gray-500">No images yet.</p>
@@ -212,7 +212,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
                         onChange={(event) => setAltDrafts((drafts) => ({ ...drafts, [image.id]: event.target.value }))}
                         maxLength={200}
                         disabled={isPending}
-                        className="min-h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm font-normal text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+                        className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 text-sm font-normal text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
                       />
                     </label>
 
@@ -298,7 +298,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
             multiple
             required
             disabled={isPending}
-            className="block min-h-10 w-full text-sm file:mr-3 file:rounded-card file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:text-sm file:font-medium disabled:opacity-60"
+            className="block min-h-11 w-full rounded-card text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 file:mr-3 file:rounded-card file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:text-sm file:font-medium disabled:cursor-not-allowed disabled:opacity-60"
           />
         </label>
         <label className="block space-y-1 text-xs font-medium text-gray-700">
@@ -315,7 +315,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
           <Button type="submit" size="sm" isLoading={isPending}>
             {isPending ? "Uploading…" : "Upload selected images"}
           </Button>
-          {uploadProgress ? <p role="status" className="text-xs text-gray-600">{uploadProgress}</p> : null}
+          {uploadProgress ? <p role="status" aria-live="polite" aria-atomic="true" className="text-xs text-gray-600">{uploadProgress}</p> : null}
           <p className="text-xs text-gray-500">JPEG, PNG, or WebP. Maximum 5MB per image.</p>
         </div>
       </form>
