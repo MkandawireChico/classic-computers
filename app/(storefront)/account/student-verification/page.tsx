@@ -36,17 +36,17 @@ export default async function AccountStudentVerificationPage() {
       <AccountPageHeader eyebrow="Benefits · Student programme" title="Student verification" description="Submit your student details for staff review. Once approved, you can access active offers on eligible products while signed in." />
 
       {verification ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center gap-3">
             <Badge variant={STATUS_VARIANT[verification.status] ?? "neutral"} className="text-sm font-semibold">
               {STATUS_LABEL[verification.status] ?? verification.status.replace(/_/g, " ")}
             </Badge>
-            <span className="text-base font-semibold text-slate-950">{verification.institution}</span>
+            <span className="text-base font-semibold text-navy-950">{verification.institution}</span>
           </div>
-          <dl className="mt-4 grid gap-3 border-t border-slate-100 pt-4 text-sm sm:grid-cols-3">
-            <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Submitted</dt><dd className="mt-1 font-medium text-slate-900">{formatDate(verification.created_at)}</dd></div>
-            {verification.reviewed_at ? <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Reviewed</dt><dd className="mt-1 font-medium text-slate-900">{formatDate(verification.reviewed_at)}</dd></div> : null}
-            {verification.expires_at ? <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Expires</dt><dd className="mt-1 font-medium text-slate-900">{formatDate(verification.expires_at)}</dd></div> : null}
+          <dl className="mt-4 grid gap-3 border-t border-surface-border pt-4 text-sm sm:grid-cols-3">
+            <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Submitted</dt><dd className="mt-1 font-medium text-navy-950">{formatDate(verification.created_at)}</dd></div>
+            {verification.reviewed_at ? <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Reviewed</dt><dd className="mt-1 font-medium text-navy-950">{formatDate(verification.reviewed_at)}</dd></div> : null}
+            {verification.expires_at ? <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Expires</dt><dd className="mt-1 font-medium text-navy-950">{formatDate(verification.expires_at)}</dd></div> : null}
           </dl>
           {verification.status === "pending" ? <Alert variant="info" className="mt-4">Your application is awaiting staff review. You can check this page for updates.</Alert> : null}
           {verification.status === "approved" ? <Alert variant="success" className="mt-4">You are approved. Sign in at checkout to receive active offers on eligible products.</Alert> : null}
@@ -61,9 +61,9 @@ export default async function AccountStudentVerificationPage() {
       ) : null}
 
       {!verification || verification.status !== "pending" ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-          <h2 className="text-lg font-bold text-slate-950">{verification ? "Submit updated details" : "Apply for student verification"}</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-600">Your application is reviewed by our team. Approval is not automatic.</p>
+        <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6">
+          <h2 className="text-lg font-bold text-navy-950">{verification ? "Submit updated details" : "Apply for student verification"}</h2>
+          <p className="mt-1 text-sm leading-6 text-navy-700">Your application is reviewed by our team. Approval is not automatic.</p>
           <StudentVerificationForm />
         </div>
       ) : null}
