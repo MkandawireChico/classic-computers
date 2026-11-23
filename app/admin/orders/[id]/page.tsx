@@ -18,7 +18,9 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
   const totalPaid = order.paymentTransactions.reduce((sum, transaction) => sum + (transaction.transaction_type === "payment" ? Number(transaction.amount) : 0), 0);
   const totalRefunded = order.paymentTransactions.reduce((sum, transaction) => sum + (transaction.transaction_type === "refund" ? Number(transaction.amount) : 0), 0);
   const totalReceived = totalPaid - totalRefunded;
-  const outstandingBalance = totalRefunded > 0 ? 0 : Math.max(order.total - totalReceived, 0);
+  const outstandingBalance = order.payment_status === "refunded" || order.payment_status === "partially_refunded"
+    ? 0
+    : Math.max(order.total - totalReceived, 0);
   const refundableBalance = Math.max(totalReceived, 0);
   const needsLegacyReconciliation = order.paymentTransactions.length === 0 && order.payment_status !== "unpaid";
 
