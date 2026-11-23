@@ -66,7 +66,7 @@ export function GeneralEnquiryRow({ enquiry }: { enquiry: AdminGeneralEnquiry })
     <div aria-busy={isPending} className="border-b border-surface-border p-3 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="font-medium text-navy-950">{enquiry.name}</span>
+          <span className="break-words font-medium text-navy-950">{enquiry.name}</span>
           <span className="ml-2 text-xs capitalize text-slate-500">{enquiry.topic}</span>
         </div>
         <select
@@ -85,12 +85,12 @@ export function GeneralEnquiryRow({ enquiry }: { enquiry: AdminGeneralEnquiry })
       </div>
       {actionError ? <p role="alert" className="mt-2 text-xs font-medium text-rose-700">{actionError}</p> : null}
       {notesSaved ? <p role="status" className="mt-2 text-xs font-medium text-emerald-700">Internal notes saved.</p> : null}
-      <p className="mt-1 whitespace-pre-line text-slate-600">{renderEnquiryMessage(enquiry.message)}</p>
-      <p className="mt-1 text-xs text-slate-400">
+      <p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{renderEnquiryMessage(enquiry.message)}</p>
+      <p className="mt-1 break-words text-xs text-slate-400">
         {enquiry.phone ?? ""} {enquiry.email ?? ""} ·{" "}
         {new Date(enquiry.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}
       </p>
-      <button type="button" onClick={() => { setActionError(null); setNotesSaved(false); setShowNotes((v) => !v); }} aria-expanded={showNotes} className="mt-2 min-h-9 rounded-md px-2 text-xs font-semibold text-brand-700 hover:bg-blue-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+      <button type="button" onClick={() => { setActionError(null); setNotesSaved(false); setShowNotes((v) => !v); }} aria-expanded={showNotes} className="mt-2 min-h-11 rounded-md px-2 text-xs font-semibold text-brand-700 hover:bg-blue-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
         {showNotes ? "Hide" : "Internal notes"}
       </button>
       {showNotes ? (
