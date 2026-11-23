@@ -19,6 +19,8 @@ create table public.procurement_budgets (
  check((status <> 'approved') or (approved_by is not null and approved_at is not null))
 );
 create index procurement_budgets_year_currency_idx on public.procurement_budgets(budget_year,currency_code,status);
+create index purchase_orders_budget_commitment_idx on public.purchase_orders(currency_code,approved_at)
+ where status in ('approved','partially_received','received');
 
 create table public.procurement_budget_revisions (
  id uuid primary key default gen_random_uuid(),
