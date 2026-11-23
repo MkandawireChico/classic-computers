@@ -13,6 +13,6 @@ export default async function SupplierLifecyclePage(){
    <section className="rounded-xl border border-surface-border bg-white p-4"><p className="text-xs font-semibold uppercase text-slate-500">Contracts</p><p className="mt-1 text-2xl font-bold text-navy-950">{data.contracts.length}</p></section>
    <section className="rounded-xl border border-surface-border bg-white p-4"><p className="text-xs font-semibold uppercase text-slate-500">Compliance checks</p><p className="mt-1 text-2xl font-bold text-navy-950">{data.compliance.length}</p></section>
   </div>
-  <SupplierLifecycleManager suppliers={data.suppliers} contracts={data.contracts} compliance={data.compliance} profiles={data.profiles} documents={data.documents} permissions={data.permissions}/>
+  <SupplierLifecycleManager suppliers={data.suppliers} contracts={data.contracts} compliance={data.compliance} profiles={data.profiles} documents={data.documents} contractEvents={data.contractEvents} complianceEvents={data.complianceEvents} permissions={data.permissions}/>
  </div>;
 }
