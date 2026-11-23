@@ -248,15 +248,15 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                 <p className="text-sm text-slate-500">No product interest events recorded.</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[620px] text-left text-sm">
+                  <table aria-label="Product interest by product" className="w-full min-w-[620px] text-left text-sm">
                     <thead className="text-xs uppercase text-slate-500">
                       <tr>
-                        <th className="py-2">Product</th>
-                        <th className="p-2">Views</th>
-                        <th className="p-2">Cart</th>
-                        <th className="p-2">Wishlist</th>
-                        <th className="p-2">Contact</th>
-                        <th className="p-2">Orders</th>
+                        <th scope="col" className="py-2">Product</th>
+                        <th scope="col" className="p-2">Views</th>
+                        <th scope="col" className="p-2">Cart</th>
+                        <th scope="col" className="p-2">Wishlist</th>
+                        <th scope="col" className="p-2">Contact</th>
+                        <th scope="col" className="p-2">Orders</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-surface-border">
@@ -294,12 +294,12 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                 <p className="text-sm text-slate-500">No search terms recorded.</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[360px] text-left text-sm">
+                  <table aria-label="Search interest by term" className="w-full min-w-[360px] text-left text-sm">
                     <thead className="text-xs uppercase text-slate-500">
                       <tr>
-                        <th className="py-2">Term</th>
-                        <th className="p-2">Searches</th>
-                        <th className="p-2">No results</th>
+                        <th scope="col" className="py-2">Term</th>
+                        <th scope="col" className="p-2">Searches</th>
+                        <th scope="col" className="p-2">No results</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-surface-border">
