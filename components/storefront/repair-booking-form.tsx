@@ -202,7 +202,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-8">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Progress Indicator */}
@@ -276,7 +276,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 value={formData.deviceType}
                 onChange={(e) => setFormData({ ...formData, deviceType: e.target.value })}
                 placeholder="e.g. Laptop, Desktop, Tablet"
-                className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all ${
+                className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all ${
                   validationErrors.deviceType ? "border-red-300 focus:border-red-500" : "border-slate-300 focus:border-brand-500"
                 }`}
               />
@@ -297,7 +297,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                   value={formData.brand}
                   onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
                   placeholder="e.g. Dell, HP, Lenovo"
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
                 />
               </div>
 
@@ -648,7 +648,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
 
       <Link
         href="/repairs"
-        className="block text-center text-sm font-medium text-slate-600 transition-colors hover:text-brand-700"
+        className="flex min-h-11 items-center justify-center rounded-lg text-center text-sm font-medium text-slate-600 transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
       >
         Cancel and return to repairs
       </Link>
