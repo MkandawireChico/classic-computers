@@ -16,11 +16,9 @@ export async function getProcurementBudgetWorkspace() {
  if(failure){console.error("getProcurementBudgetWorkspace:",failure.message);throw new Error("Could not load procurement budgets.");}
  const orders=ordersResult.data??[];
  const budgets=(budgetsResult.data??[]).map((b:any)=>{
-  const start=new Date(Date.UTC(b.budget_year,0,1));
-  const end=new Date(Date.UTC(b.budget_year+1,0,1));
-  const matching=orders.filter((o:any)=>{
-   const approved=new Date(o.approved_at);
-   return o.currency_code===b.currency_code&&approved>=start&&approved<end;
+   const matching=orders.filter((o:any)=>{
+   const approvedYear=Number(new Intl.DateTimeFormat("en",{timeZone:"Africa/Blantyre",year:"numeric"}).format(new Date(o.approved_at)));
+   return o.currency_code===b.currency_code&&approvedYear===b.budget_year;
   });
   const committed=matching.reduce((sum:number,o:any)=>sum+(o.purchase_order_items??[]).reduce((n:number,l:any)=>n+Number(l.line_total??0),0),0);
   return {
