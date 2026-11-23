@@ -58,8 +58,8 @@ export default async function AdminActivityLogPage() {
               </div>
               {Object.keys(entry.metadata).length > 0 ? (
                 <details className="mt-3 border-t border-slate-100 pt-3">
-                  <summary className="cursor-pointer text-xs font-semibold text-brand-700">View event details</summary>
-                  <pre className="mt-2 max-h-64 overflow-auto rounded-lg bg-slate-950 p-3 text-[11px] leading-5 text-slate-100">{JSON.stringify(entry.metadata, null, 2)}</pre>
+                  <summary className="inline-flex rounded-md text-xs font-semibold text-brand-700 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">View event details</summary>
+                  <pre className="mt-2 max-h-64 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-3 text-[11px] leading-5 text-slate-100 [overflow-wrap:anywhere]">{JSON.stringify(entry.metadata, null, 2)}</pre>
                 </details>
               ) : null}
             </Card>
