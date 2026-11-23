@@ -83,7 +83,7 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-400 text-sm font-black text-white">CC</span>
                 <div className="min-w-0"><p className="truncate text-sm font-extrabold text-white">Classic Computers</p><p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.17em] text-brand-300">Admin workspace</p></div>
               </div>
-              <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 text-xl text-slate-300 transition hover:bg-white/10 hover:text-white">×</button>
+              <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 text-xl text-slate-300 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">×</button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-1">{navContent(true)}</div>
             <div className="border-t border-white/10 px-5 py-4"><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Classic Computers LLC</p><p className="mt-1 text-xs text-slate-400">Blantyre, Malawi</p></div>
