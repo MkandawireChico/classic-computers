@@ -63,7 +63,7 @@ export default async function AdminRepairsPage({
           <p className="mt-1 text-xs text-slate-500">Current active assignments, repairs completed in the last 30 days, and work hours logged in the last 30 days.</p>
         </div>
         {technicianPerformance.length === 0 ? (
-          <p className="p-5 text-sm text-slate-500">No technician accounts are assigned the technician role.</p>
+          <p role="status" className="p-5 text-sm text-slate-500">No technician accounts are assigned the technician role.</p>
         ) : (
           <>
             <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -137,20 +137,20 @@ export default async function AdminRepairsPage({
         </button>
       </form>
 
-      <div className="space-y-3 md:hidden">
+      <div aria-label="Repair ticket results" className="space-y-3 md:hidden">
         {result.items.length === 0 ? (
-          <div className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No repairs found.</div>
+          <div role="status" className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No repairs found.</div>
         ) : result.items.map((r) => (
           <Link key={r.id} href={`/admin/repairs/${r.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200 hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-wide text-brand-700">{r.ticket_number}</p>
-                <p className="mt-1 font-semibold text-navy-950">{r.device_type}</p>
-                <p className="mt-1 truncate text-sm text-slate-600">{r.customer_name ?? r.guest_name ?? "Customer not recorded"}</p>
+                <p className="mt-1 break-words font-semibold text-navy-950">{r.device_type}</p>
+                <p className="mt-1 break-words text-sm text-slate-600">{r.customer_name ?? r.guest_name ?? "Customer not recorded"}</p>
                 <p className="mt-1 text-xs text-slate-500">{r.technician_name ? `Assigned: ${r.technician_name}` : "Unassigned"}</p>
                 <p className="mt-1 text-xs font-medium text-slate-500">{Math.max(0, Math.floor((Date.now() - new Date(r.created_at).getTime()) / 86400000))} days since booking</p>
               </div>
-              <Badge variant={STATUS_VARIANT[r.status] ?? "neutral"}>{r.status.replace(/_/g, " ")}</Badge>
+              <Badge variant={STATUS_VARIANT[r.status] ?? "neutral"} className="max-w-full shrink-0 whitespace-normal break-words">{r.status.replace(/_/g, " ")}</Badge>
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-surface-border pt-3 text-xs text-slate-500">
               <span>Booked {new Date(r.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}</span>
@@ -161,10 +161,10 @@ export default async function AdminRepairsPage({
       </div>
 
       <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm md:block">
-        <table className="w-full min-w-[600px] text-sm">
+        <table aria-label="Repair ticket results" className="w-full min-w-[600px] text-sm">
           <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
-              <th className="p-3">Ticket</th>
+              <th scope="col" className="p-3">Ticket</th>
               <th className="p-3">Customer</th>
               <th className="p-3">Device</th>
               <th className="p-3">Technician</th>
