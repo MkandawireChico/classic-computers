@@ -181,7 +181,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                   <span className="rounded-full bg-brand-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-800">New</span>
                 )}
               </div>
-              <ProductGallery images={product.images} productName={product.name} productId={product.id} />
+              <ProductGallery images={product.images} productName={product.name} productId={product.id} variants={product.variants} />
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-surface-border bg-white px-4 py-3 sm:mt-4 sm:rounded-2xl">
               <div>
