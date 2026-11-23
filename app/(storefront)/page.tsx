@@ -40,8 +40,8 @@ export default async function HomePage() {
       <PromotionsSection />
       <CategorySection categories={categories} featuredProducts={featuredProducts} />
       <FeaturedProductsSection products={featuredProducts.slice(0, 4)} />
-      <ServicesSection />
       <CorporateSupplySection />
+      <ServicesSection />
       <ReviewsSection />
       <LocationSection />
     </>
