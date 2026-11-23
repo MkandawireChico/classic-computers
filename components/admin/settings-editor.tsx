@@ -61,11 +61,13 @@ function BusinessInfoForm({ initial }: { initial: Record<string, string | null> 
       <div className="grid max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
         {(["name", "address", "phone", "whatsapp", "email"] as const).map((field) => (
           <div key={field} className="space-y-1 sm:col-span-2">
-            <label className="text-xs font-semibold capitalize text-navy-800">{field}</label>
+            <label htmlFor={`business-${field}`} className="text-xs font-semibold capitalize text-navy-800">{field}</label>
             <input
+              id={`business-${field}`}
+              disabled={form.isPending}
               value={form.values[field] ?? ""}
               onChange={(e) => form.setValues((v) => ({ ...v, [field]: e.target.value }))}
-              className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
             />
           </div>
         ))}
@@ -89,13 +91,15 @@ function HoursForm({ initial }: { initial: { enabled: boolean; schedule: string 
       <label className="mb-2 flex items-center gap-2 text-sm text-slate-700">
         <input
           type="checkbox"
+          disabled={form.isPending}
           checked={form.values.enabled}
           onChange={(e) => form.setValues((v) => ({ ...v, enabled: e.target.checked }))}
-          className="h-4 w-4 rounded border-surface-border text-brand-700 focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+          className="h-4 w-4 rounded border-surface-border text-brand-700 focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         />
         Show hours publicly
       </label>
       <input
+        disabled={form.isPending}
         value={form.values.schedule ?? ""}
         onChange={(e) => form.setValues((v) => ({ ...v, schedule: e.target.value }))}
         placeholder="e.g. Mon-Sat 8:00-18:00, closed Sunday"
@@ -127,6 +131,7 @@ function PaymentMethodsForm({ initial }: { initial: Record<string, boolean> }) {
           <label key={m} className="flex items-center gap-2 text-sm text-slate-700">
             <input
               type="checkbox"
+              disabled={form.isPending}
               checked={Boolean(form.values[m])}
               onChange={(e) => form.setValues((v) => ({ ...v, [m]: e.target.checked }))}
               className="h-4 w-4 rounded border-surface-border text-brand-700 focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
@@ -167,8 +172,11 @@ function StatisticsForm({ initial }: { initial: { enabled: boolean; products: nu
       <div className="grid max-w-md grid-cols-3 gap-2">
         {(["products", "years", "happy_clients"] as const).map((field) => (
           <div key={field} className="space-y-1">
-            <label className="text-xs font-medium capitalize text-slate-700">{field.replace("_", " ")}</label>
+            <label htmlFor={`stat-${field}`} className="text-xs font-medium capitalize text-slate-700">{field.replace("_", " ")}</label>
             <input
+              id={`stat-${field}`}
+              disabled={form.isPending}
+              min="0"
               type="number"
               value={form.values[field] ?? ""}
               onChange={(e) => form.setValues((v) => ({ ...v, [field]: e.target.value ? Number(e.target.value) : null }))}
@@ -203,8 +211,10 @@ function RepairSettingsForm({ initial }: { initial: Record<string, unknown> }) {
         Set the internal labour cost per technician hour in MWK. This rate is used for repair cost estimates only. Leave the field blank until management confirms a rate. No default wage is assumed.
       </p>
       <div className="max-w-sm space-y-1">
-        <label className="text-xs font-medium text-slate-700">Internal labour cost per hour (MWK)</label>
+        <label htmlFor="repair-labour-rate" className="text-xs font-medium text-slate-700">Internal labour cost per hour (MWK)</label>
         <input
+          id="repair-labour-rate"
+          disabled={form.isPending}
           type="number"
           min="0"
           max="1000000"
