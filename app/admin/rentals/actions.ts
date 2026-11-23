@@ -42,6 +42,8 @@ export async function recordRentalPaymentAction(input: unknown) {
     revalidatePath("/admin/rentals");
     revalidatePath(`/account/rentals/${(input as any).bookingId}`);
     revalidatePath("/account/rentals");
+    revalidatePath("/admin/invoices");
+    revalidatePath("/account/invoices");
   }
   return result;
 }
