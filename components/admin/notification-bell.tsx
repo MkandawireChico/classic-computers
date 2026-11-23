@@ -78,7 +78,10 @@ export function NotificationBell({ notifications }: { notifications: AdminNotifi
               <p className="text-sm font-semibold text-gray-900">Notifications</p>
               <p className="text-xs text-gray-500">{unreadCount} unread · latest {notifications.length}</p>
             </div>
-            <button type="button" onClick={() => setOpen(false)} className="min-h-9 rounded-lg px-3 py-1 text-xs font-semibold text-gray-600 transition-colors hover:bg-surface-muted hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Close</button>
+            <div className="flex items-center gap-1">
+              <Link href="/admin/notifications" onClick={() => setOpen(false)} className="inline-flex min-h-9 items-center rounded-lg px-3 py-1 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Preferences</Link>
+              <button type="button" onClick={() => setOpen(false)} className="min-h-9 rounded-lg px-3 py-1 text-xs font-semibold text-gray-600 transition-colors hover:bg-surface-muted hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Close</button>
+            </div>
           </div>
           {actionError ? <p role="alert" className="border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700">{actionError}</p> : null}
           <div className="max-h-96 divide-y divide-surface-border overflow-y-auto">
