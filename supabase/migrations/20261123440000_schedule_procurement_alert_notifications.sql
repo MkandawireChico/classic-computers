@@ -34,6 +34,21 @@ begin
   get diagnostics v_count = row_count;
   v_inserted := v_inserted + v_count;
 
+  -- Submitted purchase orders are sent to staff roles with approval authority.
+  insert into public.notifications(recipient_role_id,type,title,body,related_entity_type,related_entity_id,dedupe_key)
+  select r.id,'procurement.purchase_order.awaiting_approval','Purchase order awaiting approval',
+    po.order_number||' · '||po.supplier_name_snapshot||' · '||po.currency_code,
+    'purchase_order',po.id,'purchase-order:approval:'||po.id::text
+  from public.purchase_orders po
+  join public.roles r on exists(
+    select 1 from public.role_permissions rp join public.permissions p on p.id=rp.permission_id
+    where rp.role_id=r.id and p.key='procurement.orders.approve'
+  )
+  where po.status='submitted'
+  on conflict (recipient_role_id,dedupe_key) where recipient_role_id is not null and dedupe_key is not null do nothing;
+  get diagnostics v_count = row_count;
+  v_inserted := v_inserted + v_count;
+
   -- Monthly allocation thresholds. Each threshold is delivered once per budget/month.
   with period as (
     select (now() at time zone 'Africa/Blantyre')::date as local_today
