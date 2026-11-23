@@ -86,7 +86,7 @@ export default async function AdminInventoryPage({
               <Badge variant={STATUS_VARIANT[row.status] ?? "neutral"}>{row.status.replace(/_/g, " ")}</Badge>
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-sm">
-              <span className="text-slate-600">On hand: <strong className="text-slate-950">{row.quantity_on_hand}</strong> · Threshold: {row.low_stock_threshold}</span>
+              <span className="text-slate-600">Available: <strong className="text-slate-950">{row.quantity_available}</strong> · Reserved: {row.quantity_reserved} · On hand: {row.quantity_on_hand}</span>
               <span className="text-xs font-semibold text-brand-700">Adjust →</span>
             </div>
           </Link>
@@ -99,7 +99,7 @@ export default async function AdminInventoryPage({
             <tr>
               <th scope="col" className="p-3">Product</th>
               <th scope="col" className="p-3">SKU</th>
-              <th scope="col" className="p-3">On hand</th>
+              <th scope="col" className="p-3">On hand</th>\n              <th scope="col" className="p-3">Reserved</th>\n              <th scope="col" className="p-3">Available</th>
               <th scope="col" className="p-3">Threshold</th>
               <th scope="col" className="p-3">Status</th>
               <th scope="col" className="p-3"><span className="sr-only">Actions</span></th>
@@ -108,7 +108,7 @@ export default async function AdminInventoryPage({
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={6} className="p-6 text-center text-slate-500">
+                <td colSpan={8} className="p-6 text-center text-slate-500">
                   No inventory records found.
                 </td>
               </tr>
@@ -120,7 +120,7 @@ export default async function AdminInventoryPage({
                     {row.variant_name ? <p className="text-xs text-slate-500">{row.variant_name}</p> : null}
                   </td>
                   <td className="p-3 text-slate-600">{row.sku}</td>
-                  <td className="p-3 text-navy-900">{row.quantity_on_hand}</td>
+                  <td className="p-3 text-navy-900">{row.quantity_on_hand}</td>\n                  <td className="p-3 text-slate-600">{row.quantity_reserved}</td>\n                  <td className="p-3 font-semibold text-navy-900">{row.quantity_available}</td>
                   <td className="p-3 text-slate-500">{row.low_stock_threshold}</td>
                   <td className="p-3">
                     <Badge variant={STATUS_VARIANT[row.status] ?? "neutral"}>{row.status.replace(/_/g, " ")}</Badge>
