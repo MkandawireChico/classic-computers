@@ -164,7 +164,7 @@ export default async function AccountOverviewPage() {
             </svg>
           </div>
           {summary.activeRepairs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-6 text-center">
+            <div role="status" className="flex flex-col items-center justify-center py-6 text-center">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-3 text-slate-300">
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
               </svg>
@@ -211,7 +211,7 @@ export default async function AccountOverviewPage() {
             </svg>
           </div>
           {summary.activeRentals.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-6 text-center">
+            <div role="status" className="flex flex-col items-center justify-center py-6 text-center">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-3 text-slate-300">
                 <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
                 <line x1="16" x2="16" y1="2" y2="6" />
@@ -300,7 +300,7 @@ export default async function AccountOverviewPage() {
             </svg>
           </div>
           {summary.recentEnquiries.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-6 text-center">
+            <div role="status" className="flex flex-col items-center justify-center py-6 text-center">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-3 text-slate-300">
                 <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
               </svg>
@@ -340,7 +340,7 @@ export default async function AccountOverviewPage() {
             </svg>
           </div>
           {summary.unreadNotificationCount !== null && summary.unreadNotificationCount > 0 ? (
-            <div className="flex flex-col items-center justify-center py-6 text-center">
+            <div role="status" className="flex flex-col items-center justify-center py-6 text-center">
               <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-600">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
@@ -351,12 +351,12 @@ export default async function AccountOverviewPage() {
               <p className="mt-1 text-xs text-slate-500">notification{summary.unreadNotificationCount === 1 ? "" : "s"}</p>
             </div>
           ) : summary.unreadNotificationCount === null ? (
-            <div className="py-6 text-center">
+            <div role="status" className="py-6 text-center">
               <p className="text-sm font-medium text-slate-700">Notification count unavailable</p>
               <p className="mt-1 text-xs text-slate-500">Open notifications to check for recent updates.</p>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-6 text-center">
+            <div role="status" className="flex flex-col items-center justify-center py-6 text-center">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-3 text-slate-300">
                 <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
                 <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
