@@ -115,7 +115,8 @@ The shared visual system has been applied to the following areas on the redesign
 - Shared button, card, alert, and badge primitives.
 - Admin shell, sidebar, and header foundations.
 - Customer account navigation and account layout.
-- Storefront repair, contact, about, rental catalogue, rental request, cart, and order confirmation pages.
+- Storefront repair, contact, about, rental catalogue, rental request, cart, order confirmation, search, shop catalogue, category catalogue, terms, returns, warranty and privacy pages.
+- Shared legal/content page layout, product cards and grids, search input, pagination, and catalogue badges.
 - Product purchase panel, specifications table, catalogue sort control, and admin product form.
 - Admin settings editor, analytics dashboard, products, orders, customers, inventory, rentals, repairs, repair detail, discounts, brands, reviews, student verification and enquiry workflows.
 - Authentication screens: sign-in, registration, password recovery, password update and OAuth provider controls.
