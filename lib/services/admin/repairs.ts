@@ -28,20 +28,13 @@ async function guard(permission: string): Promise<ServiceResult | null> {
 
 async function guardInventoryMovement(): Promise<ServiceResult | null> {
   try {
-    await requirePermission("inventory.write");
-    return null;
-  } catch (error) {
-    if (!(error instanceof AuthorizationError)) throw error;
-  }
-
-  try {
     await requirePermission("inventory.adjust");
     return null;
   } catch (error) {
     if (!(error instanceof AuthorizationError)) throw error;
     return {
       success: false,
-      error: "You need inventory write or inventory adjustment permission to change stock for repair parts. Ask an administrator to update your role.",
+      error: "You need inventory adjustment permission to consume catalogue stock for repair parts. Ask an administrator to update your role.",
     };
   }
 }
@@ -350,10 +343,8 @@ async function consumeRepairPartInventoryInternal(
   const { data: ticket, error: ticketError } = await (supabase.from("repair_tickets") as any).select("ticket_number").eq("id", ticketId).maybeSingle();
   if (ticketError || !ticket) return { success: false, error: "Could not verify the repair reference. No stock movement was attempted." };
 
-  // apply_inventory_movement() does its own inventory.write/adjust
-  // permission check and the atomic decrement + ledger insert — this is
-  // the SAME rpc used by admin manual stock adjustments (Phase 5), not a
-  // separate path.
+  // The database RPC independently requires inventory.adjust for this
+  // adjustment movement and atomically writes the stock change + ledger.
   const { error } = await supabase.rpc("apply_inventory_movement" as any, {
     p_inventory_id: inventoryRow.id,
     p_movement_type: "adjustment",
