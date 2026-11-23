@@ -67,24 +67,24 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
               <span className="font-medium text-slate-700">Start date</span>
               <span className="break-words text-slate-900 sm:text-right">{formatDate(rental.start_date)}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
               <span className="font-medium text-slate-700">End date</span>
-              <span className="text-slate-900">{formatDate(rental.end_date)}</span>
+              <span className="break-words text-slate-900 sm:text-right">{formatDate(rental.end_date)}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
               <span className="font-medium text-slate-700">Quantity</span>
-              <span className="text-slate-900">{rental.quantity}</span>
+              <span className="break-words text-slate-900 sm:text-right">{rental.quantity}</span>
             </div>
             {rental.daily_rate !== null && (
-              <div className="flex justify-between">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                 <span className="font-medium text-slate-700">Daily rate</span>
-                <span className="text-slate-900">{formatMoney(rental.daily_rate)}</span>
+                <span className="break-words text-slate-900 sm:text-right">{formatMoney(rental.daily_rate)}</span>
               </div>
             )}
             {rental.deposit_amount !== null && (
-              <div className="flex justify-between">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                 <span className="font-medium text-slate-700">Deposit</span>
-                <span className="text-slate-900">{formatMoney(rental.deposit_amount)}</span>
+                <span className="break-words text-slate-900 sm:text-right">{formatMoney(rental.deposit_amount)}</span>
               </div>
             )}
             {rental.total_charge !== null && (
