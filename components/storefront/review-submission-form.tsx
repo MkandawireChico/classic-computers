@@ -84,7 +84,7 @@ export function ReviewSubmissionForm({
             Pending moderation
           </span>
         </Alert>
-        <Link href={returnHref} className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        <Link href={returnHref} className="inline-flex min-h-11 items-center rounded-lg border border-surface-border px-4 text-sm font-semibold text-navy-700 hover:bg-surface-muted">
           Return to transaction
         </Link>
       </div>
@@ -95,19 +95,19 @@ export function ReviewSubmissionForm({
     <form onSubmit={handleSubmit} className="space-y-6">
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
-      <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <div className="flex items-center gap-4 rounded-xl border border-surface-border bg-surface-muted p-4">
         {transaction.imageUrl ? (
-          <Image src={transaction.imageUrl} alt="" width={80} height={80} className="h-20 w-20 shrink-0 rounded-lg border border-slate-200 bg-white object-contain" />
+          <Image src={transaction.imageUrl} alt="" width={80} height={80} className="h-20 w-20 shrink-0 rounded-lg border border-surface-border bg-white object-contain" />
         ) : null}
         <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-wide text-brand-800">{transaction.type} review</p>
-          <h2 className="mt-1 font-bold text-slate-950">{transaction.description}</h2>
-          <p className="mt-1 text-sm text-slate-600">{transaction.reference}</p>
+          <h2 className="mt-1 font-bold text-navy-950">{transaction.description}</h2>
+          <p className="mt-1 text-sm text-navy-600">{transaction.reference}</p>
         </div>
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="text-sm font-semibold text-slate-800">Rating <span className="text-rose-600">*</span></legend>
+        <legend className="text-sm font-semibold text-navy-800">Rating <span className="text-rose-600">*</span></legend>
         <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((star) => (
             <button
@@ -120,7 +120,7 @@ export function ReviewSubmissionForm({
               onBlur={() => setHoverRating(0)}
               aria-label={`Rate ${star} out of 5 stars`}
               aria-pressed={rating === star}
-              className="rounded px-0.5 text-3xl leading-tight transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="rounded px-0.5 text-3xl leading-tight transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
             >
               <span className={star <= (hoverRating || rating) ? "text-amber-500" : "text-slate-300"} aria-hidden="true">★</span>
             </button>
@@ -130,7 +130,7 @@ export function ReviewSubmissionForm({
       </fieldset>
 
       <div className="space-y-2">
-        <label htmlFor="review-title" className="text-sm font-semibold text-slate-800">Review title (optional)</label>
+        <label htmlFor="review-title" className="text-sm font-semibold text-navy-800">Review title (optional)</label>
         <input
           id="review-title"
           type="text"
@@ -138,12 +138,12 @@ export function ReviewSubmissionForm({
           onChange={(event) => setTitle(event.target.value)}
           maxLength={200}
           placeholder="Summarize your experience"
-          className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-100"
+          className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20"
         />
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="review-comment" className="text-sm font-semibold text-slate-800">Your review (optional)</label>
+        <label htmlFor="review-comment" className="text-sm font-semibold text-navy-800">Your review (optional)</label>
         <textarea
           id="review-comment"
           value={comment}
@@ -151,13 +151,13 @@ export function ReviewSubmissionForm({
           maxLength={2000}
           rows={5}
           placeholder="Add a few details if you would like to explain your rating."
-          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-100"
+          className="w-full rounded-xl border border-surface-border bg-white px-3.5 py-3 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20"
         />
         <p className="text-xs text-slate-500">{comment.length}/2000 characters. A written comment is optional.</p>
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="review-photos" className="text-sm font-semibold text-slate-800">Photos (optional, up to 5)</label>
+        <label htmlFor="review-photos" className="text-sm font-semibold text-navy-800">Photos (optional, up to 5)</label>
         <input
           id="review-photos"
           type="file"
@@ -174,7 +174,7 @@ export function ReviewSubmissionForm({
             setError(null);
             setImages(selected);
           }}
-          className="block min-h-11 w-full rounded-xl border border-slate-300 bg-white p-2 text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:font-semibold file:text-brand-800"
+          className="block min-h-11 w-full rounded-xl border border-surface-border bg-white p-2 text-sm text-navy-700 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:font-semibold file:text-brand-800"
         />
         <p className="text-xs text-slate-500">JPEG, PNG or WebP. Maximum 5MB per image.</p>
       </div>
