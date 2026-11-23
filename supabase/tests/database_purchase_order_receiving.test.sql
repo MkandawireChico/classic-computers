@@ -24,6 +24,15 @@ values('25252525-2525-4525-8525-252525252525','PGTAP-PO-001','pgtap-purchase-ord
 insert into public.suppliers(id,name,created_by)
 values('26262626-2626-4626-8626-262626262626','Purchase Order Test Supplier','21212121-2121-4121-8121-212121212121');
 
+insert into public.procurement_budgets(
+ id,budget_year,currency_code,annual_limit,status,created_by,last_changed_by,submitted_by,submitted_at,approved_by,approved_at
+) values(
+ '27272727-2727-4727-8727-272727272727',
+ extract(year from (now() at time zone 'Africa/Blantyre'))::integer,'MWK',10000000,'approved',
+ '21212121-2121-4121-8121-212121212121','21212121-2121-4121-8121-212121212121',
+ '21212121-2121-4121-8121-212121212121',now(),'21212121-2121-4121-8121-212121212121',now()
+);
+
 create temporary table purchase_order_test_state(id uuid);
 grant select,insert on purchase_order_test_state to authenticated;
 
