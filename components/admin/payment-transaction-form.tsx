@@ -95,9 +95,10 @@ export function PaymentTransactionForm({
           Transaction type
           <select
             id="order-transaction-type"
+            disabled={pending}
             value={transactionType}
             onChange={(event) => { setTransactionType(event.target.value as "payment" | "refund"); setVerified(false); }}
-            className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium"
+            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-60"
           >
             <option value="payment">Payment received</option>
             <option value="refund">Refund processed</option>
@@ -107,6 +108,7 @@ export function PaymentTransactionForm({
           Provider
           <input
             id="order-transaction-provider"
+            disabled={pending}
             required
             maxLength={80}
             value={provider}
@@ -119,6 +121,7 @@ export function PaymentTransactionForm({
           Amount ({currency})
           <input
             id="order-transaction-amount"
+            disabled={pending}
             required
             type="number"
             min="0.01"
@@ -137,6 +140,7 @@ export function PaymentTransactionForm({
           Provider transaction reference
           <input
             id="order-transaction-reference"
+            disabled={pending}
             maxLength={120}
             value={reference}
             onChange={(event) => setReference(event.target.value)}
@@ -149,10 +153,11 @@ export function PaymentTransactionForm({
       <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-950">
         <input
           id="order-transaction-verified"
+          disabled={pending}
           type="checkbox"
           checked={verified}
           onChange={(event) => setVerified(event.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-amber-400 text-brand-700 focus:ring-brand-500"
+          className="mt-0.5 h-4 w-4 rounded border-amber-400 text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
         />
         <span>
           I have checked the provider account and confirmed this {transactionType === "payment" ? "payment was received" : "refund was processed"}.
