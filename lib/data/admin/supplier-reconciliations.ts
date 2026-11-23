@@ -30,7 +30,7 @@ export async function getSupplierReconciliationWorkspace(){
   readAll((from,to)=>(db.from("supplier_reconciliation_lines" as any) as any).select("*").order("transaction_date",{ascending:false}).order("id",{ascending:false}).range(from,to),"statement lines"),
   readAll((from,to)=>(db.from("supplier_reconciliation_events" as any) as any).select("*").order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,to),"reconciliation events"),
   readAll((from,to)=>(db.from("supplier_invoice_payments" as any) as any).select("id,supplier_invoice_id,transaction_type,amount,currency_code,recorded_at,provider_reference").order("recorded_at",{ascending:false}).order("id",{ascending:false}).range(from,to),"supplier payments"),
-  readAll((from,to)=>(db.from("supplier_invoice_adjustments" as any) as any).select("id,supplier_invoice_id,adjustment_type,amount,currency_code,recorded_at,adjustment_reference").order("recorded_at",{ascending:false}).range(from,to),"supplier adjustments"),
+  readAll((from,to)=>(db.from("supplier_invoice_adjustments" as any) as any).select("id,supplier_invoice_id,adjustment_type,amount,currency_code,recorded_at,adjustment_reference").order("recorded_at",{ascending:false}).order("id",{ascending:false}).range(from,to),"supplier adjustments"),
   readAll((from,to)=>(db.from("supplier_invoice_receipts" as any) as any).select("supplier_invoice_id,stock_receipt_id").order("supplier_invoice_id").order("stock_receipt_id").range(from,to),"invoice receipt matches")
  ]);
  const supplierName=new Map(suppliers.map((s:any)=>[s.id,s.name]));
