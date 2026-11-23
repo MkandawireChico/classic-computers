@@ -13,6 +13,7 @@ export function RetryAdminEmailButton({ notificationId }: { notificationId: stri
     <div className="space-y-2">
       <Button
         type="button"
+        aria-busy={isPending}
         variant="outline"
         size="sm"
         isLoading={isPending}
