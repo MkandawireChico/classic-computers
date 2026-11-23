@@ -110,6 +110,9 @@ export async function updateOrderStatus(input: unknown): Promise<ServiceResult> 
     if (message.includes("verified funds remaining")) {
       return { success: false, error: "This order still has verified funds. Record the required refund before cancellation." };
     }
+    if (message.includes("order inventory requires reconciliation")) {
+      return { success: false, error: "This order's stock records do not match its original items. Reconcile inventory before cancellation." };
+    }
     return { success: false, error: "Could not update order status. Check database permissions and try again." };
   }
   if (!updated) {
