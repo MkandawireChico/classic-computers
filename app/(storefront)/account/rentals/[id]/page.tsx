@@ -37,7 +37,7 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
       <header className="border-b border-slate-200 pb-5">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Rental details</p>
         <div className="mt-1 flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">{rental.product_name ?? "Rental booking"}</h1>
+          <h1 className="break-words text-2xl font-extrabold text-slate-950 sm:text-3xl">{rental.product_name ?? "Rental booking"}</h1>
           <Badge variant={STATUS_VARIANT[rental.status] ?? "info"}>{rental.status.replace(/_/g, " ")}</Badge>
         </div>
         <Link href="/account/rentals" className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-lg text-sm font-medium text-brand-700 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
@@ -105,8 +105,8 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
       </div>
 
       {rental.statusHistory.length > 0 ? (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
-          <h2 className="mb-4 text-base font-semibold text-slate-950">Status history</h2>
+        <section aria-labelledby="rental-status-history-heading" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
+          <h2 id="rental-status-history-heading" className="mb-4 text-base font-semibold text-slate-950">Status history</h2>
           <ol aria-label="Rental status history" className="space-y-4 border-l border-slate-200 pl-4">
             {rental.statusHistory.map((event, i) => (
               <li key={i} className="relative text-sm text-slate-700">
