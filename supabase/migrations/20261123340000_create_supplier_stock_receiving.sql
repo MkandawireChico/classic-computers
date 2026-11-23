@@ -30,6 +30,7 @@ create table public.stock_receipts (
   id uuid primary key default gen_random_uuid(),
   receipt_number text not null unique,
   supplier_id uuid not null references public.suppliers(id) on delete restrict,
+  supplier_name_snapshot text not null,
   supplier_invoice_reference text,
   currency_code char(3) not null default 'MWK'
     check (currency_code ~ '^[A-Z]{3}$'),
@@ -49,6 +50,9 @@ create table public.stock_receipt_items (
   id uuid primary key default gen_random_uuid(),
   receipt_id uuid not null references public.stock_receipts(id) on delete restrict,
   inventory_id uuid not null references public.inventory(id) on delete restrict,
+  product_name_snapshot text not null,
+  sku_snapshot text not null,
+  variant_name_snapshot text,
   quantity_received integer not null check (quantity_received > 0),
   unit_cost numeric(14,2) not null check (unit_cost >= 0),
   line_total numeric(14,2) generated always as
@@ -125,6 +129,9 @@ declare
   v_receipt_number text;
   v_line record;
   v_inventory_id uuid;
+  v_product_name text;
+  v_sku text;
+  v_variant_name text;
   v_total numeric := 0;
   v_line_count integer;
   v_distinct_count integer;
@@ -143,7 +150,8 @@ begin
 
   select * into v_supplier
   from public.suppliers
-  where id = p_supplier_id and is_active = true;
+  where id = p_supplier_id and is_active = true
+  for share;
 
   if not found then
     raise exception 'Active supplier not found' using errcode = 'P0002';
@@ -249,10 +257,19 @@ begin
     )
     order by x.inventory_id
   loop
+    select p.name, coalesce(v.sku, p.sku), v.name
+    into v_product_name, v_sku, v_variant_name
+    from public.inventory i
+    join public.products p on p.id = i.product_id
+    left join public.product_variants v on v.id = i.variant_id
+    where i.id = v_line.inventory_id;
+
     insert into public.stock_receipt_items (
-      receipt_id, inventory_id, quantity_received, unit_cost
+      receipt_id, inventory_id, product_name_snapshot,
+      sku_snapshot, variant_name_snapshot, quantity_received, unit_cost
     ) values (
-      v_receipt_id, v_line.inventory_id, v_line.quantity, v_line.unit_cost
+      v_receipt_id, v_line.inventory_id, v_product_name,
+      v_sku, v_variant_name, v_line.quantity, v_line.unit_cost
     );
 
     update public.inventory
