@@ -38,7 +38,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { href: "/admin/suppliers", label: "Suppliers", permission: "suppliers.read" },
       { href: "/admin/purchase-orders", label: "Purchase Orders", permission: "procurement.orders.read" },
       { href: "/admin/procurement-budgets", label: "Procurement Budgets", permission: "procurement.budgets.read", allPermissions: ["procurement.orders.read"] },
-      { href: "/admin/procurement-alerts", label: "Procurement Alerts", permission: "procurement.orders.read", anyPermissions: ["procurement.budgets.read", "suppliers.contracts.read", "suppliers.compliance.read"] },
+      { href: "/admin/procurement-alerts", label: "Procurement Alerts", permission: null, anyPermissions: ["procurement.budgets.read", "procurement.orders.read", "suppliers.contracts.read", "suppliers.compliance.read"] },
       { href: "/admin/supplier-performance", label: "Supplier Performance", permission: "procurement.orders.read" },
       { href: "/admin/procurement-analytics", label: "Procurement Analytics", permission: "procurement.orders.read", anyPermissions: ["suppliers.finance.read", "suppliers.contracts.read", "suppliers.compliance.read"] },
       { href: "/admin/supplier-finance", label: "Supplier Finance", permission: "suppliers.finance.read" },
