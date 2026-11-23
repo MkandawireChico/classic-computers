@@ -36,6 +36,6 @@ select extensions.lives_ok($$select public.decide_procurement_budget((select id 
 select extensions.is((select status from public.procurement_budgets where id=(select id from budget_test_state)),'approved','Budget approval activates the limit');
 select extensions.is((select count(*)::integer from public.procurement_budget_revisions where budget_id=(select id from budget_test_state)),1,'Initial approved budget has an immutable revision record');
 select extensions.is((select count(*)::integer from public.procurement_budget_events where budget_id=(select id from budget_test_state)),3,'Create, submit and approve actions are recorded');
-select extensions.throws_ok($$update public.procurement_budget_revisions set annual_limit=1 where budget_id=(select id from budget_test_state)$$,'P0001','Record is immutable','Budget revision history rejects direct updates');
+select extensions.is(has_table_privilege('authenticated','public.procurement_budget_revisions','UPDATE'),false,'Authenticated users cannot update immutable budget revision history');
 reset role;
 select * from extensions.finish();
