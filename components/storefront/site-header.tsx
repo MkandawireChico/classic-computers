@@ -47,8 +47,8 @@ export async function SiteHeader() {
           </span>
         </Link>
 
-        <div className="hidden min-w-0 flex-1 justify-end px-5 lg:flex">
-          <div className="w-full max-w-lg"><SearchBox /></div>
+        <div className="hidden min-w-0 flex-1 justify-center px-6 lg:flex">
+          <div className="w-full max-w-xl"><SearchBox /></div>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
@@ -72,9 +72,9 @@ export async function SiteHeader() {
       </div>
 
       <div className="hidden border-t border-slate-100 lg:block">
-        <nav aria-label="Primary" className="section-shell flex items-center justify-center gap-1.5 py-1.5 2xl:py-2">
+        <nav aria-label="Primary" className="section-shell flex items-center justify-between gap-0 py-1.5 2xl:py-2">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="inline-flex min-h-9 items-center rounded-md px-3.5 text-[13px] font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 2xl:px-4">
+            <Link key={link.href} href={link.href} className="inline-flex min-h-9 items-center justify-center rounded-md px-2.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 xl:px-3 xl:text-[13px] 2xl:px-3.5">
               {link.label}
             </Link>
           ))}
