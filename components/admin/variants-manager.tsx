@@ -78,15 +78,15 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
         </p>
       ) : (
         <div className="overflow-x-auto rounded-card border border-surface-border">
-          <table className="w-full min-w-[500px] text-sm">
+          <table aria-label="Product variants" className="w-full min-w-[500px] text-sm">
             <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
               <tr>
-                <th className="p-2">Variant</th>
-                <th className="p-2">SKU</th>
-                <th className="p-2">Price</th>
-                <th className="p-2">Stock</th>
-                <th className="p-2">Status</th>
-                <th className="p-2" />
+                <th scope="col" className="p-2">Variant</th>
+                <th scope="col" className="p-2">SKU</th>
+                <th scope="col" className="p-2">Price</th>
+                <th scope="col" className="p-2">Stock</th>
+                <th scope="col" className="p-2">Status</th>
+                <th scope="col" className="p-2"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-surface-border">
@@ -110,7 +110,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                         type="button"
                         disabled={isPending}
                         onClick={() => handleMakeDefault(v.id)}
-                        className="min-h-9 rounded px-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="min-h-11 rounded px-3 text-xs font-semibold text-brand-700 hover:bg-brand-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Make default
                       </button>
@@ -120,7 +120,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                         type="button"
                         disabled={isPending}
                         onClick={() => handleDeactivate(v.id)}
-                        className="min-h-9 rounded px-2 text-xs font-semibold text-status-danger hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="min-h-11 rounded px-3 text-xs font-semibold text-status-danger hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Deactivate
                       </button>
@@ -134,7 +134,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
       )}
 
       {showNew ? (
-        <form onSubmit={handleCreate} className="max-w-xl space-y-3 rounded-card border border-surface-border p-4">
+        <form onSubmit={handleCreate} aria-busy={isPending} className="max-w-xl space-y-3 rounded-card border border-surface-border p-4">
           {product.variants.length === 0 && (product.inventory?.quantity_on_hand ?? 0) > 0 ? (
             <Alert variant="warning">
               This product has {product.inventory?.quantity_on_hand} units in product-level stock. That quantity is not automatically assigned to new configurations. Enter the real stock count for this configuration; after variants are added, availability is tracked per configuration.
@@ -176,7 +176,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                 min={0}
                 value={newVariant.price}
                 onChange={(e) => setNewVariant((v) => ({ ...v, price: Number(e.target.value) }))}
-                className="w-full rounded-card border border-surface-border px-3 py-2 text-sm"
+                className="min-h-11 w-full rounded-card border border-surface-border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
               />
             </div>
             <div className="space-y-1">
@@ -206,7 +206,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
             <Button type="submit" size="sm" isLoading={isPending}>
               Add variant
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setShowNew(false)}>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setShowNew(false)} disabled={isPending}>
               Cancel
             </Button>
           </div>
