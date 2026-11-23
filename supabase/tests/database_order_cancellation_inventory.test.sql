@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(26);
+SELECT extensions.plan(29);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -35,7 +35,7 @@ SELECT
   'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'::uuid,
   p.id
 FROM public.permissions p
-WHERE p.key IN ('orders.write', 'inventory.read');
+WHERE p.key IN ('orders.write', 'inventory.read', 'inventory.adjust');
 
 INSERT INTO public.user_roles (user_id, role_id)
 VALUES (
@@ -63,17 +63,56 @@ INSERT INTO public.products (
   'published'::public.product_status_enum
 );
 
-INSERT INTO public.inventory (
-  id, product_id, quantity_on_hand, quantity_reserved,
-  low_stock_threshold, status
+-- A separate product exercises a reconciled, non-zero ledger balance.
+INSERT INTO public.products (
+  id, sku, slug, name, category_id, product_type, base_price, status
 ) VALUES (
-  'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
-  'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
-  3,
-  0,
-  1,
-  'in_stock'::public.inventory_status_enum
+  '99999999-9999-4999-8999-999999999999',
+  'PGTAP-RECON-001',
+  'pgtap-reconciliation-match',
+  'Disposable Reconciliation Match Product',
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+  'laptop'::public.product_type_enum,
+  100,
+  'published'::public.product_status_enum
 );
+
+-- A third product retains the trigger-created zero-stock row and no ledger.
+INSERT INTO public.products (
+  id, sku, slug, name, category_id, product_type, base_price, status
+) VALUES (
+  '88888888-8888-4888-8888-888888888888',
+  'PGTAP-RECON-000',
+  'pgtap-reconciliation-empty',
+  'Disposable Reconciliation Empty Product',
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+  'laptop'::public.product_type_enum,
+  100,
+  'published'::public.product_status_enum
+);
+
+SET LOCAL ROLE authenticated;
+SELECT public.apply_inventory_movement(
+  (SELECT id FROM public.inventory WHERE product_id = '99999999-9999-4999-8999-999999999999'::uuid),
+  'opening'::public.movement_type_enum,
+  4,
+  'test_opening',
+  null,
+  'Reconciliation matching fixture'
+);
+RESET ROLE;
+
+-- Product creation now provisions its zero-stock inventory row. Give
+-- this fixture a stable identifier and a legacy non-zero balance without
+-- inventing a historical opening movement.
+UPDATE public.inventory
+SET id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
+    quantity_on_hand = 3,
+    quantity_reserved = 0,
+    low_stock_threshold = 1,
+    status = 'in_stock'::public.inventory_status_enum
+WHERE product_id = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+  AND variant_id IS NULL;
 
 INSERT INTO public.carts (id, session_token)
 VALUES (
@@ -423,6 +462,32 @@ RESET ROLE;
 SELECT extensions.ok(
   NOT has_table_privilege('authenticated', 'public.inventory', 'INSERT'),
   'Authenticated API users cannot create inventory rows outside trusted workflows'
+);
+
+SELECT extensions.is(
+  (SELECT i.quantity_on_hand::bigint - coalesce(t.net_quantity_delta, 0)
+   FROM public.inventory i
+   LEFT JOIN public.inventory_movement_totals t ON t.inventory_id = i.id
+   WHERE i.product_id = '99999999-9999-4999-8999-999999999999'::uuid),
+  0::bigint,
+  'A non-zero physical balance matches its opening movement ledger'
+);
+
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.inventory_movements m
+   JOIN public.inventory i ON i.id = m.inventory_id
+   WHERE i.product_id = '88888888-8888-4888-8888-888888888888'::uuid),
+  0,
+  'A newly provisioned inventory row has no movements before stock is received'
+);
+
+SELECT extensions.is(
+  (SELECT i.quantity_on_hand::bigint - coalesce(t.net_quantity_delta, 0)
+   FROM public.inventory i
+   LEFT JOIN public.inventory_movement_totals t ON t.inventory_id = i.id
+   WHERE i.product_id = '88888888-8888-4888-8888-888888888888'::uuid),
+  0::bigint,
+  'A zero-stock inventory row with no movements reconciles to zero'
 );
 
 SELECT * FROM extensions.finish();
