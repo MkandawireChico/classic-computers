@@ -42,16 +42,17 @@ export function GeneralEnquiryRow({ enquiry }: { enquiry: AdminGeneralEnquiry })
 
   return (
     <div className="border-b border-surface-border p-3 text-sm">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="font-medium text-navy-950">{enquiry.name}</span>
           <span className="ml-2 text-xs capitalize text-slate-500">{enquiry.topic}</span>
         </div>
         <select
           value={enquiry.status}
+          aria-label={`Status for enquiry from ${enquiry.name}`}
           onChange={(e) => updateStatus(e.target.value)}
           disabled={isPending}
-          className="h-9 rounded-card border border-surface-border bg-white px-3 text-xs text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+          className="min-h-10 max-w-full rounded-card border border-surface-border bg-white px-3 py-2 text-xs text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -65,13 +66,13 @@ export function GeneralEnquiryRow({ enquiry }: { enquiry: AdminGeneralEnquiry })
         {enquiry.phone ?? ""} {enquiry.email ?? ""} ·{" "}
         {new Date(enquiry.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}
       </p>
-      <button type="button" onClick={() => setShowNotes((v) => !v)} className="mt-1 text-xs text-brand-600 hover:underline">
+      <button type="button" onClick={() => setShowNotes((v) => !v)} aria-expanded={showNotes} className="mt-2 min-h-9 rounded-md px-2 text-xs font-semibold text-brand-700 hover:bg-blue-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
         {showNotes ? "Hide" : "Internal notes"}
       </button>
       {showNotes ? (
         <div className="mt-1 flex gap-2">
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="flex-1 h-9 rounded-card border border-surface-border bg-white px-3 text-xs text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30" />
-          <button type="button" disabled={isPending} onClick={saveNotes} className="self-start h-9 rounded-card border border-surface-border bg-white px-3 text-xs text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30 hover:bg-surface-muted">
+          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} disabled={isPending} rows={3} aria-label="Internal enquiry notes" className="min-h-20 min-w-0 flex-1 rounded-card border border-surface-border bg-white px-3 py-2 text-xs text-navy-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" />
+          <button type="button" disabled={isPending} onClick={saveNotes} className="min-h-10 self-start rounded-card border border-surface-border bg-white px-3 text-xs font-semibold text-navy-900 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
             Save
           </button>
         </div>
