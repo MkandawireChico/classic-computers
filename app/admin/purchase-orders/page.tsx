@@ -5,7 +5,7 @@ import {getPurchaseOrderWorkspace} from "@/lib/data/admin/purchase-orders";
 import {PurchaseOrderCreateForm} from "@/components/admin/purchase-order-create-form";
 const statusLabel:Record<string,string>={draft:"Draft",submitted:"Awaiting approval",approved:"Approved",partially_received:"Partially received",received:"Received",cancelled:"Cancelled"};
 export default async function PurchaseOrdersPage(){
- await requirePermission("procurement.orders.read");
+ await Promise.all([requirePermission("procurement.orders.read"),requirePermission("inventory.read"),requirePermission("suppliers.read")]);
  const [data,permissions]=await Promise.all([getPurchaseOrderWorkspace(),getMyPermissions()]);
  const canManage=permissions.has("procurement.orders.manage");
  return <div className="space-y-6">
