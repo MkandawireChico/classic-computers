@@ -25,7 +25,7 @@ INSERT INTO public.roles (id, name, description) VALUES (
 INSERT INTO public.role_permissions (role_id, permission_id)
 SELECT '13131313-1313-4313-8313-131313131313'::uuid, p.id
 FROM public.permissions p
-WHERE p.key IN ('orders.write', 'rentals.write');
+WHERE p.key IN ('orders.read', 'orders.write', 'rentals.read', 'rentals.write');
 
 INSERT INTO public.user_roles (user_id, role_id) VALUES (
   '12121212-1212-4212-8212-121212121212',
