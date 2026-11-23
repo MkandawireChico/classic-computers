@@ -36,18 +36,18 @@ export default async function AdminProductsPage({
     <div>
       <AdminPageHeader eyebrow="Commerce · Catalogue" title="Products" description="Manage the catalogue, product information and publication status." action={<Link href="/admin/products/new" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Add product <span aria-hidden="true" className="ml-2">+</span></Link>} />
 
-      <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get">
+      <form aria-label="Filter products" className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get">
         <input
           type="search"
           name="q"
           defaultValue={query}
           placeholder="Search name or SKU…"
-          className="min-h-10 min-w-[220px] flex-1 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          className="min-h-11 min-w-[220px] flex-1 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         />
         <select
           name="status"
           defaultValue={status ?? ""}
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          className="min-h-11 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         >
           <option value="">All statuses</option>
           <option value="draft">Draft</option>
@@ -72,16 +72,16 @@ export default async function AdminProductsPage({
       </form>
 
       <div className="overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm">
-        <table className="w-full min-w-[700px] text-sm">
+        <table aria-label="Product catalogue" className="w-full min-w-[700px] text-sm">
           <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
-              <th className="p-3">Product</th>
-              <th className="p-3">SKU</th>
-              <th className="p-3">Category</th>
-              <th className="p-3">Price</th>
-              <th className="p-3">Status</th>
-              <th className="p-3">Updated</th>
-              <th className="p-3"><span className="sr-only">Actions</span></th>
+              <th scope="col" className="p-3">Product</th>
+              <th scope="col" className="p-3">SKU</th>
+              <th scope="col" className="p-3">Category</th>
+              <th scope="col" className="p-3">Price</th>
+              <th scope="col" className="p-3">Status</th>
+              <th scope="col" className="p-3">Updated</th>
+              <th scope="col" className="p-3"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
