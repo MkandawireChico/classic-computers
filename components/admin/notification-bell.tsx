@@ -63,7 +63,7 @@ export function NotificationBell({ notifications }: { notifications: AdminNotifi
       </button>
 
       {open ? (
-        <div id="admin-notification-panel" role="region" aria-label="Recent notifications" className="absolute right-0 z-30 mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-card border border-surface-border bg-surface shadow-md">
+        <div id="admin-notification-panel" aria-busy={isPending} role="region" aria-label="Recent notifications" className="absolute right-0 z-30 mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-card border border-surface-border bg-surface shadow-md">
           <div className="flex items-center justify-between border-b border-surface-border px-4 py-3">
             <div>
               <p className="text-sm font-semibold text-gray-900">Notifications</p>
@@ -100,6 +100,7 @@ export function NotificationBell({ notifications }: { notifications: AdminNotifi
                       <button
                         type="button"
                         disabled={isPending}
+                        aria-busy={isPending}
                         onClick={() => handleMarkRead(n.id)}
                         className="min-w-10 px-2 text-xs text-gray-500 transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-wait disabled:opacity-50"
                         aria-label={`Mark notification as read: ${n.title}`}
