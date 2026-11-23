@@ -82,6 +82,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       },
       { href: "/admin/users", label: "Staff & Roles", permission: "users.manage" },
       { href: "/admin/activity", label: "Activity log", permission: "audit_logs.read" },
+      { href: "/admin/notifications", label: "Notification preferences", permission: null },
     ],
   },
 ];
