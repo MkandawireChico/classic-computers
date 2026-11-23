@@ -14,9 +14,10 @@ export default async function ProcurementAnalyticsPage(){
  const card=(label:string,value:string,note:string)=><section key={label} className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="mt-2 text-2xl font-bold tabular-nums text-navy-950">{value}</p><p className="mt-1 text-xs text-slate-500">{note}</p></section>;
  return <div className="space-y-6">
   <AdminPageHeader eyebrow="Commerce · Procurement · Intelligence" title="Procurement analytics" description={"Consolidated supplier commitments, accounts payable, payment verification, contracts and compliance. As of "+shortDate(report.asOf)+"."}/>
-  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
    {report.access.orders?card("Purchase orders",totals.purchaseOrders.toLocaleString("en-MW"),"Non-cancelled purchase orders"):null}
    {report.access.orders?card("Approved commitments",report.financialByCurrency.length?report.financialByCurrency.map(r=>money(r.committed,r.currency)).join(" · "):"No data","Approved, partially received and received orders"):null}
+   {report.access.orders?card("Overdue open POs",totals.lateOrders.toLocaleString("en-MW"),"Approved orders past expected delivery"):null}
    {report.access.finance?card("Open supplier invoices",totals.openInvoices.toLocaleString("en-MW"),"Invoices with a positive adjusted balance"):null}
    {report.access.finance?card("Overdue invoices",totals.overdueInvoices.toLocaleString("en-MW"),"Overdue balance "+report.financialByCurrency.filter(r=>r.overdue>0).map(r=>money(r.overdue,r.currency)).join(" · ")):null}
   </div>
