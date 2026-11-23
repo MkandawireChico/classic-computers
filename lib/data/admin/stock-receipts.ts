@@ -46,7 +46,7 @@ export async function getStockReceivingData() {
 export async function getStockReceiptDetail(receiptId: string) {
   const supabase = createClient();
   const { data: receipt, error } = await (supabase.from("stock_receipts" as any) as any)
-    .select("id,receipt_number,supplier_id,supplier_name_snapshot,supplier_invoice_reference,currency_code,total_cost,received_at,received_by,notes")
+    .select("id,receipt_number,supplier_id,supplier_name_snapshot,supplier_invoice_reference,currency_code,total_cost,received_at,received_by,notes,purchase_order_receipts(purchase_order_id,purchase_orders(order_number))")
     .eq("id", receiptId)
     .maybeSingle();
   if (error) {
@@ -92,7 +92,7 @@ export async function getStockReceiptDetail(receiptId: string) {
     receivedAt: receipt.received_at as string,
     receivedBy: receipt.received_by as string,
     receiverName: profileResult.data?.full_name ?? "Staff member",
-    notes: receipt.notes as string | null,
+    notes: receipt.notes as string | null,\n    purchaseOrder: receipt.purchase_order_receipts?.[0]?.purchase_orders ? { id: receipt.purchase_order_receipts[0].purchase_order_id, number: receipt.purchase_order_receipts[0].purchase_orders.order_number } : null,
     supplier: supplierResult.data ?? null,
     lines: (itemsResult.data ?? []).map((line: any) => {
       const movement: any = movementByInventory.get(line.inventory_id);
