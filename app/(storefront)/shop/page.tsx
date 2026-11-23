@@ -47,29 +47,29 @@ export default async function ShopPage({
         <nav aria-label="Breadcrumb" className="mb-5 text-xs font-medium text-slate-500">
           <Link href="/" className="rounded-sm hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Home</Link>
           <span aria-hidden="true" className="mx-2 text-slate-300">/</span>
-          <span aria-current="page" className="text-slate-700">Shop</span>
+          <span aria-current="page" className="text-navy-800">Shop</span>
         </nav>
 
-        <header className="rounded-2xl border border-slate-200 bg-white px-5 py-7 shadow-sm sm:px-8 sm:py-9">
+        <header className="rounded-2xl border border-surface-border bg-white px-5 py-7 shadow-sm sm:px-8 sm:py-9">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-brand-700">Classic Computers catalogue</p>
           <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <h1 className="text-3xl font-extrabold tracking-[-0.045em] text-navy-900 sm:text-4xl">Shop computers and ICT equipment.</h1>
+              <h1 className="text-3xl font-extrabold tracking-[-0.045em] text-navy-950 sm:text-4xl">Shop computers and ICT equipment.</h1>
               <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
                 Compare products, check availability and find equipment for home, study or work.
               </p>
             </div>
-            <div className="w-full max-w-xl border border-slate-200 bg-slate-50 p-2">
+            <div className="w-full max-w-xl border border-surface-border bg-surface-muted p-2">
               <ShopSearch initialQuery={filters.query ?? ""} />
             </div>
           </div>
         </header>
 
         {categories.length > 0 ? (
-          <section aria-labelledby="shop-category-heading" className="mt-6 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-sm sm:px-5">
+          <section aria-labelledby="shop-category-heading" className="mt-6 rounded-2xl border border-surface-border bg-white px-4 py-4 shadow-sm sm:px-5">
             <div className="mb-3 flex items-center justify-between gap-3">
               <div>
-                <h2 id="shop-category-heading" className="text-sm font-bold text-navy-900">Browse by category</h2>
+                <h2 id="shop-category-heading" className="text-sm font-bold text-navy-950">Browse by category</h2>
                 <p className="mt-0.5 text-xs text-slate-500">Find equipment by the type of product you need.</p>
               </div>
               <span className="hidden text-xs font-medium text-slate-400 sm:inline">{categories.length} categories</span>
@@ -79,7 +79,7 @@ export default async function ShopPage({
                 <Link
                   key={category.id}
                   href={`/shop/${category.slug}`}
-                  className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                  className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-surface-border bg-surface-muted px-4 text-sm font-semibold text-navy-800 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                 >
                   {formatCategoryName(category.name)}
                 </Link>
@@ -89,14 +89,14 @@ export default async function ShopPage({
         ) : null}
 
         <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[245px_minmax(0,1fr)] lg:gap-8">
-          <aside aria-label="Shop filters" className="h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto lg:overscroll-contain lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+          <aside aria-label="Shop filters" className="h-fit rounded-2xl border border-surface-border bg-white p-4 shadow-sm lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto lg:overscroll-contain lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
             <ShopFilters brands={brands} categories={categories} />
           </aside>
 
           <section aria-label="Products" className="min-w-0">
-            <div className="mb-4 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center">
+            <div className="mb-4 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-surface-border bg-white px-4 py-3 sm:flex-row sm:items-center">
               <div>
-                <p className="text-sm font-semibold text-navy-900" aria-live="polite" aria-atomic="true">
+                <p className="text-sm font-semibold text-navy-950" aria-live="polite" aria-atomic="true">
                   {result.total === 0 ? "No matching products" : `${result.total} product${result.total === 1 ? "" : "s"} found`}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-500">
@@ -111,8 +111,8 @@ export default async function ShopPage({
             {result.items.length > 0 ? (
               <ProductGrid products={result.items} mode="catalog" searchResults={Boolean(filters.query)} />
             ) : (
-              <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center sm:px-10">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+              <div className="rounded-3xl border border-dashed border-surface-border bg-white px-6 py-14 text-center sm:px-10">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-muted text-slate-500">
                   <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="13" rx="2" />
                     <path d="M8 21h8M12 17v4" strokeLinecap="round" />
@@ -133,7 +133,7 @@ export default async function ShopPage({
                       Clear search and filters
                     </Link>
                   ) : null}
-                  <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-navy-900 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+                  <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-surface-border bg-white px-5 text-sm font-semibold text-navy-950 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                     Contact the team
                   </Link>
                 </div>
@@ -141,7 +141,7 @@ export default async function ShopPage({
             )}
 
         {result.total > result.pageSize ? (
-          <nav aria-label="Catalogue pages" className="mt-8 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+          <nav aria-label="Catalogue pages" className="mt-8 flex flex-col gap-3 rounded-2xl border border-surface-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs font-medium text-slate-500">
               Showing {((result.page - 1) * result.pageSize) + 1}–{Math.min(result.page * result.pageSize, result.total)} of {result.total} products
             </p>
@@ -150,7 +150,7 @@ export default async function ShopPage({
                 <Link
                   href={pageHref(searchParams, result.page - 1)}
                   rel="prev"
-                  className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                  className="inline-flex min-h-10 items-center rounded-lg border border-surface-border px-3 text-sm font-semibold text-navy-800 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                 >
                   Previous
                 </Link>
