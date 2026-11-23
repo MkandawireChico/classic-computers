@@ -4,24 +4,6 @@ import { addToCartSchema, updateCartItemSchema, removeCartItemSchema } from "@/s
 
 export type CartActionResult = { success: true } | { success: false; error: string };
 
-/**
- * Confirms a cart_item belongs to the CURRENT caller's cart before any
- * update/delete. This matters most for guests: their mutations run
- * through the service-role client (bypasses RLS), so without this check a
- * guest could pass any cart_item_id — including another cart's — and the
- * admin client would happily modify it. For authenticated customers, RLS
- * (0016) already enforces this too; this is deliberate defense in depth
- * so the same rule holds regardless of which client executes the query.
- */
-async function assertOwnsCartItem(client: any, cartItemId: string): Promise<string | null> {
-  const currentCartId = await getCartIdReadOnly();
-  if (!currentCartId) return null;
-
-  const { data } = await (client.from("cart_items") as any).select("id, cart_id").eq("id", cartItemId).maybeSingle();
-  if (!data || data.cart_id !== currentCartId) return null;
-  return currentCartId;
-}
-
 export async function addToCart(input: unknown): Promise<CartActionResult> {
   const parsed = addToCartSchema.safeParse(input);
   if (!parsed.success) {
@@ -115,7 +97,17 @@ export async function removeCartItem(input: unknown): Promise<CartActionResult> 
 
 export async function clearCart(cartId: string): Promise<CartActionResult> {
   const client = await getCartClient();
-  const { error } = await (client.from("cart_items") as any).delete().eq("cart_id", cartId);
-  if (error) return { success: false, error: "Could not clear cart. Please try again." };
+  const currentCartId = await getCartIdReadOnly();
+  if (!currentCartId || currentCartId !== cartId) {
+    return { success: false, error: "Cart not found." };
+  }
+
+  const { error } = await (client as any).rpc("clear_cart_items", {
+    p_cart_id: currentCartId,
+  });
+  if (error) {
+    console.error("Atomic cart clearing failed:", { code: error.code, message: error.message });
+    return { success: false, error: "Could not clear cart. Please try again." };
+  }
   return { success: true };
 }
