@@ -23,6 +23,21 @@ function money(value: number, currency: string) {
   return currency + " " + value.toLocaleString("en-MW", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+async function readAll(query: (from: number, to: number) => PromiseLike<{ data: any[] | null; error: { message: string } | null }>, label: string) {
+  const rows: any[] = [];
+  const size = 500;
+  for (let from = 0; ; from += size) {
+    const { data, error } = await query(from, from + size - 1);
+    if (error) {
+      console.error("getProcurementAlerts " + label + ":", error.message);
+      throw new Error("Could not load procurement alerts. Refresh and try again.");
+    }
+    rows.push(...(data ?? []));
+    if (!data || data.length < size) break;
+  }
+  return rows;
+}
+
 export async function getProcurementAlerts(permissions: Set<string>) {
   const db = createClient();
   const today = dateKey(new Date());
@@ -31,23 +46,15 @@ export async function getProcurementAlerts(permissions: Set<string>) {
       ? (db.from("procurement_budgets" as any) as any).select("id,budget_year,currency_code,annual_limit,status,procurement_budget_monthly_allocations(month_number,allocation)").in("status", ["approved", "submitted"])
       : Promise.resolve({ data: [], error: null }),
     permissions.has("procurement.orders.read")
-      ? (db.from("purchase_orders" as any) as any).select("id,order_number,supplier_name_snapshot,status,currency_code,expected_delivery_date,approved_at,purchase_order_items(line_total)").in("status", ["approved", "partially_received", "received"])
-          .not("expected_delivery_date", "is", null).order("expected_delivery_date").limit(500)
-      : Promise.resolve({ data: [], error: null }),
+      ? readAll((from, to) => (db.from("purchase_orders" as any) as any).select("id,order_number,supplier_name_snapshot,status,currency_code,expected_delivery_date,approved_at,purchase_order_items(line_total)").in("status", ["approved", "partially_received", "received"]).order("approved_at", { ascending: true }).order("id", { ascending: true }).range(from, to), "purchase orders")
+      : Promise.resolve([]),
     permissions.has("suppliers.contracts.read")
-      ? (db.from("supplier_contract_register" as any) as any).select("id,supplier_id,title,contract_number,effective_status,expiry_date,renewal_notice_days,currency_code,contract_value").not("expiry_date", "is", null).order("expiry_date").limit(500)
-      : Promise.resolve({ data: [], error: null }),
+      ? readAll((from, to) => (db.from("supplier_contract_register" as any) as any).select("id,supplier_id,title,contract_number,effective_status,expiry_date,renewal_notice_days,currency_code,contract_value").not("expiry_date", "is", null).order("expiry_date").order("id").range(from, to), "supplier contracts")
+      : Promise.resolve([]),
     permissions.has("suppliers.compliance.read")
-      ? (db.from("supplier_compliance_register" as any) as any).select("id,supplier_id,requirement_name,is_required,status,effective_status,expires_at").not("expires_at", "is", null).order("expires_at").limit(1000)
-      : Promise.resolve({ data: [], error: null }),
+      ? readAll((from, to) => (db.from("supplier_compliance_register" as any) as any).select("id,supplier_id,requirement_name,is_required,status,effective_status,expires_at").not("expires_at", "is", null).order("expires_at").order("id").range(from, to), "supplier compliance")
+      : Promise.resolve([]),
   ]);
-  for (const [name, result] of [["budgets", budgets], ["purchase orders", orders], ["contracts", contracts], ["compliance", compliance]] as const) {
-    if (result.error) {
-      console.error("getProcurementAlerts " + name + ":", result.error.message);
-      throw new Error("Could not load procurement alerts. Refresh and try again.");
-    }
-  }
-
   const alerts: ProcurementAlert[] = [];
   const now = new Date();
   const year = Number(new Intl.DateTimeFormat("en", { timeZone: "Africa/Blantyre", year: "numeric" }).format(now));
@@ -61,7 +68,7 @@ export async function getProcurementAlerts(permissions: Set<string>) {
     const allocation = (budget.procurement_budget_monthly_allocations ?? []).find((row: any) => Number(row.month_number) === month);
     const limit = Number(allocation?.allocation ?? 0);
     if (limit <= 0) continue;
-    const approvedOrders = (orders.data ?? []).filter((order: any) => {
+    const approvedOrders = orders.filter((order: any) => {
       if (!order.approved_at || order.currency_code !== budget.currency_code) return false;
       const orderYear = Number(new Intl.DateTimeFormat("en", { timeZone: "Africa/Blantyre", year: "numeric" }).format(new Date(order.approved_at)));
       const orderMonth = Number(new Intl.DateTimeFormat("en", { timeZone: "Africa/Blantyre", month: "numeric" }).format(new Date(order.approved_at)));
