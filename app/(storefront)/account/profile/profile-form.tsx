@@ -31,9 +31,9 @@ export function ProfileForm({
       {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Profile updated successfully.</Alert></div> : null}
 
       <div className="space-y-4">
-        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-slate-500">Personal information</h3>
+        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-navy-700">Personal information</h3>
         <div className="space-y-1">
-          <label htmlFor="fullName" className="text-sm font-semibold text-slate-700">
+          <label htmlFor="fullName" className="text-sm font-semibold text-navy-700">
             Full name
           </label>
           <input
@@ -43,11 +43,11 @@ export function ProfileForm({
             required
             autoComplete="name"
             maxLength={120}
-            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor="phone" className="text-sm font-semibold text-slate-700">
+          <label htmlFor="phone" className="text-sm font-semibold text-navy-700">
             Phone number
           </label>
           <input
@@ -58,7 +58,7 @@ export function ProfileForm({
             defaultValue={initialPhone}
             autoComplete="tel"
             maxLength={30}
-            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
         </div>
       </div>
