@@ -65,17 +65,17 @@ export default async function AdminRentalsPage({
         </button>
       </form>
 
-      <div className="space-y-3 md:hidden">
+      <div aria-label="Rental booking results" className="space-y-3 md:hidden">
         {result.items.length === 0 ? (
-          <div className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No rentals found.</div>
+          <div role="status" className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No rentals found.</div>
         ) : result.items.map((r) => (
           <Link key={r.id} href={`/admin/rentals/${r.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200 hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-semibold text-slate-950">{r.product_name ?? "Rental booking"}</p>
-                <p className="mt-1 truncate text-sm text-slate-600">{r.customer_name ?? r.guest_name ?? "Customer not recorded"}</p>
+                <p className="break-words font-semibold text-slate-950">{r.product_name ?? "Rental booking"}</p>
+                <p className="mt-1 break-words text-sm text-slate-600">{r.customer_name ?? r.guest_name ?? "Customer not recorded"}</p>
               </div>
-              <Badge variant={STATUS_VARIANT[r.status] ?? "neutral"}>{r.status}</Badge>
+              <Badge variant={STATUS_VARIANT[r.status] ?? "neutral"} className="max-w-full shrink-0 whitespace-normal break-words">{r.status}</Badge>
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
               <span>{r.start_date} to {r.end_date} · Qty {r.quantity}</span>
@@ -86,10 +86,10 @@ export default async function AdminRentalsPage({
       </div>
 
       <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm md:block">
-        <table className="w-full min-w-[600px] text-sm">
+        <table aria-label="Rental booking results" className="w-full min-w-[600px] text-sm">
           <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
-              <th className="p-3">Product</th>
+              <th scope="col" className="p-3">Product</th>
               <th className="p-3">Customer</th>
               <th className="p-3">Dates</th>
               <th className="p-3">Status</th>
