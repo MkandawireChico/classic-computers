@@ -24,9 +24,9 @@ create table public.supplier_reconciliations (
  decided_at timestamptz,
  check(statement_period_end>=statement_period_start),
  check(statement_date>=statement_period_end),
- check((status='draft' and submitted_at is null and decided_at is null)
-  or (status='submitted' and submitted_at is not null and decided_at is null)
-  or (status in ('approved','rejected') and submitted_at is not null and decided_at is not null))
+ check((status='draft' and submitted_by is null and submitted_at is null and decided_by is null and decided_at is null)
+  or (status='submitted' and submitted_by is not null and submitted_at is not null and decided_by is null and decided_at is null)
+  or (status in ('approved','rejected') and submitted_by is not null and submitted_at is not null and decided_by is not null and decided_at is not null))
 );
 create index supplier_reconciliations_supplier_date_idx
  on public.supplier_reconciliations(supplier_id,statement_date desc);
