@@ -36,7 +36,7 @@ export function ProductCard({
         ariaLabel={`View ${product.name}`}
         className="flex h-full flex-col overflow-hidden rounded-2xl border border-surface-border bg-white transition-all duration-200 hover:border-brand-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-surface-border bg-surface-muted sm:aspect-square">
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-surface-border bg-surface-muted sm:aspect-square lg:aspect-[5/4] 2xl:aspect-[4/3]">
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -62,7 +62,7 @@ export function ProductCard({
           </div>
         </div>
 
-        <div className={"flex flex-1 flex-col gap-3 " + (isCatalog ? "p-4 sm:p-4" : "p-5")}>
+        <div className={"flex flex-1 flex-col gap-3 " + (isCatalog ? "p-4 sm:p-4" : "p-4 sm:p-5 lg:p-4 2xl:p-5")}>
           <div className="flex min-h-4 min-w-0 items-center gap-2">
             {product.brand
               ? <span className="min-w-0 flex-1 truncate text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 sm:text-[11px]">{product.brand.name}</span>
