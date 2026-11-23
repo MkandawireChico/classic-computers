@@ -204,6 +204,8 @@ select extensions.throws_ok(
 
 reset role;
 
+set local role authenticated;
+
 select extensions.throws_ok(
   $SELECT public.apply_inventory_movement(
     (select id from public.inventory
@@ -219,5 +221,7 @@ select extensions.throws_ok(
   'Missing permission: inventory.adjust',
   'Receiving permission cannot be used to post arbitrary opening balances'
 );
+
+reset role;
 
 select * from extensions.finish();
