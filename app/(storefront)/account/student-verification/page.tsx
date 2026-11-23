@@ -41,10 +41,10 @@ export default async function AccountStudentVerificationPage() {
             <Badge variant={STATUS_VARIANT[verification.status] ?? "neutral"} className="text-sm font-semibold">
               {STATUS_LABEL[verification.status] ?? verification.status.replace(/_/g, " ")}
             </Badge>
-            <span className="text-base font-semibold text-navy-950">{verification.institution}</span>
+            <span className="min-w-0 break-words text-base font-semibold text-navy-950">{verification.institution}</span>
           </div>
-          <dl className="mt-4 grid gap-3 border-t border-surface-border pt-4 text-sm sm:grid-cols-3">
-            <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Submitted</dt><dd className="mt-1 font-medium text-navy-950">{formatDate(verification.created_at)}</dd></div>
+          <dl className="mt-4 grid min-w-0 gap-4 border-t border-surface-border pt-4 text-sm sm:grid-cols-3">
+            <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Submitted</dt><dd className="mt-1 break-words font-medium text-navy-950">{formatDate(verification.created_at)}</dd></div>
             {verification.reviewed_at ? <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Reviewed</dt><dd className="mt-1 font-medium text-navy-950">{formatDate(verification.reviewed_at)}</dd></div> : null}
             {verification.expires_at ? <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Expires</dt><dd className="mt-1 font-medium text-navy-950">{formatDate(verification.expires_at)}</dd></div> : null}
           </dl>
@@ -56,7 +56,7 @@ export default async function AccountStudentVerificationPage() {
             </Alert>
           ) : null}
           {verification.status === "expired" ? <Alert variant="warning" className="mt-4">Your verification has expired. Submit updated student details for review.</Alert> : null}
-          {verification.status === "approved" ? <Link href="/student-deals" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4 hover:text-brand-950">View student offers</Link> : null}
+          {verification.status === "approved" ? <Link href="/student-deals" className="mt-4 inline-flex min-h-11 items-center rounded-lg font-semibold text-brand-800 underline underline-offset-4 hover:text-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">View student offers</Link> : null}
         </div>
       ) : null}
 
