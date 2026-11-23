@@ -15,7 +15,7 @@ export function SearchBox({ initialQuery = "" }: { initialQuery?: string }) {
   }
 
   return (
-    <form role="search" onSubmit={handleSubmit} className="w-full max-w-md">
+    <form role="search" onSubmit={handleSubmit} className="w-full">
       <label htmlFor={searchInputId} className="sr-only">
         Search products
       </label>
@@ -37,7 +37,7 @@ export function SearchBox({ initialQuery = "" }: { initialQuery?: string }) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Search laptops, phones, printers…"
-          className="min-h-11 w-full rounded-full border border-surface-border bg-white py-3 pl-11 pr-4 text-sm text-navy-900 shadow-sm transition-all placeholder:text-navy-500 hover:border-brand-300 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          className="h-11 w-full rounded-xl border border-surface-border bg-white py-2.5 pl-11 pr-4 text-sm text-navy-900 shadow-sm transition-colors placeholder:text-navy-400 hover:border-brand-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
       </div>
     </form>
