@@ -55,6 +55,9 @@ create index supplier_reconciliation_lines_parent_idx
  on public.supplier_reconciliation_lines(reconciliation_id,transaction_date,id);
 create index supplier_reconciliation_lines_match_idx
  on public.supplier_reconciliation_lines(match_status,reconciliation_id);
+create unique index supplier_reconciliation_lines_target_uidx
+ on public.supplier_reconciliation_lines(reconciliation_id,matched_record_type,matched_record_id)
+ where matched_record_id is not null;
 
 create table public.supplier_reconciliation_events (
  id uuid primary key default gen_random_uuid(),
