@@ -19,7 +19,7 @@ set local request.jwt.claim.sub='51515151-5151-4151-8151-515151515151';
 set local role authenticated;
 
 select extensions.is(
- (select not public and file_size_limit=15728640 from storage.buckets where id='supplier-documents'),
+ (select not "public" and file_size_limit=15728640 from storage.buckets where id='supplier-documents'),
  true,'Supplier documents use a private bucket with a 15MB file limit'
 );
 select extensions.throws_ok(
