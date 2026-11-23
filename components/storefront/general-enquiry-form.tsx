@@ -93,7 +93,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
 
       {/* Your Information Section */}
       <div className="space-y-5">
-        <h3 className="text-lg font-extrabold text-slate-900">Your information</h3>
+        <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Your information</h3>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <label htmlFor="enquiry-name" className="text-sm font-bold text-slate-700">
@@ -104,7 +104,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
               name="name"
               required
               autoComplete="name"
-              className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium transition-all focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100"
+              className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
             />
           </div>
           <div className="space-y-2">
@@ -118,7 +118,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
               autoComplete="tel"
               aria-describedby="enquiry-contact-requirement"
               placeholder="+265..."
-              className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium transition-all focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100"
+              className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
             />
           </div>
         </div>
@@ -133,7 +133,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             autoComplete="email"
             aria-describedby="enquiry-contact-requirement"
             placeholder="your@email.com"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium transition-all focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100"
+            className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
           <p id="enquiry-contact-requirement" className="text-sm text-slate-500">
             Enter a phone number or email address so we can reply. At least one is required.
@@ -143,7 +143,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
 
       {/* Enquiry Details Section */}
       <div className="space-y-5">
-        <h3 className="text-lg font-extrabold text-slate-900">Enquiry details</h3>
+        <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Enquiry details</h3>
         <div className="space-y-2">
           <label htmlFor="enquiry-topic" className="text-sm font-bold text-slate-700">
             Enquiry topic
@@ -152,7 +152,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             id="enquiry-topic"
             name="topic"
             defaultValue="product"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium transition-all focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100"
+            className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
           >
             <option value="product">Product enquiry</option>
             <option value="stock">Product availability and stock</option>
@@ -175,7 +175,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             rows={5}
             maxLength={2000}
             placeholder="How can we help you?"
-            className="w-full resize-none rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium transition-all focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100"
+            className="w-full resize-none rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
         </div>
       </div>
