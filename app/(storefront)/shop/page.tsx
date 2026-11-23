@@ -70,7 +70,7 @@ export default async function ShopPage({
             <div className="mb-3 flex items-center justify-between gap-3">
               <div>
                 <h2 id="shop-category-heading" className="text-sm font-bold text-navy-950">Browse by category</h2>
-                <p className="mt-0.5 text-xs text-slate-500">Find equipment by the type of product you need.</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">Find equipment by the type of product you need.</p>
               </div>
               <span className="hidden text-xs font-medium text-slate-400 sm:inline">{categories.length} categories</span>
             </div>
@@ -94,7 +94,7 @@ export default async function ShopPage({
           </aside>
 
           <section aria-label="Products" className="min-w-0">
-            <div className="mb-4 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-surface-border bg-white px-4 py-3 sm:flex-row sm:items-center">
+            <div className="mb-5 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-surface-border bg-white px-4 py-3.5 shadow-sm sm:flex-row sm:items-center lg:px-5">
               <div>
                 <p className="text-sm font-semibold text-navy-950" aria-live="polite" aria-atomic="true">
                   {result.total === 0 ? "No matching products" : `${result.total} product${result.total === 1 ? "" : "s"} found`}
@@ -105,7 +105,7 @@ export default async function ShopPage({
                     : "Prices in MWK, excluding VAT and PPDA"}
                 </p>
               </div>
-              <SortSelect />
+              <div className="w-full border-t border-slate-100 pt-3 sm:w-auto sm:border-0 sm:pt-0"><SortSelect /></div>
             </div>
 
             {result.items.length > 0 ? (
