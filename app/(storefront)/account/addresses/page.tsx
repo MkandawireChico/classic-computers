@@ -13,7 +13,7 @@ export default async function AddressesPage() {
       <AccountPageHeader eyebrow="Account · Checkout details" title="Addresses" description="Manage the delivery addresses saved to your account." />
 
       {addresses.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm sm:p-10">
+        <div role="status" className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm sm:p-10">
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-4 text-slate-300">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
             <circle cx="12" cy="10" r="3" />
