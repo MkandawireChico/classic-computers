@@ -248,7 +248,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
             ))}
           </ol>
         ) : (
-          <p className="mt-4 text-sm leading-6 text-navy-700">Your order has been received. Updates will appear here as our team processes the purchase.</p>
+          <p role="status" className="mt-4 text-sm leading-6 text-navy-700">Your order has been received. Updates will appear here as our team processes the purchase.</p>
         )}
       </section>
 
