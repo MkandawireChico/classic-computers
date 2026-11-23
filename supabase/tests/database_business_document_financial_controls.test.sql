@@ -3,7 +3,7 @@
 -- Covers numbering, invoice arithmetic, payment/refund limits and source-scoped reads.
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(16);
+SELECT extensions.plan(18);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -96,6 +96,15 @@ UPDATE public.business_documents SET status = 'issued'
 WHERE id IN (
   'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
   'ffffffff-ffff-4fff-8fff-ffffffffffff'
+);
+
+INSERT INTO public.business_document_transactions (
+  document_id, transaction_type, amount, currency, provider,
+  provider_reference, provider_checked
+) VALUES (
+  'ffffffff-ffff-4fff-8fff-ffffffffffff',
+  'payment', 100, 'MWK', 'Rental Test Bank',
+  'FINANCIAL-TEST-RENTAL-PAYMENT-001', true
 );
 
 RESET ROLE;
@@ -239,6 +248,34 @@ SELECT extensions.is(
    WHERE id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid),
   0,
   'An orders.read-only user cannot read a rental invoice'
+);
+
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.business_document_items
+   WHERE document_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  1,
+  'An orders.read-only user can read order invoice lines'
+);
+
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.business_document_items
+   WHERE document_id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid),
+  0,
+  'An orders.read-only user cannot read rental invoice lines'
+);
+
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.business_document_transactions
+   WHERE document_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  2,
+  'An orders.read-only user can read order invoice transactions'
+);
+
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.business_document_transactions
+   WHERE document_id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid),
+  0,
+  'An orders.read-only user cannot read rental invoice transactions'
 );
 
 SELECT * FROM extensions.finish();
