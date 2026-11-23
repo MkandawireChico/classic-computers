@@ -126,3 +126,12 @@ The shared visual system has been applied to the following areas on the redesign
 - Wishlist, enquiries, invoices and quotations lists, referral history, student verification, account security settings, review history, invoice and quotation detail, and supporting customer account controls.
 
 This is a route-level and component-level implementation in progress, not a completed visual QA sign-off. Remaining work includes reviewing the remaining storefront and admin routes, auditing shared controls and responsive states, and running typecheck, lint, build, and browser regression checks in a local environment.
+
+
+## Customer enquiry and rental form pass
+
+- General enquiry inputs, select and message field now share the standard surface border, navy text and restrained brand focus ring. Removed the oversized two-pixel border and four-pixel focus treatment.
+- Rental booking controls now use the shared surface border, navy input text and standard focus ring across equipment, dates, quantity, guest details and notes.
+- Rental progress and review panels use shared muted surfaces; the form container uses the shared panel border and shadow.
+- Validation errors, availability warnings and success feedback retain their semantic status colours.
+- These changes cover styling only. Form submission and availability behaviour were not changed.
