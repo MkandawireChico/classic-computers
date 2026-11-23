@@ -108,7 +108,7 @@ export function SpecificationsManager({
             <input
               value={values[def.id] ?? ""}
               onChange={(e) => setValues((v) => ({ ...v, [def.id]: e.target.value }))}
-              className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+              className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
               disabled={isSaving}
             />
           </div>
