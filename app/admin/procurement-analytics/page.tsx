@@ -4,9 +4,6 @@ import {AdminPageHeader} from "@/components/admin/admin-page-header";
 import {getProcurementAnalytics} from "@/lib/data/admin/procurement-analytics";
 
 function money(value:number,currency:string){return currency+" "+Number(value).toLocaleString("en-MW",{minimumFractionDigits:2,maximumFractionDigits:2});}
-function moneyByCurrency(rows:Array<{currency:string;committed:number;invoiced:number;verifiedNetPayments:number;outstanding:number;creditNotes:number;debitNotes:number}>,key:"committed"|"invoiced"|"verifiedNetPayments"|"outstanding"|"creditNotes"|"debitNotes"){
- return rows.length?rows.map(r=><span key={r.currency} className="block whitespace-nowrap">{money(r[key],r.currency)}</span>):<span className="text-slate-400">No data</span>;
-}
 function shortDate(value:string|null){return value?new Date(value+"T12:00:00").toLocaleDateString("en-MW",{dateStyle:"medium",timeZone:"Africa/Blantyre"}):"—";}
 export default async function ProcurementAnalyticsPage(){
  const permissions=await getMyPermissions();
@@ -21,7 +18,7 @@ export default async function ProcurementAnalyticsPage(){
    {report.access.orders?card("Purchase orders",totals.purchaseOrders.toLocaleString("en-MW"),"Non-cancelled purchase orders"):null}
    {report.access.orders?card("Approved commitments",report.financialByCurrency.length?report.financialByCurrency.map(r=>money(r.committed,r.currency)).join(" · "):"No data","Approved, partially received and received orders"):null}
    {report.access.finance?card("Open supplier invoices",totals.openInvoices.toLocaleString("en-MW"),"Invoices with a positive adjusted balance"):null}
-   {report.access.finance?card("Overdue invoices",totals.overdueInvoices.toLocaleString("en-MW"),"Overdue balance "+report.financialByCurrency.filter(r=>r.outstanding>0).map(r=>money(r.outstanding,r.currency)).join(" · ")):null}
+   {report.access.finance?card("Overdue invoices",totals.overdueInvoices.toLocaleString("en-MW"),"Overdue balance "+report.financialByCurrency.filter(r=>r.overdue>0).map(r=>money(r.overdue,r.currency)).join(" · ")):null}
   </div>
   {report.access.finance?<section className="overflow-hidden rounded-2xl border border-surface-border bg-white shadow-sm">
    <div className="border-b border-surface-border p-4"><h2 className="font-bold text-navy-950">Supplier financial position</h2><p className="mt-1 text-xs text-slate-500">Amounts stay separated by currency. Verified payments exclude unverified ledger entries and subtract recorded reversals.</p></div>
