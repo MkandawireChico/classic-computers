@@ -123,5 +123,6 @@ The shared visual system has been applied to the following areas on the redesign
 - Store footer and mobile navigation foundations.
 - Checkout form actions, rental booking form focus states, and customer account dashboard accents.
 - Customer profile and saved-address forms, notification list, order detail, repair tracking and repair detail, and rental history.
+- Wishlist, enquiries, invoices and quotations lists, referral history, student verification, account security settings, review history, invoice and quotation detail, and supporting customer account controls.
 
 This is a route-level and component-level implementation in progress, not a completed visual QA sign-off. Remaining work includes reviewing the remaining storefront and admin routes, auditing shared controls and responsive states, and running typecheck, lint, build, and browser regression checks in a local environment.
