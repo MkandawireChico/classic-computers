@@ -263,7 +263,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         </nav>
 
         {product.description ? (
-          <section id="product-description" className="mt-7 scroll-mt-28 rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:mt-10 sm:rounded-3xl sm:p-7">
+          <section id="product-description" className="mt-7 scroll-mt-28 rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:mt-9 sm:rounded-3xl sm:p-7 lg:p-8">
             <div className="mb-4 flex items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-brand-600" />
               <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">Description</h2>
@@ -273,7 +273,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         ) : null}
 
         {product.specifications.length > 0 ? (
-          <section id="product-specifications" className="mt-7 scroll-mt-28 rounded-2xl border border-surface-border bg-white p-5 sm:mt-10 sm:rounded-3xl sm:p-7">
+          <section id="product-specifications" className="mt-7 scroll-mt-28 rounded-2xl border border-surface-border bg-white p-5 sm:mt-9 sm:rounded-3xl sm:p-7 lg:p-8">
             <div className="mb-4 flex items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-brand-500" />
               <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">Specifications</h2>
@@ -283,7 +283,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         ) : null}
 
         {ratingSummary.count > 0 ? (
-        <section id="customer-reviews" aria-labelledby="customer-reviews-heading" className="mt-8 scroll-mt-28 sm:mt-10">
+        <section id="customer-reviews" aria-labelledby="customer-reviews-heading" className="mt-8 scroll-mt-28 sm:mt-9 lg:mt-10">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 shrink-0 rounded-full bg-amber-500" />
