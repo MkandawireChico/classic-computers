@@ -43,13 +43,13 @@ create table public.supplier_reconciliation_lines (
  amount numeric(14,2) not null check(amount>0),
  matched_record_type text check(matched_record_type in ('supplier_invoice','supplier_payment','supplier_adjustment','stock_receipt','purchase_order')),
  matched_record_id uuid,
- match_status text not null default 'unmatched' check(match_status in ('matched','unmatched','variance')),
+ match_status text not null default 'unmatched' check(match_status in ('matched','unmatched','partially_matched','variance')),
  variance_amount numeric(14,2) not null default 0,
  notes text,
  recorded_by uuid not null references auth.users(id) on delete restrict,
  recorded_at timestamptz not null default now(),
  check((matched_record_type is null and matched_record_id is null and match_status='unmatched')
-  or (matched_record_type is not null and matched_record_id is not null and match_status in ('matched','variance')))
+  or (matched_record_type is not null and matched_record_id is not null and match_status in ('matched','partially_matched','variance')))
 );
 create index supplier_reconciliation_lines_parent_idx
  on public.supplier_reconciliation_lines(reconciliation_id,transaction_date,id);
@@ -203,7 +203,7 @@ begin
   if v_supplier<>v_rec.supplier_id or v_currency<>v_rec.currency_code then raise exception 'Matched document belongs to another supplier or currency' using errcode='22023'; end if;
   v_variance:=round(p_amount,2)-round(v_expected,2);
   if p_direction<>v_expected_direction then raise exception 'Statement direction does not agree with the matched document type' using errcode='22023'; end if;
-  v_status:=case when v_variance=0 then 'matched' else 'variance' end;
+  v_status:=case when v_variance=0 then 'matched' when round(p_amount,2)<round(v_expected,2) then 'partially_matched' else 'variance' end;
  end if;
  insert into public.supplier_reconciliation_lines(reconciliation_id,statement_reference,document_type,transaction_date,direction,amount,matched_record_type,matched_record_id,match_status,variance_amount,notes,recorded_by)
  values(p_reconciliation_id,btrim(p_statement_reference),p_document_type,p_transaction_date,p_direction,round(p_amount,2),p_matched_record_type,p_matched_record_id,v_status,v_variance,nullif(btrim(p_notes),''),v_user)
