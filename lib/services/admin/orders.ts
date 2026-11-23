@@ -46,7 +46,7 @@ export async function updateOrderStatus(input: unknown): Promise<ServiceResult> 
 
   const supabase = createClient();
   const { data: order, error: lookupError } = await (supabase.from("orders") as any)
-    .select("order_status, fulfillment_type")
+    .select("order_status, fulfillment_type, payment_status")
     .eq("id", orderId)
     .maybeSingle();
   if (lookupError) {
@@ -54,6 +54,30 @@ export async function updateOrderStatus(input: unknown): Promise<ServiceResult> 
     return { success: false, error: "Could not load the current order status." };
   }
   if (!order) return { success: false, error: "Order not found." };
+
+  if (newStatus === "cancelled") {
+    const { data: transactions, error: transactionError } = await supabase
+      .from("order_payment_transactions")
+      .select("transaction_type, amount")
+      .eq("order_id", orderId);
+    if (transactionError) {
+      console.error("Order cancellation payment check failed:", transactionError.message);
+      return { success: false, error: "Could not verify the order's payment position. Refresh and try again." };
+    }
+
+    const ledger = transactions ?? [];
+    const netReceived = ledger.reduce(
+      (total, transaction) => total + Number(transaction.amount) * (transaction.transaction_type === "refund" ? -1 : 1),
+      0,
+    );
+    const needsLegacyReconciliation = ledger.length === 0 && order.payment_status !== "unpaid";
+    if (needsLegacyReconciliation || netReceived > 0) {
+      return {
+        success: false,
+        error: "This order has recorded or unreconciled payments. Reconcile the payment and record any required refund before cancelling.",
+      };
+    }
+  }
 
   const allowed = ORDER_STATUS_TRANSITIONS[order.order_status] ?? [];
   const fulfillmentAllowed = newStatus === "ready_for_pickup"
