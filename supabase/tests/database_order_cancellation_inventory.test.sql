@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(4);
+SELECT extensions.plan(6);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -168,6 +168,56 @@ SELECT extensions.is(
      AND reference_id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid),
   1,
   'A repeated cancellation does not duplicate the return ledger entry'
+);
+
+-- A historical order with item rows but no matching checkout movement
+-- must be blocked rather than silently cancelled without restoring stock.
+INSERT INTO public.orders (
+  id, order_number, guest_name, guest_phone,
+  subtotal, discount_total, total, payment_method, fulfillment_type
+) VALUES (
+  '22222222-2222-4222-8222-222222222222',
+  'CC-TEST-CANCEL-002',
+  'Legacy Test Customer',
+  '+265000000001',
+  100,
+  0,
+  100,
+  'pay_at_shop',
+  'pickup'::public.fulfillment_type_enum
+);
+
+INSERT INTO public.order_items (
+  id, order_id, product_id, product_name_snapshot, sku_snapshot,
+  unit_price, quantity, discount_amount, line_total
+) VALUES (
+  '33333333-3333-4333-8333-333333333333',
+  '22222222-2222-4222-8222-222222222222',
+  'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+  'Disposable Cancellation Test Product',
+  'PGTAP-CANCEL-001',
+  100,
+  1,
+  0,
+  100
+);
+
+SET LOCAL ROLE authenticated;
+SELECT extensions.throws_ok(
+  $UPDATE public.orders
+    SET order_status = 'cancelled'::public.order_status_enum
+    WHERE id = '22222222-2222-4222-8222-222222222222'::uuid$,
+  'P0001',
+  'Order inventory requires reconciliation before cancellation',
+  'Cancellation is blocked when the checkout stock ledger is missing'
+);
+RESET ROLE;
+
+SELECT extensions.is(
+  (SELECT order_status::text FROM public.orders
+   WHERE id = '22222222-2222-4222-8222-222222222222'::uuid),
+  'pending',
+  'Blocked cancellation leaves the historical order unchanged'
 );
 
 SELECT * FROM extensions.finish();
