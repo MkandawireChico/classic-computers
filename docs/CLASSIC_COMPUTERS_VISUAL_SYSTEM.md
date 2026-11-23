@@ -108,7 +108,7 @@ The project-wide audit is complete only after every route group has been reviewe
 7. Apply media galleries to rental, corporate, repair and location sections.
 8. Review responsive layouts, accessibility, type safety and production build.
 
-## Implementation progress (2026-11-22)
+## Implementation progress (2026-11-23)
 
 The shared visual system has been applied to the following areas on the redesign branch:
 
@@ -122,5 +122,6 @@ The shared visual system has been applied to the following areas on the redesign
 - Authentication screens: sign-in, registration, password recovery, password update and OAuth provider controls.
 - Store footer and mobile navigation foundations.
 - Checkout form actions, rental booking form focus states, and customer account dashboard accents.
+- Customer profile and saved-address forms, notification list, order detail, repair tracking and repair detail, and rental history.
 
 This is a route-level and component-level implementation in progress, not a completed visual QA sign-off. Remaining work includes reviewing the remaining storefront and admin routes, auditing shared controls and responsive states, and running typecheck, lint, build, and browser regression checks in a local environment.
