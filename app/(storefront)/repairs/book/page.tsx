@@ -15,15 +15,15 @@ export default async function BookRepairPage() {
   } = await supabase.auth.getUser();
 
   return (
-    <main className="min-h-screen bg-[#f5f7f8]">
+    <main className="min-h-screen bg-surface-muted">
       <div className="section-shell max-w-6xl py-8 sm:py-12">
-        <Link href="/repairs" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 transition-colors hover:text-brand-950">
+        <Link href="/repairs" className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-brand-800 transition-colors hover:text-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <span aria-hidden="true">←</span> Back to repair services
         </Link>
 
         <header className="mt-6 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Repair request · Classic Computers</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#10243a] sm:text-4xl lg:text-5xl">Tell us what is happening with your device.</h1>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl lg:text-5xl">Tell us what is happening with your device.</h1>
           <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
             Share the device details and describe the fault. We will record your request and contact you about assessment and the next steps.
           </p>
@@ -93,7 +93,7 @@ export default async function BookRepairPage() {
             <section className="rounded-2xl bg-[#102f49] p-5 text-white">
               <h2 className="text-base font-bold">Need help first?</h2>
               <p className="mt-2 text-sm leading-6 text-slate-200">If you are unsure what to select or need to explain a special situation, contact the team before submitting.</p>
-              <Link href="/contact" className="mt-4 inline-flex items-center text-sm font-bold text-cyan-200 underline decoration-cyan-200/50 underline-offset-4 hover:text-white">Contact Classic Computers</Link>
+              <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded-lg text-sm font-bold text-cyan-200 underline decoration-cyan-200/50 underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900">Contact Classic Computers</Link>
             </section>
           </aside>
         </div>
