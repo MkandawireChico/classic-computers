@@ -90,31 +90,37 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
                 <tr key={cat.id}>
                   <td className="p-2">
                     <input
+                      aria-label={`Category name: ${cat.name}`}
+                      disabled={isPending}
                       value={v.name}
                       onChange={(e) => setEdits((s) => ({ ...s, [cat.id]: { ...v, name: e.target.value } }))}
-                      className="w-full rounded border border-surface-border px-2 py-1 text-sm"
+                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
                     />
                   </td>
                   <td className="p-2">
                     <input
+                      aria-label={`Category slug: ${cat.name}`}
+                      disabled={isPending}
                       value={v.slug}
                       onChange={(e) => setEdits((s) => ({ ...s, [cat.id]: { ...v, slug: e.target.value } }))}
-                      className="w-full rounded border border-surface-border px-2 py-1 text-sm"
+                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
                     />
                   </td>
                   <td className="p-2 w-20">
                     <input
                       type="number"
+                      aria-label={`Display order: ${cat.name}`}
+                      disabled={isPending}
                       value={v.displayOrder}
                       onChange={(e) => setEdits((s) => ({ ...s, [cat.id]: { ...v, displayOrder: Number(e.target.value) } }))}
-                      className="w-full rounded border border-surface-border px-2 py-1 text-sm"
+                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
                     />
                   </td>
                   <td className="space-x-2 whitespace-nowrap p-2 text-right">
-                    <button type="button" disabled={isPending} onClick={() => handleSave(cat)} className="text-xs text-brand-600 hover:underline">
+                    <button type="button" disabled={isPending} onClick={() => handleSave(cat)} className="rounded px-1 py-1 text-xs font-medium text-brand-700 underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50">
                       Save
                     </button>
-                    <button type="button" disabled={isPending} onClick={() => handleDelete(cat.id)} className="text-xs text-status-danger hover:underline">
+                    <button type="button" disabled={isPending} onClick={() => handleDelete(cat.id)} className="rounded px-1 py-1 text-xs font-medium text-status-danger underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger/40 disabled:cursor-not-allowed disabled:opacity-50">
                       Delete
                     </button>
                   </td>
@@ -126,18 +132,21 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
       </div>
 
       <form onSubmit={handleCreate} className="flex max-w-lg flex-wrap items-end gap-2">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <label className="text-xs font-medium text-gray-700">Name</label>
           <input
             required
+            disabled={isPending}
             value={newCat.name}
             onChange={(e) => setNewCat((v) => ({ ...v, name: e.target.value, slug: v.slug || slugify(e.target.value) }))}
-            className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
+            disabled={isPending}
+            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <label className="text-xs font-medium text-gray-700">Slug</label>
           <input
+            disabled={isPending}
             value={newCat.slug}
             onChange={(e) => setNewCat((v) => ({ ...v, slug: e.target.value }))}
             className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
