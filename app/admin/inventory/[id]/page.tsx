@@ -50,6 +50,56 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
 
       <Card>
         <CardHeader>
+          <CardTitle>Stock reconciliation</CardTitle>
+        </CardHeader>
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant={inventory.reconciliation.is_reconciled ? "success" : "danger"}>
+              {inventory.reconciliation.is_reconciled ? "Reconciled" : "Discrepancy detected"}
+            </Badge>
+            <span className="text-xs text-gray-500">
+              {inventory.reconciliation.movement_count} recorded movements
+            </span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-lg bg-surface-muted p-3">
+              <p className="text-xs text-gray-500">Physical stock</p>
+              <p className="text-lg font-semibold tabular-nums">{inventory.quantity_on_hand}</p>
+            </div>
+            <div className="rounded-lg bg-surface-muted p-3">
+              <p className="text-xs text-gray-500">Net ledger movement</p>
+              <p className="text-lg font-semibold tabular-nums">{inventory.reconciliation.ledger_quantity}</p>
+            </div>
+            <div className="rounded-lg bg-surface-muted p-3">
+              <p className="text-xs text-gray-500">Unexplained difference</p>
+              <p className={`text-lg font-semibold tabular-nums ${inventory.reconciliation.difference === 0 ? "text-status-success" : "text-status-danger"}`}>
+                {inventory.reconciliation.difference > 0 ? "+" : ""}{inventory.reconciliation.difference}
+              </p>
+            </div>
+          </div>
+          {inventory.reconciliation.is_reconciled ? (
+            <p role="status" className="text-sm text-status-success">
+              The physical quantity matches the net quantity recorded in the complete movement ledger.
+            </p>
+          ) : (
+            <p role="alert" className="text-sm text-status-danger">
+              The physical quantity does not match the movement ledger. Review the opening balance and historical movements before making further adjustments. Do not correct the difference by editing the stock quantity directly.
+            </p>
+          )}
+          {inventory.reconciliation.last_movement_at ? (
+            <p className="text-xs text-gray-500">
+              Latest movement: {new Date(inventory.reconciliation.last_movement_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}
+            </p>
+          ) : (
+            <p className="text-xs text-gray-500">
+              No movement history exists. Any non-zero physical balance needs an auditable opening-stock entry.
+            </p>
+          )}
+        </div>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>Movement history</CardTitle>
         </CardHeader>
         {movements.length === 0 ? (
