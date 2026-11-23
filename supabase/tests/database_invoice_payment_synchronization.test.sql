@@ -90,6 +90,11 @@ INSERT INTO public.rental_bookings (
   current_date, current_date + 2, 1, 'approved', 500
 );
 
+RESET ROLE;
+SET LOCAL request.jwt.claim.role = 'authenticated';
+SET LOCAL request.jwt.claim.sub = '12121212-1212-4212-8212-121212121212';
+SET LOCAL ROLE authenticated;
+
 INSERT INTO public.order_payment_transactions (
   id, order_id, transaction_type, provider, amount, currency, provider_reference
 ) VALUES (
@@ -105,11 +110,6 @@ INSERT INTO public.rental_payment_transactions (
   '19191919-1919-4919-8919-191919191919',
   'payment', 'Sync Test Bank', 100, 'MWK', 'SYNC-RENTAL-HIST-001'
 );
-
-RESET ROLE;
-SET LOCAL request.jwt.claim.role = 'authenticated';
-SET LOCAL request.jwt.claim.sub = '12121212-1212-4212-8212-121212121212';
-SET LOCAL ROLE authenticated;
 
 -- Issuing each invoice imports its historical payment exactly once.
 SELECT * FROM public.issue_order_invoice('16161616-1616-4616-8616-161616161616');
