@@ -61,6 +61,58 @@ export async function getCartIdReadOnly(): Promise<string | null> {
 }
 
 /**
+ * Checkout-only lookup. Prefer the active cart; if a recent checkout already
+ * converted it, return its linked order for a safe retry after a lost response.
+ * The short retry window prevents an old checkout page from replaying an old
+ * order much later.
+ */
+export async function getCheckoutCartReadOnly(): Promise<{ id: string; converted: boolean } | null> {
+  const customerId = await getAuthenticatedCustomerId();
+  const retrySince = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+
+  if (customerId) {
+    const supabase = createClient();
+    const { data: active } = await (supabase.from("carts") as any)
+      .select("id")
+      .eq("customer_id", customerId)
+      .eq("status", "active")
+      .maybeSingle();
+    if (active?.id) return { id: active.id, converted: false };
+
+    const { data: converted } = await (supabase.from("carts") as any)
+      .select("id")
+      .eq("customer_id", customerId)
+      .eq("status", "converted")
+      .not("converted_order_id", "is", null)
+      .gte("updated_at", retrySince)
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    return converted?.id ? { id: converted.id, converted: true } : null;
+  }
+
+  const token = cookies().get(GUEST_CART_COOKIE)?.value;
+  if (!token) return null;
+
+  const admin = createAdminClient();
+  const { data: active } = await (admin.from("carts") as any)
+    .select("id")
+    .eq("session_token", token)
+    .eq("status", "active")
+    .maybeSingle();
+  if (active?.id) return { id: active.id, converted: false };
+
+  const { data: converted } = await (admin.from("carts") as any)
+    .select("id")
+    .eq("session_token", token)
+    .eq("status", "converted")
+    .not("converted_order_id", "is", null)
+    .gte("updated_at", retrySince)
+    .maybeSingle();
+  return converted?.id ? { id: converted.id, converted: true } : null;
+}
+
+/**
  * Get-or-create — only safe to call from a Server Action or Route Handler
  * (it may set the guest cart cookie, which Next.js forbids during Server
  * Component render).
