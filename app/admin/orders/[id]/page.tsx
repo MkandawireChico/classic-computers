@@ -9,6 +9,7 @@ import { InternalNotesEditor } from "@/components/admin/internal-notes-editor";
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 import { AdminOrderPaymentCard } from "@/components/admin/admin-order-payment-card";
 import { PaymentTransactionForm } from "@/components/admin/payment-transaction-form";
+import { OrderInvoiceControl } from "@/components/admin/order-invoice-control";
 
 export default async function AdminOrderDetailPage({ params }: { params: { id: string } }) {
   await requirePermission("orders.read");
@@ -118,6 +119,10 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
         </div>
 
         <div className="space-y-6">
+          <Card>
+            <CardHeader><CardTitle>Customer invoice</CardTitle></CardHeader>
+            <OrderInvoiceControl orderId={order.id} />
+          </Card>
           <AdminOrderPaymentCard
             paymentMethod={order.payment_method}
             paymentStatus={order.payment_status}
