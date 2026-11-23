@@ -184,7 +184,7 @@ export function RentalBookingForm({
         <p>No rental products are currently listed. Contact us to ask about availability.</p>
         <Link
           href="/contact"
-          className="mt-2 inline-flex font-medium text-brand-700 underline underline-offset-2"
+          className="mt-2 inline-flex min-h-11 items-center rounded-lg font-medium text-brand-700 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         >
           Contact Classic Computers
         </Link>
@@ -231,7 +231,7 @@ export function RentalBookingForm({
   const adjustedStepIndex = adjustedSteps.findIndex((step) => step.id === currentStep);
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} aria-busy={isPending || isCheckingAvailability} className="space-y-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Progress Indicator */}
@@ -586,7 +586,7 @@ export function RentalBookingForm({
 
       <Link
         href="/rentals"
-        className="block text-center text-sm font-medium text-slate-600 transition-colors hover:text-brand-700"
+        className="flex min-h-11 items-center justify-center rounded-lg text-center text-sm font-medium text-slate-600 transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
       >
         Cancel and return to rentals
       </Link>
