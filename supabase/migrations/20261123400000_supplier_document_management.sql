@@ -60,7 +60,7 @@ language plpgsql security definer set search_path=''
 as $function$
 declare
  v_user uuid:=auth.uid();v_record_supplier uuid;v_document_id uuid;
- v_extension text;v_expected_path text;
+ v_extension text;v_object_size bigint;v_object_mime text;v_object_size bigint;v_object_mime text;
 begin
  if v_user is null or not public.has_permission(v_user,'suppliers.documents.manage') then
   raise exception 'Missing permission: suppliers.documents.manage' using errcode='42501';
@@ -74,7 +74,13 @@ begin
  if p_description is not null and length(p_description)>1000 then raise exception 'Document description is too long' using errcode='22023'; end if;
  v_extension:=case p_mime_type when 'application/pdf' then 'pdf' when 'image/jpeg' then 'jpg' when 'image/png' then 'png' when 'image/webp' then 'webp' when 'text/csv' then 'csv' else 'xlsx' end;
  if p_storage_path !~* ('^'||p_supplier_id::text||'/[0-9a-f-]{36}\.'||v_extension||'$') then raise exception 'Supplier document storage path is invalid' using errcode='22023'; end if;
- if not exists(select 1 from storage.objects o where o.bucket_id='supplier-documents' and o.name=p_storage_path) then raise exception 'Uploaded supplier document could not be verified' using errcode='P0002'; end if;
+ select (o.metadata->>'size')::bigint,o.metadata->>'mimetype'
+ into v_object_size,v_object_mime
+ from storage.objects o where o.bucket_id='supplier-documents' and o.name=p_storage_path;
+ if not found then raise exception 'Uploaded supplier document could not be verified' using errcode='P0002'; end if;
+ if v_object_size is distinct from p_file_size_bytes or v_object_mime is distinct from p_mime_type then
+  raise exception 'Uploaded document metadata does not match the stored object' using errcode='22023';
+ end if;
  case p_record_type
   when 'supplier' then select s.id into v_record_supplier from public.suppliers s where s.id=p_record_id;
   when 'purchase_order' then select po.supplier_id into v_record_supplier from public.purchase_orders po where po.id=p_record_id;
