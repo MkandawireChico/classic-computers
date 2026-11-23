@@ -161,10 +161,10 @@ export default async function AdminDashboardPage() {
             <Card className="border-slate-200 shadow-[0_3px_16px_rgba(15,23,42,0.04)]">
               <CardHeader className="mb-3 flex flex-row items-start justify-between gap-3">
                 <div><CardTitle>Recent orders</CardTitle><p className="mt-1 text-xs text-slate-500">The latest orders recorded by the store.</p></div>
-                <Link href="/admin/orders" className="shrink-0 text-xs font-bold text-brand-700 hover:text-brand-900">View all ↗</Link>
+                <Link href="/admin/orders" className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2 text-xs font-bold text-brand-700 transition-colors hover:bg-brand-50 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">View all ↗</Link>
               </CardHeader>
               {recentOrders.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">No orders recorded yet.</p>
+                <p role="status" className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">No orders recorded yet.</p>
               ) : (
                 <div className="divide-y divide-slate-100">
                   {recentOrders.map((order) => (
@@ -183,9 +183,9 @@ export default async function AdminDashboardPage() {
             <Card className="border-slate-200 shadow-[0_3px_16px_rgba(15,23,42,0.04)]">
               <CardHeader className="mb-3 flex flex-row items-start justify-between gap-3">
                 <div><CardTitle>Recent customers</CardTitle><p className="mt-1 text-xs text-slate-500">Recently created customer accounts.</p></div>
-                <Link href="/admin/customers" className="shrink-0 text-xs font-bold text-brand-700 hover:text-brand-900">View all ↗</Link>
+                <Link href="/admin/customers" className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2 text-xs font-bold text-brand-700 transition-colors hover:bg-brand-50 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">View all ↗</Link>
               </CardHeader>
-              {recentCustomers.length === 0 ? <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">No customer accounts recorded yet.</p> : (
+              {recentCustomers.length === 0 ? <p role="status" className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">No customer accounts recorded yet.</p> : (
                 <div className="divide-y divide-slate-100">
                   {recentCustomers.map((customer) => (
                     <Link key={customer.id} href={`/admin/customers/${customer.id}`} className="flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
@@ -202,9 +202,9 @@ export default async function AdminDashboardPage() {
             <Card className="border-slate-200 shadow-[0_3px_16px_rgba(15,23,42,0.04)]">
               <CardHeader className="mb-3 flex flex-row items-start justify-between gap-3">
                 <div><CardTitle>Recent reviews</CardTitle><p className="mt-1 text-xs text-slate-500">Recent customer feedback and moderation status.</p></div>
-                <Link href="/admin/reviews" className="shrink-0 text-xs font-bold text-brand-700 hover:text-brand-900">Moderate ↗</Link>
+                <Link href="/admin/reviews" className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2 text-xs font-bold text-brand-700 transition-colors hover:bg-brand-50 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Moderate ↗</Link>
               </CardHeader>
-              {recentReviews.length === 0 ? <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">No reviews recorded yet.</p> : (
+              {recentReviews.length === 0 ? <p role="status" className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">No reviews recorded yet.</p> : (
                 <div className="divide-y divide-slate-100">
                   {recentReviews.map((review) => (
                     <Link key={review.id} href="/admin/reviews" className="flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
@@ -221,9 +221,9 @@ export default async function AdminDashboardPage() {
             <Card className="border-slate-200 shadow-[0_3px_16px_rgba(15,23,42,0.04)]">
               <CardHeader className="mb-3 flex flex-row items-start justify-between gap-3">
                 <div><CardTitle>Inventory movements</CardTitle><p className="mt-1 text-xs text-slate-500">Latest stock adjustments and recorded movements.</p></div>
-                <Link href="/admin/inventory" className="shrink-0 text-xs font-bold text-brand-700 hover:text-brand-900">View stock ↗</Link>
+                <Link href="/admin/inventory" className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2 text-xs font-bold text-brand-700 transition-colors hover:bg-brand-50 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">View stock ↗</Link>
               </CardHeader>
-              {recentMovements.length === 0 ? <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">No inventory movements recorded yet.</p> : (
+              {recentMovements.length === 0 ? <p role="status" className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">No inventory movements recorded yet.</p> : (
                 <div className="divide-y divide-slate-100">
                   {recentMovements.map((movement) => (
                     <Link key={movement.id} href="/admin/inventory" className="flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
