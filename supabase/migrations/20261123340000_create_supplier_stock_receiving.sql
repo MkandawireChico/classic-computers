@@ -125,7 +125,7 @@ declare
   v_receipt_number text;
   v_line record;
   v_inventory_id uuid;
-  v_total numeric(14,2) := 0;
+  v_total numeric := 0;
   v_line_count integer;
   v_distinct_count integer;
 begin
