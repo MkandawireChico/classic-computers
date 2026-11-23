@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { recordRentalConditionAction, recordRentalPaymentAction } from "@/app/admin/rentals/actions";
+import { issueRentalInvoiceAction, recordRentalConditionAction, recordRentalPaymentAction } from "@/app/admin/rentals/actions";
 import type { AdminRentalDetail } from "@/lib/data/admin/rentals";
 import { formatMoney } from "@/lib/format/money";
 
@@ -27,6 +27,8 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
   const [conditionNotes, setConditionNotes] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [invoicePending, setInvoicePending] = useState(false);
+  const [invoiceFeedback, setInvoiceFeedback] = useState<string | null>(null);
 
   const paid = rental.paymentTransactions.reduce((sum, row) => sum + (row.transaction_type === "payment" ? row.amount : 0), 0);
   const refunded = rental.paymentTransactions.reduce((sum, row) => sum + (row.transaction_type === "refund" ? row.amount : 0), 0);
@@ -46,6 +48,17 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
   const hasRefund = refunded > 0;
   const latestReport = rental.conditionReports[rental.conditionReports.length - 1];
 
+  async function generateInvoice() {
+    if (invoicePending) return;
+    setInvoicePending(true); setInvoiceFeedback(null); setError(null);
+    try {
+      const result = await issueRentalInvoiceAction({ bookingId: rental.id });
+      if (!result.success) { setError(result.error); return; }
+      setInvoiceFeedback(`Invoice #${result.documentNumber} has been issued and is available in the customer invoice area.`);
+      router.refresh();
+    } catch { setError("Could not issue the rental invoice. Refresh and try again."); }
+    finally { setInvoicePending(false); }
+  }
   async function submitPayment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
@@ -87,6 +100,13 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       <section className="rounded-xl border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-bold text-slate-950">Rental payment ledger</h2>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <Button type="button" size="sm" isLoading={invoicePending} disabled={invoicePending || rental.total_charge === null || ["requested", "cancelled"].includes(rental.status)} onClick={generateInvoice}>
+            Issue rental invoice
+          </Button>
+          {invoiceFeedback ? <p role="status" aria-live="polite" className="text-xs text-emerald-700">{invoiceFeedback}</p> : null}
+        </div>
+        <p className="mt-2 text-xs text-slate-500">Creates one itemised MWK invoice from the agreed rental charge. Repeated requests return the existing invoice.</p>
         <p className="mt-1 text-xs leading-5 text-slate-500">Only record funds after confirming the payment or refund in the provider account. All rental charges and transactions use MWK.</p>
         <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
           <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Agreed charge</p><p className="mt-1 font-bold text-slate-950">{rental.total_charge === null ? "Not set" : formatMoney(rental.total_charge)}</p></div>
