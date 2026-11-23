@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(22);
+SELECT extensions.plan(25);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -387,6 +387,35 @@ SELECT extensions.throws_ok(
   '23503',
   NULL,
   'Inventory records with movement history cannot be deleted'
+);
+
+RESET ROLE;
+
+-- Reconciliation aggregates the complete ledger, including the sale and
+-- its compensating cancellation return.
+SET LOCAL ROLE service_role;
+
+SELECT extensions.is(
+  (SELECT net_quantity_delta::integer FROM public.inventory_movement_totals
+   WHERE inventory_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  0,
+  'Reconciliation sums all movement deltas rather than only recent rows'
+);
+
+SELECT extensions.is(
+  (SELECT movement_count::integer FROM public.inventory_movement_totals
+   WHERE inventory_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  2,
+  'Reconciliation counts both original and compensating movements'
+);
+
+SELECT extensions.is(
+  (SELECT quantity_on_hand - net_quantity_delta
+   FROM public.inventory i
+   JOIN public.inventory_movement_totals t ON t.inventory_id = i.id
+   WHERE i.id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  5::bigint,
+  'Reconciliation exposes the unexplained physical-to-ledger difference'
 );
 
 RESET ROLE;
