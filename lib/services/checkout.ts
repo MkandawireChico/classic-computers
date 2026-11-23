@@ -46,71 +46,87 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
 
   const client: SupabaseClient<Database> = user ? supabase : createAdminClient();
 
-  // Re-check publication, variant status and inventory because stock may
-  // change between viewing the cart and submitting checkout. Keep stale
-  // lines visible and stop submission so the customer must review the
-  // changed basket rather than unknowingly placing a different order.
-  const { data: cartItems, error: cartItemsError } = await (client.from("cart_items") as any)
-    .select("id, product_id, variant_id, products ( status ), product_variants ( status )")
-    .eq("cart_id", cartId);
-
-  if (cartItemsError || !cartItems) {
-    console.error("Checkout cart validation failed:", cartItemsError?.message);
-    return { success: false, error: "We could not verify your cart. Please return to your cart and try again." };
-  }
-
-  const productIds = Array.from(new Set((cartItems ?? []).map((row: any) => row.product_id)));
-  const { data: inventoryRows, error: inventoryError } = productIds.length
-    ? await (client.from("storefront_inventory_status" as any) as any)
-        .select("product_id, variant_id, status")
-        .in("product_id", productIds)
-    : { data: [], error: null };
-
-  if (inventoryError) {
-    console.error("Checkout inventory validation failed:", inventoryError.message);
-    return { success: false, error: "We could not verify product availability. Please return to your cart and try again." };
-  }
-
-  const staleIds = (cartItems ?? [])
-    .filter((row: any) => {
-      const inventory = (inventoryRows ?? []).find(
-        (entry: any) =>
-          entry.product_id === row.product_id &&
-          (row.variant_id ? entry.variant_id === row.variant_id : entry.variant_id === null),
-      );
-      const productAndVariantAvailable =
-        row.products?.status === "published" &&
-        (!row.variant_id || row.product_variants?.status === "active");
-      const stockAvailable = inventory && ["in_stock", "low_stock"].includes(inventory.status);
-      return !productAndVariantAvailable || !stockAvailable;
-    })
-    .map((row: any) => row.id);
-  const staleIdSet = new Set(staleIds);
   const orderedProductIds: string[] = [];
-  for (const row of cartItems ?? []) {
-    if (staleIdSet.has(row.id) || typeof row.product_id !== "string" || orderedProductIds.includes(row.product_id)) continue;
-    orderedProductIds.push(row.product_id);
-  }
 
-  if (staleIds.length > 0) {
-    // Keep unavailable lines in the cart so the customer can see and remove
-    // them. Never change the basket behind the customer's back.
-    return {
-      success: false,
-      error: "Stock changed while you were checking out. Please review your cart, remove unavailable items and submit your order again.",
-    };
-  }
+  if (checkoutCart.converted && checkoutCart.orderId) {
+    // Reuse the original order's product list for cache revalidation when
+    // recovering a checkout whose first response was lost.
+    const { data: previousOrderItems, error: previousItemsError } = await (client.from("order_items") as any)
+      .select("product_id")
+      .eq("order_id", checkoutCart.orderId);
+    if (previousItemsError) {
+      console.error("Checkout retry product lookup failed:", previousItemsError.message);
+    } else {
+      for (const item of previousOrderItems ?? []) {
+        if (typeof item.product_id === "string" && !orderedProductIds.includes(item.product_id)) {
+          orderedProductIds.push(item.product_id);
+        }
+      }
+    }
+  } else {
+    // Re-check publication, variant status and inventory because stock may
+    // change between viewing the cart and submitting checkout. Keep stale
+    // lines visible and stop submission so the customer must review the
+    // changed basket rather than unknowingly placing a different order.
+    const { data: cartItems, error: cartItemsError } = await (client.from("cart_items") as any)
+      .select("id, product_id, variant_id, products ( status ), product_variants ( status )")
+      .eq("cart_id", cartId);
 
-  const { data: remaining, error: remainingError } = await (client.from("cart_items") as any)
-    .select("id")
-    .eq("cart_id", cartId)
-    .limit(1);
-  if (remainingError) {
-    console.error("Checkout remaining-cart verification failed:", remainingError.message);
-    return { success: false, error: "We could not verify the items in your cart. Please return to your cart and try again." };
-  }
-  if (!remaining || remaining.length === 0) {
-    return { success: false, error: "The items in your cart are no longer available." };
+    if (cartItemsError || !cartItems) {
+      console.error("Checkout cart validation failed:", cartItemsError?.message);
+      return { success: false, error: "We could not verify your cart. Please return to your cart and try again." };
+    }
+
+    const productIds = Array.from(new Set((cartItems ?? []).map((row: any) => row.product_id)));
+    const { data: inventoryRows, error: inventoryError } = productIds.length
+      ? await (client.from("storefront_inventory_status" as any) as any)
+          .select("product_id, variant_id, status")
+          .in("product_id", productIds)
+      : { data: [], error: null };
+
+    if (inventoryError) {
+      console.error("Checkout inventory validation failed:", inventoryError.message);
+      return { success: false, error: "We could not verify product availability. Please return to your cart and try again." };
+    }
+
+    const staleIds = (cartItems ?? [])
+      .filter((row: any) => {
+        const inventory = (inventoryRows ?? []).find(
+          (entry: any) =>
+            entry.product_id === row.product_id &&
+            (row.variant_id ? entry.variant_id === row.variant_id : entry.variant_id === null),
+        );
+        const productAndVariantAvailable =
+          row.products?.status === "published" &&
+          (!row.variant_id || row.product_variants?.status === "active");
+        const stockAvailable = inventory && ["in_stock", "low_stock"].includes(inventory.status);
+        return !productAndVariantAvailable || !stockAvailable;
+      })
+      .map((row: any) => row.id);
+    const staleIdSet = new Set(staleIds);
+    for (const row of cartItems ?? []) {
+      if (staleIdSet.has(row.id) || typeof row.product_id !== "string" || orderedProductIds.includes(row.product_id)) continue;
+      orderedProductIds.push(row.product_id);
+    }
+
+    if (staleIds.length > 0) {
+      return {
+        success: false,
+        error: "Stock changed while you were checking out. Please review your cart, remove unavailable items and submit your order again.",
+      };
+    }
+
+    const { data: remaining, error: remainingError } = await (client.from("cart_items") as any)
+      .select("id")
+      .eq("cart_id", cartId)
+      .limit(1);
+    if (remainingError) {
+      console.error("Checkout remaining-cart verification failed:", remainingError.message);
+      return { success: false, error: "We could not verify the items in your cart. Please return to your cart and try again." };
+    }
+    if (!remaining || remaining.length === 0) {
+      return { success: false, error: "The items in your cart are no longer available." };
+    }
   }
 
   // Guest delivery address is now passed as structured fields directly to
