@@ -10,6 +10,15 @@ function entityHref(notification: AdminNotification): string | null {
   if (notification.related_entity_type === "order" && notification.related_entity_id) {
     return `/admin/orders/${notification.related_entity_id}`;
   }
+  if (notification.related_entity_type === "purchase_order" && notification.related_entity_id) {
+    return `/admin/purchase-orders/${notification.related_entity_id}`;
+  }
+  if (notification.related_entity_type === "procurement_budget") {
+    return "/admin/procurement-budgets";
+  }
+  if (notification.related_entity_type === "supplier_contract" || notification.related_entity_type === "supplier_compliance") {
+    return "/admin/supplier-lifecycle";
+  }
   return null;
 }
 
