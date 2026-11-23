@@ -53,7 +53,7 @@ export default async function OrdersPage() {
               key={order.id}
               className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition-shadow hover:shadow-panel sm:p-5"
             >
-              <Link href={`/account/orders/${order.id}`} className="group flex min-h-11 items-start justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+              <Link href={`/account/orders/${order.id}`} className="group flex min-h-11 items-start justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="break-all text-base font-bold text-navy-950">{order.order_number}</p>
@@ -94,7 +94,7 @@ export default async function OrdersPage() {
                 <ul className="mt-4 divide-y divide-slate-100 border-t border-surface-border">
                   {Array.from(new Map(order.items.map((item) => [item.product_id, item])).values()).map((item) => (
                     <li key={item.product_id} className="py-3">
-                      <p className="text-sm font-semibold text-navy-950">{item.product_name_snapshot}</p>
+                      <p className="break-words text-sm font-semibold text-navy-950">{item.product_name_snapshot}</p>
                       <CustomerReviewAction
                         type="product"
                         transactionId={order.id}
