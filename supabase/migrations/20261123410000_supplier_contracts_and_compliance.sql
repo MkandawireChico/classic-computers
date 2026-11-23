@@ -96,9 +96,9 @@ create trigger supplier_compliance_events_append_only before update or delete on
 create policy "compliance readers can read suppliers" on public.suppliers for select to authenticated
  using(public.has_permission(auth.uid(),'suppliers.compliance.read'));
 create policy "compliance readers can read supplier documents" on public.supplier_documents for select to authenticated
- using(public.has_permission(auth.uid(),'suppliers.compliance.read'));
+ using(public.has_permission(auth.uid(),'suppliers.compliance.read') or public.has_permission(auth.uid(),'suppliers.compliance.manage'));
 create policy "compliance readers can download supplier evidence" on storage.objects for select to authenticated
- using(bucket_id='supplier-documents' and public.has_permission(auth.uid(),'suppliers.compliance.read'));
+ using(bucket_id='supplier-documents' and (public.has_permission(auth.uid(),'suppliers.compliance.read') or public.has_permission(auth.uid(),'suppliers.compliance.manage')));
 
 create table public.supplier_compliance_profiles(
  supplier_id uuid primary key references public.suppliers(id) on delete restrict,
@@ -291,7 +291,7 @@ end;
 $function$;
 
 create or replace function public.enforce_supplier_compliance_eligibility()
-returns trigger language plpgsql set search_path=''
+returns trigger language plpgsql security definer set search_path=''
 as $function$
 declare v_supplier_id uuid;v_status text;
 begin
@@ -302,7 +302,7 @@ begin
 end;
 $function$;
 create or replace function public.initialize_supplier_compliance()
-returns trigger language plpgsql set search_path=''
+returns trigger language plpgsql security definer set search_path=''
 as $function$
 begin
  insert into public.supplier_compliance_profiles(supplier_id,status,decision_reason)
