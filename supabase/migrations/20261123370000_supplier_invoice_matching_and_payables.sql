@@ -66,6 +66,17 @@ create policy "supplier finance readers can read invoice payments"
 on public.supplier_invoice_payments for select to authenticated
 using(public.has_permission(auth.uid(),'suppliers.finance.read'));
 
+-- Finance readers need supplier and GRN snapshots to reconcile accounts payable.
+create policy "supplier finance readers can read supplier records"
+on public.suppliers for select to authenticated
+using(public.has_permission(auth.uid(),'suppliers.finance.read'));
+create policy "supplier finance readers can read goods received notes"
+on public.stock_receipts for select to authenticated
+using(public.has_permission(auth.uid(),'suppliers.finance.read'));
+create policy "supplier finance readers can read goods received lines"
+on public.stock_receipt_items for select to authenticated
+using(public.has_permission(auth.uid(),'suppliers.finance.read'));
+
 create or replace function public.reject_supplier_finance_mutation()
 returns trigger language plpgsql set search_path=''
 as $function$
@@ -128,7 +139,7 @@ begin
   raise exception 'Supplier invoice reference differs from the reference recorded on a goods-received note' using errcode='22023';
  end if;
  v_requested_total:=round(p_total_amount,2);
- if v_requested_total is null or v_requested_total<=0 or v_requested_total<>round(v_receipt_total,2) then
+ if v_requested_total is null or v_requested_total<=0 or p_total_amount>999999999999.99 or v_requested_total<>round(v_receipt_total,2) then
   raise exception 'Invoice total must equal the total value of the matched goods-received notes' using errcode='22023';
  end if;
  v_number:='SIN-'||to_char(clock_timestamp(),'YYYYMMDD')||'-'||lpad(nextval('public.supplier_invoice_number_seq')::text,6,'0');
@@ -164,7 +175,7 @@ begin
  if v_user is null or not public.has_permission(v_user,'suppliers.finance.manage') then raise exception 'Missing permission: suppliers.finance.manage' using errcode='42501'; end if;
  select * into v_invoice from public.supplier_invoices where id=p_supplier_invoice_id for update;
  if not found then raise exception 'Supplier invoice not found' using errcode='P0002'; end if;
- if p_amount is null or p_amount<=0 then raise exception 'Payment amount must be positive' using errcode='22023'; end if;
+ if p_amount is null or round(p_amount,2)<=0 or p_amount>999999999999.99 then raise exception 'Payment amount must be positive and within the supported limit' using errcode='22023'; end if;
  if p_provider_checked is distinct from true then raise exception 'Verify the supplier payment reference before recording payment' using errcode='22023'; end if;
  if p_payment_method not in ('bank_transfer','cash','cheque','mobile_money','other') then raise exception 'Invalid payment method' using errcode='22023'; end if;
  if v_provider is null or length(v_provider)>80 or v_reference is null or length(v_reference)>120 then raise exception 'A valid provider and payment reference are required' using errcode='22023'; end if;
