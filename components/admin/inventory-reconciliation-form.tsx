@@ -53,7 +53,7 @@ export function InventoryReconciliationForm({
   return (
     <form onSubmit={handleSubmit} className="mt-4 space-y-3 rounded-xl border border-status-warning/40 bg-status-warning/5 p-4">
       <div>
-        <h3 className="text-sm font-semibold text-navy-950">Record a verified opening-balance correction</h3>
+        <h3 className="text-sm font-semibold text-navy-950">Record a verified ledger correction</h3>
         <p className="mt-1 text-xs leading-5 text-slate-600">
           This appends a correction to the immutable ledger so its net total matches the verified physical count. It does not change the physical stock quantity. Use only after a physical count and review of available records.
         </p>
