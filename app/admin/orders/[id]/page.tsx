@@ -32,7 +32,7 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
         backLabel="Back to orders"
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <section aria-label="Order and customer information" className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader>
@@ -41,14 +41,14 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
             <div className="divide-y divide-surface-border">
               {order.items.map((item) => (
                 <div key={item.id} className="flex items-center justify-between py-2 text-sm">
-                  <div>
-                    <p className="font-medium text-gray-900">{item.product_name_snapshot}</p>
-                    <p className="text-xs text-gray-500">
+                  <div className="min-w-0 flex-1">
+                    <p className="break-words font-medium text-gray-900">{item.product_name_snapshot}</p>
+                    <p className="break-words text-xs text-gray-500">
                       {item.sku_snapshot} · {item.quantity} × {formatMoney(item.unit_price)}
                       {item.discount_amount > 0 ? ` (−${formatMoney(item.discount_amount)})` : ""}
                     </p>
                   </div>
-                  <p className="font-medium text-gray-900">{formatMoney(item.line_total)}</p>
+                  <p className="shrink-0 font-medium tabular-nums text-gray-900">{formatMoney(item.line_total)}</p>
                 </div>
               ))}
             </div>
@@ -76,10 +76,10 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
                 <CardTitle>Delivery details</CardTitle>
               </CardHeader>
               {order.delivery_snapshot ? (
-                <div className="space-y-1 text-sm text-slate-700">
+                <div className="space-y-1 break-words text-sm text-slate-700">
                   {order.delivery_snapshot.full_name ? <p className="font-semibold text-slate-950">{order.delivery_snapshot.full_name}</p> : null}
-                  {order.delivery_snapshot.line1 ? <p>{order.delivery_snapshot.line1}</p> : null}
-                  {order.delivery_snapshot.line2 ? <p>{order.delivery_snapshot.line2}</p> : null}
+                  {order.delivery_snapshot.line1 ? <p className="break-words">{order.delivery_snapshot.line1}</p> : null}
+                  {order.delivery_snapshot.line2 ? <p className="break-words">{order.delivery_snapshot.line2}</p> : null}
                   <p>{[order.delivery_snapshot.city, order.delivery_snapshot.district].filter(Boolean).join(", ") || "Location not recorded"}</p>
                   {order.delivery_snapshot.phone ? <a href={`tel:${order.delivery_snapshot.phone}`} className="mt-2 inline-flex font-semibold text-brand-700 hover:text-brand-900">{order.delivery_snapshot.phone}</a> : null}
                   <p className="pt-2 text-xs text-slate-500">Address snapshot captured when the order was placed.</p>
@@ -100,9 +100,9 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
               <CardTitle>Status history</CardTitle>
             </CardHeader>
             {order.statusHistory.length === 0 ? (
-              <p className="text-sm text-gray-500">No history yet.</p>
+              <p role="status" className="text-sm text-gray-500">No order status history has been recorded.</p>
             ) : (
-              <ol className="space-y-2 border-l border-surface-border pl-4">
+              <ol aria-label="Order status history" className="space-y-2 border-l border-surface-border pl-4">
                 {order.statusHistory.map((event, i) => (
                   <li key={i} className="text-sm text-gray-600">
                     <span className="font-medium capitalize text-gray-900">{event.to_status.replace(/_/g, " ")}</span>
@@ -152,9 +152,9 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
           <Card>
             <CardHeader><CardTitle>Verified transactions</CardTitle></CardHeader>
             {order.paymentTransactions.length === 0 ? (
-              <p className="text-sm text-gray-500">No verified payment or refund transactions recorded.</p>
+              <p role="status" className="text-sm text-gray-500">No verified payment or refund transactions recorded.</p>
             ) : (
-              <ol className="space-y-3">
+              <ol aria-label="Verified payment and refund transactions" className="space-y-3">
                 {order.paymentTransactions.map((transaction) => (
                   <li key={transaction.id} className="rounded-lg border border-slate-200 p-3 text-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -173,9 +173,9 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
               <CardTitle>Payment status history</CardTitle>
             </CardHeader>
             {order.paymentHistory.length === 0 ? (
-              <p className="text-sm text-gray-500">No payment status changes recorded.</p>
+              <p role="status" className="text-sm text-gray-500">No payment status changes recorded.</p>
             ) : (
-              <ol className="space-y-3 border-l border-surface-border pl-4">
+              <ol aria-label="Payment status history" className="space-y-3 border-l border-surface-border pl-4">
                 {order.paymentHistory.map((event, index) => (
                   <li key={index} className="text-sm text-gray-600">
                     <p className="font-semibold capitalize text-gray-900">
@@ -213,16 +213,16 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
             </CardHeader>
             <div className="space-y-2 text-sm">
               <div>
-                <p className="font-semibold text-slate-950">{order.customer_name ?? order.guest_name ?? "Customer details unavailable"}</p>
+                <p className="break-words font-semibold text-slate-950">{order.customer_name ?? order.guest_name ?? "Customer details unavailable"}</p>
                 <p className="text-xs text-slate-500">{order.customer_id ? "Registered customer" : "Guest checkout"}</p>
               </div>
               {order.customer_phone || order.guest_phone ? (
-                <a href={`tel:${order.customer_phone ?? order.guest_phone}`} className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 font-semibold text-slate-700 hover:border-brand-300 hover:text-brand-800">
+                <a href={`tel:${order.customer_phone ?? order.guest_phone}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-surface-border px-3 py-2 font-semibold text-slate-700 transition hover:border-brand-300 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                   <span aria-hidden="true">☎</span>{order.customer_phone ?? order.guest_phone}
                 </a>
               ) : <p className="text-xs text-slate-500">No phone number supplied.</p>}
               {order.guest_email ? (
-                <a href={`mailto:${order.guest_email}`} className="block break-all text-sm font-medium text-brand-700 hover:text-brand-900">{order.guest_email}</a>
+                <a href={`mailto:${order.guest_email}`} className="inline-flex min-h-11 max-w-full items-center break-all text-sm font-medium text-brand-700 transition hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">{order.guest_email}</a>
               ) : null}
               {!order.customer_id ? <Badge variant="neutral">Guest order</Badge> : null}
               <div className="border-t border-slate-100 pt-3 text-xs text-slate-500">
@@ -239,7 +239,7 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
               <CardHeader>
                 <CardTitle>Customer notes</CardTitle>
               </CardHeader>
-              <p className="whitespace-pre-line text-sm text-gray-700">{order.notes}</p>
+              <p className="whitespace-pre-wrap break-words text-sm text-gray-700">{order.notes}</p>
             </Card>
           ) : null}
 
@@ -250,7 +250,7 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
             <InternalNotesEditor orderId={order.id} initialNotes={order.internal_notes ?? ""} />
           </Card>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
