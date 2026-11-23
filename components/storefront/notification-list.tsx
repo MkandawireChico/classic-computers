@@ -81,13 +81,13 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
 
   if (notifications.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-8">
+      <div className="rounded-xl border border-dashed border-surface-border bg-white p-6 text-center sm:p-8">
         <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-4 text-slate-300">
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
-        <h3 className="text-lg font-bold text-slate-950">No notifications yet</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-600">Important order, service and account updates will appear here.</p>
+        <h3 className="text-lg font-bold text-navy-950">No notifications yet</h3>
+        <p className="mt-2 text-sm leading-6 text-navy-700">Important order, service and account updates will appear here.</p>
       </div>
     );
   }
@@ -111,14 +111,14 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
         {notifications.map((n) => {
           const href = notificationLink(n);
           const content = (
-            <div className={`rounded-xl border p-4 transition-colors sm:p-5 ${n.is_read ? "border-slate-200 bg-white" : "border-brand-200 bg-brand-50/70"}`}>
+            <div className={`rounded-xl border p-4 transition-colors sm:p-5 ${n.is_read ? "border-surface-border bg-white" : "border-brand-200 bg-brand-50/70"}`}>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-3">
-                    <p className="text-base font-bold text-slate-950">{n.title}</p>
+                    <p className="text-base font-bold text-navy-950">{n.title}</p>
                     {!n.is_read ? <Badge variant="info" className="text-xs">Unread</Badge> : null}
                   </div>
-                  {n.body ? <p className="mt-2 text-sm text-slate-600">{n.body}</p> : null}
+                  {n.body ? <p className="mt-2 text-sm text-navy-700">{n.body}</p> : null}
                   <time dateTime={n.created_at} className="mt-3 block text-xs text-slate-500">
                     {new Date(n.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre", year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                   </time>
@@ -142,7 +142,7 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
                   disabled={isPending}
                   onClick={() => markRead(n.id)}
                   aria-label={`Mark "${n.title}" as read`}
-                  className="min-h-11 min-w-11 shrink-0 self-start rounded-lg border border-slate-200 bg-white p-3 text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 disabled:opacity-50"
+                  className="min-h-11 min-w-11 shrink-0 self-start rounded-lg border border-surface-border bg-white p-3 text-navy-700 transition-colors hover:bg-surface-muted hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
