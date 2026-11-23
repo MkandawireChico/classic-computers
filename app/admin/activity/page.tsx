@@ -40,9 +40,9 @@ export default async function AdminActivityLogPage() {
           </div>
         </Card>
       ) : (
-        <div className="space-y-3">
+        <ol aria-label="Recent audited events" className="space-y-3">
           {entries.map((entry) => (
-            <Card key={entry.id} className="!p-4 sm:!p-5">
+            <li key={entry.id}><Card className="!p-4 sm:!p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -64,7 +64,7 @@ export default async function AdminActivityLogPage() {
               ) : null}
             </Card>
           ))}
-        </div>
+        </ol>
       )}
     </div>
   );
