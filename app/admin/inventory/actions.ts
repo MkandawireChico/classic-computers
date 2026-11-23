@@ -62,3 +62,47 @@ export async function adjustInventoryAction(input: unknown) {
   revalidatePath(`/admin/inventory/${d.inventoryId}`);
   return { success: true as const };
 }
+
+export async function recordInventoryReconciliationAction(input: unknown) {
+  try {
+    await requirePermission("inventory.adjust");
+  } catch (e) {
+    if (e instanceof AuthorizationError) {
+      return { success: false as const, error: "You don't have permission to reconcile inventory." };
+    }
+    throw e;
+  }
+
+  const schema = z.object({
+    inventoryId: z.string().uuid(),
+    note: z.string().trim().min(10, "Explain how the physical stock count was verified.").max(500),
+  });
+  const parsed = schema.safeParse(input);
+  if (!parsed.success) {
+    return { success: false as const, error: parsed.error.issues[0]?.message ?? "Invalid reconciliation details." };
+  }
+
+  const supabase = createClient();
+  const { data, error } = await supabase.rpc("record_inventory_reconciliation" as any, {
+    p_inventory_id: parsed.data.inventoryId,
+    p_note: parsed.data.note,
+  } as any);
+
+  if (error) {
+    const message = error.message ?? "";
+    if (message.includes("already reconciled")) {
+      return { success: false as const, error: "This inventory record is already reconciled. Refresh the page." };
+    }
+    if (message.includes("not found")) {
+      return { success: false as const, error: "The inventory record no longer exists. Refresh the page." };
+    }
+    if (message.includes("permission")) {
+      return { success: false as const, error: "You don't have permission to reconcile inventory." };
+    }
+    return { success: false as const, error: "Could not record the reconciliation. Verify the physical count and try again." };
+  }
+
+  revalidatePath("/admin/inventory");
+  revalidatePath(`/admin/inventory/${parsed.data.inventoryId}`);
+  return { success: true as const, difference: Number(data) };
+}
