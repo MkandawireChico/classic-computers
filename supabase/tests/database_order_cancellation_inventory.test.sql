@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(14);
+SELECT extensions.plan(16);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -251,6 +251,28 @@ SELECT extensions.throws_ok(
   '23505',
   'duplicate key value violates unique constraint "inventory_product_without_variant_unique_idx"',
   'A product without variants has exactly one inventory row'
+);
+
+-- Checkout must preserve stock already reserved for another commitment.
+-- The inventory row currently has five units after the cancellation test.
+UPDATE public.inventory
+SET quantity_reserved = 2
+WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid;
+
+SELECT extensions.throws_ok(
+  $UPDATE public.inventory
+    SET quantity_on_hand = quantity_on_hand - 4
+    WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid$,
+  '23514',
+  'new row for relation "inventory" violates check constraint "inventory_reserved_not_above_on_hand_check"',
+  'Checkout stock deduction is rejected when it would consume reserved units'
+);
+
+SELECT extensions.is(
+  (SELECT quantity_on_hand FROM public.inventory
+   WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  5,
+  'A rejected checkout leaves physical stock unchanged'
 );
 
 
