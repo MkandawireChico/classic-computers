@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import * as rentalService from "@/lib/services/admin/rentals";
+import { issueRentalInvoice } from "@/lib/services/admin/business-documents";
 
 export async function updateRentalStatusAction(input: unknown) {
   const result = await rentalService.updateRentalStatus(input);
@@ -49,6 +50,17 @@ export async function recordRentalConditionAction(input: unknown) {
   const result = await rentalService.recordRentalCondition(input);
   if (result.success && typeof input === "object" && input && "bookingId" in input) {
     revalidatePath(`/admin/rentals/${(input as any).bookingId}`);
+  }
+  return result;
+}
+
+export async function issueRentalInvoiceAction(input: unknown) {
+  const result = await issueRentalInvoice(input);
+  if (result.success && typeof input === "object" && input && "bookingId" in input) {
+    const bookingId = (input as any).bookingId;
+    revalidatePath(`/admin/rentals/${bookingId}`);
+    revalidatePath("/admin/invoices");
+    revalidatePath("/account/invoices");
   }
   return result;
 }
