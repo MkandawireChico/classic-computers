@@ -118,7 +118,6 @@ begin
  select * into v_budget from public.procurement_budgets where id=p_budget_id for update;
  if not found or v_budget.status<>'draft' then raise exception 'Only draft budgets can be submitted' using errcode='55000'; end if;
  update public.procurement_budgets set status='submitted',submitted_by=auth.uid(),submitted_at=now() where id=p_budget_id;
- update public.procurement_budget_revisions set status='submitted' where budget_id=p_budget_id and revision=v_budget.revision;
  insert into public.procurement_budget_events(budget_id,event_type,actor_id,event_data)
  values(p_budget_id,'submitted',auth.uid(),jsonb_build_object('revision',v_budget.revision));
  perform public.log_audit_event('procurement.budget_submitted','procurement_budget',p_budget_id,jsonb_build_object('revision',v_budget.revision));
@@ -151,8 +150,6 @@ begin
  end if;
  update public.procurement_budgets set status=case when p_approve then 'approved' else 'rejected' end,
   approved_by=auth.uid(),approved_at=now(),decision_reason=nullif(btrim(p_reason),'') where id=p_budget_id;
- update public.procurement_budget_revisions set status=case when p_approve then 'approved' else 'rejected' end
- where budget_id=p_budget_id and revision=v_budget.revision;
  insert into public.procurement_budget_events(budget_id,event_type,actor_id,reason,event_data)
  values(p_budget_id,case when p_approve then 'approved' else 'rejected' end,auth.uid(),nullif(btrim(p_reason),''),
   jsonb_build_object('revision',v_budget.revision,'annual_limit',v_budget.annual_limit,'existing_commitments',v_committed));
