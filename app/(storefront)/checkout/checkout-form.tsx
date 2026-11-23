@@ -139,7 +139,7 @@ export function CheckoutForm({
   }
 
   return (
-    <form action={handleSubmit} className="space-y-6 sm:space-y-8">
+    <form action={handleSubmit} aria-busy={isPending} className="space-y-6 sm:space-y-8">
       {hasUnavailableItems ? (
         <Alert variant="warning">
           Some products in your cart are unavailable. Remove them before placing your order. <Link href="/cart" className="font-bold underline underline-offset-2">Review your cart</Link>.
@@ -156,7 +156,7 @@ export function CheckoutForm({
       ) : null}
 
       {!isAuthenticated ? (
-        <fieldset className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+        <fieldset disabled={isPending} className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 transition-opacity disabled:opacity-70 sm:p-6">
           <legend className="px-3 text-lg font-extrabold text-navy-950">Your details</legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
@@ -208,7 +208,7 @@ export function CheckoutForm({
         </p>
       )}
 
-      <fieldset className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+      <fieldset disabled={isPending} className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 transition-opacity disabled:opacity-70 sm:p-6">
         <legend className="px-3 text-lg font-extrabold text-navy-950">Fulfillment</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <label
@@ -334,7 +334,7 @@ export function CheckoutForm({
         ) : null}
       </fieldset>
 
-      <fieldset className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+      <fieldset disabled={isPending} className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 transition-opacity disabled:opacity-70 sm:p-6">
         <legend className="px-3 text-lg font-extrabold text-navy-950">Payment method</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           {enabledMethods.map((method) => (
