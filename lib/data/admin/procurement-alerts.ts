@@ -55,6 +55,10 @@ export async function getProcurementAlerts(permissions: Set<string>) {
       ? readAll((from, to) => (db.from("supplier_compliance_register" as any) as any).select("id,supplier_id,requirement_name,is_required,status,effective_status,expires_at").not("expires_at", "is", null).order("expires_at").order("id").range(from, to), "supplier compliance")
       : Promise.resolve([]),
   ]);
+  if (budgets.error) {
+    console.error("getProcurementAlerts budgets:", budgets.error.message);
+    throw new Error("Could not load procurement alerts. Refresh and try again.");
+  }
   const alerts: ProcurementAlert[] = [];
   const now = new Date();
   const year = Number(new Intl.DateTimeFormat("en", { timeZone: "Africa/Blantyre", year: "numeric" }).format(now));
