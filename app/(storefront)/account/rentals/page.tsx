@@ -30,15 +30,15 @@ export default async function AccountRentalsPage() {
       <AccountPageHeader eyebrow="Services · Equipment hire" title="My rentals" description="Review booking periods, quantities and current status." />
 
       {rentals.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-7 text-center shadow-sm sm:p-9">
+        <div className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm sm:p-9">
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-4 text-slate-300">
             <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
             <line x1="16" x2="16" y1="2" y2="6" />
             <line x1="8" x2="8" y1="2" y2="6" />
             <line x1="3" x2="21" y1="10" y2="10" />
           </svg>
-          <h3 className="text-lg font-bold text-slate-950">No rental bookings yet</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-600">Explore available equipment and request a rental when you need it.</p>
+          <h3 className="text-lg font-bold text-navy-950">No rental bookings yet</h3>
+          <p className="mt-2 text-sm leading-6 text-navy-700">Explore available equipment and request a rental when you need it.</p>
           <Link
             href="/rentals"
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
@@ -57,15 +57,15 @@ export default async function AccountRentalsPage() {
           {rentals.map((r) => (
             <article
               key={r.id}
-              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-panel sm:p-5"
+              className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition-shadow hover:shadow-panel sm:p-5"
             >
               <Link href={`/account/rentals/${r.id}`} className="group flex items-start justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-base font-bold text-slate-950">{r.product_name ?? "Rental"}</p>
+                    <p className="text-base font-bold text-navy-950">{r.product_name ?? "Rental"}</p>
                     <Badge variant={STATUS_VARIANT[r.status] ?? "info"} className="text-xs">{r.status.replace(/_/g, " ")}</Badge>
                   </div>
-                  <p className="mt-2 text-sm text-slate-700">
+                  <p className="mt-2 text-sm text-navy-700">
                     {formatDate(r.start_date)} to {formatDate(r.end_date)} · Quantity {r.quantity}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">Booked {formatDate(r.created_at)}</p>
