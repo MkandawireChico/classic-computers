@@ -12,7 +12,7 @@ export function StudentDecisionControls({ verificationId, status }: { verificati
   const [error, setError] = useState<string | null>(null);
 
   if (status !== "pending") {
-    return <p className="text-sm text-gray-500">This verification has already been {status}.</p>;
+    return <p role="status" className="text-sm text-gray-500">This verification has already been {status}.</p>;
   }
 
   function decide(decision: "approved" | "rejected") {
@@ -25,9 +25,9 @@ export function StudentDecisionControls({ verificationId, status }: { verificati
   }
 
   return (
-    <div className="space-y-2">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
-      <div aria-busy={isPending} className="flex flex-wrap gap-2">
+    <div aria-busy={isPending} className="space-y-2">
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
+      <div className="flex flex-wrap gap-2">
         <Button size="sm" isLoading={isPending} disabled={isPending} onClick={() => decide("approved")}>
           Approve
         </Button>
