@@ -1,0 +1,173 @@
+-- Order cancellation restores checkout stock from the immutable movement ledger.
+-- Run only on the disposable local Supabase database after applying migrations.
+
+CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
+
+SELECT extensions.plan(4);
+
+SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+
+INSERT INTO auth.users (
+  id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+) VALUES (
+  'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+  'authenticated',
+  'authenticated',
+  'order-cancel-stock-test@example.invalid',
+  '',
+  now(),
+  '{"provider":"email","providers":["email"]}'::jsonb,
+  '{"full_name":"Order Cancellation Test"}'::jsonb,
+  now(),
+  now()
+);
+
+INSERT INTO public.roles (id, name, description)
+VALUES (
+  'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+  'pgTAP Order Cancellation Writer',
+  'Disposable role for order cancellation inventory tests'
+);
+
+INSERT INTO public.role_permissions (role_id, permission_id)
+SELECT
+  'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'::uuid,
+  p.id
+FROM public.permissions p
+WHERE p.key IN ('orders.write', 'inventory.read');
+
+INSERT INTO public.user_roles (user_id, role_id)
+VALUES (
+  'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+  'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+);
+
+INSERT INTO public.categories (id, name, slug)
+VALUES (
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+  'pgTAP Cancellation Test',
+  'pgtap-cancellation-test'
+);
+
+INSERT INTO public.products (
+  id, sku, slug, name, category_id, product_type, base_price, status
+) VALUES (
+  'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+  'PGTAP-CANCEL-001',
+  'pgtap-cancellation-test-product',
+  'Disposable Cancellation Test Product',
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+  'laptop'::public.product_type_enum,
+  100,
+  'published'::public.product_status_enum
+);
+
+INSERT INTO public.inventory (
+  id, product_id, quantity_on_hand, quantity_reserved,
+  low_stock_threshold, status
+) VALUES (
+  'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
+  'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+  3,
+  0,
+  1,
+  'in_stock'::public.inventory_status_enum
+);
+
+INSERT INTO public.orders (
+  id, order_number, guest_name, guest_phone,
+  subtotal, discount_total, total, payment_method, fulfillment_type
+) VALUES (
+  'ffffffff-ffff-4fff-8fff-ffffffffffff',
+  'CC-TEST-CANCEL-001',
+  'Test Customer',
+  '+265000000000',
+  200,
+  0,
+  200,
+  'pay_at_shop',
+  'pickup'::public.fulfillment_type_enum
+);
+
+INSERT INTO public.order_items (
+  id, order_id, product_id, product_name_snapshot, sku_snapshot,
+  unit_price, quantity, discount_amount, line_total
+) VALUES (
+  '11111111-1111-4111-8111-111111111111',
+  'ffffffff-ffff-4fff-8fff-ffffffffffff',
+  'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+  'Disposable Cancellation Test Product',
+  'PGTAP-CANCEL-001',
+  100,
+  2,
+  0,
+  200
+);
+
+-- Simulate the exact sale movement written by create_order().
+INSERT INTO public.inventory_movements (
+  inventory_id, movement_type, quantity_delta,
+  reference_type, reference_id, note, created_by
+) VALUES (
+  'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
+  'sale'::public.movement_type_enum,
+  -2,
+  'order',
+  'ffffffff-ffff-4fff-8fff-ffffffffffff',
+  'Checkout stock deduction',
+  'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+);
+
+SET LOCAL ROLE authenticated;
+
+UPDATE public.orders
+SET order_status = 'cancelled'::public.order_status_enum
+WHERE id = 'ffffffff-ffff-4fff-8fff-ffffffffffff';
+
+RESET ROLE;
+
+SELECT extensions.is(
+  (SELECT quantity_on_hand FROM public.inventory
+   WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  5,
+  'Cancelling an order restores the exact quantity deducted at checkout'
+);
+
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.inventory_movements
+   WHERE inventory_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid
+     AND reference_type = 'order_cancellation'
+     AND reference_id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid
+     AND movement_type = 'return'::public.movement_type_enum),
+  1,
+  'Cancellation writes one linked return movement'
+);
+
+-- Simulate a repeated cancellation transition to verify the return is idempotent.
+SET LOCAL ROLE authenticated;
+UPDATE public.orders
+SET order_status = 'pending'::public.order_status_enum
+WHERE id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid;
+UPDATE public.orders
+SET order_status = 'cancelled'::public.order_status_enum
+WHERE id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid;
+RESET ROLE;
+
+SELECT extensions.is(
+  (SELECT quantity_on_hand FROM public.inventory
+   WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  5,
+  'A repeated cancellation does not restore stock twice'
+);
+
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.inventory_movements
+   WHERE inventory_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid
+     AND reference_type = 'order_cancellation'
+     AND reference_id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid),
+  1,
+  'A repeated cancellation does not duplicate the return ledger entry'
+);
+
+SELECT * FROM extensions.finish();
