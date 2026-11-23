@@ -15,9 +15,12 @@ export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export function Alert({ className, variant = "info", role, ...props }: AlertProps) {
+  const alertRole = role ?? (variant === "danger" ? "alert" : "status");
+
   return (
     <div
-      role={role ?? (variant === "danger" ? "alert" : "status")}
+      role={alertRole}
+      aria-atomic="true"
       className={cn("rounded-card border px-4 py-3 text-sm", variantStyles[variant], className)}
       {...props}
     />
