@@ -79,38 +79,38 @@ export function PromotionsManager({ media, promotions }: { media: AdminSiteMedia
           <form onSubmit={(event) => { event.preventDefault(); submit(new FormData(event.currentTarget)); }} className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-medium text-slate-700 sm:col-span-2">
               Promotion media
-              <select name="mediaId" required defaultValue="" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">
+              <select name="mediaId" required defaultValue="" className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 bg-white px-3 py-2.5 text-sm">
                 <option value="" disabled>Select an uploaded promotion asset</option>
                 {availableMedia.map((item) => <option key={item.id} value={item.id}>{item.title || item.alt_text} · {item.media_type}</option>)}
               </select>
             </label>
             <label className="text-sm font-medium text-slate-700 sm:col-span-2">
               Campaign title
-              <input name="title" required minLength={2} maxLength={120} placeholder="e.g. Back to School Technology Offers" className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
+              <input name="title" required minLength={2} maxLength={120} placeholder="e.g. Back to School Technology Offers" className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-3 py-2.5 text-sm" />
             </label>
             <label className="text-sm font-medium text-slate-700 sm:col-span-2">
               Short description
-              <textarea name="description" rows={3} maxLength={500} placeholder="Explain the offer or campaign briefly." className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
+              <textarea name="description" rows={3} maxLength={500} placeholder="Explain the offer or campaign briefly." className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-3 py-2.5 text-sm" />
             </label>
             <label className="text-sm font-medium text-slate-700">
               Button label <span className="font-normal text-slate-400">(optional)</span>
-              <input name="ctaLabel" maxLength={40} placeholder="Shop the offer" className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
+              <input name="ctaLabel" maxLength={40} placeholder="Shop the offer" className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-3 py-2.5 text-sm" />
             </label>
             <label className="text-sm font-medium text-slate-700">
               Button destination <span className="font-normal text-slate-400">(optional)</span>
-              <input name="ctaUrl" placeholder="/shop or https://..." className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
+              <input name="ctaUrl" placeholder="/shop or https://..." className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-3 py-2.5 text-sm" />
             </label>
             <label className="text-sm font-medium text-slate-700">
               Starts at <span className="font-normal text-slate-400">(optional)</span>
-              <input name="startsAt" type="datetime-local" className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
+              <input name="startsAt" type="datetime-local" className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-3 py-2.5 text-sm" />
             </label>
             <label className="text-sm font-medium text-slate-700">
               Ends at <span className="font-normal text-slate-400">(optional)</span>
-              <input name="endsAt" type="datetime-local" className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
+              <input name="endsAt" type="datetime-local" className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-3 py-2.5 text-sm" />
             </label>
             <label className="text-sm font-medium text-slate-700">
               Display order
-              <input name="displayOrder" type="number" min={0} defaultValue={0} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" />
+              <input name="displayOrder" type="number" min={0} defaultValue={0} className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-3 py-2.5 text-sm" />
             </label>
             <label className="flex items-center gap-2 self-end pb-2 text-sm font-medium text-slate-700">
               <input name="isActive" type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
@@ -157,8 +157,8 @@ export function PromotionsManager({ media, promotions }: { media: AdminSiteMedia
                       <p>Ends: {formatDate(promotion.ends_at)}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3">
-                      <button type="button" disabled={pending} onClick={() => toggle(promotion.id, !promotion.is_active)} className="text-sm font-semibold text-brand-700 hover:underline disabled:opacity-50">{promotion.is_active ? "Pause campaign" : "Activate campaign"}</button>
-                      <button type="button" disabled={pending} onClick={() => remove(promotion.id)} className="text-sm font-semibold text-red-700 hover:underline disabled:opacity-50">Delete campaign</button>
+                      <button type="button" disabled={pending} onClick={() => toggle(promotion.id, !promotion.is_active)} className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-50">{promotion.is_active ? "Pause campaign" : "Activate campaign"}</button>
+                      <button type="button" disabled={pending} onClick={() => remove(promotion.id)} className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:opacity-50">Delete campaign</button>
                     </div>
                   </div>
                 </article>
