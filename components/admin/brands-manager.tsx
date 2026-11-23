@@ -74,13 +74,17 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
                 <tr key={b.id}>
                   <td className="p-2">
                     <input
+                      aria-label={`Brand name: ${b.name}`}
+                      disabled={isPending}
                       value={v.name}
                       onChange={(e) => setEdits((s) => ({ ...s, [b.id]: { ...v, name: e.target.value } }))}
-                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
                     />
                   </td>
                   <td className="p-2">
                     <input
+                      aria-label={`Brand slug: ${b.name}`}
+                      disabled={isPending}
                       value={v.slug}
                       onChange={(e) => setEdits((s) => ({ ...s, [b.id]: { ...v, slug: e.target.value } }))}
                       className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
@@ -90,7 +94,7 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
                     <button type="button" disabled={isPending} onClick={() => handleSave(b)} className="text-xs font-medium text-brand-700 underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30">
                       Save
                     </button>
-                    <button type="button" disabled={isPending} onClick={() => handleDelete(b.id)} className="text-xs text-status-danger hover:underline">
+                    <button type="button" disabled={isPending} onClick={() => handleDelete(b.id)} className="rounded px-1 py-1 text-xs font-medium text-status-danger underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger/40 disabled:cursor-not-allowed disabled:opacity-50">
                       Delete
                     </button>
                   </td>
@@ -106,6 +110,7 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
           <label className="text-xs font-medium text-navy-800">Name</label>
           <input
             required
+            disabled={isPending}
             value={newBrand.name}
             onChange={(e) => setNewBrand((v) => ({ ...v, name: e.target.value, slug: v.slug || slugify(e.target.value) }))}
             className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
@@ -114,6 +119,7 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
         <div className="space-y-1">
           <label className="text-xs font-medium text-navy-800">Slug</label>
           <input
+            disabled={isPending}
             value={newBrand.slug}
             onChange={(e) => setNewBrand((v) => ({ ...v, slug: e.target.value }))}
             className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
