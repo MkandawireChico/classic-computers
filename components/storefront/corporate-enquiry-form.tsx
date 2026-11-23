@@ -73,7 +73,7 @@ export function CorporateEnquiryForm() {
             contact details you provided.
           </p>
         </Alert>
-        <Button type="button" variant="outline" className="w-full" onClick={() => {
+        <Button type="button" variant="outline" className="min-h-11 w-full" onClick={() => {
           submissionKey.current = renewSubmissionKey("corporate-enquiry");
           setSubmitted(false);
         }}>
@@ -84,10 +84,10 @@ export function CorporateEnquiryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
-      <section className="space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+      <fieldset disabled={isPending} className="space-y-6 disabled:opacity-70">\n      <section className="space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">01</p>
           <h3 className="mt-1 text-lg font-bold text-slate-950">Organisation information</h3>
@@ -255,7 +255,7 @@ export function CorporateEnquiryForm() {
         </div>
       </section>
 
-      <div className="space-y-3 border-t border-slate-200 pt-6">
+      </fieldset>\n\n      <div className="space-y-3 border-t border-slate-200 pt-6">
         <Button
           type="submit"
           isLoading={isPending}
