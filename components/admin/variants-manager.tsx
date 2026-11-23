@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { formatMoney } from "@/lib/format/money";
-import { createVariantAction, updateVariantAction, deactivateVariantAction } from "@/app/admin/products/actions";
+import { getPublicStorageUrl } from "@/lib/storage";
+import { createVariantAction, updateVariantAction, deactivateVariantAction, uploadProductImageAction } from "@/app/admin/products/actions";
 import type { AdminProductDetail } from "@/lib/data/admin/products";
 
 export function VariantsManager({ product }: { product: AdminProductDetail }) {
@@ -16,6 +18,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [showNew, setShowNew] = useState(false);
   const [newVariant, setNewVariant] = useState({ sku: "", name: "", price: product.base_price, salePrice: "", initialQuantity: 0, isDefault: product.variants.length === 0 });
+  const [uploadingVariantId, setUploadingVariantId] = useState<string | null>(null);
 
   function handleCreate(e: React.FormEvent) {
     e.preventDefault();
@@ -41,6 +44,36 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
       setNewVariant({ sku: "", name: "", price: product.base_price, salePrice: "", initialQuantity: 0, isDefault: false });
       router.refresh();
     });
+  }
+
+  async function handleVariantImageUpload(variantId: string, files: FileList | null) {
+    if (!files?.length) return;
+    setError(null);
+    setNotice(null);
+    setUploadingVariantId(variantId);
+    const selectedFiles = Array.from(files);
+    const failures: string[] = [];
+    let uploaded = 0;
+    for (const file of selectedFiles) {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        failures.push(file.name + ": use JPEG, PNG or WebP up to 5MB.");
+        continue;
+      }
+      const formData = new FormData();
+      formData.set("productId", product.id);
+      formData.set("variantId", variantId);
+      formData.set("altText", product.name + " " + (product.variants.find((item) => item.id === variantId)?.name ?? ""));
+      formData.set("file", file);
+      const result = await uploadProductImageAction(formData);
+      if (result.success) uploaded += 1;
+      else failures.push(file.name + ": " + result.error);
+    }
+    setUploadingVariantId(null);
+    if (uploaded) {
+      setNotice(`Uploaded ${uploaded} image${uploaded === 1 ? "" : "s"} to this configuration.`);
+      router.refresh();
+    }
+    if (failures.length) setError(failures.join(" "));
   }
 
   function handleDeactivate(id: string) {
@@ -96,10 +129,11 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
         </p>
       ) : (
         <div className="overflow-x-auto rounded-card border border-surface-border">
-          <table aria-label="Product variants" className="w-full min-w-[500px] text-sm">
+          <table aria-label="Product variants" className="w-full min-w-[680px] text-sm">
             <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
               <tr>
                 <th scope="col" className="p-2">Variant</th>
+                <th scope="col" className="p-2">Photos</th>
                 <th scope="col" className="p-2">SKU</th>
                 <th scope="col" className="p-2">Price</th>
                 <th scope="col" className="p-2">Stock</th>
@@ -111,7 +145,24 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
               {product.variants.map((v) => (
                 <tr key={v.id}>
                   <td className="p-2">
-                    {v.name} {v.is_default ? <Badge variant="info">Default</Badge> : null}
+                    <div className="font-medium text-navy-900">{v.name}</div>
+                    {v.is_default ? <Badge variant="info">Default</Badge> : null}
+                  </td>
+                  <td className="p-2">
+                    <div className="flex items-center gap-2">
+                      <div className="flex -space-x-2">
+                        {product.images.filter((image) => image.variant_id === v.id).slice(0, 3).map((image) => (
+                          <span key={image.id} className="relative h-10 w-10 overflow-hidden rounded-lg border-2 border-white bg-slate-50 ring-1 ring-slate-200">
+                            <Image src={getPublicStorageUrl("product-images", image.storage_path)} alt={image.alt_text ?? v.name} fill sizes="40px" className="object-contain p-0.5" />
+                          </span>
+                        ))}
+                      </div>
+                      <label className="inline-flex min-h-9 cursor-pointer items-center rounded-lg border border-surface-border px-2.5 text-xs font-semibold text-brand-700 hover:bg-brand-50 focus-within:ring-2 focus-within:ring-brand-500">
+                        {uploadingVariantId === v.id ? "Uploading…" : "Add photos"}
+                        <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={Boolean(uploadingVariantId) || isPending} className="sr-only" onChange={(event) => { void handleVariantImageUpload(v.id, event.target.files); event.currentTarget.value = ""; }} />
+                      </label>
+                    </div>
+                    <p className="mt-1 text-[11px] text-slate-500">{product.images.filter((image) => image.variant_id === v.id).length} linked</p>
                   </td>
                   <td className="p-2 text-gray-600">{v.sku}</td>
                   <td className="p-2">
