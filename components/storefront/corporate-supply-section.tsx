@@ -14,7 +14,7 @@ export async function CorporateSupplySection() {
 
   return (
     <section aria-labelledby="corporate-supply-heading" className="border-y border-slate-200 bg-white">
-      <div className="section-shell grid gap-9 py-14 sm:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16 lg:py-20">
+      <div className="section-shell grid gap-8 py-12 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14 lg:py-[4.5rem]">
         <div>
           <p className="section-kicker">For businesses and institutions</p>
           <h2 id="corporate-supply-heading" className="section-heading mt-4 max-w-xl">ICT supply for your organisation.</h2>
