@@ -64,7 +64,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
           aria-label={`Decrease ${productName} quantity`}
           onClick={() => commitQuantity(value - 1)}
           disabled={isPending || value <= 1}
-          className="flex h-9 w-9 items-center justify-center rounded-l-xl text-navy-700 transition hover:bg-surface-muted focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-l-xl text-navy-700 transition hover:bg-surface-muted focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
         >
           −
         </button>
@@ -76,7 +76,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
           aria-label={`Increase ${productName} quantity`}
           onClick={() => commitQuantity(value + 1)}
           disabled={isPending || value >= 20}
-          className="flex h-9 w-9 items-center justify-center rounded-r-xl text-navy-700 transition hover:bg-surface-muted focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-r-xl text-navy-700 transition hover:bg-surface-muted focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
         >
           +
         </button>
@@ -86,7 +86,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
         onClick={handleRemove}
         aria-label={`Remove ${productName} from cart`}
         disabled={isPending}
-        className="rounded-sm text-xs font-semibold text-navy-500 underline-offset-4 transition hover:text-rose-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-40"
+        className="inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-semibold text-navy-500 underline-offset-4 transition hover:bg-rose-50 hover:text-rose-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
       >
         Remove
       </button>
