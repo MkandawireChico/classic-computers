@@ -40,14 +40,14 @@ export function NewAddressForm() {
   }
 
   return (
-    <form id="new-address-form" action={handleSubmit} className="mt-4 max-w-xl space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+    <form id="new-address-form" action={handleSubmit} className="mt-4 max-w-xl space-y-5 rounded-panel border border-surface-border bg-white p-4 shadow-soft sm:p-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Address Details */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <h3 className="text-sm font-semibold text-slate-950 sm:col-span-2">Address details</h3>
+        <h3 className="text-sm font-semibold text-navy-950 sm:col-span-2">Address details</h3>
         <div className="space-y-1">
-          <label htmlFor="label" className="text-sm font-medium text-slate-700">
+          <label htmlFor="label" className="text-sm font-medium text-navy-700">
             Label (optional)
           </label>
           <input
@@ -56,11 +56,11 @@ export function NewAddressForm() {
             placeholder="Home, Office…"
             autoComplete="off"
             maxLength={50}
-            className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
         </div>
         <div className="space-y-1 sm:col-span-2">
-          <label htmlFor="line1" className="text-sm font-medium text-slate-700">
+          <label htmlFor="line1" className="text-sm font-medium text-navy-700">
             Address line 1
           </label>
           <input
@@ -69,11 +69,11 @@ export function NewAddressForm() {
             required
             autoComplete="address-line1"
             maxLength={200}
-            className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
         </div>
         <div className="space-y-1 sm:col-span-2">
-          <label htmlFor="line2" className="text-sm font-medium text-slate-700">
+          <label htmlFor="line2" className="text-sm font-medium text-navy-700">
             Address line 2 (optional)
           </label>
           <input
@@ -81,11 +81,11 @@ export function NewAddressForm() {
             name="line2"
             autoComplete="address-line2"
             maxLength={200}
-            className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor="city" className="text-sm font-medium text-slate-700">
+          <label htmlFor="city" className="text-sm font-medium text-navy-700">
             City
           </label>
           <input
@@ -94,14 +94,14 @@ export function NewAddressForm() {
             required
             autoComplete="address-level2"
             maxLength={100}
-            className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
           />
         </div>
       </div>
 
       {/* Options */}
       <div className="space-y-4">
-        <label className="flex items-center gap-3 text-sm text-slate-700 cursor-pointer">
+        <label className="flex items-center gap-3 text-sm text-navy-700 cursor-pointer">
           <input type="checkbox" name="isDefault" className="h-4 w-4 rounded border-surface-border text-brand-500 focus:ring-brand-500" />
           Set as default address
         </label>
