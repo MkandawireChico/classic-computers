@@ -50,10 +50,10 @@ export function RentalSettingsManager({
           (target.isDefault ? configurations.find((item) => item.variant_id === null) : undefined);
 
         return (
-          <section key={targetKey} className="border-b border-surface-border pb-4 last:border-0 last:pb-0">
+          <section key={targetKey} aria-labelledby={`rental-target-${targetKey}`} className="border-b border-surface-border pb-4 last:border-0 last:pb-0">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 className="font-medium text-gray-900">{target.label}</h3>
+                <h3 id={`rental-target-${targetKey}`} className="break-words font-medium text-gray-900">{target.label}</h3>
                 {target.variantId ? <p className="text-xs text-gray-500">Variant status: {target.status}</p> : null}
                 <p className="text-xs text-gray-500">Inventory on hand: {target.inventoryQuantity}</p>
               </div>
@@ -62,7 +62,7 @@ export function RentalSettingsManager({
                   {configuration.is_available ? "Available for rental" : "Not available for rental"}
                 </span>
               ) : (
-                <span className="text-sm text-gray-600">Not configured for rental</span>
+                <span role="status" className="text-sm text-gray-600">Not configured for rental</span>
               )}
             </div>
 
@@ -148,17 +148,17 @@ function RentalConfigurationForm({
   ];
 
   return (
-    <form onSubmit={handleSubmit} className="mt-4 max-w-3xl space-y-4 rounded-card border border-surface-border bg-surface-muted/40 p-4">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
-      {saved ? <Alert variant="success">Rental settings saved.</Alert> : null}
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="mt-4 max-w-3xl space-y-4 rounded-card border border-surface-border bg-surface-muted/40 p-4">
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
+      {saved ? <div role="status" aria-live="polite"><Alert variant="success">Rental settings saved.</Alert></div> : null}
 
-      <label className="flex items-center gap-2 text-sm font-medium text-gray-800">
+      <label className="flex min-h-11 items-center gap-3 text-sm font-medium text-gray-800">
         <input
           type="checkbox"
           checked={isAvailable}
           disabled={isPending || (target.variantId !== null && target.status !== "active")}
           onChange={(event) => setIsAvailable(event.target.checked)}
-          className="h-4 w-4 rounded border-surface-border text-brand-600 focus:ring-brand-500"
+          className="h-5 w-5 rounded border-surface-border text-brand-600 focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
         />
         Available for rental
       </label>
@@ -174,7 +174,7 @@ function RentalConfigurationForm({
               step="0.01"
               defaultValue={field.value ?? ""}
               disabled={isPending}
-              className="block w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm font-normal focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="block min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm font-normal transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
             />
           </label>
         ))}
