@@ -26,7 +26,7 @@ export function ProductGallery({ images, productName, productId }: { images: Pro
   useEffect(() => {
     setActiveIndex(0);
     setIsLightboxOpen(false);
-  }, [productId, selectedVariantId]);
+  }, [productId, visibleImages]);
 
   useEffect(() => {
     if (!isLightboxOpen) return;
