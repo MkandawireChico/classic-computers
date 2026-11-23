@@ -40,9 +40,10 @@ export function NewAddressForm() {
   }
 
   return (
-    <form id="new-address-form" action={handleSubmit} className="mt-4 max-w-xl space-y-5 rounded-panel border border-surface-border bg-white p-4 shadow-soft sm:p-6">
+    <form id="new-address-form" action={handleSubmit} aria-busy={isPending} className="mt-4 max-w-xl space-y-5 rounded-panel border border-surface-border bg-white p-4 shadow-soft sm:p-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
+      <fieldset disabled={isPending} className="space-y-5 disabled:opacity-70">
       {/* Address Details */}
       <div className="grid gap-4 sm:grid-cols-2">
         <h3 className="text-sm font-semibold text-navy-950 sm:col-span-2">Address details</h3>
@@ -116,6 +117,7 @@ export function NewAddressForm() {
           Cancel
         </Button>
       </div>
+      </fieldset>
     </form>
   );
 }
