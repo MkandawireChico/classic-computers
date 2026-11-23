@@ -27,13 +27,17 @@ begin
   v_has_write_permission := public.has_permission(auth.uid(), 'inventory.write');
   v_has_adjust_permission := public.has_permission(auth.uid(), 'inventory.adjust');
 
-  if p_reference_type = 'manual_admin_adjustment' and not v_has_adjust_permission then
+  -- inventory.write is limited to receiving/opening stock. Every other
+  -- movement through this general-purpose RPC changes or corrects existing
+  -- stock and requires the dedicated inventory.adjust permission. Do not
+  -- rely on caller-supplied reference_type values as an authorization check.
+  if p_movement_type = 'opening' then
+    if not (v_has_write_permission or v_has_adjust_permission) then
+      raise exception 'Missing permission: inventory.write or inventory.adjust'
+        using errcode = '42501';
+    end if;
+  elsif not v_has_adjust_permission then
     raise exception 'Missing permission: inventory.adjust'
-      using errcode = '42501';
-  end if;
-
-  if not (v_has_write_permission or v_has_adjust_permission) then
-    raise exception 'Missing permission: inventory.write or inventory.adjust'
       using errcode = '42501';
   end if;
 
