@@ -126,12 +126,13 @@ export function ProductForm({
           <input
             required
             maxLength={180}
+            disabled={isPending}
             value={values.slug}
             onChange={(e) => {
               setSlugTouched(true);
               update("slug", e.target.value);
             }}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
 
@@ -140,15 +141,17 @@ export function ProductForm({
           <input
             required
             maxLength={80}
+            disabled={isPending}
             value={values.sku}
             onChange={(e) => update("sku", e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
 
         <div className="space-y-1">
           <label className="text-sm font-medium text-slate-700">Brand</label>
           <select
+            disabled={isPending}
             value={values.brandId ?? ""}
             onChange={(e) => update("brandId", e.target.value || null)}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -166,6 +169,7 @@ export function ProductForm({
           <label className="text-sm font-medium text-slate-700">Category</label>
           <select
             required
+            disabled={isPending}
             value={values.categoryId}
             onChange={(e) => update("categoryId", e.target.value)}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -181,6 +185,7 @@ export function ProductForm({
         <div className="space-y-1">
           <label className="text-sm font-medium text-slate-700">Product type</label>
           <select
+            disabled={isPending}
             value={values.productType}
             onChange={(e) => update("productType", e.target.value)}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -196,6 +201,7 @@ export function ProductForm({
         <div className="space-y-1">
           <label className="text-sm font-medium text-slate-700">Condition</label>
           <select
+            disabled={isPending}
             value={values.condition}
             onChange={(e) => update("condition", e.target.value)}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -209,6 +215,7 @@ export function ProductForm({
         <div className="space-y-1">
           <label className="text-sm font-medium text-slate-700">Status</label>
           <select
+            disabled={isPending}
             value={values.status}
             onChange={(e) => update("status", e.target.value)}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -225,6 +232,7 @@ export function ProductForm({
             required
             type="number"
             min={0}
+            disabled={isPending}
             value={values.basePrice}
             onChange={(e) => update("basePrice", Number(e.target.value))}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -237,6 +245,7 @@ export function ProductForm({
           <input
             type="number"
             min={0}
+            disabled={isPending}
             value={values.salePrice ?? ""}
             onChange={(e) => update("salePrice", e.target.value ? Number(e.target.value) : null)}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -269,6 +278,7 @@ export function ProductForm({
           <label className="text-sm font-medium text-slate-700">Warranty</label>
           <input
             maxLength={500}
+            disabled={isPending}
             value={values.warrantyText ?? ""}
             onChange={(e) => update("warrantyText", e.target.value)}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -279,6 +289,7 @@ export function ProductForm({
           <label className="text-sm font-medium text-slate-700">SEO title (optional)</label>
           <input
             maxLength={200}
+            disabled={isPending}
             value={values.seoTitle ?? ""}
             onChange={(e) => update("seoTitle", e.target.value)}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -288,6 +299,7 @@ export function ProductForm({
           <label className="text-sm font-medium text-slate-700">SEO description (optional)</label>
           <input
             maxLength={300}
+            disabled={isPending}
             value={values.seoDescription ?? ""}
             onChange={(e) => update("seoDescription", e.target.value)}
             className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
