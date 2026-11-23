@@ -110,7 +110,7 @@ export function NewAddressForm() {
 
       {/* Actions */}
       <div className="flex flex-col-reverse gap-2 sm:flex-row">
-        <Button type="submit" isLoading={isPending} disabled={isPending} className="flex-1">
+        <Button type="submit" isLoading={isPending} disabled={isPending} className="min-h-11 flex-1">
           Save address
         </Button>
         <Button type="button" variant="outline" disabled={isPending} onClick={() => setOpen(false)} className="flex-1">
