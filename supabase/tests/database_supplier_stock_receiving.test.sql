@@ -2,7 +2,7 @@
 -- Run on a disposable local Supabase database after applying migrations.
 
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(9);
+select extensions.plan(10);
 
 insert into auth.users (
   id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -203,5 +203,21 @@ select extensions.throws_ok(
 );
 
 reset role;
+
+select extensions.throws_ok(
+  $SELECT public.apply_inventory_movement(
+    (select id from public.inventory
+     where product_id = '15151515-1515-4151-8151-151515151515'::uuid
+       and variant_id is null),
+    'opening'::public.movement_type_enum,
+    2,
+    'unverified_opening',
+    null,
+    'Writer attempts an unverified opening balance'
+  )$,
+  '42501',
+  'Missing permission: inventory.adjust',
+  'Receiving permission cannot be used to post arbitrary opening balances'
+);
 
 select * from extensions.finish();
