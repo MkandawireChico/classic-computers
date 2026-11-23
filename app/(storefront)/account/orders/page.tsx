@@ -32,7 +32,7 @@ export default async function OrdersPage() {
             <circle cx="20" cy="21" r="1" />
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
           </svg>
-          <h3 className="text-lg font-semibold text-slate-900">No orders yet</h3>
+          <h3 className="text-lg font-semibold text-navy-950">No orders yet</h3>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">Your order history will appear here after your first purchase.</p>
           <Link
             href="/shop"
@@ -51,12 +51,12 @@ export default async function OrdersPage() {
           {orders.map((order) => (
             <article
               key={order.id}
-              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-panel sm:p-5"
+              className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition-shadow hover:shadow-panel sm:p-5"
             >
               <Link href={`/account/orders/${order.id}`} className="group flex items-start justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="break-all text-base font-bold text-slate-950">{order.order_number}</p>
+                    <p className="break-all text-base font-bold text-navy-950">{order.order_number}</p>
                     <Badge variant={STATUS_VARIANT[order.order_status] ?? "neutral"} className="text-xs">
                       {order.order_status.replace(/_/g, " ")}
                     </Badge>
@@ -86,15 +86,15 @@ export default async function OrdersPage() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-base font-bold text-slate-950 sm:text-lg">{formatMoney(order.total)}</p>
+                  <p className="text-base font-bold text-navy-950 sm:text-lg">{formatMoney(order.total)}</p>
                   <p className="mt-1 text-xs font-semibold text-brand-700 transition-colors group-hover:text-brand-900">View details</p>
                 </div>
               </Link>
               {order.items.length > 0 ? (
-                <ul className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
+                <ul className="mt-4 divide-y divide-slate-100 border-t border-surface-border">
                   {Array.from(new Map(order.items.map((item) => [item.product_id, item])).values()).map((item) => (
                     <li key={item.product_id} className="py-3">
-                      <p className="text-sm font-semibold text-slate-900">{item.product_name_snapshot}</p>
+                      <p className="text-sm font-semibold text-navy-950">{item.product_name_snapshot}</p>
                       <CustomerReviewAction
                         type="product"
                         transactionId={order.id}
