@@ -6,13 +6,13 @@ import type {SupplierFinanceSupplier,UnmatchedReceipt,SupplierInvoiceRow} from "
 
 const field="min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60";
 const money=(amount:number,currency:string)=>currency+" "+Number(amount).toLocaleString("en-MW",{minimumFractionDigits:2,maximumFractionDigits:2});
-const dateLabel=(value:string)=>new Date(value+"T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+const dateLabel=(value:string)=>new Date(value+"T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});\nconst todayInMalawi=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Blantyre",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 
 export function SupplierFinanceManager({suppliers,receipts,invoices,canManage}:{suppliers:SupplierFinanceSupplier[];receipts:UnmatchedReceipt[];invoices:SupplierInvoiceRow[];canManage:boolean}){
  const router=useRouter();
  const [supplierId,setSupplierId]=useState("");
  const [reference,setReference]=useState("");
- const [invoiceDate,setInvoiceDate]=useState(new Date().toISOString().slice(0,10));
+ const [invoiceDate,setInvoiceDate]=useState(todayInMalawi);
  const [dueDate,setDueDate]=useState("");
  const [notes,setNotes]=useState("");
  const [selectedIds,setSelectedIds]=useState<string[]>([]);
@@ -89,7 +89,7 @@ function InvoiceStatement({invoice,canManage}:{invoice:SupplierInvoiceRow;canMan
  }
  return <article className="p-4">
   <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-   <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><h3 className="font-bold text-brand-700">{invoice.invoice_number}</h3><span className={"rounded-full px-2.5 py-1 text-[11px] font-bold "+statusClass}>{invoice.payment_status.replace("_"," ")}</span></div><p className="mt-1 font-semibold text-navy-950">{invoice.supplier_name_snapshot}</p><p className="mt-1 text-xs text-slate-500">Supplier ref: {invoice.supplier_invoice_reference} · Invoice date: {dateLabel(invoice.invoice_date)}{invoice.due_date?" · Due: "+dateLabel(invoice.due_date):""}</p></div>
+   <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><h3 className="font-bold text-brand-700">{invoice.invoice_number}</h3><span className={"rounded-full px-2.5 py-1 text-[11px] font-bold "+statusClass}>{invoice.payment_status.replace("_"," ")}</span></div><p className="mt-1 font-semibold text-navy-950">{invoice.supplier_name_snapshot}</p><p className="mt-1 text-xs text-slate-500">Supplier ref: {invoice.supplier_invoice_reference} · Invoice date: {dateLabel(invoice.invoice_date)}{invoice.due_date?" · Due: "+dateLabel(invoice.due_date):""}</p><p className="mt-1 text-xs text-slate-500">Matched GRNs: {invoice.receipts.map(r=>r.receipt_number).join(", ")||"No receipt links"}</p></div>
    <div className="grid grid-cols-3 gap-3 text-right"><div><p className="text-[10px] uppercase text-slate-500">Invoice</p><p className="text-sm font-bold tabular-nums">{money(Number(invoice.total_amount),invoice.currency_code)}</p></div><div><p className="text-[10px] uppercase text-slate-500">Paid</p><p className="text-sm font-semibold tabular-nums">{money(Number(invoice.amount_paid),invoice.currency_code)}</p></div><div><p className="text-[10px] uppercase text-slate-500">Balance</p><p className="text-sm font-bold tabular-nums text-navy-950">{money(Number(invoice.balance_due),invoice.currency_code)}</p></div></div>
   </div>
   {notice?<p role="status" className="mt-3 text-sm text-emerald-700">{notice}</p>:null}
@@ -101,10 +101,10 @@ function InvoiceStatement({invoice,canManage}:{invoice:SupplierInvoiceRow;canMan
     <label className="space-y-1"><span className="text-xs font-semibold">Payment method</span><select value={method} onChange={e=>setMethod(e.target.value)} className={field}><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="cheque">Cheque</option><option value="mobile_money">Mobile money</option><option value="other">Other</option></select></label>
     <label className="space-y-1"><span className="text-xs font-semibold">Bank / provider</span><input required minLength={2} maxLength={80} value={provider} onChange={e=>setProvider(e.target.value)} className={field} placeholder="Bank or payment provider"/></label>
     <label className="space-y-1 sm:col-span-2"><span className="text-xs font-semibold">Payment reference</span><input required minLength={2} maxLength={120} value={reference} onChange={e=>setReference(e.target.value)} className={field} placeholder="Transaction or receipt reference"/></label>
-    <label className="flex items-center gap-2 self-end rounded-lg border border-surface-border bg-white px-3 py-2 text-xs font-semibold"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)} className="h-4 w-4 accent-brand-700"/> Provider reference independently verified</label>
+    <label className="flex items-center gap-2 self-end rounded-lg border border-surface-border bg-white px-3 py-2 text-xs font-semibold"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)} className="h-4 w-4 accent-brand-700"/> Provider reference independently verified <span className="text-rose-600">*</span></label>
    </div>
    <label className="block space-y-1"><span className="text-xs font-semibold">Notes</span><input maxLength={500} value={notes} onChange={e=>setNotes(e.target.value)} className={field}/></label>
-   <div className="flex justify-end"><button disabled={pending} className="min-h-10 rounded-lg bg-brand-700 px-4 text-sm font-bold text-white disabled:opacity-50">{pending?"Recording…":"Record supplier payment"}</button></div>
+   <div className="flex justify-end"><button disabled={pending||!checked} className="min-h-10 rounded-lg bg-brand-700 px-4 text-sm font-bold text-white disabled:opacity-50">{pending?"Recording…":"Record supplier payment"}</button></div>
   </form>:null}
  </article>;
 }
