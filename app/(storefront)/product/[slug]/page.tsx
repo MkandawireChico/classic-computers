@@ -196,7 +196,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
 
           <div className="min-w-0 lg:self-start">
-            <div className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7 lg:p-8">
+            <div className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7 lg:sticky lg:top-28 lg:p-8">
               <div className="mb-6">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   {product.brand ? (
