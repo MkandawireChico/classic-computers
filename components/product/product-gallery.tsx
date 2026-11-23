@@ -7,7 +7,7 @@ import { trackInterestEvent } from "@/lib/client/customer-interest-analytics";
 import type { ProductImage } from "@/types/catalog";
 import { useProductVariant } from "./product-variant-context";
 
-export function ProductGallery({ images, productName, productId }: { images: ProductImage[]; productName: string; productId: string }) {
+export function ProductGallery({ images, productName, productId, variants = [] }: { images: ProductImage[]; productName: string; productId: string; variants?: Array<{ id: string; name: string }> }) {
   const { selectedVariantId } = useProductVariant();
   const visibleImages = useMemo(() => {
     const productImages = images.filter((image) => image.variant_id === null);
@@ -22,6 +22,7 @@ export function ProductGallery({ images, productName, productId }: { images: Pro
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const active = visibleImages[Math.min(activeIndex, Math.max(visibleImages.length - 1, 0))] ?? null;
   const selectedVariantHasImages = Boolean(selectedVariantId && images.some((image) => image.variant_id === selectedVariantId));
+  const selectedVariantName = variants.find((variant) => variant.id === selectedVariantId)?.name ?? "Selected configuration";
 
   useEffect(() => {
     setActiveIndex(0);
@@ -146,7 +147,7 @@ export function ProductGallery({ images, productName, productId }: { images: Pro
                   index === activeIndex ? "border-brand-500 ring-2 ring-brand-100" : "border-surface-border hover:border-brand-300"
                 }`}
               >
-                <span className="relative block h-full w-full overflow-hidden rounded-lg bg-slate-50">
+                <span className="relative block h-full w-full overflow-hidden rounded-lg bg-slate-50">\n                  <span className="absolute bottom-1 left-1 z-10 rounded bg-slate-950/75 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white">{image.variant_id ? "Variant" : "Product"}</span>
                   <Image
                     src={getPublicStorageUrl("product-images", image.storage_path)}
                     alt=""
