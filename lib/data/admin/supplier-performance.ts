@@ -33,7 +33,7 @@ export async function getSupplierPerformanceAnalytics() {
   const eligible=["approved","partially_received","received"].includes(order.status);
   if(eligible)eligibleOrders++;
   const key=order.supplier_id+"::"+order.currency_code;
-  if(!groups.has(key))groups.set(key,{supplierId:order.supplier_id,supplier:order.supplier_name_snapshot,currency:order.currency_code,orders:0,eligibleOrders:0,completed:0,open:0,late:0,overdue:0,split:0,ordered:0,received:0,spend:0,completionDays:0,completionCount:0,receipts:0});
+  if(!groups.has(key))groups.set(key,{supplierId:order.supplier_id,supplier:order.supplier_name_snapshot,currency:order.currency_code,orders:0,eligibleOrders:0,completed:0,open:0,late:0,overdue:0,split:0,ordered:0,received:0,eligibleOrdered:0,eligibleReceived:0,spend:0,completionDays:0,completionCount:0,receipts:0});
   const g=groups.get(key);
   g.orders++;
   if(eligible)g.eligibleOrders++;
@@ -42,6 +42,7 @@ export async function getSupplierPerformanceAnalytics() {
   const received=lines.reduce((s,l)=>s+Number(l.quantity_received),0);
   const spend=lines.reduce((s,l)=>s+Number(l.line_total),0);
   g.ordered+=ordered;g.received+=received;g.spend+=spend;
+  if(eligible){g.eligibleOrdered+=ordered;g.eligibleReceived+=received;}
   const receiptDates=(order.purchase_order_receipts??[]).map(r=>new Date(r.linked_at)).filter(d=>!Number.isNaN(d.getTime())).sort((a,b)=>a.getTime()-b.getTime());
   g.receipts+=receiptDates.length;
   const isComplete=order.status==="received";
@@ -60,7 +61,7 @@ export async function getSupplierPerformanceAnalytics() {
  }
  const suppliers=Array.from(groups.values()).map(g=>({
   ...g,deliveryRate:g.eligibleOrders?g.completed/g.eligibleOrders*100:0,
-  fillRate:g.ordered?g.received/g.ordered*100:0,
+  fillRate:g.eligibleOrdered?g.eligibleReceived/g.eligibleOrdered*100:0,
   averageDays:g.completionCount?g.completionDays/g.completionCount:null,
   lateRate:g.completed?g.late/g.completed*100:0,
   splitRate:g.eligibleOrders?g.split/g.eligibleOrders*100:0,
