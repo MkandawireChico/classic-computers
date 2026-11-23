@@ -53,6 +53,8 @@ create table public.supplier_reconciliation_lines (
 );
 create index supplier_reconciliation_lines_parent_idx
  on public.supplier_reconciliation_lines(reconciliation_id,transaction_date,id);
+create unique index supplier_reconciliation_lines_reference_ci_uidx
+ on public.supplier_reconciliation_lines(reconciliation_id,lower(statement_reference));
 create index supplier_reconciliation_lines_match_idx
  on public.supplier_reconciliation_lines(match_status,reconciliation_id);
 create unique index supplier_reconciliation_lines_target_uidx
@@ -237,6 +239,7 @@ as $function$
 declare v_user uuid:=auth.uid();v_rec public.supplier_reconciliations%rowtype;v_unresolved integer;
 begin
  if v_user is null or not public.has_permission(v_user,'suppliers.finance.approve') then raise exception 'Missing permission: suppliers.finance.approve' using errcode='42501'; end if;
+ if p_approve is null then raise exception 'Choose approve or reject' using errcode='22023'; end if;
  select * into v_rec from public.supplier_reconciliations where id=p_reconciliation_id for update;
  if not found or v_rec.status<>'submitted' then raise exception 'Only submitted reconciliations can be decided' using errcode='55000'; end if;
  if v_rec.created_by=v_user or v_rec.submitted_by=v_user then raise exception 'A different authorised approver must review this reconciliation' using errcode='42501'; end if;
