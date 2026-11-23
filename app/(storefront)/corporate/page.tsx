@@ -19,13 +19,13 @@ export default async function CorporatePage() {
 
   return (
     <div className="section-shell pb-16 pt-5 sm:pt-8">
-      <header className={`relative isolate overflow-hidden rounded-[2rem] bg-[#f4f7f9] px-6 py-12 text-[#10243a] shadow-sm sm:px-10 sm:py-16 lg:px-14 ${promoMedia.length > 0 ? "grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12" : ""}`}>
+      <header className={`relative isolate overflow-hidden rounded-[2rem] bg-surface-muted px-6 py-12 text-navy-950 shadow-sm sm:px-10 sm:py-16 lg:px-14 ${promoMedia.length > 0 ? "grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12" : ""}`}>
         
         <div className="relative z-10">
           <p className="inline-flex rounded-full border border-brand-200 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand-800">
             Business solutions
           </p>
-          <h1 className="mt-5 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-[#10243a] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-navy-950 sm:text-5xl lg:text-6xl">
             Corporate &amp; Bulk ICT Supply
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -39,8 +39,8 @@ export default async function CorporatePage() {
       </header>
 
       <div className="mt-6 grid items-stretch gap-5 md:grid-cols-2 md:gap-6">
-        <section className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-panel sm:p-8">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-800">
+        <section className="flex flex-col rounded-3xl border border-surface-border bg-white p-6 shadow-panel sm:p-8">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-800">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
               <path
                 d="M8 5h8M8 9h8M8 13h5m-8 8V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v17l-7-4-7 4Z"
@@ -51,7 +51,7 @@ export default async function CorporatePage() {
               />
             </svg>
           </div>
-          <h2 className="mt-5 text-xl font-extrabold text-slate-950 sm:text-2xl">
+          <h2 className="mt-5 text-xl font-extrabold text-navy-950 sm:text-2xl">
             Submit Your Requirements
           </h2>
           <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -60,7 +60,7 @@ export default async function CorporatePage() {
           </p>
           <Link
             href="/corporate/enquire"
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#123653] px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 sm:w-auto"
+            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:w-auto"
           >
             Start Enquiry
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="ml-2 h-4 w-4">
@@ -75,7 +75,7 @@ export default async function CorporatePage() {
           </Link>
         </section>
 
-        <section className="flex flex-col rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-panel sm:p-8">
+        <section className="flex flex-col rounded-3xl border border-surface-border bg-surface-muted p-6 shadow-panel sm:p-8">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-slate-700 shadow-sm">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
               <path
@@ -87,7 +87,7 @@ export default async function CorporatePage() {
               />
             </svg>
           </div>
-          <h2 className="mt-5 text-xl font-extrabold text-slate-950 sm:text-2xl">
+          <h2 className="mt-5 text-xl font-extrabold text-navy-950 sm:text-2xl">
             Need a Faster Answer?
           </h2>
           <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -109,10 +109,10 @@ export default async function CorporatePage() {
         </section>
       </div>
 
-      <section aria-labelledby="corporate-supply-heading" className="mt-14 border-t border-slate-200 pt-12 sm:mt-16 sm:pt-14">
+      <section aria-labelledby="corporate-supply-heading" className="mt-14 border-t border-surface-border pt-12 sm:mt-16 sm:pt-14">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">What we supply</p>
-          <h2 id="corporate-supply-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-[#10243a] sm:text-3xl">
+          <h2 id="corporate-supply-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
             ICT equipment for your organisation
           </h2>
           <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
@@ -126,22 +126,22 @@ export default async function CorporatePage() {
             { number: "03", title: "Networking", detail: "Routers, network equipment and connectivity requirements." },
             { number: "04", title: "Accessories", detail: "Monitors, storage, peripherals and supporting equipment." },
           ].map((item) => (
-            <article key={item.number} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <article key={item.number} className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm">
               <p className="text-xs font-extrabold tracking-[0.14em] text-brand-700">{item.number}</p>
-              <h3 className="mt-3 text-base font-bold text-slate-950">{item.title}</h3>
+              <h3 className="mt-3 text-base font-bold text-navy-950">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">{item.detail}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="corporate-process-heading" className="mt-14 rounded-3xl bg-[#102f49] px-6 py-9 text-white sm:mt-16 sm:px-9 sm:py-11">
+      <section aria-labelledby="corporate-process-heading" className="mt-14 rounded-3xl bg-navy-950 px-6 py-9 text-white sm:mt-16 sm:px-9 sm:py-11">
         <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">How enquiries work</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">How enquiries work</p>
             <h2 id="corporate-process-heading" className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">A clear route from request to quotation.</h2>
             <p className="mt-3 text-sm leading-6 text-slate-200">Give us the information you have. Our team will follow up to clarify the rest.</p>
-            <Link href="/corporate/enquire" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#102f49] transition-colors hover:bg-cyan-50">
+            <Link href="/corporate/enquire" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-50">
               Start a corporate enquiry
             </Link>
           </div>
@@ -152,7 +152,7 @@ export default async function CorporatePage() {
               { number: "03", title: "Receive a quotation", detail: "We discuss pricing and the next steps before any order is confirmed." },
             ].map((item) => (
               <li key={item.number} className="rounded-2xl border border-white/15 bg-white/5 p-4">
-                <p className="text-xs font-extrabold tracking-[0.14em] text-cyan-200">{item.number}</p>
+                <p className="text-xs font-extrabold tracking-[0.14em] text-brand-200">{item.number}</p>
                 <h3 className="mt-3 text-sm font-bold text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-200">{item.detail}</p>
               </li>
