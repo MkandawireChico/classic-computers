@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(19);
+SELECT extensions.plan(22);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -355,5 +355,40 @@ SELECT extensions.is(
   0,
   'Atomic cart clearing removes the cart lines'
 );
+
+-- Movement history must remain immutable even for privileged server
+-- workflows. Corrections are represented by compensating entries.
+SET LOCAL ROLE service_role;
+
+SELECT extensions.throws_ok(
+  $UPDATE public.inventory_movements
+    SET note = 'rewritten history'
+    WHERE inventory_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid
+      AND reference_type = 'order'
+      AND reference_id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid$,
+  '55000',
+  'Inventory movement history is append-only',
+  'Privileged updates cannot rewrite an existing movement'
+);
+
+SELECT extensions.throws_ok(
+  $DELETE FROM public.inventory_movements
+    WHERE inventory_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid
+      AND reference_type = 'order'
+      AND reference_id = 'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid$,
+  '55000',
+  'Inventory movement history is append-only',
+  'Privileged deletes cannot erase an existing movement'
+);
+
+SELECT extensions.throws_ok(
+  $DELETE FROM public.inventory
+    WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid$,
+  '23503',
+  NULL,
+  'Inventory records with movement history cannot be deleted'
+);
+
+RESET ROLE;
 
 SELECT * FROM extensions.finish();
