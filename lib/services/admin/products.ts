@@ -67,13 +67,8 @@ export async function createProduct(input: unknown): Promise<ServiceResult<{ id:
     return fail("Could not create product.");
   }
 
-  // Every product needs a product-level inventory row (used when it has
-  // no variants). Created here, not left to be missing until someone
-  // remembers — a product with variants will simply never reference this
-  // row (create_order() and the storefront both key inventory lookups off
-  // product_id + variant_id, and a variant's OWN row is what's used once
-  // variants exist).
-  await (supabase.from("inventory") as any).insert({ product_id: data.id, quantity_on_hand: 0 });
+  // The database creates the zero-quantity inventory row in the same
+  // transaction as the product insert (catalogue inventory migration).
 
   return { success: true, data: { id: data.id } };
 }
@@ -179,16 +174,33 @@ export async function createVariant(input: unknown): Promise<ServiceResult<{ id:
     return fail("Could not create variant.");
   }
 
-  const { error: inventoryError } = await (supabase.from("inventory") as any).insert({
-    product_id: d.productId,
-    variant_id: data.id,
-    quantity_on_hand: d.initialQuantity ?? 0,
-  });
-  if (inventoryError) {
-    console.error("createVariant inventory insert failed:", inventoryError.message);
-    const { error: cleanupError } = await (supabase.from("product_variants") as any).delete().eq("id", data.id);
-    if (cleanupError) console.error("createVariant cleanup failed:", cleanupError.message);
-    return fail("Could not create variant inventory. Check your inventory permissions.");
+  // The database creates a zero-quantity inventory row with the variant.
+  // Any opening quantity must pass through the audited movement function.
+  const initialQuantity = d.initialQuantity ?? 0;
+  if (initialQuantity > 0) {
+    const { data: inventory, error: inventoryLookupError } = await (supabase.from("inventory") as any)
+      .select("id")
+      .eq("product_id", d.productId)
+      .eq("variant_id", data.id)
+      .single();
+
+    const { error: movementError } = inventoryLookupError || !inventory
+      ? { error: inventoryLookupError ?? new Error("Variant inventory row was not created.") }
+      : await supabase.rpc("apply_inventory_movement" as any, {
+          p_inventory_id: inventory.id,
+          p_movement_type: "opening",
+          p_quantity_delta: initialQuantity,
+          p_reference_type: "variant_initial_stock",
+          p_reference_id: data.id,
+          p_note: "Opening stock recorded when the variant was created",
+        } as any);
+
+    if (movementError) {
+      console.error("createVariant opening stock movement failed:", movementError.message);
+      const { error: cleanupError } = await (supabase.from("product_variants") as any).delete().eq("id", data.id);
+      if (cleanupError) console.error("createVariant cleanup failed:", cleanupError.message);
+      return fail("Could not record opening stock. Check inventory permissions and try again.");
+    }
   }
 
   return { success: true, data: { id: data.id } };
