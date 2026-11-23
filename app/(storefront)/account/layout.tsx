@@ -124,7 +124,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
             <AccountIcon name="shopping-bag" />Browse shop
           </Link>
           <form action={signOut}>
-            <Button type="submit" variant="outline" size="sm" className="min-h-10 rounded-lg border-slate-300 bg-white px-3 text-navy-900 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800">Sign out</Button>
+            <Button type="submit" variant="outline" size="sm" className="min-h-11 rounded-lg border-slate-300 bg-white px-3 text-navy-900 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800">Sign out</Button>
           </form>
         </div>
       </header>
