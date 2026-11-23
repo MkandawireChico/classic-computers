@@ -8,6 +8,8 @@ export async function createRepairQuotationAction(input: unknown) {
   if (result.success && typeof input === "object" && input && "ticketId" in input) {
     revalidatePath(`/admin/repairs/${(input as any).ticketId}`);
     revalidatePath("/admin/documents");
+    revalidatePath("/account/quotations");
+    revalidatePath("/account/invoices");
   }
   return result;
 }
