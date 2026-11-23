@@ -105,7 +105,8 @@ select extensions.is(
 select extensions.is(
   (select total_cost
    from public.stock_receipts
-   where supplier_invoice_reference = 'SUPPLIER-INV-001'),
+   where supplier_invoice_reference = 'SUPPLIER-INV-001'
+     and supplier_name_snapshot = 'Disposable Test Supplier'),
   250::numeric,
   'The receipt stores the calculated supplier line total'
 );
@@ -117,7 +118,9 @@ select extensions.is(
    where r.supplier_invoice_reference = 'SUPPLIER-INV-001'
      and i.quantity_received = 5
      and i.unit_cost = 50
-     and i.line_total = 250),
+     and i.line_total = 250
+     and i.product_name_snapshot = 'Supplier Receipt Test Product'
+     and i.sku_snapshot = 'PGTAP-GRN-001'),
   1,
   'The receipt preserves quantity and supplier unit cost'
 );
