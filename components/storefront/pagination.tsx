@@ -34,6 +34,7 @@ export function Pagination({
   return (
     <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-2">
       <Link
+        aria-label="Previous page"
         href={hrefFor(Math.max(1, page - 1))}
         aria-disabled={page === 1}
         tabIndex={page === 1 ? -1 : undefined}
@@ -43,14 +44,15 @@ export function Pagination({
       >
         Previous
       </Link>
-      <span aria-current="page" className="px-2 text-sm font-medium text-navy-800">
+      <span aria-live="polite" aria-atomic="true" className="px-2 text-sm font-medium text-navy-800">
         Page {page} of {totalPages}
       </span>
       <Link
+        aria-label="Next page"
         href={hrefFor(Math.min(totalPages, page + 1))}
         aria-disabled={page === totalPages}
         tabIndex={page === totalPages ? -1 : undefined}
-        className={`inline-flex min-h-10 items-center rounded-card border border-surface-border bg-white text-navy-800 transition px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+        className={`inline-flex min-h-11 items-center rounded-card border border-surface-border bg-white text-navy-800 transition px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${
           page === totalPages ? "pointer-events-none opacity-40" : "hover:bg-surface-muted"
         }`}
       >
