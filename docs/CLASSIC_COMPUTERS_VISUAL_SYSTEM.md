@@ -137,3 +137,11 @@ This is a route-level and component-level implementation in progress, not a comp
 - These changes cover styling only. Form submission and availability behaviour were not changed.
 
 - Corporate supply page: replaced remaining hardcoded hero and action colours with shared surface, navy and brand tokens. Standardised corporate section borders and contact action focus treatment while retaining the dark navy process section.
+
+## Repair tracking, reviews and catalogue filter pass
+
+- Repair tracking form inputs, result panels, activity timeline and empty state now use shared surface borders, muted backgrounds and navy typography. Repair status badges continue to use semantic status variants.
+- Review submission context panels, text fields, comment field and return action now follow the shared surface and focus system. Amber remains reserved for star-rating and pending-moderation meaning where applicable; form errors remain danger states.
+- Shop filters now use the shared navy text scale for headings, labels, category links and filter summaries. Brand blue remains the active and interactive accent.
+- These changes are styling-only. Filter query behaviour, repair lookup and review submission logic were not changed.
+- No local typecheck, lint, build or browser regression test has been run as part of this pass.
