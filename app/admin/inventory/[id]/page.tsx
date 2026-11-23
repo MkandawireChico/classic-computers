@@ -19,6 +19,7 @@ const REFERENCE_LABELS: Record<string, string> = {
   manual: "Manual adjustment",
   manual_admin_adjustment: "Manual adjustment",
   variant_initial_stock: "Variant opening stock",
+  stock_receipt: "Supplier goods received",
   inventory_reconciliation: "Opening balance reconciliation",
 };
 
