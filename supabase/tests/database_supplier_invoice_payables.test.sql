@@ -10,7 +10,7 @@ values('32323232-3232-4232-8232-323232323232','pgTAP Supplier Finance','Supplier
 insert into public.role_permissions(role_id,permission_id)
 select '32323232-3232-4232-8232-323232323232'::uuid,p.id
 from public.permissions p
-where p.key in ('inventory.write','suppliers.read','suppliers.finance.read','suppliers.finance.manage');
+where p.key in ('inventory.write','suppliers.read','suppliers.finance.read','suppliers.finance.manage','suppliers.finance.approve');
 insert into public.user_roles(user_id,role_id)
 values('31313131-3131-4131-8131-313131313131','32323232-3232-4232-8232-323232323232');
 insert into public.categories(id,name,slug)
