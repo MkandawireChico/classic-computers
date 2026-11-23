@@ -52,9 +52,9 @@ export default async function AdminCustomersPage({
           aria-label="Search customers"
           className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
-        <input type="date" name="from" aria-label="Registered from" defaultValue={fromValue} className="min-h-10 rounded-card border border-surface-border px-3 py-1.5 text-sm" />
+        <input type="date" name="from" aria-label="Registered from" defaultValue={fromValue} className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
         <input type="date" name="to" aria-label="Registered to" defaultValue={toValue} className="min-h-10 rounded-card border border-surface-border px-3 py-1.5 text-sm" />
-        <select name="activity" aria-label="Filter by customer activity" defaultValue={activity} className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+        <select name="activity" aria-label="Filter by customer activity" defaultValue={activity} className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="all">All registered customers</option>
           <option value="purchases">Completed purchases</option>
           <option value="active_orders">Active orders</option>
@@ -127,7 +127,7 @@ export default async function AdminCustomersPage({
                 return (
                   <tr key={c.id} className="hover:bg-surface-muted">
                     <td className="p-3">
-                      <Link href={`/admin/customers/${c.id}`} className="font-medium text-brand-600 hover:underline">
+                      <Link href={`/admin/customers/${c.id}`} className="rounded-sm font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                         {displayName}
                       </Link>
                     </td>
