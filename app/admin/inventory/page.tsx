@@ -57,7 +57,7 @@ export default async function AdminInventoryPage({
           placeholder="Search product or SKU…"
           aria-label="Search inventory by product name or SKU"
           maxLength={100}
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none placeholder:text-slate-400 transition-colors hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         />
         <select name="status" defaultValue={status ?? ""} aria-label="Filter inventory by stock status" className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="">All statuses</option>
