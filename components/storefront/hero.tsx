@@ -33,6 +33,7 @@ export async function Hero() {
       </div>
 
       <div className="section-shell relative z-10 py-16 sm:py-20 lg:py-20 2xl:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.72fr)] lg:gap-16 2xl:gap-20">
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-100 shadow-sm backdrop-blur sm:text-xs">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_14px_rgba(103,232,249,0.8)]" />
@@ -66,6 +67,30 @@ export async function Hero() {
               <span className="mt-1 block text-xs leading-5 text-slate-300">Technical support</span>
             </Link>
           </div>
+        </div>
+        <aside aria-label="Classic Computers services" className="hidden lg:block">
+          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-navy-950/55 p-7 shadow-2xl shadow-navy-950/30 backdrop-blur-md xl:p-8">
+            <div aria-hidden="true" className="absolute -right-16 -top-20 h-56 w-56 rounded-full border border-cyan-200/15" />
+            <div aria-hidden="true" className="absolute -right-8 -top-12 h-40 w-40 rounded-full border border-cyan-200/15" />
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-200">Classic Computers</p>
+            <h2 className="mt-4 max-w-xs text-2xl font-bold leading-tight tracking-tight text-white xl:text-3xl">Technology support from purchase to after-sales.</h2>
+            <div className="mt-7 divide-y divide-white/15 border-y border-white/15">
+              <Link href="/shop" className="group flex items-center justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+                <span><span className="block text-sm font-bold text-white group-hover:text-cyan-200">Shop equipment</span><span className="mt-1 block text-xs text-slate-300">Browse computers and accessories</span></span>
+                <span aria-hidden="true" className="text-lg text-cyan-200 transition-transform group-hover:translate-x-1">↗</span>
+              </Link>
+              <Link href="/rentals" className="group flex items-center justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+                <span><span className="block text-sm font-bold text-white group-hover:text-cyan-200">Rent equipment</span><span className="mt-1 block text-xs text-slate-300">Ask about rental availability</span></span>
+                <span aria-hidden="true" className="text-lg text-cyan-200 transition-transform group-hover:translate-x-1">↗</span>
+              </Link>
+              <Link href="/repairs" className="group flex items-center justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+                <span><span className="block text-sm font-bold text-white group-hover:text-cyan-200">Get technical support</span><span className="mt-1 block text-xs text-slate-300">Repairs and after-sales assistance</span></span>
+                <span aria-hidden="true" className="text-lg text-cyan-200 transition-transform group-hover:translate-x-1">↗</span>
+              </Link>
+            </div>
+            <p className="mt-5 text-xs leading-5 text-slate-300">Based in Blantyre, serving individuals and organisations.</p>
+          </div>
+        </aside>
         </div>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-navy-950/35 to-transparent" />
