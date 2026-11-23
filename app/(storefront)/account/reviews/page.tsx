@@ -41,16 +41,16 @@ export default async function MyReviewsPage() {
           <h1 className="mt-1 text-2xl font-extrabold text-navy-950 sm:text-3xl">My reviews</h1>
           <p className="mt-2 text-sm text-navy-700">Track moderation and read responses to your feedback.</p>
         </div>
-        <Link href="/account/reviews/write" className="inline-flex min-h-11 items-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800">
+        <Link href="/account/reviews/write" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Find an eligible transaction
         </Link>
       </header>
 
       {reviews.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm">
+        <div role="status" className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm">
           <h2 className="font-bold text-navy-950">You haven&apos;t submitted any reviews yet</h2>
           <p className="mt-2 text-sm text-navy-700">Review links are available on completed orders, returned rentals and completed repairs.</p>
-          <Link href="/account/reviews/write" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white">Find a transaction</Link>
+          <Link href="/account/reviews/write" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Find a transaction</Link>
         </div>
       ) : (
         <div className="space-y-4">
@@ -63,7 +63,7 @@ export default async function MyReviewsPage() {
                     <p className="text-xs font-bold uppercase tracking-wide text-brand-800">{review.review_type} review</p>
                     <h2 className="mt-1 font-bold text-navy-950">{review.product?.name ?? review.title ?? "Customer experience"}</h2>
                   </div>
-                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_CLASS[review.status]}`}>
+                  <span role="status" className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_CLASS[review.status]}`}>
                     {STATUS_LABEL[review.status]}
                   </span>
                 </div>
@@ -71,16 +71,16 @@ export default async function MyReviewsPage() {
                   {"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}
                 </p>
                 {review.title ? <h3 className="mt-2 font-semibold text-navy-950">{review.title}</h3> : null}
-                <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-navy-700">{review.comment}</p>
+                <p className="mt-1 break-words whitespace-pre-wrap text-sm leading-6 text-navy-700">{review.comment}</p>
                 <p className="mt-3 text-xs text-slate-500">Submitted {new Date(review.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "long" })}</p>
                 {review.admin_response ? (
                   <div className="mt-4 rounded-lg bg-surface-muted p-3 text-sm text-navy-700">
                     <p className="font-semibold">Response from Classic Computers</p>
-                    <p className="mt-1">{review.admin_response}</p>
+                    <p className="mt-1 break-words whitespace-pre-wrap">{review.admin_response}</p>
                     {review.admin_response_at ? <p className="mt-2 text-xs text-slate-500">{new Date(review.admin_response_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "long" })}</p> : null}
                   </div>
                 ) : null}
-                {retryHref ? <Link href={retryHref} className="mt-4 inline-flex min-h-10 items-center rounded-lg border border-brand-700 px-3 text-sm font-semibold text-brand-800 hover:bg-brand-50">Resubmit review</Link> : null}
+                {retryHref ? <Link href={retryHref} className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-brand-700 px-3 text-sm font-semibold text-brand-800 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Resubmit review</Link> : null}
               </article>
             );
           })}
