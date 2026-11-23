@@ -13,7 +13,7 @@ export async function Hero() {
   const imageUrl = media ? getPublicStorageUrl("site-media", media.storage_path) : null;
 
   return (
-    <section aria-labelledby="hero-heading" className="relative isolate flex min-h-[560px] items-center overflow-hidden bg-navy-950 text-white sm:min-h-[620px] lg:min-h-[680px]">
+    <section aria-labelledby="hero-heading" className="relative isolate flex min-h-[520px] items-center overflow-hidden bg-navy-950 text-white sm:min-h-[580px] lg:min-h-[600px] 2xl:min-h-[640px]">
       {imageUrl ? (
         <Image
           src={imageUrl}
@@ -32,13 +32,13 @@ export async function Hero() {
         <span className="absolute inset-16 rounded-full border border-white/10" />
       </div>
 
-      <div className="section-shell relative z-10 py-20 sm:py-24 lg:py-28">
+      <div className="section-shell relative z-10 py-16 sm:py-20 lg:py-20 2xl:py-24">
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-100 shadow-sm backdrop-blur sm:text-xs">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_14px_rgba(103,232,249,0.8)]" />
             Technology and ICT solutions · Blantyre
           </p>
-          <h1 id="hero-heading" className="mt-7 max-w-3xl text-balance text-[clamp(2.8rem,6.2vw,5.5rem)] font-extrabold leading-[0.98] tracking-[-0.065em] text-white">
+          <h1 id="hero-heading" className="mt-7 max-w-3xl text-balance text-[clamp(2.7rem,5.2vw,4.75rem)] font-extrabold leading-[1.01] tracking-[-0.06em] text-white">
             Technology for <span className="text-cyan-200">work, study</span> and business.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
@@ -52,7 +52,7 @@ export async function Hero() {
               Request a business quote
             </Link>
           </div>
-          <div className="mt-12 grid max-w-xl grid-cols-3 gap-3 border-t border-white/20 pt-6">
+          <div className="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-white/20 pt-5 lg:mt-9">
             <Link href="/shop" className="group min-w-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
               <span className="block text-sm font-bold text-white transition-colors group-hover:text-cyan-200">Shop</span>
               <span className="mt-1 block text-xs leading-5 text-slate-300">Browse equipment</span>
