@@ -68,7 +68,7 @@ export async function getProcurementAlerts(permissions: Set<string>) {
     if (budget.status === "submitted") {
       alerts.push({ id: "budget-approval-" + budget.id, category: "approval", severity: "info", title: "Procurement budget awaiting approval", detail: year === budget.budget_year ? "Current-year " + budget.currency_code + " budget is awaiting an independent decision." : budget.budget_year + " " + budget.currency_code + " budget is awaiting an independent decision.", date: null, href: "/admin/procurement-budgets" });
     }
-    if (budget.status !== "approved" || Number(budget.budget_year) !== year) continue;
+    if (budget.status !== "approved" || Number(budget.budget_year) !== year || !permissions.has("procurement.orders.read")) continue;
     const allocation = (budget.procurement_budget_monthly_allocations ?? []).find((row: any) => Number(row.month_number) === month);
     const limit = Number(allocation?.allocation ?? 0);
     if (limit <= 0) continue;
@@ -114,5 +114,5 @@ export async function getProcurementAlerts(permissions: Set<string>) {
 
   const rank = { critical: 0, warning: 1, info: 2 };
   alerts.sort((a, b) => rank[a.severity] - rank[b.severity] || (a.date ?? "9999-12-31").localeCompare(b.date ?? "9999-12-31") || a.title.localeCompare(b.title));
-  return { asOf: today, alerts, counts: { critical: alerts.filter(a => a.severity === "critical").length, warning: alerts.filter(a => a.severity === "warning").length, info: alerts.filter(a => a.severity === "info").length } };
+  return { asOf: today, alerts, budgetThresholdsAvailable: permissions.has("procurement.budgets.read") && permissions.has("procurement.orders.read"), counts: { critical: alerts.filter(a => a.severity === "critical").length, warning: alerts.filter(a => a.severity === "warning").length, info: alerts.filter(a => a.severity === "info").length } };
 }
