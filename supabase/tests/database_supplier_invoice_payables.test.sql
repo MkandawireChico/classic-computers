@@ -192,18 +192,18 @@ select extensions.is(
  'submitted','Submission moves the reconciliation into independent review'
 );
 select extensions.throws_ok(
- $$select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,'Approved with unmatched supplier charge documented')$,
+ $$select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,'Approved with unmatched supplier charge documented')$$,
  '42501','A different authorised approver must review this reconciliation',
  'The reconciliation creator cannot approve their own submission'
 );
 set local request.jwt.claim.sub='41414141-4141-4141-8141-414141414141';
 select extensions.throws_ok(
- $select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,null)$,
+ $$select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,null)$$,
  '22023','Document the reason for approving a reconciliation with unresolved differences',
  'Approval with unmatched statement lines requires a documented rationale'
 );
 select extensions.lives_ok(
- $$select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,'Approved with unmatched supplier charge documented')$,
+ $$select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,'Approved with unmatched supplier charge documented')$$,
  'A separate authorised approver can approve the supplier reconciliation'
 );
 select extensions.is(
