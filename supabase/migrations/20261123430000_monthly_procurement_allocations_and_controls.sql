@@ -71,7 +71,7 @@ begin
  if not found or v_budget.status<>'draft' then raise exception 'Monthly allocations can only change while the budget is a draft' using errcode='55000'; end if;
  select count(*),coalesce(sum(x.allocation),0)::numeric(16,2) into v_count,v_sum
  from jsonb_to_recordset(p_allocations) x(month_number integer,allocation numeric)
- where x.month_number between 1 and 12 and x.allocation>=0 and x.allocation<=99999999999999.99;
+ where x.month_number between 1 and 12 and x.allocation>=0 and x.allocation<=99999999999999.99 and x.allocation=round(x.allocation,2);
  if v_count<>12 or (select count(distinct x.month_number) from jsonb_to_recordset(p_allocations) x(month_number integer))<>12 then
   raise exception 'Monthly allocations must contain each month exactly once with a non-negative amount' using errcode='22023';
  end if;
