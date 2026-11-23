@@ -1,11 +1,12 @@
 begin;
-select plan(8);
+select plan(9);
 select has_table('public','notification_user_states','Per-user notification read states exist');
 select has_table('public','notification_preferences','Per-user notification preferences exist');
 select ok((select relrowsecurity from pg_class where oid='public.notification_user_states'::regclass),'Read states have RLS enabled');
 select ok((select relrowsecurity from pg_class where oid='public.notification_preferences'::regclass),'Preferences have RLS enabled');
 select has_function('public','set_notification_preference',array['text','boolean'],'Preference update function exists');
 select has_function('public','mark_role_notification_read',array['uuid'],'Per-user read function exists');
+select has_trigger('public','purchase_orders','purchase_order_approval_notifications','Submitted purchase orders notify approvers immediately');
 select ok(exists(select 1 from pg_policies where schemaname='public' and tablename='notification_user_states' and policyname='Users update their own notification states'),'Read-state updates are owner-scoped');
 select ok(exists(select 1 from pg_policies where schemaname='public' and tablename='notification_preferences' and policyname='Users update their own notification preferences'),'Preference updates are owner-scoped');
 select * from finish();
