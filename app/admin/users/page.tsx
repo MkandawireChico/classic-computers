@@ -16,12 +16,12 @@ export default async function AdminUsersPage() {
       </p>
 
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <table className="w-full min-w-[600px] text-sm">
+        <table aria-label="Staff accounts and assigned roles" className="w-full min-w-[600px] text-sm">
           <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
-              <th className="p-3">User</th>
-              <th className="p-3">Roles</th>
-              <th className="p-3">Add role</th>
+              <th scope="col" className="p-3">User</th>
+              <th scope="col" className="p-3">Roles</th>
+              <th scope="col" className="p-3">Add role</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
