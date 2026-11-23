@@ -194,7 +194,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.productType}
             onChange={(e) => update("productType", e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           >
             {PRODUCT_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -211,7 +211,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.condition}
             onChange={(e) => update("condition", e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           >
             <option value="new">New</option>
             <option value="refurbished">Refurbished</option>
@@ -226,7 +226,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.status}
             onChange={(e) => update("status", e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           >
             <option value="draft">Draft</option>
             <option value="published">Published</option>
@@ -244,7 +244,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.basePrice}
             onChange={(e) => update("basePrice", Number(e.target.value))}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
           <p className="text-xs leading-5 text-slate-500">Used when the product has no active configurations. When active variants exist, the storefront uses the lowest active variant price as the starting price.</p>
         </div>
@@ -258,7 +258,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.salePrice ?? ""}
             onChange={(e) => update("salePrice", e.target.value ? Number(e.target.value) : null)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
 
@@ -281,7 +281,7 @@ export function ProductForm({
             rows={4}
             value={values.description ?? ""}
             onChange={(e) => update("description", e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
 
@@ -293,7 +293,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.warrantyText ?? ""}
             onChange={(e) => update("warrantyText", e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
 
@@ -305,7 +305,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.seoTitle ?? ""}
             onChange={(e) => update("seoTitle", e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
         <div className="space-y-1">
@@ -316,7 +316,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.seoDescription ?? ""}
             onChange={(e) => update("seoDescription", e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
       </div>
