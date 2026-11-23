@@ -210,7 +210,7 @@ export function RepairDetailControls({
           aria-label="Assigned technician"
           disabled={isPending}
           onChange={(e) => run(() => assignTechnicianAction({ ticketId: repair.id, technicianId: e.target.value || null }))}
-          className="rounded-card border border-surface-border px-2 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-60"
+          className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
         >
           <option value="">Unassigned</option>
           {technicians.map((t) => (
@@ -231,7 +231,7 @@ export function RepairDetailControls({
             value={quote}
             disabled={isPending}
             onChange={(e) => setQuote(e.target.value)}
-            className="w-32 rounded-card border border-surface-border px-2 py-1.5 text-sm"
+            className="min-h-10 w-36 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
           <Button size="sm" variant="outline" disabled={isPending || quote.trim() === "" || !Number.isFinite(Number(quote)) || Number(quote) < 0} isLoading={isPending} onClick={() => run(() => setRepairQuoteAction({ ticketId: repair.id, quoteAmount: Number(quote) }))}>
             Set quote
@@ -248,7 +248,7 @@ export function RepairDetailControls({
           rows={3}
           maxLength={1000}
           placeholder="Diagnosis, progress note, etc."
-          className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm"
+          className="min-h-24 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
         />
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-slate-500">{note.length}/1,000</span>
@@ -362,7 +362,7 @@ export function RepairDetailControls({
                     if (!window.confirm(`Remove ${p.part_name} from this repair? Any linked stock return will be reconciled first.`)) return;
                     run(() => removeRepairPartAction(p.id, repair.id));
                   }}
-                  className="text-xs text-status-danger hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-h-9 rounded-lg px-3 text-xs font-semibold text-status-danger transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Remove
                 </button>
@@ -388,7 +388,7 @@ export function RepairDetailControls({
                   }));
                 }
               }}
-              className="w-full rounded-card border border-surface-border px-2 py-2 text-sm"
+              className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
             >
               <option value="">Non-stocked / manually recorded part</option>
               {stockOptions.map((option) => (
@@ -409,7 +409,7 @@ export function RepairDetailControls({
             disabled={isPending}
             value={partForm.partName}
             onChange={(e) => setPartForm((f) => ({ ...f, partName: e.target.value }))}
-            className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
+            className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
           <input
             type="number"
@@ -419,7 +419,7 @@ export function RepairDetailControls({
             disabled={isPending}
             value={partForm.cost}
             onChange={(e) => setPartForm((f) => ({ ...f, cost: Number(e.target.value) }))}
-            className="w-24 rounded-card border border-surface-border px-2 py-1.5 text-sm"
+            className="min-h-10 w-28 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
           <input
             type="number"
@@ -429,7 +429,7 @@ export function RepairDetailControls({
             disabled={isPending}
             value={partForm.quantity}
             onChange={(e) => setPartForm((f) => ({ ...f, quantity: Number(e.target.value) }))}
-            className="w-20 rounded-card border border-surface-border px-2 py-1.5 text-sm"
+            className="min-h-10 w-24 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
           <Button
             size="sm"
