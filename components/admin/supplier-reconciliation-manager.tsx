@@ -48,6 +48,7 @@ export function SupplierReconciliationManager({suppliers,reconciliations,candida
  }
  function decide(approve:boolean){
   if(!active)return;
+  if(approve&&(variance!==0||active.lines.some((l:any)=>l.match_status!=="matched"))&&decisionReason.trim().length<3){setError("Explain why you are approving a reconciliation with unresolved differences.");return;}
   if(!window.confirm(approve?"Approve this supplier reconciliation?":"Reject this supplier reconciliation?"))return;
   setError(null);startTransition(async()=>{const result=await decideSupplierReconciliationAction({id:active.id,approve,reason:decisionReason});if(!result.success){setError(result.error);return;}setNotice(approve?"Reconciliation approved.":"Reconciliation rejected.");setDecisionReason("");router.refresh();});
  }
@@ -56,7 +57,7 @@ export function SupplierReconciliationManager({suppliers,reconciliations,candida
   {error?<div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</div>:null}
   {notice?<div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</div>:null}
   {canManage?<form onSubmit={create} className="space-y-4 rounded-2xl border border-surface-border bg-white p-4 shadow-sm sm:p-6">
-   <div><h2 className="font-bold text-navy-950">Start supplier statement reconciliation</h2><p className="mt-1 text-sm text-slate-500">Compare the supplier's closing balance with the current internal accounts-payable ledger. Balances are separated by currency.</p></div>
+   <div><h2 className="font-bold text-navy-950">Start supplier statement reconciliation</h2><p className="mt-1 text-sm text-slate-500">Compare the supplier's closing balance with our internal accounts-payable ledger as at the statement date. Balances are separated by currency.</p></div>
    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
     <label className="space-y-1"><span className="text-xs font-semibold">Supplier</span><select required value={supplierId} onChange={e=>setSupplierId(e.target.value)} className={field}><option value="">Choose supplier</option>{suppliers.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
     <label className="space-y-1"><span className="text-xs font-semibold">Currency</span><select value={currency} onChange={e=>setCurrency(e.target.value)} className={field}>{["MWK","USD","ZAR","GBP","EUR"].map(c=><option key={c}>{c}</option>)}</select></label>
@@ -96,7 +97,7 @@ export function SupplierReconciliationManager({suppliers,reconciliations,candida
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
      <div className="text-xs text-slate-500">Created by {active.created_by.slice(0,8)}{active.submitted_at?" · Submitted "+new Date(active.submitted_at).toLocaleString("en-MW",{timeZone:"Africa/Blantyre"}):""}{active.decided_at?" · Decided "+new Date(active.decided_at).toLocaleString("en-MW",{timeZone:"Africa/Blantyre"}):""}</div>
      {active.status==="draft"&&canManage?<button type="button" onClick={submit} disabled={pending||active.lines.length===0} className="min-h-10 rounded-lg bg-brand-700 px-4 text-sm font-bold text-white disabled:opacity-50">Submit for approval</button>:null}
-     {active.status==="submitted"&&canApprove?<div className="flex flex-wrap gap-2"><input aria-label="Rejection reason" value={decisionReason} onChange={e=>setDecisionReason(e.target.value)} className={field+" max-w-xs"} placeholder="Reason if rejecting"/><button type="button" onClick={()=>decide(false)} disabled={pending||decisionReason.trim().length<3} className="min-h-10 rounded-lg border border-rose-300 px-3 text-sm font-bold text-rose-700">Reject</button><button type="button" onClick={()=>decide(true)} disabled={pending} className="min-h-10 rounded-lg bg-emerald-700 px-3 text-sm font-bold text-white">Approve</button></div>:null}
+     {active.status==="submitted"&&canApprove?<div className="flex flex-wrap gap-2"><input aria-label="Rejection reason" value={decisionReason} onChange={e=>setDecisionReason(e.target.value)} className={field+" max-w-xs"} placeholder="Reason if rejecting or accepting differences"/><button type="button" onClick={()=>decide(false)} disabled={pending||decisionReason.trim().length<3} className="min-h-10 rounded-lg border border-rose-300 px-3 text-sm font-bold text-rose-700">Reject</button><button type="button" onClick={()=>decide(true)} disabled={pending} className="min-h-10 rounded-lg bg-emerald-700 px-3 text-sm font-bold text-white">Approve</button></div>:null}
      {active.status==="rejected"?<p className="text-sm text-rose-700">Rejected: {active.rejection_reason}</p>:null}
      {active.status==="approved"?<p className="text-sm font-semibold text-emerald-700">Approved by {active.decided_by?.slice(0,8)}</p>:null}
     </div>
