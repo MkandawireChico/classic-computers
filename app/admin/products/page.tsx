@@ -42,12 +42,12 @@ export default async function AdminProductsPage({
           name="q"
           defaultValue={query}
           placeholder="Search name or SKU…"
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          className="min-h-10 min-w-[220px] flex-1 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         />
         <select
           name="status"
           defaultValue={status ?? ""}
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         >
           <option value="">All statuses</option>
           <option value="draft">Draft</option>
@@ -57,7 +57,7 @@ export default async function AdminProductsPage({
         <select
           name="category"
           defaultValue={categoryId ?? ""}
-          className="rounded-card border border-surface-border px-3 py-1.5 text-sm"
+          className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         >
           <option value="">All categories</option>
           {categories.map((c) => (
@@ -95,7 +95,7 @@ export default async function AdminProductsPage({
               result.items.map((p) => (
                 <tr key={p.id} className="hover:bg-surface-muted">
                   <td className="p-3">
-                    <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3">
+                    <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                       <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded bg-surface-muted">
                         {p.primary_image_path ? (
                           <Image
@@ -129,7 +129,7 @@ export default async function AdminProductsPage({
                   <td className="p-3 text-right">
                     <Link
                       href={`/admin/products/${p.id}`}
-                      className="inline-flex min-h-9 items-center rounded-md px-3 text-sm font-medium text-brand-700 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                      className="inline-flex min-h-10 items-center rounded-md px-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                     >
                       Edit
                     </Link>
