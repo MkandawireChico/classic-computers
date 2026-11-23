@@ -1,13 +1,14 @@
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/format/money";
 import { AccountPageHeader } from "@/components/storefront/account-page-header";
 
 export default async function AccountInvoiceDetailPage({ params }: { params: { id: string } }) {
-  const supabase = createClient();
+  const [supabase, user] = [createClient(), await getCurrentUser()];
   const { data: invoice } = await ((supabase as any).from("business_documents") as any)
     .select("id,document_number,source_type,status,subtotal,discount_amount,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,created_at,issued_at")
-    .eq("id", params.id).eq("document_type", "invoice").maybeSingle();
+    .eq("id", params.id).eq("document_type", "invoice").eq("customer_id", user?.id ?? "00000000-0000-0000-0000-000000000000").maybeSingle();
   if (!invoice) notFound();
 
   const [{ data: items }, { data: transactions }] = await Promise.all([
@@ -16,7 +17,8 @@ export default async function AccountInvoiceDetailPage({ params }: { params: { i
   ]);
   const paid = (transactions ?? []).filter((x: any) => x.transaction_type === "payment").reduce((sum: number, x: any) => sum + Number(x.amount), 0);
   const refunded = (transactions ?? []).filter((x: any) => x.transaction_type === "refund").reduce((sum: number, x: any) => sum + Number(x.amount), 0);
-  const balance = Math.max(0, Number(invoice.grand_total) - paid);
+  const netReceived = Math.max(0, paid - refunded);
+  const balance = refunded > 0 ? 0 : Math.max(0, Number(invoice.grand_total) - netReceived);
   return (
     <div className="space-y-5">
       <AccountPageHeader eyebrow="My documents" title={`Invoice #${invoice.document_number}`} description="Review your invoice and verified payment history." />
@@ -34,7 +36,7 @@ export default async function AccountInvoiceDetailPage({ params }: { params: { i
       </section>
       <section className="rounded-2xl border border-surface-border bg-white p-4 sm:p-6">
         <h2 className="font-bold text-navy-950">Payment summary</h2>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3"><div><p className="text-xs text-slate-500">Verified received</p><p className="mt-1 font-bold">{formatMoney(paid)}</p></div><div><p className="text-xs text-slate-500">Refunded</p><p className="mt-1 font-bold">{formatMoney(refunded)}</p></div><div><p className="text-xs text-slate-500">Outstanding</p><p className="mt-1 font-bold">{formatMoney(balance)}</p></div></div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3"><div><p className="text-xs text-slate-500">Net amount retained</p><p className="mt-1 font-bold">{formatMoney(netReceived)}</p></div><div><p className="text-xs text-slate-500">Refunded</p><p className="mt-1 font-bold">{formatMoney(refunded)}</p></div><div><p className="text-xs text-slate-500">Outstanding</p><p className="mt-1 font-bold">{formatMoney(balance)}</p></div></div>
         {transactions?.length ? <div className="mt-4 divide-y divide-slate-100 border-t border-surface-border">{transactions.map((row: any) => <div key={row.id} className="flex flex-wrap justify-between gap-3 py-3 text-sm"><div><p className="font-semibold capitalize">{row.transaction_type} · {row.provider}</p><p className="text-xs text-slate-500">{row.provider_reference} · {new Date(row.created_at).toLocaleDateString("en-GB", { timeZone: "Africa/Blantyre" })}</p></div><p className="font-bold">{row.transaction_type === "refund" ? "-" : ""}{formatMoney(Number(row.amount))}</p></div>)}</div> : <p role="status" className="mt-3 text-sm text-slate-500">No verified payments recorded yet.</p>}
       </section>
     </div>
