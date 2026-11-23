@@ -206,6 +206,7 @@ select r.id,p.id from public.roles r cross join public.permissions p
 where r.name='admin' and p.key in ('procurement.budgets.read','procurement.budgets.manage','procurement.budgets.approve')
 on conflict do nothing;
 
+revoke all on public.procurement_budgets,public.procurement_budget_revisions,public.procurement_budget_events from public,anon,authenticated;
 grant select on public.procurement_budgets,public.procurement_budget_revisions,public.procurement_budget_events to authenticated;
 revoke all on function public.create_procurement_budget(integer,text,numeric,text) from public,anon;
 revoke all on function public.revise_procurement_budget(uuid,numeric,text) from public,anon;
