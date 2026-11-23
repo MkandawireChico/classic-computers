@@ -27,6 +27,7 @@ export function PaymentTransactionForm({
   const [verified, setVerified] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
   const limit = transactionType === "payment" ? outstanding : refundable;
 
@@ -55,6 +56,7 @@ export function PaymentTransactionForm({
 
     setPending(true);
     setError(null);
+    setSuccess(null);
     try {
       const result = await recordPaymentTransactionAction({
         orderId,
@@ -71,6 +73,9 @@ export function PaymentTransactionForm({
       setAmount("");
       setReference("");
       setVerified(false);
+      setSuccess(transactionType === "payment"
+        ? "Payment transaction recorded. The order balance is refreshing."
+        : "Refund transaction recorded. The order balance is refreshing.");
       router.refresh();
     } catch {
       setError("We could not record this transaction. Please try again.");
@@ -89,6 +94,7 @@ export function PaymentTransactionForm({
       </div>
 
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
+      {success ? <div role="status" aria-live="polite"><Alert variant="success">{success}</Alert></div> : null}
 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-xs font-semibold text-slate-700">
@@ -97,7 +103,7 @@ export function PaymentTransactionForm({
             id="order-transaction-type"
             disabled={pending}
             value={transactionType}
-            onChange={(event) => { setTransactionType(event.target.value as "payment" | "refund"); setVerified(false); }}
+            onChange={(event) => { setTransactionType(event.target.value as "payment" | "refund"); setVerified(false); setSuccess(null); setError(null); }}
             className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-60"
           >
             <option value="payment">Payment received</option>
