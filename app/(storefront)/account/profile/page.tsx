@@ -18,12 +18,12 @@ export default async function ProfilePage() {
     <div className="space-y-6">
       <AccountPageHeader eyebrow="Account · Personal details" title="Personal profile" description="Keep the contact details associated with your account up to date." />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-        <div className="mb-6 border-b border-slate-200 pb-4">
+      <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-7">
+        <div className="mb-6 border-b border-surface-border pb-4">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Sign-in email</p>
-          <p className="mt-1 break-all text-base font-semibold text-slate-950">{user?.email}</p>
+          <p className="mt-1 break-all text-base font-semibold text-navy-950">{user?.email}</p>
         </div>
-        <h2 className="text-lg font-bold text-slate-950">Contact information</h2>
+        <h2 className="text-lg font-bold text-navy-950">Contact information</h2>
         <ProfileForm initialFullName={profile?.full_name ?? ""} initialPhone={profile?.phone ?? ""} />
       </div>
     </div>
