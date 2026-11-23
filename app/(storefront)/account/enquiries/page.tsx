@@ -28,19 +28,19 @@ export default async function AccountEnquiriesPage() {
           </Link>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div aria-label="Your submitted enquiries" className="space-y-3">
           {enquiries.map((e) => (
             <article key={e.id} className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex min-w-0 flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-base font-bold capitalize text-navy-950">{e.topic}</p>
-                    <Badge variant="neutral" className="text-xs">
+                    <h3 className="break-words text-base font-bold capitalize text-navy-950">{e.topic}</h3>
+                    <Badge variant="neutral" className="max-w-full break-words text-xs">
                       {e.status}
                     </Badge>
                   </div>
                   <p className="mt-2 break-words text-sm text-navy-700 line-clamp-2">{e.message}</p>
-                  <p className="mt-3 text-xs text-slate-500">
+                  <p className="mt-3 break-words text-xs text-slate-500">
                     Reference {e.id.slice(0, 8)} · {new Date(e.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", year: "numeric", month: "long", day: "numeric" })}
                   </p>
                 </div>
