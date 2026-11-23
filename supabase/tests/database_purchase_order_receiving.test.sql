@@ -1,7 +1,7 @@
 -- Purchase-order approval, partial receiving and stock integration.
 -- Run on a disposable local Supabase database after applying migrations.
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(14);
+select extensions.plan(15);
 
 insert into auth.users(id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
 values('21212121-2121-4121-8121-212121212121','authenticated','authenticated','purchase-order-test@example.invalid','',now(),
@@ -35,10 +35,17 @@ insert into public.procurement_budgets(
  '21212121-2121-4121-8121-212121212121',now(),'21212121-2121-4121-8121-212121212121',now()
 );
 
+insert into public.procurement_budget_monthly_allocations(budget_id,month_number,allocation)
+select '27272727-2727-4727-8727-272727272727',m,
+ case when m=12 then 10000000-(round(10000000/12,2)*11) else round(10000000/12,2) end
+from generate_series(1,12) m;
+
 create temporary table purchase_order_test_state(id uuid);
 create temporary table purchase_order_overspend_test_state(id uuid);
+create temporary table purchase_order_monthly_overspend_test_state(id uuid);
 grant select,insert on purchase_order_test_state to authenticated;
 grant select,insert on purchase_order_overspend_test_state to authenticated;
+grant select,insert on purchase_order_monthly_overspend_test_state to authenticated;
 
 set local request.jwt.claim.sub='21212121-2121-4121-8121-212121212121';
 set local role authenticated;
@@ -86,8 +93,24 @@ select public.create_purchase_order(
 select public.submit_purchase_order((select id from purchase_order_overspend_test_state));
 select extensions.throws_ok(
  $select public.approve_purchase_order((select id from purchase_order_overspend_test_state))$,
- '23514','Purchase order exceeds the remaining procurement budget. Available: 9999375.00, requested: 10000001.00 MWK',
+ '23514','Purchase order exceeds the remaining annual procurement budget',
  'The database rejects a purchase order that exceeds the approved annual budget'
+);
+
+insert into purchase_order_monthly_overspend_test_state(id)
+select public.create_purchase_order(
+ '26262626-2626-4626-8626-262626262626',
+ jsonb_build_array(jsonb_build_object(
+  'inventory_id',(select id from public.inventory where product_id='25252525-2525-4525-8525-252525252525'::uuid and variant_id is null),
+  'quantity',1,'unit_cost',900000
+ )),
+ 'MWK',current_date+14,'Purchase order exceeding monthly allocation'
+);
+select public.submit_purchase_order((select id from purchase_order_monthly_overspend_test_state));
+select extensions.throws_ok(
+ $select public.approve_purchase_order((select id from purchase_order_monthly_overspend_test_state))$,
+ '23514','Purchase order exceeds the remaining monthly allocation. Available: 832708.33, requested: 900000.00 MWK',
+ 'The database rejects a purchase order that exceeds the monthly allocation even when annual headroom remains'
 );
 select extensions.lives_ok(
  $$select public.receive_purchase_order(
