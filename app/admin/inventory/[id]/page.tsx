@@ -6,6 +6,7 @@ import { Pagination } from "@/components/storefront/pagination";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { StockAdjustForm } from "@/components/admin/stock-adjust-form";
+import { InventoryReconciliationForm } from "@/components/admin/inventory-reconciliation-form";
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 
 const REFERENCE_LABELS: Record<string, string> = {
@@ -87,9 +88,15 @@ export default async function InventoryDetailPage({ params, searchParams }: { pa
               The physical quantity matches the net quantity recorded in the complete movement ledger.
             </p>
           ) : (
-            <p role="alert" className="text-sm text-status-danger">
-              The physical quantity does not match the movement ledger. Review the opening balance and historical movements before making further adjustments. Do not correct the difference by editing the stock quantity directly.
-            </p>
+            <>
+              <p role="alert" className="text-sm text-status-danger">
+                The physical quantity does not match the movement ledger. Review the opening balance and historical movements before making further adjustments. Do not correct the difference by editing the stock quantity directly.
+              </p>
+              <InventoryReconciliationForm
+                inventoryId={inventory.id}
+                difference={inventory.reconciliation.difference}
+              />
+            </>
           )}
           {inventory.reconciliation.last_movement_at ? (
             <p className="text-xs text-gray-500">
