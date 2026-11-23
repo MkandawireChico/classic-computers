@@ -3,7 +3,7 @@
 -- Covers historical imports, future mirrors and idempotent invoice issuance.
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(8);
+SELECT extensions.plan(10);
 
 INSERT INTO auth.users (
   id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -143,12 +143,25 @@ SELECT extensions.is(
   2,
   'A future order payment is mirrored into the invoice once'
 );
+INSERT INTO public.order_payment_transactions (
+  order_id, transaction_type, provider, amount, currency, provider_reference
+) VALUES (
+  '16161616-1616-4616-8616-161616161616',
+  'refund', 'Sync Test Bank', 25, 'MWK', 'SYNC-ORDER-FUTURE-REFUND-001'
+);
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.business_document_transactions t
+   JOIN public.business_documents d ON d.id = t.document_id
+   WHERE d.source_type = 'order' AND d.source_id = '16161616-1616-4616-8616-161616161616'::uuid),
+  3,
+  'A future order refund is mirrored into the invoice once'
+);
 SELECT * FROM public.issue_order_invoice('16161616-1616-4616-8616-161616161616');
 SELECT extensions.is(
   (SELECT count(*)::integer FROM public.business_document_transactions t
    JOIN public.business_documents d ON d.id = t.document_id
    WHERE d.source_type = 'order' AND d.source_id = '16161616-1616-4616-8616-161616161616'::uuid),
-  2,
+  3,
   'Retrying order invoice issuance does not duplicate transactions'
 );
 
@@ -181,12 +194,25 @@ SELECT extensions.is(
   2,
   'A future rental payment is mirrored into the invoice once'
 );
+INSERT INTO public.rental_payment_transactions (
+  booking_id, transaction_type, provider, amount, currency, provider_reference
+) VALUES (
+  '19191919-1919-4919-8919-191919191919',
+  'refund', 'Sync Test Bank', 25, 'MWK', 'SYNC-RENTAL-FUTURE-REFUND-001'
+);
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.business_document_transactions t
+   JOIN public.business_documents d ON d.id = t.document_id
+   WHERE d.source_type = 'rental' AND d.source_id = '19191919-1919-4919-8919-191919191919'::uuid),
+  3,
+  'A future rental refund is mirrored into the invoice once'
+);
 SELECT * FROM public.issue_rental_invoice('19191919-1919-4919-8919-191919191919');
 SELECT extensions.is(
   (SELECT count(*)::integer FROM public.business_document_transactions t
    JOIN public.business_documents d ON d.id = t.document_id
    WHERE d.source_type = 'rental' AND d.source_id = '19191919-1919-4919-8919-191919191919'::uuid),
-  2,
+  3,
   'Retrying rental invoice issuance does not duplicate transactions'
 );
 
