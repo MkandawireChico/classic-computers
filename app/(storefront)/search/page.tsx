@@ -24,8 +24,8 @@ export default async function SearchPage({
   const result = query.trim() ? await searchShop(filters) : { items: [], total: 0, page: 1, pageSize: 1000 };
 
   return (
-    <main className="min-h-screen bg-[#f4f6f7]"><div className="section-shell py-10 sm:py-14">
-      <header className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-700">Find your technology</p><h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Search the catalogue</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">Search by product name, brand or SKU to find equipment available from Classic Computers.</p><div className="mt-6 max-w-2xl"><SearchBox initialQuery={query} /></div></header>
+    <main className="min-h-screen bg-surface-muted"><div className="section-shell py-10 sm:py-14">
+      <header className="rounded-[1.5rem] border border-surface-border bg-white p-6 shadow-sm sm:p-8"><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-700">Find your technology</p><h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">Search the catalogue</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">Search by product name, brand or SKU to find equipment available from Classic Computers.</p><div className="mt-6 max-w-2xl"><SearchBox initialQuery={query} /></div></header>
             {query.trim() ? (
         <>
           <SearchInterestTracker searchTerm={query} resultCount={result.total} />
@@ -44,7 +44,7 @@ export default async function SearchPage({
           </div>
         </>
       ) : (
-        <p className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">Enter a product name, brand or SKU above to search the catalogue.</p>
+        <p className="mt-8 rounded-2xl border border-dashed border-surface-border bg-white p-8 text-center text-sm text-slate-600">Enter a product name, brand or SKU above to search the catalogue.</p>
       )}
     </div></main>
   );
