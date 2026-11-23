@@ -31,7 +31,7 @@ export async function getProcurementAlerts(permissions: Set<string>) {
       ? (db.from("procurement_budgets" as any) as any).select("id,budget_year,currency_code,annual_limit,status,procurement_budget_monthly_allocations(month_number,allocation)").in("status", ["approved", "submitted"])
       : Promise.resolve({ data: [], error: null }),
     permissions.has("procurement.orders.read")
-      ? (db.from("purchase_orders" as any) as any).select("id,order_number,supplier_name_snapshot,status,currency_code,expected_delivery_date,approved_at,purchase_order_items(line_total)").in("status", ["approved", "partially_received"])
+      ? (db.from("purchase_orders" as any) as any).select("id,order_number,supplier_name_snapshot,status,currency_code,expected_delivery_date,approved_at,purchase_order_items(line_total)").in("status", ["approved", "partially_received", "received"])
           .not("expected_delivery_date", "is", null).order("expected_delivery_date").limit(500)
       : Promise.resolve({ data: [], error: null }),
     permissions.has("suppliers.contracts.read")
@@ -82,7 +82,7 @@ export async function getProcurementAlerts(permissions: Set<string>) {
   }
 
   for (const order of orders.data ?? []) {
-    if (!order.expected_delivery_date) continue;
+    if (order.status === "received" || !order.expected_delivery_date) continue;
     const days = daysFromToday(order.expected_delivery_date, today);
     if (days < 0) alerts.push({ id: "delivery-overdue-" + order.id, category: "delivery", severity: "critical", title: "Supplier delivery overdue", detail: order.order_number + " · " + order.supplier_name_snapshot + " · " + Math.abs(days) + " day(s) overdue.", date: order.expected_delivery_date, href: "/admin/purchase-orders/" + order.id });
     else if (days <= 7) alerts.push({ id: "delivery-due-" + order.id, category: "delivery", severity: days <= 2 ? "warning" : "info", title: days === 0 ? "Supplier delivery due today" : "Supplier delivery due in " + days + " day(s)", detail: order.order_number + " · " + order.supplier_name_snapshot + " · " + order.currency_code + " order.", date: order.expected_delivery_date, href: "/admin/purchase-orders/" + order.id });
