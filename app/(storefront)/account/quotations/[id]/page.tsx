@@ -16,10 +16,17 @@ export default async function AccountQuotationDetailPage({ params }: { params: {
     .maybeSingle();
   if (!document) notFound();
 
-  const [{ data: items }, { data: decision }] = await Promise.all([
+  const [
+    { data: items, error: itemsError },
+    { data: decision, error: decisionError },
+  ] = await Promise.all([
     ((supabase as any).from("business_document_items") as any).select("description,quantity,unit_price,line_total,sort_order").eq("document_id", document.id).order("sort_order", { ascending: true }),
     ((supabase as any).from("business_document_decisions") as any).select("decision,comment,created_at").eq("document_id", document.id).maybeSingle(),
   ]);
+  if (itemsError || decisionError) {
+    console.error("Account quotation detail query failed:", { itemsError: itemsError?.message, decisionError: decisionError?.message });
+    throw new Error("Could not load the quotation details. Please refresh the page and try again.");
+  }
   const expired = Boolean(document.valid_until && document.valid_until < new Date().toISOString().slice(0, 10));
   const awaitingResponse = document.status === "issued" && !expired;
   const date = new Date(document.issued_at ?? document.created_at).toLocaleDateString("en-GB", { timeZone: "Africa/Blantyre" });
