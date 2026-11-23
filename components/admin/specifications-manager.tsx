@@ -106,6 +106,7 @@ export function SpecificationsManager({
               {def.label} {def.unit ? <span className="text-xs text-gray-400">({def.unit})</span> : null}
             </label>
             <input
+              id={`product-spec-${def.id}`}
               value={values[def.id] ?? ""}
               onChange={(e) => setValues((v) => ({ ...v, [def.id]: e.target.value }))}
               className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
