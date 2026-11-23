@@ -103,6 +103,39 @@ create policy "supplier finance readers can read procurement receipt links"
  on public.purchase_order_receipts for select to authenticated
  using(public.has_permission(auth.uid(),'suppliers.finance.read'));
 
+-- Payment posting must respect credit/debit notes, not only the original invoice amount.
+create or replace function public.record_supplier_invoice_payment(
+ p_supplier_invoice_id uuid,p_amount numeric,p_payment_method text,p_provider text,
+ p_provider_reference text,p_provider_checked boolean default false,p_notes text default null
+) returns uuid
+language plpgsql security definer set search_path=''
+as $function$
+declare
+ v_user uuid:=auth.uid();v_invoice public.supplier_invoices%rowtype;
+ v_paid numeric(14,2);v_adjusted_total numeric(14,2);v_payment_id uuid;
+ v_provider text:=nullif(btrim(p_provider),'');v_reference text:=nullif(btrim(p_provider_reference),'');
+begin
+ if v_user is null or not public.has_permission(v_user,'suppliers.finance.manage') then raise exception 'Missing permission: suppliers.finance.manage' using errcode='42501'; end if;
+ select * into v_invoice from public.supplier_invoices where id=p_supplier_invoice_id for update;
+ if not found then raise exception 'Supplier invoice not found' using errcode='P0002'; end if;
+ if p_amount is null or round(p_amount,2)<=0 or p_amount>999999999999.99 then raise exception 'Payment amount must be positive and within the supported limit' using errcode='22023'; end if;
+ if p_provider_checked is distinct from true then raise exception 'Verify the supplier payment reference before recording payment' using errcode='22023'; end if;
+ if p_payment_method not in ('bank_transfer','cash','cheque','mobile_money','other') then raise exception 'Invalid payment method' using errcode='22023'; end if;
+ if v_provider is null or length(v_provider)>80 or v_reference is null or length(v_reference)>120 then raise exception 'A valid provider and payment reference are required' using errcode='22023'; end if;
+ if p_notes is not null and length(btrim(p_notes))>500 then raise exception 'Payment notes are too long' using errcode='22023'; end if;
+ select v_invoice.total_amount+coalesce(sum(case when adjustment_type='debit_note' then amount else -amount end),0)
+ into v_adjusted_total from public.supplier_invoice_adjustments where supplier_invoice_id=p_supplier_invoice_id;
+ select coalesce(sum(case when transaction_type='payment' then amount else -amount end),0)
+ into v_paid from public.supplier_invoice_payments where supplier_invoice_id=p_supplier_invoice_id;
+ if round(p_amount,2)>v_adjusted_total-v_paid then raise exception 'Payment exceeds the outstanding adjusted supplier invoice balance' using errcode='22023'; end if;
+ insert into public.supplier_invoice_payments(supplier_invoice_id,amount,currency_code,payment_method,provider,provider_reference,provider_checked,notes,recorded_by)
+ values(p_supplier_invoice_id,round(p_amount,2),v_invoice.currency_code,p_payment_method,v_provider,v_reference,true,nullif(btrim(p_notes),''),v_user)
+ returning id into v_payment_id;
+ perform public.log_audit_event('procurement.supplier_invoice_payment_recorded','supplier_invoice',p_supplier_invoice_id,jsonb_build_object('payment_id',v_payment_id,'amount',round(p_amount,2),'currency_code',v_invoice.currency_code,'payment_method',p_payment_method,'adjusted_total',v_adjusted_total));
+ return v_payment_id;
+end;
+$function$;
+
 create or replace function public.create_supplier_reconciliation(
  p_supplier_id uuid,p_currency_code text,p_period_start date,p_period_end date,
  p_statement_date date,p_supplier_statement_balance numeric,p_notes text default null
