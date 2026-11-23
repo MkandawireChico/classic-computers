@@ -121,7 +121,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
             <PaymentDetail label="Order total" value={formatMoney(order.total)} />
             <PaymentDetail label="Outstanding balance" value={formatMoney(outstandingBalance)} />
           </div>
-          <ol className="mt-4 space-y-3">
+          <ol aria-label="Verified payment and refund transactions" className="mt-4 space-y-3">
             {order.paymentTransactions.map((transaction) => (
               <li key={transaction.id} className="flex flex-wrap items-start justify-between gap-3 border-t border-surface-border pt-3 text-sm">
                 <div>
@@ -141,7 +141,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       {order.paymentHistory.length > 0 ? (
         <section className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-history-heading">
           <h2 id="payment-history-heading" className="text-sm font-bold text-navy-950">Payment updates</h2>
-          <ol className="mt-4 space-y-3 border-l border-surface-border pl-4">
+          <ol aria-label="Payment status history" className="mt-4 space-y-3 border-l border-surface-border pl-4">
             {order.paymentHistory.map((event, index) => (
               <li key={index} className="text-sm text-navy-700">
                 <p className="font-semibold capitalize text-navy-950">
@@ -164,8 +164,8 @@ export default async function OrderDetailPage({ params }: { params: { id: string
         <section className="rounded-2xl border border-surface-border bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
           <h2 className="mb-2 text-sm font-bold text-navy-950">Delivery address</h2>
           {order.delivery_snapshot.full_name ? <p>{order.delivery_snapshot.full_name}</p> : null}
-          {order.delivery_snapshot.line1 ? <p>{order.delivery_snapshot.line1}</p> : null}
-          {order.delivery_snapshot.line2 ? <p>{order.delivery_snapshot.line2}</p> : null}
+          {order.delivery_snapshot.line1 ? <p className="break-words">{order.delivery_snapshot.line1}</p> : null}
+          {order.delivery_snapshot.line2 ? <p className="break-words">{order.delivery_snapshot.line2}</p> : null}
           <p>{[order.delivery_snapshot.city, order.delivery_snapshot.district].filter(Boolean).join(", ")}</p>
           {order.delivery_snapshot.phone ? <p>{order.delivery_snapshot.phone}</p> : null}
           <p className="mt-3 text-xs leading-5 text-slate-500">
@@ -188,7 +188,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
                 <Image src={item.image_url} alt="" width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-lg border border-surface-border object-contain" />
               ) : null}
               <div className="min-w-0">
-                <p className="font-semibold text-navy-950">{item.product_name_snapshot}</p>
+                <p className="break-words font-semibold text-navy-950">{item.product_name_snapshot}</p>
                 <p className="mt-1 text-navy-700">
                   {item.quantity} × {formatMoney(item.unit_price)}
                 </p>
@@ -233,7 +233,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
           <Badge variant="info">{order.order_status.replace(/_/g, " ")}</Badge>
         </div>
         {order.statusHistory.length > 0 ? (
-          <ol className="mt-5 space-y-4 border-l border-surface-border pl-4">
+          <ol aria-label="Order fulfilment status history" className="mt-5 space-y-4 border-l border-surface-border pl-4">
             {order.statusHistory.map((event, index) => (
               <li key={index} className="relative text-sm">
                 <span className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand-600 ring-1 ring-brand-200" />
