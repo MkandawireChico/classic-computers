@@ -13,7 +13,7 @@ export function ContentPage({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#f4f6f7]">
+    <div className="min-h-screen bg-surface-muted">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-500">
           <Link
@@ -25,20 +25,20 @@ export function ContentPage({
           <span aria-hidden="true" className="mx-2 text-slate-400">
             /
           </span>
-          <span aria-current="page" className="font-semibold text-slate-700">
+          <span aria-current="page" className="font-semibold text-navy-800">
             {title}
           </span>
         </nav>
-        <header className="relative isolate overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-6 text-slate-950 shadow-sm sm:p-9 lg:p-12">
+        <header className="relative isolate overflow-hidden rounded-[1.75rem] border border-surface-border bg-white p-6 text-navy-950 shadow-sm sm:p-9 lg:p-12">
           <div
             aria-hidden="true"
-            className="absolute -right-20 -top-24 h-72 w-72 rounded-full border-[32px] border-cyan-300/10"
+            className="absolute -right-20 -top-24 h-72 w-72 rounded-full border-[32px] border-brand-300/10"
           />
           <div className="relative max-w-3xl">
             <p className="inline-flex rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-800">
               {eyebrow}
             </p>
-            <h1 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-4xl lg:text-5xl">
+            <h1 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-navy-950 sm:text-4xl lg:text-5xl">
               {title}
             </h1>
             {description ? (
@@ -69,11 +69,11 @@ export function ContentSection({
     <section
       id={id}
       aria-labelledby={id ? `${id}-heading` : undefined}
-      className={`scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 ${className}`}
+      className={`scroll-mt-28 rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-7 ${className}`}
     >
       <h2
         id={id ? `${id}-heading` : undefined}
-        className="text-xl font-extrabold text-slate-900 sm:text-2xl"
+        className="text-xl font-extrabold text-navy-900 sm:text-2xl"
       >
         {title}
       </h2>
