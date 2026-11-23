@@ -66,7 +66,7 @@ export async function getCartIdReadOnly(): Promise<string | null> {
  * The short retry window prevents an old checkout page from replaying an old
  * order much later.
  */
-export async function getCheckoutCartReadOnly(): Promise<{ id: string; converted: boolean } | null> {
+export async function getCheckoutCartReadOnly(): Promise<{ id: string; converted: boolean; orderId: string | null } | null> {
   const customerId = await getAuthenticatedCustomerId();
   const retrySince = new Date(Date.now() - 15 * 60 * 1000).toISOString();
 
@@ -77,10 +77,10 @@ export async function getCheckoutCartReadOnly(): Promise<{ id: string; converted
       .eq("customer_id", customerId)
       .eq("status", "active")
       .maybeSingle();
-    if (active?.id) return { id: active.id, converted: false };
+    if (active?.id) return { id: active.id, converted: false, orderId: null };
 
     const { data: converted } = await (supabase.from("carts") as any)
-      .select("id")
+      .select("id, converted_order_id")
       .eq("customer_id", customerId)
       .eq("status", "converted")
       .not("converted_order_id", "is", null)
@@ -88,7 +88,7 @@ export async function getCheckoutCartReadOnly(): Promise<{ id: string; converted
       .order("updated_at", { ascending: false })
       .limit(1)
       .maybeSingle();
-    return converted?.id ? { id: converted.id, converted: true } : null;
+    return converted?.id ? { id: converted.id, converted: true, orderId: converted.converted_order_id } : null;
   }
 
   const token = cookies().get(GUEST_CART_COOKIE)?.value;
@@ -100,16 +100,16 @@ export async function getCheckoutCartReadOnly(): Promise<{ id: string; converted
     .eq("session_token", token)
     .eq("status", "active")
     .maybeSingle();
-  if (active?.id) return { id: active.id, converted: false };
+  if (active?.id) return { id: active.id, converted: false, orderId: null };
 
   const { data: converted } = await (admin.from("carts") as any)
-    .select("id")
+    .select("id, converted_order_id")
     .eq("session_token", token)
     .eq("status", "converted")
     .not("converted_order_id", "is", null)
     .gte("updated_at", retrySince)
     .maybeSingle();
-  return converted?.id ? { id: converted.id, converted: true } : null;
+  return converted?.id ? { id: converted.id, converted: true, orderId: converted.converted_order_id } : null;
 }
 
 /**
