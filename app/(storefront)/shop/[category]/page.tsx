@@ -75,24 +75,24 @@ export default async function CategoryShopPage({
       <nav aria-label="Breadcrumb" className="mb-5 text-xs font-medium text-slate-500">
         <Link href="/shop" className="rounded-sm hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Shop</Link>
         <span aria-hidden="true" className="mx-2 text-slate-300">/</span>
-        <span aria-current="page" className="text-slate-700">{categoryName}</span>
+        <span aria-current="page" className="text-navy-800">{categoryName}</span>
       </nav>
       <header className="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 px-5 py-7 text-white shadow-elevated sm:px-8 sm:py-9">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300">Browse by category</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{categoryName}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Explore available {categoryName.toLowerCase()} from Classic Computers, Blantyre.</p>
-        <div className="mt-5 max-w-xl border border-white/20 bg-white p-2 text-slate-900 shadow-sm">
+        <div className="mt-5 max-w-xl border border-white/20 bg-white p-2 text-navy-950 shadow-sm">
           <ShopSearch initialQuery={filters.query ?? ""} />
         </div>
       </header>
 
       <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[245px_minmax(0,1fr)] lg:gap-8">
-        <aside aria-label="Filters" className="h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto lg:overscroll-contain lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+        <aside aria-label="Filters" className="h-fit rounded-2xl border border-surface-border bg-white p-4 shadow-sm lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto lg:overscroll-contain lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
           <ShopFilters brands={brands} categories={categories} />
         </aside>
 
         <section aria-label="Products" className="min-w-0">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-surface-border bg-white px-4 py-3">
             <div>
               <p className="text-sm font-semibold text-navy-900" aria-live="polite" aria-atomic="true">
                 {result.total === 0 ? "No matching products" : `${result.total} product${result.total === 1 ? "" : "s"} found` }
@@ -109,7 +109,7 @@ export default async function CategoryShopPage({
           {result.items.length > 0 ? (
             <ProductGrid products={result.items} mode="catalog" searchResults={Boolean(filters.query)} />
           ) : (
-            <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center sm:px-10">
+            <div className="rounded-3xl border border-dashed border-surface-border bg-white px-6 py-14 text-center sm:px-10">
               <h2 className="text-lg font-bold text-navy-950">
                 {hasActiveFilters ? "No products match those filters" : "No " + categoryName.toLowerCase() + " available right now"}
               </h2>
@@ -118,18 +118,18 @@ export default async function CategoryShopPage({
               </p>
               <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
                 {hasActiveFilters ? <Link href={"/shop/" + category.slug} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-navy-950 px-5 text-sm font-semibold text-white hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Clear search and filters</Link> : null}
-                <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-navy-900 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Contact the team</Link>
+                <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-surface-border bg-white px-5 text-sm font-semibold text-navy-900 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Contact the team</Link>
               </div>
             </div>
           )}
 
           {result.total > result.pageSize ? (
-            <nav aria-label="Category catalogue pages" className="mt-8 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+            <nav aria-label="Category catalogue pages" className="mt-8 flex flex-col gap-3 rounded-2xl border border-surface-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs font-medium text-slate-500">Showing {((result.page - 1) * result.pageSize) + 1}–{Math.min(result.page * result.pageSize, result.total)} of {result.total} products</p>
               <div className="flex items-center justify-between gap-2 sm:justify-end">
-                {result.page > 1 ? <Link href={categoryPageHref(category.slug, searchParams, result.page - 1)} rel="prev" className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Previous</Link> : <span aria-disabled="true" className="inline-flex min-h-10 items-center rounded-lg border border-slate-100 px-3 text-sm font-semibold text-slate-300">Previous</span>}
+                {result.page > 1 ? <Link href={categoryPageHref(category.slug, searchParams, result.page - 1)} rel="prev" className="inline-flex min-h-10 items-center rounded-lg border border-surface-border px-3 text-sm font-semibold text-navy-800 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Previous</Link> : <span aria-disabled="true" className="inline-flex min-h-10 items-center rounded-lg border border-surface-border px-3 text-sm font-semibold text-slate-300">Previous</span>}
                 <span aria-current="page" className="px-2 text-xs font-semibold tabular-nums text-slate-600">Page {result.page} of {Math.ceil(result.total / result.pageSize)}</span>
-                {result.page < Math.ceil(result.total / result.pageSize) ? <Link href={categoryPageHref(category.slug, searchParams, result.page + 1)} rel="next" className="inline-flex min-h-10 items-center rounded-lg bg-navy-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Next</Link> : <span aria-disabled="true" className="inline-flex min-h-10 items-center rounded-lg border border-slate-100 px-4 text-sm font-semibold text-slate-300">Next</span>}
+                {result.page < Math.ceil(result.total / result.pageSize) ? <Link href={categoryPageHref(category.slug, searchParams, result.page + 1)} rel="next" className="inline-flex min-h-10 items-center rounded-lg bg-navy-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Next</Link> : <span aria-disabled="true" className="inline-flex min-h-10 items-center rounded-lg border border-surface-border px-4 text-sm font-semibold text-slate-300">Next</span>}
               </div>
             </nav>
           ) : null}
