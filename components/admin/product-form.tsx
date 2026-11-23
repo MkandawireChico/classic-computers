@@ -150,7 +150,7 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-brand" className="text-sm font-medium text-slate-700">Brand</label>
-          <select
+          <select\n            id="product-brand"
             disabled={isPending}
             value={values.brandId ?? ""}
             onChange={(e) => update("brandId", e.target.value || null)}
@@ -167,7 +167,7 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-category" className="text-sm font-medium text-slate-700">Category</label>
-          <select
+          <select\n            id="product-category"
             required
             disabled={isPending}
             value={values.categoryId}
@@ -184,7 +184,7 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-type" className="text-sm font-medium text-slate-700">Product type</label>
-          <select
+          <select\n            id="product-type"
             disabled={isPending}
             value={values.productType}
             onChange={(e) => update("productType", e.target.value)}
@@ -200,7 +200,7 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-condition" className="text-sm font-medium text-slate-700">Condition</label>
-          <select
+          <select\n            id="product-condition"
             disabled={isPending}
             value={values.condition}
             onChange={(e) => update("condition", e.target.value)}
@@ -214,7 +214,7 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-status" className="text-sm font-medium text-slate-700">Status</label>
-          <select
+          <select\n            id="product-status"
             disabled={isPending}
             value={values.status}
             onChange={(e) => update("status", e.target.value)}
