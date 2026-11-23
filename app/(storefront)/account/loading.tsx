@@ -1,6 +1,7 @@
 export default function AccountLoading() {
   return (
-    <div role="status" aria-live="polite" aria-busy="true" className="section-shell flex-1 space-y-6 pb-12 pt-5 sm:pb-16 sm:pt-8">\n      <span className="sr-only">Loading your account</span>
+    <div role="status" aria-live="polite" aria-busy="true" className="section-shell flex-1 space-y-6 pb-12 pt-5 sm:pb-16 sm:pt-8">
+      <span className="sr-only">Loading your account</span>
       <div className="flex items-center gap-3 border-b border-surface-border pb-5 sm:pb-6">
         <div className="h-11 w-11 animate-pulse rounded-full bg-surface-border sm:h-12 sm:w-12" />
         <div className="space-y-2">
