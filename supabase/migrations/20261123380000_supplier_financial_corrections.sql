@@ -127,9 +127,6 @@ $function$;
 create or replace view public.supplier_invoice_balances with (security_invoker=true) as
 select i.id,i.invoice_number,i.supplier_id,i.supplier_name_snapshot,i.supplier_invoice_reference,
  i.currency_code,i.invoice_date,i.due_date,i.total_amount,i.notes,i.created_by,i.created_at,
- coalesce(a.credit_total,0)::numeric(14,2) as credit_total,
- coalesce(a.debit_total,0)::numeric(14,2) as debit_total,
- (i.total_amount+coalesce(a.debit_total,0)-coalesce(a.credit_total,0))::numeric(14,2) as adjusted_total,
  coalesce(p.amount_paid,0)::numeric(14,2) as amount_paid,
  (i.total_amount+coalesce(a.debit_total,0)-coalesce(a.credit_total,0)-coalesce(p.amount_paid,0))::numeric(14,2) as balance_due,
  case
@@ -137,7 +134,10 @@ select i.id,i.invoice_number,i.supplier_id,i.supplier_name_snapshot,i.supplier_i
   when i.total_amount+coalesce(a.debit_total,0)-coalesce(a.credit_total,0)-coalesce(p.amount_paid,0)<0 then 'credit_balance'
   when i.due_date is not null and i.due_date<(now() at time zone 'Africa/Blantyre')::date then 'overdue'
   when coalesce(p.amount_paid,0)>0 then 'partially_paid'
-  else 'unpaid' end as payment_status
+  else 'unpaid' end as payment_status,
+ coalesce(a.credit_total,0)::numeric(14,2) as credit_total,
+ coalesce(a.debit_total,0)::numeric(14,2) as debit_total,
+ (i.total_amount+coalesce(a.debit_total,0)-coalesce(a.credit_total,0))::numeric(14,2) as adjusted_total
 from public.supplier_invoices i
 left join lateral (
  select sum(case when adjustment_type='credit_note' then amount else 0 end) as credit_total,
