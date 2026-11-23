@@ -39,6 +39,7 @@ export function SupplierReconciliationManager({suppliers,reconciliations,candida
  }
  function addLine(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();setError(null);setNotice(null);
+  if(!window.confirm("Add this statement line? Reconciliation evidence is append-only and cannot be edited or deleted."))return;
   startTransition(async()=>{const result=await addSupplierReconciliationLineAction({reconciliationId:active.id,reference,documentType,transactionDate,direction,amount:Number(amount),matchedRecordType:matchedId?targetType(documentType):null,matchedRecordId:matchedId||null,notes:lineNotes});if(!result.success){setError(result.error);return;}setNotice("Statement line added to the reconciliation.");setReference("");setAmount("");setMatchedId("");setLineNotes("");router.refresh();});
  }
  function submit(){
