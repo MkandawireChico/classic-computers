@@ -1,0 +1,116 @@
+"use client";
+
+import { useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { receiveSupplierStockAction } from "@/app/admin/inventory/receiving-actions";
+
+type InventoryOption = { id: string; label: string; sku: string; onHand: number; reserved: number };
+type SupplierOption = { id: string; name: string };
+type Line = { inventoryId: string; quantity: string; unitCost: string };
+
+const fieldClass = "min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60";
+
+export function StockReceivingForm({ inventory, suppliers }: { inventory: InventoryOption[]; suppliers: SupplierOption[] }) {
+  const router = useRouter();
+  const [supplierId, setSupplierId] = useState("");
+  const [invoiceRef, setInvoiceRef] = useState("");
+  const [currency, setCurrency] = useState("MWK");
+  const [notes, setNotes] = useState("");
+  const [lines, setLines] = useState<Line[]>([{ inventoryId: "", quantity: "1", unitCost: "0" }]);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  const total = useMemo(() => lines.reduce((sum, line) => {
+    const quantity = Number(line.quantity), cost = Number(line.unitCost);
+    return sum + (Number.isFinite(quantity) && Number.isFinite(cost) ? quantity * cost : 0);
+  }, 0), [lines]);
+
+  function updateLine(index: number, patch: Partial<Line>) {
+    setLines((current) => current.map((line, i) => i === index ? { ...line, ...patch } : line));
+  }
+  function addLine() {
+    if (lines.length < 100) setLines((current) => [...current, { inventoryId: "", quantity: "1", unitCost: "0" }]);
+  }
+  function removeLine(index: number) {
+    setLines((current) => current.filter((_, i) => i !== index));
+  }
+
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setSuccess(null);
+    const normalized = lines.map((line) => ({
+      inventoryId: line.inventoryId,
+      quantity: Number(line.quantity),
+      unitCost: Number(line.unitCost),
+    }));
+    if (!supplierId) { setError("Select a supplier."); return; }
+    if (normalized.some((line) => !line.inventoryId || !Number.isSafeInteger(line.quantity) || line.quantity <= 0 || !Number.isFinite(line.unitCost) || line.unitCost < 0)) {
+      setError("Choose an item and enter a positive whole quantity and a valid unit cost for every line."); return;
+    }
+    if (new Set(normalized.map((line) => line.inventoryId)).size !== normalized.length) {
+      setError("Each inventory item must appear once. Combine quantities on the same line."); return;
+    }
+    if (!window.confirm("Post this goods-received note? Inventory quantities and the permanent movement history will be updated.")) return;
+
+    startTransition(async () => {
+      const result = await receiveSupplierStockAction({
+        supplierId, supplierInvoiceReference: invoiceRef, currencyCode: currency,
+        notes, lines: normalized,
+      });
+      if (!result.success) { setError(result.error); return; }
+      setSuccess("Goods received successfully. The receipt and inventory movements have been recorded.");
+      setSupplierId(""); setInvoiceRef(""); setNotes("");
+      setLines([{ inventoryId: "", quantity: "1", unitCost: "0" }]);
+      router.refresh();
+    });
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-5 rounded-2xl border border-surface-border bg-white p-4 shadow-sm sm:p-6">
+      {error ? <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</div> : null}
+      {success ? <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{success}</div> : null}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Supplier <span className="text-rose-600">*</span></span>
+          <select required value={supplierId} onChange={(e) => setSupplierId(e.target.value)} className={fieldClass}><option value="">Select supplier</option>{suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+        </label>
+        <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Supplier invoice reference</span>
+          <input value={invoiceRef} onChange={(e) => setInvoiceRef(e.target.value)} maxLength={120} className={fieldClass} placeholder="Supplier invoice / delivery note number" />
+        </label>
+        <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Currency</span>
+          <input required value={currency} onChange={(e) => setCurrency(e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3))} maxLength={3} minLength={3} className={fieldClass} aria-describedby="receipt-currency-help" />
+          <span id="receipt-currency-help" className="text-xs text-slate-500">Three-letter currency code. Default is MWK.</span>
+        </label>
+        <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Receipt notes</span>
+          <input value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} className={fieldClass} placeholder="Optional delivery or condition notes" />
+        </label>
+      </div>
+
+      <section className="space-y-3" aria-labelledby="receipt-lines-heading">
+        <div className="flex items-center justify-between gap-3"><div><h2 id="receipt-lines-heading" className="font-bold text-navy-950">Delivered items</h2><p className="text-xs text-slate-500">Select each inventory record once. Add delivered quantity and supplier unit cost.</p></div>
+          <button type="button" onClick={addLine} disabled={pending || lines.length >= 100} className="min-h-10 rounded-lg border border-surface-border px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add item +</button>
+        </div>
+        {lines.map((line, index) => {
+          const selected = inventory.find((item) => item.id === line.inventoryId);
+          return <div key={index} className="grid gap-3 rounded-xl border border-surface-border bg-surface-muted/40 p-3 sm:grid-cols-[minmax(0,2fr)_minmax(90px,0.7fr)_minmax(120px,1fr)_auto] sm:items-end">
+            <label className="space-y-1"><span className="text-xs font-semibold text-slate-700">Product / variant</span>
+              <select required value={line.inventoryId} onChange={(e) => updateLine(index, { inventoryId: e.target.value })} className={fieldClass}><option value="">Select inventory item</option>{inventory.map((item) => <option key={item.id} value={item.id}>{item.label} (on hand: {item.onHand})</option>)}</select>
+              {selected ? <span className="block text-xs text-slate-500">SKU: {selected.sku || "Not recorded"} · Reserved: {selected.reserved}</span> : null}
+            </label>
+            <label className="space-y-1"><span className="text-xs font-semibold text-slate-700">Quantity</span><input required type="number" min="1" step="1" max="2147483647" value={line.quantity} onChange={(e) => updateLine(index, { quantity: e.target.value })} className={fieldClass} /></label>
+            <label className="space-y-1"><span className="text-xs font-semibold text-slate-700">Unit cost ({currency})</span><input required type="number" min="0" step="0.01" value={line.unitCost} onChange={(e) => updateLine(index, { unitCost: e.target.value })} className={fieldClass} /></label>
+            <button type="button" disabled={pending || lines.length === 1} onClick={() => removeLine(index)} aria-label={`Remove item ${index + 1}`} className="min-h-11 rounded-lg border border-surface-border px-3 text-sm font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-40">Remove</button>
+          </div>;
+        })}
+      </section>
+
+      <div className="flex flex-col gap-3 border-t border-surface-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Estimated receipt total</p><p className="text-2xl font-bold tabular-nums text-navy-950">{currency} {total.toLocaleString("en-MW", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p></div>
+        <button type="submit" disabled={pending || suppliers.length === 0 || inventory.length === 0} aria-busy={pending} className="min-h-12 rounded-xl bg-brand-700 px-6 text-sm font-bold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">{pending ? "Posting receipt…" : "Post goods received"}</button>
+      </div>
+      {suppliers.length === 0 ? <p className="text-sm text-amber-700">Add an active supplier before recording a delivery.</p> : null}
+      {inventory.length === 0 ? <p className="text-sm text-amber-700">No inventory records are available to receive.</p> : null}
+    </form>
+  );
+}
