@@ -10,13 +10,20 @@ type RawOrder = {
 
 export async function getSupplierPerformanceAnalytics() {
  const supabase=createClient();
- const {data,error}=await (supabase.from("purchase_orders" as any) as any)
-  .select("id,supplier_id,order_number,supplier_name_snapshot,status,currency_code,expected_delivery_date,created_at,purchase_order_items(quantity_ordered,quantity_received,unit_cost,line_total),purchase_order_receipts(linked_at)")
-  .order("created_at",{ascending:false})
-  .limit(2000);
- if(error){console.error("getSupplierPerformanceAnalytics failed:",error.message);throw new Error("Could not load supplier performance. Refresh and try again.");}
+ const pageSize=1000;
+ const data:RawOrder[]=[];
+ for(let offset=0;;offset+=pageSize){
+  const {data:page,error}=await (supabase.from("purchase_orders" as any) as any)
+   .select("id,supplier_id,order_number,supplier_name_snapshot,status,currency_code,expected_delivery_date,created_at,purchase_order_items(quantity_ordered,quantity_received,unit_cost,line_total),purchase_order_receipts(linked_at)")
+   .order("created_at",{ascending:false}).order("id",{ascending:false})
+   .range(offset,offset+pageSize-1);
+  if(error){console.error("getSupplierPerformanceAnalytics failed:",error.message);throw new Error("Could not load supplier performance. Refresh and try again.");}
+  data.push(...(page??[]) as RawOrder[]);
+  if(!page||page.length<pageSize)break;
+ }
  const orders=(data??[]) as RawOrder[];
  const now=new Date();
+ const todayBlantyre=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Blantyre",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
  const groups=new Map<string,any>();
  let totalOrders=0,eligibleOrders=0,completed=0,open=0,lateCompleted=0,overdueOpen=0,splitDeliveries=0;
  let totalCompletionDays=0,completionCount=0;
@@ -47,7 +54,7 @@ export async function getSupplierPerformanceAnalytics() {
    }
   }else if(["approved","partially_received"].includes(order.status)){
    open++;g.open++;
-   if(order.expected_delivery_date && order.expected_delivery_date<now.toISOString().slice(0,10)){overdueOpen++;g.overdue++;}
+   if(order.expected_delivery_date && order.expected_delivery_date<todayBlantyre){overdueOpen++;g.overdue++;}
   }
   if(receiptDates.length>1){splitDeliveries++;g.split++;}
  }
