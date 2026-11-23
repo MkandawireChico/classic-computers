@@ -192,7 +192,7 @@ select extensions.is(
  'submitted','Submission moves the reconciliation into independent review'
 );
 select extensions.throws_ok(
- $$select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,null)$$,
+ $$select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,'Approved with unmatched supplier charge documented')$,
  '42501','A different authorised approver must review this reconciliation',
  'The reconciliation creator cannot approve their own submission'
 );
