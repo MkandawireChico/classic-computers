@@ -1,4 +1,7 @@
 -- Aggregate the complete append-only movement ledger for stock
+create index if not exists inventory_movements_inventory_created_id_idx
+  on public.inventory_movements (inventory_id, created_at desc, id desc);
+
 -- reconciliation. security_invoker keeps the caller's underlying RLS rules.
 create or replace view public.inventory_movement_totals
 with (security_invoker = true)
