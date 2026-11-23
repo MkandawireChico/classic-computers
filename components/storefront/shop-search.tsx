@@ -36,7 +36,7 @@ export function ShopSearch({ initialQuery = "" }: { initialQuery?: string }) {
       <label htmlFor={inputId} className="sr-only">Search products in the shop</label>
       <div className="relative min-w-0 flex-1">
         <svg
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-navy-400"
           width="18"
           height="18"
           viewBox="0 0 24 24"
@@ -54,14 +54,14 @@ export function ShopSearch({ initialQuery = "" }: { initialQuery?: string }) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search products by name or SKU"
-          className="h-11 w-full rounded-md border border-surface-border bg-white pl-10 pr-10 text-sm text-gray-900 placeholder:text-gray-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+          className="h-11 w-full rounded-md border border-surface-border bg-white pl-10 pr-10 text-sm text-navy-950 placeholder:text-navy-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
         {query ? (
           <button
             type="button"
             onClick={() => setQuery("")}
             aria-label="Clear search text"
-            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-navy-400 transition-colors hover:bg-surface-muted hover:text-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           >
             <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden="true">
               <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
