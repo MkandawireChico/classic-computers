@@ -212,7 +212,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
                         onChange={(event) => setAltDrafts((drafts) => ({ ...drafts, [image.id]: event.target.value }))}
                         maxLength={200}
                         disabled={isPending}
-                        className="h-9 w-full rounded-card border border-surface-border px-2 text-sm font-normal focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 disabled:opacity-60"
+                        className="min-h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm font-normal text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
                       />
                     </label>
 
@@ -222,7 +222,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
                           type="button"
                           disabled={isPending}
                           onClick={() => handleSetPrimary(image.id)}
-                          className="min-h-9 rounded px-2 text-xs font-medium text-brand-700 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50"
+                          className="min-h-10 rounded px-3 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           Set primary
                         </button>
@@ -232,7 +232,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
                         disabled={isPending || index === 0}
                         onClick={() => handleMove(group.images, index, -1, group.variantId)}
                         aria-label={`Move image ${index + 1} earlier`}
-                        className="min-h-9 rounded px-2 text-xs text-gray-700 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-40"
+                        className="min-h-10 rounded px-3 text-xs font-medium text-gray-700 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Move earlier
                       </button>
@@ -258,7 +258,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
                         type="button"
                         disabled={isPending}
                         onClick={() => handleDelete(image.id)}
-                        className="ml-auto min-h-9 rounded px-2 text-xs font-medium text-status-danger hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger disabled:opacity-50"
+                        className="ml-auto min-h-10 rounded px-3 text-xs font-semibold text-status-danger transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Delete
                       </button>
@@ -280,7 +280,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
               value={variantId}
               onChange={(event) => setVariantId(event.target.value)}
               disabled={isPending}
-              className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm font-normal focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 disabled:opacity-60"
+              className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 text-sm font-normal text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
             >
               <option value="">Product-level (not tied to a variant)</option>
               {product.variants.map((variant) => (
@@ -308,7 +308,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
             onChange={(event) => setUploadAltText(event.target.value)}
             maxLength={200}
             disabled={isPending}
-            className="h-10 w-full rounded-card border border-surface-border px-3 text-sm font-normal focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 disabled:opacity-60"
+            className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 text-sm font-normal text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </label>
         <div className="flex flex-wrap items-center gap-3">
