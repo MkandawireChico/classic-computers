@@ -28,15 +28,15 @@ export default function PrivacyPage() {
     >
       <nav
         aria-label="Privacy policy sections"
-        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+        className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6"
       >
-        <h2 className="font-extrabold text-slate-900">On this page</h2>
+        <h2 className="font-extrabold text-navy-950">On this page</h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {sections.map(([id, label]) => (
             <li key={id}>
               <a
                 href={`#${id}`}
-                className="inline-flex min-h-10 items-center text-sm font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+                className="inline-flex min-h-10 items-center text-sm font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
               >
                 {label}
               </a>
@@ -48,26 +48,26 @@ export default function PrivacyPage() {
       <ContentSection id="information" title="Information we handle">
         <p>Depending on how you use the site, information may include:</p>
         <ul className="grid gap-3 sm:grid-cols-2">
-          <li className="rounded-xl bg-slate-50 p-4">
-            <strong className="text-slate-800">Contact and account details</strong>
+          <li className="rounded-xl bg-surface-muted p-4">
+            <strong className="text-navy-800">Contact and account details</strong>
             <br />
             Name, email, phone number, sign-in details, and information you choose to add to your
             profile.
           </li>
-          <li className="rounded-xl bg-slate-50 p-4">
-            <strong className="text-slate-800">Orders and transactions</strong>
+          <li className="rounded-xl bg-surface-muted p-4">
+            <strong className="text-navy-800">Orders and transactions</strong>
             <br />
             Items ordered, delivery or collection details, order status and payment method or
             payment status.
           </li>
-          <li className="rounded-xl bg-slate-50 p-4">
-            <strong className="text-slate-800">Requests and messages</strong>
+          <li className="rounded-xl bg-surface-muted p-4">
+            <strong className="text-navy-800">Requests and messages</strong>
             <br />
             Information submitted through enquiry, rental, repair, corporate and student
             verification forms, and any reply details you provide.
           </li>
-          <li className="rounded-xl bg-slate-50 p-4">
-            <strong className="text-slate-800">Optional usage analytics</strong>
+          <li className="rounded-xl bg-surface-muted p-4">
+            <strong className="text-navy-800">Optional usage analytics</strong>
             <br />
             If you consent, limited information about pages, products, categories, searches and
             actions on the site.
@@ -194,7 +194,7 @@ export default function PrivacyPage() {
         </p>
         <Link
           href="/contact"
-          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         >
           Contact Classic Computers
         </Link>
