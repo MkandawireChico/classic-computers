@@ -39,7 +39,7 @@ export function CompareToggle({ productId, isComparing }: { productId: string; i
         disabled={isPending}
         aria-pressed={isComparing}
         aria-label={isComparing ? "Remove from compare" : "Add to compare"}
-        className={`rounded-full border px-2 py-0.5 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1 disabled:opacity-50 ${
+        className={`inline-flex min-h-11 items-center justify-center rounded-full border px-3 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1 disabled:opacity-50 ${
           isComparing
             ? "border-brand-500 bg-brand-500 text-white"
             : "border-surface-border bg-surface/90 text-gray-600 hover:bg-surface"
@@ -47,7 +47,7 @@ export function CompareToggle({ productId, isComparing }: { productId: string; i
       >
         {isPending ? "Saving…" : isComparing ? "Comparing" : "Compare"}
       </button>
-      {message ? <span role="status" className="max-w-48 text-[11px] leading-4 text-red-700">{message}</span> : null}
+      {message ? <span role="alert" aria-live="assertive" className="max-w-48 text-[11px] leading-4 text-red-700">{message}</span> : null}
     </div>
   );
 }
