@@ -222,9 +222,6 @@ begin
  end if;
  update public.procurement_budgets set status=case when p_approve then 'approved' else 'rejected' end,
   approved_by=auth.uid(),approved_at=now(),decision_reason=nullif(btrim(p_reason),'') where id=p_budget_id;
- insert into public.procurement_budget_revisions(budget_id,revision,budget_year,currency_code,annual_limit,status,changed_by,change_reason)
- values(v_budget.id,v_budget.revision,v_budget.budget_year,v_budget.currency_code,v_budget.annual_limit,
-  case when p_approve then 'approved' else 'rejected' end,auth.uid(),nullif(btrim(p_reason),''));
  insert into public.procurement_budget_events(budget_id,event_type,actor_id,reason,event_data)
  values(p_budget_id,case when p_approve then 'approved' else 'rejected' end,auth.uid(),nullif(btrim(p_reason),''),
   jsonb_build_object('revision',v_budget.revision,'annual_limit',v_budget.annual_limit,'existing_commitments',v_committed));
