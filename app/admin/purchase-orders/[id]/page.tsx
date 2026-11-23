@@ -6,7 +6,7 @@ import {getPurchaseOrderDetail} from "@/lib/data/admin/purchase-orders";
 import {PurchaseOrderControls} from "@/components/admin/purchase-order-controls";
 const labels:Record<string,string>={draft:"Draft",submitted:"Awaiting approval",approved:"Approved",partially_received:"Partially received",received:"Fully received",cancelled:"Cancelled"};
 export default async function PurchaseOrderDetailPage({params}:{params:{id:string}}){
- await requirePermission("procurement.orders.read");
+ await Promise.all([requirePermission("procurement.orders.read"),requirePermission("inventory.read")]);
  const [order,permissions]=await Promise.all([getPurchaseOrderDetail(params.id),getMyPermissions()]);
  if(!order)notFound();
  const total=order.lines.reduce((s,l)=>s+l.total,0);
