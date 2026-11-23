@@ -52,7 +52,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: { id
           </CardHeader>
           {customer.phone ? <p className="text-sm text-gray-700">{customer.phone}</p> : null}
           {customer.email ? <p className="text-sm text-gray-700">{customer.email}</p> : null}
-          {customer.referral_code ? <p className="mt-2 text-xs text-gray-500">Referral code: {customer.referral_code}</p> : null}
+          {customer.referral_code ? <p className="mt-2 break-all text-xs text-gray-500">Referral code: {customer.referral_code}</p> : null}
           <Badge variant={customer.student_status === "approved" ? "success" : "neutral"} className="mt-2">
             Student: {customer.student_status}
           </Badge>
@@ -97,7 +97,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: { id
               <Link
                 key={o.id}
                 href={`/admin/orders/${o.id}`}
-                className="flex items-center justify-between py-2 text-sm hover:bg-surface-muted"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-3 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
               >
                 <span className="font-medium text-gray-900">{o.order_number}</span>
                 <span className="text-gray-500">
@@ -117,7 +117,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: { id
           {customer.rentals.length === 0 ? <p className="text-sm text-gray-500">No rental activity.</p> : (
             <div className="divide-y divide-surface-border">
               {customer.rentals.map((rental) => (
-                <Link key={rental.id} href={`/admin/rentals/${rental.id}`} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm hover:bg-surface-muted">
+                <Link key={rental.id} href={`/admin/rentals/${rental.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-3 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                   <span className="font-medium text-gray-900">{rental.product_name ?? "Rental booking"}</span>
                   <span className="text-gray-500">{new Date(rental.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}</span>
                   <Badge variant="neutral">{rental.status.replace(/_/g, " ")}</Badge>
