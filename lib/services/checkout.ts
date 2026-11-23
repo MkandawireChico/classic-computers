@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/supabase";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/server-admin";
-import { getCartIdReadOnly, clearGuestCartCookie } from "./cart";
+import { getCheckoutCartReadOnly, clearGuestCartCookie } from "./cart";
 import { checkoutSchema } from "@/schemas/checkout";
 import { appendManualPaymentSelection } from "@/lib/payments/manual-payment";
 import { deliverAdminEmailForRequest } from "@/lib/services/admin-email-outbox";
@@ -23,17 +23,20 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
   }
   const data = parsed.data;
 
-  // The storefront hides disabled payment options, but server actions are
-  // callable independently. Enforce the current public payment settings
-  // here as well so a forged request cannot select a disabled method.
-  const paymentMethods = await getPaymentMethods();
-  if (!paymentMethods[data.paymentMethod]) {
-    return { success: false, error: "This payment method is currently unavailable. Please choose another option." };
-  }
-
-  const cartId = await getCartIdReadOnly();
-  if (!cartId) {
+  const checkoutCart = await getCheckoutCartReadOnly();
+  if (!checkoutCart) {
     return { success: false, error: "Your cart is empty." };
+  }
+  const cartId = checkoutCart.id;
+
+  // A converted cart represents a retry of a checkout already committed by
+  // PostgreSQL. Let create_order return its linked order before rechecking
+  // payment settings, which only govern new orders.
+  if (!checkoutCart.converted) {
+    const paymentMethods = await getPaymentMethods();
+    if (!paymentMethods[data.paymentMethod]) {
+      return { success: false, error: "This payment method is currently unavailable. Please choose another option." };
+    }
   }
 
   const supabase = createClient();
