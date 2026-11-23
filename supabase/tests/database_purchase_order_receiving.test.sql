@@ -92,7 +92,7 @@ select public.create_purchase_order(
 );
 select public.submit_purchase_order((select id from purchase_order_overspend_test_state));
 select extensions.throws_ok(
- $select public.approve_purchase_order((select id from purchase_order_overspend_test_state))$,
+ $$select public.approve_purchase_order((select id from purchase_order_overspend_test_state))$$,
  '23514','Purchase order exceeds the remaining annual procurement budget',
  'The database rejects a purchase order that exceeds the approved annual budget'
 );
@@ -108,7 +108,7 @@ select public.create_purchase_order(
 );
 select public.submit_purchase_order((select id from purchase_order_monthly_overspend_test_state));
 select extensions.throws_ok(
- $select public.approve_purchase_order((select id from purchase_order_monthly_overspend_test_state))$,
+ $$select public.approve_purchase_order((select id from purchase_order_monthly_overspend_test_state))$$,
  '23514','Purchase order exceeds the remaining monthly allocation. Available: 832708.33, requested: 900000.00 MWK',
  'The database rejects a purchase order that exceeds the monthly allocation even when annual headroom remains'
 );
