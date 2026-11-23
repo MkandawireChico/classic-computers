@@ -57,19 +57,19 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
                 <dd className="break-words text-sm font-semibold text-navy-950 sm:text-right">{repair.device_type}</dd>
               </div>
               {repair.brand && (
-                <div className="flex justify-between">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                   <dt className="text-sm text-navy-700">Brand</dt>
                   <dd className="break-words text-sm font-semibold text-navy-950 sm:text-right">{repair.brand}</dd>
                 </div>
               )}
               {repair.model && (
-                <div className="flex justify-between">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                   <dt className="text-sm text-navy-700">Model</dt>
                   <dd className="break-words text-sm font-semibold text-navy-950 sm:text-right">{repair.model}</dd>
                 </div>
               )}
               {repair.serial_number && (
-                <div className="flex justify-between">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                   <dt className="text-sm text-navy-700">Serial number</dt>
                   <dd className="break-all text-sm font-semibold text-navy-950 sm:text-right">{repair.serial_number}</dd>
                 </div>
