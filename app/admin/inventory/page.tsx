@@ -99,7 +99,9 @@ export default async function AdminInventoryPage({
             <tr>
               <th scope="col" className="p-3">Product</th>
               <th scope="col" className="p-3">SKU</th>
-              <th scope="col" className="p-3">On hand</th>\n              <th scope="col" className="p-3">Reserved</th>\n              <th scope="col" className="p-3">Available</th>
+              <th scope="col" className="p-3">On hand</th>
+              <th scope="col" className="p-3">Reserved</th>
+              <th scope="col" className="p-3">Available</th>
               <th scope="col" className="p-3">Threshold</th>
               <th scope="col" className="p-3">Status</th>
               <th scope="col" className="p-3"><span className="sr-only">Actions</span></th>
