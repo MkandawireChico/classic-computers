@@ -33,12 +33,13 @@ export function EditAddressForm({ address }: { address: AddressRecord }) {
   }
 
   if (!isOpen) {
-    return <Button type="button" variant="outline" size="sm" className="min-h-10 rounded-lg" aria-expanded={isOpen} aria-controls={isOpen ? `edit-address-${address.id}` : undefined} onClick={() => setIsOpen(true)}>Edit</Button>;
+    return <Button type="button" variant="outline" size="sm" className="min-h-11 rounded-lg" aria-expanded={isOpen} aria-controls={isOpen ? `edit-address-${address.id}` : undefined} onClick={() => setIsOpen(true)}>Edit</Button>;
   }
 
   return (
-    <form id={`edit-address-${address.id}`} action={handleSubmit} className="mt-4 grid gap-4 border-t border-surface-border pt-4 sm:grid-cols-2">
+    <form id={`edit-address-${address.id}`} action={handleSubmit} aria-busy={isPending} className="mt-4 grid gap-4 border-t border-surface-border pt-4 sm:grid-cols-2">
       {error ? <div className="sm:col-span-2" role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
+      <fieldset disabled={isPending} className="grid gap-4 disabled:opacity-70 sm:col-span-2 sm:grid-cols-2">
       <input type="hidden" name="id" value={address.id} />
       <label htmlFor={`address-label-${address.id}`} className="space-y-1 text-sm font-semibold text-navy-700">Label
         <input id={`address-label-${address.id}`} name="label" defaultValue={address.label ?? ""} maxLength={50} autoComplete="off" className="mt-1 min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm font-normal text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30" />
@@ -60,6 +61,7 @@ export function EditAddressForm({ address }: { address: AddressRecord }) {
         <Button type="submit" isLoading={isPending} disabled={isPending} className="min-h-11 rounded-lg">Save changes</Button>
         <Button type="button" variant="outline" disabled={isPending} className="min-h-11 rounded-lg" onClick={() => { setError(null); setIsOpen(false); }}>Cancel</Button>
       </div>
+      </fieldset>
     </form>
   );
 }
