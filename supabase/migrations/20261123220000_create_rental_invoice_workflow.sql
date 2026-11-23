@@ -81,3 +81,28 @@ create trigger mirror_rental_payment_to_business_invoice_trigger
 after insert on public.rental_payment_transactions
 for each row execute function public.mirror_rental_payment_to_business_invoice();
 revoke all on function public.mirror_rental_payment_to_business_invoice() from public, anon, authenticated;
+
+-- Keep the agreed charge immutable after an invoice is issued.
+create or replace function public.set_rental_charge(p_booking_id uuid, p_total_charge numeric)
+returns void language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_paid numeric(12,2);
+  v_refunded numeric(12,2);
+begin
+  if auth.uid() is null or not public.has_permission(auth.uid(), 'rentals.write') then raise exception 'You do not have permission to change rental charges'; end if;
+  if p_booking_id is null or p_total_charge is null or p_total_charge < 0 or p_total_charge > 1000000000 or p_total_charge <> round(p_total_charge, 2) then raise exception 'Invalid rental charge'; end if;
+  perform 1 from public.rental_bookings where id = p_booking_id for update;
+  if not found then raise exception 'Rental booking not found'; end if;
+  if exists (select 1 from public.business_documents where source_type = 'rental' and source_id = p_booking_id and document_type = 'invoice') then
+    raise exception 'Rental charge cannot change after its invoice has been issued';
+  end if;
+  select coalesce(sum(amount) filter (where transaction_type = 'payment'), 0),
+         coalesce(sum(amount) filter (where transaction_type = 'refund'), 0)
+    into v_paid, v_refunded from public.rental_payment_transactions where booking_id = p_booking_id;
+  if p_total_charge < v_paid - v_refunded then raise exception 'Agreed charge cannot be lower than verified funds already received'; end if;
+  update public.rental_bookings set total_charge = p_total_charge where id = p_booking_id;
+end;
+$$;
+revoke all on function public.set_rental_charge(uuid, numeric) from public, anon, authenticated;
+grant execute on function public.set_rental_charge(uuid, numeric) to authenticated;
