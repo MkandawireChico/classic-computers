@@ -54,8 +54,8 @@ export function CorporateEnquiryRow({ enquiry }: { enquiry: AdminCorporateEnquir
     <div aria-busy={isPending} className="border-b border-surface-border p-3 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="font-medium text-navy-950">{enquiry.organisation_name}</span>
-          <span className="ml-2 text-xs text-slate-500">{enquiry.contact_person}</span>
+          <span className="break-words font-medium text-navy-950">{enquiry.organisation_name}</span>
+          <span className="ml-2 break-words text-xs text-slate-500">{enquiry.contact_person}</span>
         </div>
         <select
           value={enquiry.status}
@@ -73,14 +73,14 @@ export function CorporateEnquiryRow({ enquiry }: { enquiry: AdminCorporateEnquir
       </div>
       {actionError ? <p role="alert" className="mt-2 text-xs font-medium text-rose-700">{actionError}</p> : null}
       {notesSaved ? <p role="status" className="mt-2 text-xs font-medium text-emerald-700">Internal notes saved.</p> : null}
-      {enquiry.products_required ? <p className="mt-1 text-slate-600">{enquiry.products_required}</p> : null}
-      <p className="mt-1 text-xs text-slate-400">
+      {enquiry.products_required ? <p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{enquiry.products_required}</p> : null}
+      <p className="mt-1 break-words text-xs text-slate-400">
         {enquiry.phone} · {enquiry.email}
         {enquiry.quantity ? ` · Qty ${enquiry.quantity}` : ""}
         {enquiry.budget ? ` · Budget ${formatMoney(enquiry.budget)}` : ""}
         {enquiry.delivery_location ? ` · ${enquiry.delivery_location}` : ""}
       </p>
-      <button type="button" onClick={() => { setActionError(null); setNotesSaved(false); setShowNotes((v) => !v); }} aria-expanded={showNotes} className="mt-2 min-h-9 rounded-md px-2 text-xs font-semibold text-brand-700 hover:bg-blue-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+      <button type="button" onClick={() => { setActionError(null); setNotesSaved(false); setShowNotes((v) => !v); }} aria-expanded={showNotes} className="mt-2 min-h-11 rounded-md px-2 text-xs font-semibold text-brand-700 hover:bg-blue-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
         {showNotes ? "Hide" : "Internal notes"}
       </button>
       {showNotes ? (
