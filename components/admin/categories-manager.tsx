@@ -74,13 +74,13 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       <div className="overflow-x-auto rounded-card border border-surface-border">
-        <table className="w-full min-w-[500px] text-sm">
+        <table aria-label="Product categories" className="w-full min-w-[500px] text-sm">
           <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
             <tr>
-              <th className="p-2">Name</th>
-              <th className="p-2">Slug</th>
-              <th className="p-2">Order</th>
-              <th className="p-2" />
+              <th scope="col" className="p-2">Name</th>
+              <th scope="col" className="p-2">Slug</th>
+              <th scope="col" className="p-2">Order</th>
+              <th scope="col" className="p-2"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
@@ -133,8 +133,9 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
 
       <form onSubmit={handleCreate} className="flex max-w-lg flex-wrap items-end gap-2">
         <div className="min-w-0 space-y-1">
-          <label className="text-xs font-medium text-gray-700">Name</label>
+          <label htmlFor="new-category-name" className="text-xs font-medium text-gray-700">Name</label>
           <input
+            id="new-category-name"
             required
             disabled={isPending}
             value={newCat.name}
@@ -143,9 +144,9 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
           />
         </div>
         <div className="min-w-0 space-y-1">
-          <label className="text-xs font-medium text-gray-700">Slug</label>
+          <label htmlFor="new-category-slug" className="text-xs font-medium text-gray-700">Slug</label>
           <input
-            disabled={isPending}
+            id="new-category-slug"
             disabled={isPending}
             value={newCat.slug}
             onChange={(e) => setNewCat((v) => ({ ...v, slug: e.target.value }))}
