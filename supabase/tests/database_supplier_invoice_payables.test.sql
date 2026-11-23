@@ -1,6 +1,6 @@
 -- Supplier invoices must match immutable GRNs and payments must never overrun balances.
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(33);
+select extensions.plan(34);
 
 insert into auth.users(id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
 values('31313131-3131-4131-8131-313131313131','authenticated','authenticated','supplier-finance-test@example.invalid','',now(),
@@ -168,7 +168,7 @@ select extensions.lives_ok(
  'A supplier statement invoice line can be matched to the internal invoice'
 );
 select extensions.is(
- (select match_status from public.supplier_reconciliation_lines order by recorded_at desc limit 1),
+ (select match_status from public.supplier_reconciliation_lines where statement_reference='SUP-INV-001'),
  'matched','An exact supplier invoice match is marked matched'
 );
 select extensions.lives_ok(
@@ -197,8 +197,13 @@ select extensions.throws_ok(
  'The reconciliation creator cannot approve their own submission'
 );
 set local request.jwt.claim.sub='41414141-4141-4141-8141-414141414141';
+select extensions.throws_ok(
+ $select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,null)$,
+ '22023','Document the reason for approving a reconciliation with unresolved differences',
+ 'Approval with unmatched statement lines requires a documented rationale'
+);
 select extensions.lives_ok(
- $$select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,null)$$,
+ $$select public.decide_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1),true,'Approved with unmatched supplier charge documented')$,
  'A separate authorised approver can approve the supplier reconciliation'
 );
 select extensions.is(
