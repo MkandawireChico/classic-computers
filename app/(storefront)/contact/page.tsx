@@ -30,7 +30,7 @@ export default async function ContactPage() {
         <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-500">
           <Link
             href="/"
-            className="font-medium hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+            className="rounded-sm font-medium hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           >
             Home
           </Link>
@@ -127,7 +127,7 @@ export default async function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Open directions to Classic Computers in Google Maps"
-                    className="mt-4 inline-flex min-h-10 items-center rounded-lg px-2 text-sm font-bold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+                    className="mt-4 inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                   >
                     Open directions in Google Maps{" "}
                     <span aria-hidden="true" className="ml-1">
@@ -161,7 +161,7 @@ export default async function ContactPage() {
                   <Link
                     key={href}
                     href={href}
-                    className="inline-flex min-h-9 items-center rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+                    className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                   >
                     {label}
                   </Link>
