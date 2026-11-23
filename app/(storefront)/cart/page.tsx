@@ -25,7 +25,7 @@ export default async function CartPage() {
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
               Your next upgrade starts in the shop. Browse our available computers, accessories and ICT equipment.
             </p>
-            <Link href="/shop" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 text-sm font-bold text-white transition hover:bg-brand-800">
+            <Link href="/shop" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
               Browse the shop
             </Link>
           </div>
@@ -35,12 +35,12 @@ export default async function CartPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f5f7fa]">
+    <main className="min-h-screen bg-surface-muted">
       <div className="section-shell max-w-6xl py-8 sm:py-12">
-        <header className="mb-7 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <header className="mb-7 flex flex-col gap-4 border-b border-surface-border pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-800">Your selection</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#102033] sm:text-4xl">Shopping cart</h1>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-800">Your selection</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">Shopping cart</h1>
             <p className="mt-2 text-sm text-slate-600">
               {itemCount} available item{itemCount === 1 ? "" : "s"} ready for checkout
             </p>
@@ -90,7 +90,7 @@ export default async function CartPage() {
                 </article>
               ))}
               {availableItems.length === 0 ? (
-                <div className="p-6 text-sm text-slate-600">No available products are ready for checkout.</div>
+                <div role="status" className="p-6 text-sm text-slate-600">No available products are ready for checkout.</div>
               ) : null}
             </div>
 
@@ -139,7 +139,7 @@ export default async function CartPage() {
             {availableItems.length > 0 ? (
               <Link
                 href="/checkout"
-                className="mt-6 flex min-h-12 w-full items-center justify-center rounded-xl bg-[#123653] px-5 text-sm font-bold text-white transition hover:bg-cyan-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                className="mt-6 flex min-h-12 w-full items-center justify-center rounded-xl bg-navy-950 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
               >
                 Continue to checkout
               </Link>
