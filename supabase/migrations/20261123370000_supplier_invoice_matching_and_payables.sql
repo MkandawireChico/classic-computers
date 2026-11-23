@@ -197,8 +197,8 @@ select i.id,i.invoice_number,i.supplier_id,i.supplier_name_snapshot,i.supplier_i
  coalesce(sum(case when p.transaction_type='payment' then p.amount else -p.amount end),0)::numeric(14,2) as amount_paid,
  (i.total_amount-coalesce(sum(case when p.transaction_type='payment' then p.amount else -p.amount end),0))::numeric(14,2) as balance_due,
  case when coalesce(sum(case when p.transaction_type='payment' then p.amount else -p.amount end),0)>=i.total_amount then 'paid'
-      when coalesce(sum(case when p.transaction_type='payment' then p.amount else -p.amount end),0)>0 then 'partially_paid'
       when i.due_date is not null and i.due_date<(now() at time zone 'Africa/Blantyre')::date then 'overdue'
+      when coalesce(sum(case when p.transaction_type='payment' then p.amount else -p.amount end),0)>0 then 'partially_paid'
       else 'unpaid' end as payment_status
 from public.supplier_invoices i
 left join public.supplier_invoice_payments p on p.supplier_invoice_id=i.id
