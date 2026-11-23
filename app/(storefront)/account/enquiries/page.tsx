@@ -45,7 +45,7 @@ export default async function AccountEnquiriesPage() {
                   </p>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       )}
