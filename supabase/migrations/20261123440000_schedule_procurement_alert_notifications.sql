@@ -114,6 +114,23 @@ begin
   get diagnostics v_count = row_count;
   v_inserted := v_inserted + v_count;
 
+  -- Escalate deliveries at least seven days overdue to procurement managers.
+  insert into public.notifications(recipient_role_id,type,title,body,related_entity_type,related_entity_id,dedupe_key)
+  select r.id,'procurement.delivery.escalation','Supplier delivery requires escalation',
+    po.order_number||' · '||po.supplier_name_snapshot||' · '||
+      ((now() at time zone 'Africa/Blantyre')::date-po.expected_delivery_date)::text||' days overdue.',
+    'purchase_order',po.id,'delivery:escalation:'||po.id::text||':'||po.expected_delivery_date::text
+  from public.purchase_orders po
+  join public.roles r on exists(
+    select 1 from public.role_permissions rp join public.permissions p on p.id=rp.permission_id
+    where rp.role_id=r.id and p.key in ('procurement.orders.manage','procurement.orders.approve')
+  )
+  where po.status in ('approved','partially_received')
+    and po.expected_delivery_date<=(now() at time zone 'Africa/Blantyre')::date-7
+  on conflict (recipient_role_id,dedupe_key) where recipient_role_id is not null and dedupe_key is not null do nothing;
+  get diagnostics v_count = row_count;
+  v_inserted := v_inserted + v_count;
+
   -- Only active contracts enter the renewal window.
   insert into public.notifications(recipient_role_id,type,title,body,related_entity_type,related_entity_id,dedupe_key)
   select r.id,'procurement.contract.renewal_due',
