@@ -50,18 +50,18 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
           <CardTitle>Movement history</CardTitle>
         </CardHeader>
         {movements.length === 0 ? (
-          <p className="text-sm text-gray-500">No movements recorded yet.</p>
+          <p role="status" className="text-sm text-gray-500">No stock movements have been recorded yet.</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div role="region" aria-label="Inventory movement history table" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <table className="w-full min-w-[680px] text-sm">
               <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
-                  <th className="p-2">Date</th>
-                  <th className="p-2">Type</th>
-                  <th className="p-2">Change</th>
-                  <th className="p-2">Reference</th>
-                  <th className="p-2">Recorded by</th>
-                  <th className="p-2">Note</th>
+                  <th scope="col" className="p-2">Date</th>
+                  <th scope="col" className="p-2">Type</th>
+                  <th scope="col" className="p-2">Change</th>
+                  <th scope="col" className="p-2">Reference</th>
+                  <th scope="col" className="p-2">Recorded by</th>
+                  <th scope="col" className="p-2">Note</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-surface-border">
@@ -79,9 +79,9 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
                     </td>
                     <td className="p-2 text-gray-500">
                       <span className="block">{m.reference_type ? REFERENCE_LABELS[m.reference_type] ?? m.reference_type.replace(/_/g, " ") : "Manual adjustment"}</span>
-                      {m.reference_id ? <span className="block max-w-[150px] truncate font-mono text-[10px]" title={m.reference_id}>{m.reference_id}</span> : null}
+                      {m.reference_id ? <span className="block max-w-[150px] break-all font-mono text-[10px]" title={m.reference_id}>{m.reference_id}</span> : null}
                     </td>
-                    <td className="p-2 text-gray-600">{m.actor_name ?? "Staff member"}</td>
+                    <td className="break-words p-2 text-gray-600">{m.actor_name ?? "Staff member"}</td>
                     <td className="max-w-[260px] whitespace-normal break-words p-2 text-gray-600">{m.note ?? "—"}</td>
                   </tr>
                 ))}
