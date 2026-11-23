@@ -20,7 +20,7 @@ export function CopyPaymentValue({ value, label }: { value: string; label: strin
       <button
         type="button"
         onClick={copyValue}
-        className="inline-flex min-h-9 items-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+        className="inline-flex min-h-9 items-center rounded-lg border border-surface-border bg-white px-3 text-xs font-semibold text-navy-700 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
       >
         {status === "copied" ? "Copied" : `Copy ${label}`}
       </button>
