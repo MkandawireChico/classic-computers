@@ -46,9 +46,9 @@ begin
   update public.business_documents set status = 'issued', issued_at = now() where id = v_document_id and status = 'draft';
 
   -- Bring earlier rental payments and refunds into the invoice ledger.
-  insert into public.business_document_transactions (document_id, transaction_type, amount, currency, provider, provider_reference, provider_checked, recorded_by, created_at)
+  insert into public.business_document_transactions (document_id, transaction_type, amount, currency, provider, provider_reference, provider_checked, recorded_by, created_at, notes)
   select v_document_id, t.transaction_type, t.amount, 'MWK', t.provider,
-    coalesce(nullif(trim(t.provider_reference), ''), 'rental-' || t.id::text), true, t.created_by, t.created_at
+    'rental-' || t.id::text, true, t.created_by, t.created_at, 'Imported from rental ledger. Original reference: ' || coalesce(t.provider_reference, 'not supplied')
   from public.rental_payment_transactions t
   where t.booking_id = p_booking_id
   order by t.created_at, t.id;
@@ -69,9 +69,9 @@ begin
   where d.source_type = 'rental' and d.source_id = new.booking_id and d.document_type = 'invoice'
   limit 1;
   if v_document_id is null then return new; end if;
-  insert into public.business_document_transactions (document_id, transaction_type, amount, currency, provider, provider_reference, provider_checked, recorded_by, created_at)
+  insert into public.business_document_transactions (document_id, transaction_type, amount, currency, provider, provider_reference, provider_checked, recorded_by, created_at, notes)
   values (v_document_id, new.transaction_type, new.amount, 'MWK', new.provider,
-    coalesce(nullif(trim(new.provider_reference), ''), 'rental-' || new.id::text), true, new.created_by, new.created_at);
+    'rental-' || new.id::text, true, new.created_by, new.created_at, 'Synchronized from rental payment ledger. Original reference: ' || coalesce(new.provider_reference, 'not supplied'));
   return new;
 end;
 $$;
