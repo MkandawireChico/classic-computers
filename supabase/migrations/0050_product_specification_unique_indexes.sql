@@ -34,7 +34,8 @@ using ranked_variant_specs as ranked
 where specs.id = ranked.id
   and ranked.position > 1;
 
-drop index if exists public.product_specifications_product_id_variant_id_spec_definitio_key;
+alter table public.product_specifications
+  drop constraint if exists product_specifications_product_id_variant_id_spec_definitio_key;
 
 create unique index product_specifications_one_per_product_spec
   on public.product_specifications(product_id, spec_definition_id)
