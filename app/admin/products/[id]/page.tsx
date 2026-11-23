@@ -52,7 +52,7 @@ export default async function EditProductPage({ params }: { params: { id: string
       }];
 
   return (
-    <div className="space-y-6">
+    <main className="space-y-6">
       <AdminDetailHeader
         eyebrow="Commerce · Catalogue"
         title={product.name}
@@ -61,7 +61,7 @@ export default async function EditProductPage({ params }: { params: { id: string
         backLabel="Back to products"
       />
 
-      <Card>
+      <Card aria-label="Product information">
         <CardHeader>
           <CardTitle>Product information</CardTitle>
         </CardHeader>
@@ -89,14 +89,14 @@ export default async function EditProductPage({ params }: { params: { id: string
         />
       </Card>
 
-      <Card>
+      <Card aria-label="Product variants">
         <CardHeader>
           <CardTitle>Variants</CardTitle>
         </CardHeader>
         <VariantsManager product={product} />
       </Card>
 
-      <Card>
+      <Card aria-label="Product rental settings">
         <CardHeader>
           <CardTitle>Rental Settings</CardTitle>
         </CardHeader>
@@ -108,19 +108,19 @@ export default async function EditProductPage({ params }: { params: { id: string
         />
       </Card>
 
-      <Card>
+      <Card aria-label="Product specifications">
         <CardHeader>
           <CardTitle>Specifications</CardTitle>
         </CardHeader>
         <SpecificationsManager product={product} specDefinitions={specDefinitions as any} />
       </Card>
 
-      <Card>
+      <Card aria-label="Product images">
         <CardHeader>
           <CardTitle>Images</CardTitle>
         </CardHeader>
         <ImagesManager product={product} />
       </Card>
-    </div>
+    </main>
   );
 }
