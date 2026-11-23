@@ -26,7 +26,8 @@ begin
   from public.procurement_budgets b
   join public.roles r on exists(
     select 1 from public.role_permissions rp join public.permissions p on p.id=rp.permission_id
-    where rp.role_id=r.id and p.key='procurement.budgets.approve'
+    where rp.role_id=r.id and p.key in ('procurement.budgets.approve','procurement.budgets.read','procurement.orders.read')
+    group by rp.role_id having count(distinct p.key)=3
   )
   where b.status='submitted'
   on conflict (recipient_role_id,dedupe_key) where recipient_role_id is not null and dedupe_key is not null do nothing;
@@ -68,7 +69,8 @@ begin
   from threshold_rows t
   join public.roles r on exists(
     select 1 from public.role_permissions rp join public.permissions p on p.id=rp.permission_id
-    where rp.role_id=r.id and p.key='procurement.budgets.read'
+    where rp.role_id=r.id and p.key in ('procurement.budgets.read','procurement.orders.read')
+    group by rp.role_id having count(distinct p.key)=2
   )
   on conflict (recipient_role_id,dedupe_key) where recipient_role_id is not null and dedupe_key is not null do nothing;
   get diagnostics v_count = row_count;
