@@ -12,7 +12,7 @@ insert into public.roles(id,name,description) values
  ('94949494-9494-4494-8494-949494949494','Budget Approver Test','Temporary budget approver');
 insert into public.role_permissions(role_id,permission_id)
 select '93939393-9393-4393-8393-939393939393'::uuid,p.id from public.permissions p
-where p.key in ('procurement.budgets.read','procurement.budgets.manage');
+where p.key in ('procurement.budgets.read','procurement.budgets.manage','procurement.budgets.approve');
 insert into public.role_permissions(role_id,permission_id)
 select '94949494-9494-4494-8494-949494949494'::uuid,p.id from public.permissions p
 where p.key in ('procurement.budgets.read','procurement.budgets.approve');
