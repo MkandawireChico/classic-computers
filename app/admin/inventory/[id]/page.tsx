@@ -12,7 +12,10 @@ const REFERENCE_LABELS: Record<string, string> = {
   repair_part: "Repair part",
   repair_part_return: "Repair part return",
   order: "Order",
+  order_cancellation: "Order cancellation",
   manual: "Manual adjustment",
+  manual_admin_adjustment: "Manual adjustment",
+  variant_initial_stock: "Variant opening stock",
 };
 
 export default async function InventoryDetailPage({ params }: { params: { id: string } }) {
