@@ -81,7 +81,7 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
 
   if (notifications.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-surface-border bg-white p-6 text-center sm:p-8">
+      <div role="status" className="rounded-xl border border-dashed border-surface-border bg-white p-6 text-center sm:p-8">
         <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-4 text-slate-300">
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
@@ -93,8 +93,8 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
   }
 
   return (
-    <div className="space-y-4">
-      {actionError ? <Alert variant="danger">{actionError}</Alert> : null}
+    <div className="space-y-4" aria-busy={isPending}>
+      {actionError ? <div role="alert" aria-live="assertive"><Alert variant="danger">{actionError}</Alert></div> : null}
       {unreadCount > 0 ? (
         <Button
           type="button"
@@ -102,7 +102,7 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
           onClick={markAllRead}
           variant="outline"
           size="sm"
-          className="min-h-10 rounded-lg"
+          className="min-h-11 rounded-lg"
         >
           Mark all as read ({unreadCount})
         </Button>
@@ -114,7 +114,7 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
             <div className={`rounded-xl border p-4 transition-colors sm:p-5 ${n.is_read ? "border-surface-border bg-white" : "border-brand-200 bg-brand-50/70"}`}>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <p className="text-base font-bold text-navy-950">{n.title}</p>
                     {!n.is_read ? <Badge variant="info" className="text-xs">Unread</Badge> : null}
                   </div>
@@ -130,7 +130,7 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
           return (
             <div key={n.id} className="flex items-stretch gap-2">
               {href ? (
-                <Link href={href} className="flex-1" onClick={() => !n.is_read && markRead(n.id)}>
+                <Link href={href} className="flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" onClick={() => !n.is_read && markRead(n.id)}>
                   {content}
                 </Link>
               ) : (
