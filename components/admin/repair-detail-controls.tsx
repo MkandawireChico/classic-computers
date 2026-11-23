@@ -88,7 +88,7 @@ export function RepairDetailControls({
     : null;
 
   return (
-    <div className="space-y-6">
+    <div aria-busy={isPending} className="space-y-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <section className="rounded-xl border border-surface-border bg-surface-muted p-4">
@@ -176,7 +176,7 @@ export function RepairDetailControls({
         )}
       </section>
 
-      <div>
+      <section aria-label="Repair status actions">
         <p className="mb-1 text-xs font-medium uppercase text-gray-500">Status</p>
         <div className="flex flex-wrap gap-2">
           {(NEXT_STATUS[repair.status] ?? []).map((s) => (
@@ -201,11 +201,12 @@ export function RepairDetailControls({
           ))}
           {(NEXT_STATUS[repair.status] ?? []).length === 0 ? <span className="text-xs text-gray-500">Final status.</span> : null}
         </div>
-      </div>
+      </section>
 
       <div>
-        <p className="mb-1 text-xs font-medium uppercase text-gray-500">Assigned technician</p>
+        <label htmlFor="repair-assigned-technician" className="mb-1 block text-xs font-medium uppercase text-gray-500">Assigned technician</label>
         <select
+          id="repair-assigned-technician"
           defaultValue={repair.assigned_technician_id ?? ""}
           aria-label="Assigned technician"
           disabled={isPending}
@@ -222,9 +223,10 @@ export function RepairDetailControls({
       </div>
 
       <div>
-        <p className="mb-1 text-xs font-medium uppercase text-gray-500">Quote</p>
+        <label htmlFor="repair-quote" className="mb-1 block text-xs font-medium uppercase text-gray-500">Quote</label>
         <div className="flex items-center gap-2">
           <input
+            id="repair-quote"
             type="number"
             min="0"
             step="0.01"
@@ -240,8 +242,9 @@ export function RepairDetailControls({
       </div>
 
       <div>
-        <p className="mb-1 text-xs font-medium uppercase text-gray-500">Add update</p>
+        <label htmlFor="repair-update-note" className="mb-1 block text-xs font-medium uppercase text-gray-500">Add update</label>
         <textarea
+          id="repair-update-note"
           value={note}
           disabled={isPending}
           onChange={(e) => setNote(e.target.value)}
@@ -273,10 +276,10 @@ export function RepairDetailControls({
         </div>
       </div>
 
-      <section className="rounded-xl border border-surface-border bg-white p-4">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Status timeline</p>
+      <section aria-label="Repair status timeline" className="rounded-xl border border-surface-border bg-white p-4">
+        <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Status timeline</h4>
         {repair.statusHistory.length === 0 ? (
-          <p className="text-sm text-slate-500">No status history is available. Apply the repair status-history migration to start recording transitions.</p>
+          <p role="status" className="text-sm text-slate-500">No status history is available. Apply the repair status-history migration to start recording transitions.</p>
         ) : (
           <ol className="space-y-3">
             {repair.statusHistory.map((entry) => (
@@ -300,8 +303,8 @@ export function RepairDetailControls({
 
       <div>
         <p className="mb-2 text-xs font-medium uppercase text-gray-500">Notes &amp; history</p>
-        <div className="space-y-2">
-          {repair.updates.map((u) => (
+        <div aria-label="Repair notes and updates" className="space-y-2">
+          {repair.updates.length === 0 ? <p role="status" className="text-sm text-slate-500">No repair updates have been recorded.</p> : repair.updates.map((u) => (
             <div key={u.id} className="rounded-card border border-surface-border p-2 text-sm">
               <div className="flex items-center gap-2">
                 {u.is_internal ? <Badge variant="warning">Internal</Badge> : <Badge variant="success">Customer-visible</Badge>}
@@ -326,7 +329,7 @@ export function RepairDetailControls({
             <input type="number" min="1" max="1440" step="1" disabled={isPending} value={workLog.durationMinutes} onChange={(e) => setWorkLog((v) => ({ ...v, durationMinutes: Number(e.target.value) }))} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none transition-colors hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" />
           </label>
           <label className="text-xs font-medium text-slate-600 sm:col-span-3">Work performed
-            <textarea rows={3} maxLength={2000} disabled={isPending} value={workLog.workPerformed} onChange={(e) => setWorkLog((v) => ({ ...v, workPerformed: e.target.value }))} placeholder="Record diagnosis, tests, repairs and results" className="mt-1 w-full rounded-lg border border-surface-border px-3 py-2 text-sm" />
+            <textarea aria-label="Work performed" rows={3} maxLength={2000} disabled={isPending} value={workLog.workPerformed} onChange={(e) => setWorkLog((v) => ({ ...v, workPerformed: e.target.value }))} placeholder="Record diagnosis, tests, repairs and results" className="mt-1 min-h-24 w-full rounded-lg border border-surface-border px-3 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" />
           </label>
         </div>
         <div className="mt-2 flex justify-end">
@@ -362,7 +365,7 @@ export function RepairDetailControls({
                     if (!window.confirm(`Remove ${p.part_name} from this repair? Any linked stock return will be reconciled first.`)) return;
                     run(() => removeRepairPartAction(p.id, repair.id));
                   }}
-                  className="min-h-9 rounded-lg px-3 text-xs font-semibold text-status-danger transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-h-11 rounded-lg px-3 text-xs font-semibold text-status-danger transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Remove
                 </button>
@@ -374,6 +377,7 @@ export function RepairDetailControls({
           <div>
             <label className="mb-1 block text-xs font-medium text-gray-700">Link to stocked item (optional)</label>
             <select
+              aria-label="Link repair part to stocked inventory item"
               value={stockInventoryId}
               disabled={isPending}
               onChange={(e) => {
@@ -405,6 +409,7 @@ export function RepairDetailControls({
           ) : null}
           <div className="flex flex-wrap items-end gap-2">
           <input
+            aria-label="Part name"
             placeholder="Part name"
             disabled={isPending}
             value={partForm.partName}
@@ -415,6 +420,7 @@ export function RepairDetailControls({
             type="number"
             min="0"
             step="0.01"
+            aria-label="Part unit cost"
             placeholder="Unit cost"
             disabled={isPending}
             value={partForm.cost}
@@ -425,6 +431,7 @@ export function RepairDetailControls({
             type="number"
             min="1"
             step="1"
+            aria-label="Part quantity"
             placeholder="Qty"
             disabled={isPending}
             value={partForm.quantity}
