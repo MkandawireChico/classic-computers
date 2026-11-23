@@ -1,7 +1,7 @@
 -- Purchase-order approval, partial receiving and stock integration.
 -- Run on a disposable local Supabase database after applying migrations.
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(13);
+select extensions.plan(14);
 
 insert into auth.users(id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
 values('21212121-2121-4121-8121-212121212121','authenticated','authenticated','purchase-order-test@example.invalid','',now(),
@@ -36,7 +36,9 @@ insert into public.procurement_budgets(
 );
 
 create temporary table purchase_order_test_state(id uuid);
+create temporary table purchase_order_overspend_test_state(id uuid);
 grant select,insert on purchase_order_test_state to authenticated;
+grant select,insert on purchase_order_overspend_test_state to authenticated;
 
 set local request.jwt.claim.sub='21212121-2121-4121-8121-212121212121';
 set local role authenticated;
@@ -70,6 +72,22 @@ select extensions.lives_ok(
 select extensions.is(
  (select status from public.purchase_orders where id=(select id from purchase_order_test_state)),
  'approved','Approval changes the order to approved'
+);
+
+insert into purchase_order_overspend_test_state(id)
+select public.create_purchase_order(
+ '26262626-2626-4626-8626-262626262626',
+ jsonb_build_array(jsonb_build_object(
+  'inventory_id',(select id from public.inventory where product_id='25252525-2525-4525-8525-252525252525'::uuid and variant_id is null),
+  'quantity',1,'unit_cost',10000001
+ )),
+ 'MWK',current_date+14,'Purchase order exceeding annual budget'
+);
+select public.submit_purchase_order((select id from purchase_order_overspend_test_state));
+select extensions.throws_ok(
+ $select public.approve_purchase_order((select id from purchase_order_overspend_test_state))$,
+ '23514','Purchase order exceeds the remaining procurement budget. Available: 9999375.00, requested: 10000001.00 MWK',
+ 'The database rejects a purchase order that exceeds the approved annual budget'
 );
 select extensions.lives_ok(
  $$select public.receive_purchase_order(
