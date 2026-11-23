@@ -24,6 +24,8 @@ values('25252525-2525-4525-8525-252525252525','PGTAP-PO-001','pgtap-purchase-ord
 insert into public.suppliers(id,name,created_by)
 values('26262626-2626-4626-8626-262626262626','Purchase Order Test Supplier','21212121-2121-4121-8121-212121212121');
 
+update public.supplier_compliance_profiles set status='approved',decision_reason='Approved test supplier.' where supplier_id='26262626-2626-4626-8626-262626262626';
+
 insert into public.procurement_budgets(
  id,budget_year,currency_code,annual_limit,status,created_by,last_changed_by,submitted_by,submitted_at,approved_by,approved_at
 ) values(
