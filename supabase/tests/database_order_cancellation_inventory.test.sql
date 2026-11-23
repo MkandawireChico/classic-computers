@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(29);
+SELECT extensions.plan(33);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -489,5 +489,44 @@ SELECT extensions.is(
   0::bigint,
   'A zero-stock inventory row with no movements reconciles to zero'
 );
+
+-- A legacy physical balance of five units has no opening movement.
+-- Record an attributed ledger baseline without changing physical stock.
+SET LOCAL ROLE authenticated;
+
+SELECT extensions.is(
+  public.record_inventory_reconciliation(
+    'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid,
+    'Physical count verified against signed stock sheet dated 2026-11-20.'
+  ),
+  5,
+  'Reconciliation appends the exact physical-to-ledger difference'
+);
+
+SELECT extensions.is(
+  (SELECT quantity_on_hand FROM public.inventory
+   WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  5,
+  'Ledger reconciliation does not change physical stock'
+);
+
+SELECT extensions.is(
+  (SELECT net_quantity_delta::integer FROM public.inventory_movement_totals
+   WHERE inventory_id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
+  5,
+  'Ledger reconciliation brings the net movement total into agreement'
+);
+
+SELECT extensions.throws_ok(
+  $SELECT public.record_inventory_reconciliation(
+    'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid,
+    'Repeated reconciliation should not add another baseline.'
+  )$,
+  'P0001',
+  'Inventory is already reconciled',
+  'A second reconciliation is rejected once the balances agree'
+);
+
+RESET ROLE;
 
 SELECT * FROM extensions.finish();
