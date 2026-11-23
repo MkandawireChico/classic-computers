@@ -306,7 +306,11 @@ returns trigger language plpgsql security definer set search_path=''
 as $function$
 declare v_supplier_id uuid;v_status text;
 begin
- v_supplier_id:=case when tg_table_name='purchase_orders' then new.supplier_id else new.supplier_id end;
+ if tg_table_name='purchase_orders' and tg_op='UPDATE'
+  and new.status not in ('submitted','approved','partially_received','received') then
+  return new;
+ end if;
+ v_supplier_id:=new.supplier_id;
  select status into v_status from public.supplier_compliance_profiles where supplier_id=v_supplier_id;
  if v_status is distinct from 'approved' then raise exception 'Supplier is not approved for procurement. Complete compliance review first.' using errcode='55000'; end if;
  return new;
