@@ -9,7 +9,7 @@ export async function PromotionsSection() {
 
   return (
     <section aria-labelledby="promotions-heading" className="border-y border-slate-200 bg-white">
-      <div className="section-shell py-14 sm:py-16 lg:py-20">
+      <div className="section-shell py-12 sm:py-16 lg:py-[4.5rem]">
         <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="section-kicker">Offers and updates</p>
@@ -19,7 +19,7 @@ export async function PromotionsSection() {
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">{promotions.length} current {promotions.length === 1 ? "promotion" : "promotions"}</span>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
           {promotions.map((promotion) => {
             const mediaUrl = getPublicStorageUrl("site-media", promotion.media.storage_path);
             const external = Boolean(promotion.cta_url?.startsWith("http://") || promotion.cta_url?.startsWith("https://"));
@@ -46,7 +46,7 @@ export async function PromotionsSection() {
                     />
                   )}
                 </div>
-                <div className="flex min-h-[190px] flex-col p-5">
+                <div className="flex min-h-[170px] flex-col p-5">
                   <h3 className="text-xl font-bold text-navy-950">{promotion.title}</h3>
                   {promotion.description ? <p className="mt-2 text-sm leading-6 text-slate-600">{promotion.description}</p> : null}
                   {promotion.cta_label && promotion.cta_url ? (
