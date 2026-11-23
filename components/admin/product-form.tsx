@@ -111,12 +111,13 @@ export function ProductForm({
           <input
             required
             maxLength={160}
+            disabled={isPending}
             value={values.name}
             onChange={(e) => {
               update("name", e.target.value);
               if (!slugTouched) update("slug", slugify(e.target.value));
             }}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
 
@@ -247,7 +248,8 @@ export function ProductForm({
             type="checkbox"
             checked={values.isFeatured}
             onChange={(e) => update("isFeatured", e.target.checked)}
-            className="h-4 w-4 rounded border-surface-border text-brand-700 focus:ring-brand-500"
+            disabled={isPending}
+            className="h-4 w-4 rounded border-surface-border text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           />
           Featured on homepage
         </label>
@@ -255,6 +257,7 @@ export function ProductForm({
         <div className="space-y-1 sm:col-span-2">
           <label className="text-sm font-medium text-slate-700">Description</label>
           <textarea
+            disabled={isPending}
             rows={4}
             value={values.description ?? ""}
             onChange={(e) => update("description", e.target.value)}
