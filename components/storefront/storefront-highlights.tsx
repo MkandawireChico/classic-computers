@@ -42,12 +42,12 @@ const HIGHLIGHTS = [
 export function StorefrontHighlights() {
   return (
     <section aria-label="Shop and service shortcuts" className="relative z-10 border-y border-slate-200 bg-white">
-      <div className="section-shell grid divide-y divide-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <div className="section-shell grid divide-y divide-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:py-1">
         {HIGHLIGHTS.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className="group flex min-w-0 items-center gap-4 px-1 py-5 transition-colors first:sm:pl-0 last:sm:pr-0 sm:px-5 lg:py-6"
+            className="group flex min-w-0 items-center gap-4 px-1 py-5 transition-colors first:sm:pl-0 last:sm:pr-0 sm:px-5 lg:py-5 xl:px-6"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-800 transition-colors group-hover:bg-brand-700 group-hover:text-white">
               {item.icon}
