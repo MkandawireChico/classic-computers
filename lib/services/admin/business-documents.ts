@@ -356,3 +356,27 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
 
   return { success: true, documentId: document.id, documentNumber: Number(document.document_number) };
 }
+
+export async function issueRentalInvoice(input: unknown): Promise<ServiceResult & { documentId?: string; documentNumber?: number }> {
+  const parsed = z.object({ bookingId: z.string().uuid() }).safeParse(input);
+  if (!parsed.success) return { success: false, error: "Invalid rental reference." };
+  try { await requirePermission("rentals.write"); }
+  catch (error) {
+    if (error instanceof AuthorizationError) return { success: false, error: "You don't have permission to issue rental invoices." };
+    throw error;
+  }
+  const supabase = createClient();
+  const { data, error } = await (supabase as any).rpc("issue_rental_invoice", { p_booking_id: parsed.data.bookingId });
+  if (error) {
+    console.error("issueRentalInvoice failed:", { code: error.code, message: error.message });
+    const message = error.message.toLowerCase();
+    if (message.includes("set the agreed rental charge")) return { success: false, error: "Set the agreed rental charge before issuing an invoice." };
+    if (message.includes("approve the rental")) return { success: false, error: "Approve the rental before issuing an invoice." };
+    if (message.includes("rental booking not found")) return { success: false, error: "Rental booking not found." };
+    if (message.includes("permission")) return { success: false, error: "You don't have permission to issue rental invoices." };
+    return { success: false, error: "Could not issue the rental invoice. Check the business document migration and refresh the page." };
+  }
+  const invoice = Array.isArray(data) ? data[0] : data;
+  if (!invoice?.document_id) return { success: false, error: "The invoice was not returned. Refresh and check the document list before retrying." };
+  return { success: true, documentId: invoice.document_id, documentNumber: Number(invoice.document_number) };
+}
