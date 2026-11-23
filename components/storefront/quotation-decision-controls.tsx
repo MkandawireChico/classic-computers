@@ -32,14 +32,14 @@ export function QuotationDecisionControls({ documentId }: { documentId: string }
   }
 
   return (
-    <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+    <section className="space-y-3 rounded-2xl border border-surface-border bg-white p-4 sm:p-5">
       <div>
-        <h2 className="font-bold text-slate-950">Respond to quotation</h2>
-        <p className="mt-1 text-sm text-slate-600">Your response is recorded against this quotation and cannot be changed online.</p>
+        <h2 className="font-bold text-navy-950">Respond to quotation</h2>
+        <p className="mt-1 text-sm text-navy-700">Your response is recorded against this quotation and cannot be changed online.</p>
       </div>
-      <label className="block text-sm font-medium text-slate-700">
+      <label className="block text-sm font-medium text-navy-700">
         Comment (optional)
-        <textarea value={comment} maxLength={1000} rows={3} onChange={(e) => setComment(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        <textarea value={comment} maxLength={1000} rows={3} onChange={(e) => setComment(e.target.value)} className="mt-1 w-full rounded-xl border border-surface-border px-3 py-2 text-sm" />
       </label>
       {error ? <p role="alert" className="text-sm text-rose-700">{error}</p> : null}
       <div className="flex flex-wrap gap-2">
