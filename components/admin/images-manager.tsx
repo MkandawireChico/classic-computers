@@ -186,17 +186,17 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
         <div className="space-y-6">
           {imageGroups.map((group) => (
             <section key={group.key} aria-label={group.title} className="space-y-3">
-              <h3 className="text-sm font-semibold text-gray-800">{group.title}</h3>
+              <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-semibold text-gray-900">{group.title}</h3><span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-600">{group.images.length} {group.images.length === 1 ? "image" : "images"}</span></div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {group.images.map((image, index) => (
                   <article key={image.id} className="min-w-0 rounded-card border border-surface-border p-3">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded bg-surface-muted">
+                    <div className="relative aspect-[5/4] w-full overflow-hidden rounded-xl bg-gradient-to-br from-slate-50 via-white to-slate-100 ring-1 ring-inset ring-slate-200/70">
                       <Image
                         src={getPublicStorageUrl("product-images", image.storage_path)}
                         alt={image.alt_text ?? ""}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                        className="object-contain p-2"
+                        className="object-contain p-3 transition-transform duration-300 hover:scale-[1.03]"
                       />
                       {image.is_primary ? (
                         <span className="absolute left-2 top-2 rounded bg-brand-600 px-2 py-1 text-xs font-medium text-white">
@@ -272,7 +272,7 @@ export function ImagesManager({ product }: { product: AdminProductDetail }) {
       )}
 
       <form onSubmit={handleUpload} aria-busy={isPending} className="max-w-xl space-y-3 rounded-card border border-dashed border-surface-border p-4">
-        <h3 className="text-sm font-semibold text-gray-900">Upload images</h3>
+        <div><h3 className="text-sm font-semibold text-gray-900">Upload images</h3><p className="mt-1 text-xs leading-5 text-slate-500">Product images appear across configurations. Variant images appear when a customer selects the matching configuration.</p></div>
         {product.variants.length > 0 ? (
           <label className="block space-y-1 text-xs font-medium text-gray-700">
             <span>Image group</span>
