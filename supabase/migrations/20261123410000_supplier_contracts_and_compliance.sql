@@ -110,6 +110,8 @@ alter table public.supplier_compliance_records enable row level security;
 alter table public.supplier_compliance_profiles enable row level security;
 create policy "contract readers can read supplier contracts" on public.supplier_contracts for select to authenticated
  using(public.has_permission(auth.uid(),'suppliers.contracts.read'));
+create policy "document readers can read supplier contracts" on public.supplier_contracts for select to authenticated
+ using(public.has_permission(auth.uid(),'suppliers.documents.read'));
 create policy "compliance readers can read supplier compliance records" on public.supplier_compliance_records for select to authenticated
  using(public.has_permission(auth.uid(),'suppliers.compliance.read'));
 create policy "compliance readers can read supplier compliance profiles" on public.supplier_compliance_profiles for select to authenticated
@@ -163,6 +165,9 @@ begin
  if v_user is null or not public.has_permission(v_user,'suppliers.contracts.manage') then raise exception 'Missing permission: suppliers.contracts.manage' using errcode='42501'; end if;
  select * into v_contract from public.supplier_contracts where id=p_contract_id for update;
  if not found or v_contract.status<>'draft' then raise exception 'Only draft supplier contracts can be submitted' using errcode='55000'; end if;
+ if not exists(select 1 from public.supplier_documents where record_type='supplier_contract' and record_id=p_contract_id and document_type='contract') then
+  raise exception 'Attach the signed contract document before submission' using errcode='55000';
+ end if;
  update public.supplier_contracts set status='submitted',submitted_by=v_user,submitted_at=now() where id=p_contract_id;
  insert into public.supplier_contract_events(contract_id,event_type,actor_id) values(p_contract_id,'submitted',v_user);
  perform public.log_audit_event('procurement.supplier_contract_submitted','supplier_contract',p_contract_id,'{}'::jsonb);
@@ -178,6 +183,9 @@ begin
  select * into v_contract from public.supplier_contracts where id=p_contract_id for update;
  if not found or v_contract.status<>'submitted' then raise exception 'Only submitted supplier contracts can be decided' using errcode='55000'; end if;
  if v_contract.created_by=v_user or v_contract.submitted_by=v_user then raise exception 'A contract creator cannot approve their own submission' using errcode='42501'; end if;
+ if p_approve and (v_contract.expiry_date<current_date or not exists(select 1 from public.supplier_documents where record_type='supplier_contract' and record_id=p_contract_id and document_type='contract')) then
+  raise exception 'A valid signed contract document is required before approval' using errcode='55000';
+ end if;
  if not p_approve and nullif(btrim(p_reason),'') is null then raise exception 'A rejection reason is required' using errcode='22023'; end if;
  if p_reason is not null and length(p_reason)>1000 then raise exception 'Decision reason is too long' using errcode='22023'; end if;
  update public.supplier_contracts set status=case when p_approve then 'active' else 'rejected' end,approved_by=v_user,approved_at=now(),decision_reason=nullif(btrim(p_reason),'') where id=p_contract_id;
@@ -219,8 +227,8 @@ begin
   select supplier_id into v_document_supplier from public.supplier_documents where id=p_document_id and record_type='supplier';
   if v_document_supplier is null or v_document_supplier<>p_supplier_id then raise exception 'Compliance evidence must be a supplier document for this supplier' using errcode='22023'; end if;
  end if;
- insert into public.supplier_compliance_records(supplier_id,requirement_code,requirement_name,is_required,status,reference_number,issued_at,expires_at,document_id,created_by)
- values(p_supplier_id,p_requirement_code,btrim(p_requirement_name),coalesce(p_is_required,true), 'submitted',nullif(btrim(p_reference_number),''),p_issued_at,p_expires_at,p_document_id,v_user)
+ insert into public.supplier_compliance_records(supplier_id,requirement_code,requirement_name,is_required,status,reference_number,issued_at,expires_at,document_id,created_by,submitted_by,submitted_at)
+ values(p_supplier_id,p_requirement_code,btrim(p_requirement_name),coalesce(p_is_required,true),'submitted',nullif(btrim(p_reference_number),''),p_issued_at,p_expires_at,p_document_id,v_user,v_user,now())
  on conflict(supplier_id,requirement_code) do update set requirement_name=excluded.requirement_name,is_required=excluded.is_required,status='submitted',reference_number=excluded.reference_number,issued_at=excluded.issued_at,expires_at=excluded.expires_at,document_id=excluded.document_id,submitted_by=v_user,submitted_at=now(),reviewed_by=null,reviewed_at=null,review_reason=null
  returning id into v_id;
  insert into public.supplier_compliance_events(compliance_record_id,supplier_id,event_type,actor_id,event_data)
@@ -263,6 +271,9 @@ begin
  if p_decision='approved' then
   select count(*) into v_missing from public.supplier_compliance_records
   where supplier_id=p_supplier_id and is_required and (status<>'verified' or (expires_at is not null and expires_at<current_date));
+  if v_missing=0 and not exists(select 1 from public.supplier_compliance_records where supplier_id=p_supplier_id and is_required) then
+   raise exception 'Create required compliance checks before approving this supplier' using errcode='55000';
+  end if;
   if v_missing>0 then raise exception 'Required compliance evidence is missing, rejected or expired' using errcode='55000'; end if;
  end if;
  insert into public.supplier_compliance_profiles(supplier_id,status,decision_reason,reviewed_by,reviewed_at,updated_at)
@@ -279,10 +290,28 @@ declare v_supplier_id uuid;v_status text;
 begin
  v_supplier_id:=case when tg_table_name='purchase_orders' then new.supplier_id else new.supplier_id end;
  select status into v_status from public.supplier_compliance_profiles where supplier_id=v_supplier_id;
- if v_status='suspended' then raise exception 'Supplier is suspended from procurement pending compliance review' using errcode='55000'; end if;
+ if v_status is distinct from 'approved' then raise exception 'Supplier is not approved for procurement. Complete compliance review first.' using errcode='55000'; end if;
  return new;
 end;
 $function$;
+create or replace function public.initialize_supplier_compliance()
+returns trigger language plpgsql set search_path=''
+as $function$
+begin
+ insert into public.supplier_compliance_profiles(supplier_id,status,decision_reason)
+ values(new.id,'pending','Awaiting supplier compliance review.')
+ on conflict(supplier_id) do nothing;
+ insert into public.supplier_compliance_records(supplier_id,requirement_code,requirement_name,is_required,status,created_by)
+ values
+ (new.id,'business_registration','Business registration certificate',true,'pending',new.created_by),
+ (new.id,'tax_clearance','Tax clearance certificate',true,'pending',new.created_by)
+ on conflict(supplier_id,requirement_code) do nothing;
+ return new;
+end;
+$function$;
+create trigger suppliers_initialize_compliance after insert on public.suppliers
+ for each row execute function public.initialize_supplier_compliance();
+
 create trigger purchase_orders_supplier_compliance_guard before insert on public.purchase_orders
  for each row execute function public.enforce_supplier_compliance_eligibility();
 create trigger stock_receipts_supplier_compliance_guard before insert on public.stock_receipts
