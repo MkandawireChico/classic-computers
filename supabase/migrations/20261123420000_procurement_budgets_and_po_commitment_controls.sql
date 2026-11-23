@@ -142,8 +142,8 @@ begin
    select po.id,sum(poi.line_total)::numeric(16,2) as order_total
    from public.purchase_orders po join public.purchase_order_items poi on poi.purchase_order_id=po.id
    where po.currency_code=v_budget.currency_code and po.status in ('approved','partially_received','received')
-    and po.approved_at >= make_date(v_budget.budget_year,1,1)::timestamptz
-    and po.approved_at < make_date(v_budget.budget_year+1,1,1)::timestamptz
+    and po.approved_at >= (make_date(v_budget.budget_year,1,1)::timestamp at time zone 'Africa/Blantyre')
+    and po.approved_at < (make_date(v_budget.budget_year+1,1,1)::timestamp at time zone 'Africa/Blantyre')
    group by po.id
   ) x;
   if v_committed>v_budget.annual_limit then raise exception 'Budget limit is below existing purchase order commitments' using errcode='23514'; end if;
@@ -182,8 +182,8 @@ begin
   from public.purchase_orders po join public.purchase_order_items poi on poi.purchase_order_id=po.id
   where po.currency_code=v_order.currency_code and po.status in ('approved','partially_received','received')
    and po.id<>p_order_id
-   and po.approved_at >= make_date(v_year,1,1)::timestamptz
-   and po.approved_at < make_date(v_year+1,1,1)::timestamptz
+   and po.approved_at >= (make_date(v_year,1,1)::timestamp at time zone 'Africa/Blantyre')
+   and po.approved_at < (make_date(v_year+1,1,1)::timestamp at time zone 'Africa/Blantyre')
   group by po.id
  ) x;
  if v_committed+v_order_total>v_budget.annual_limit then
