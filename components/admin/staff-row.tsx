@@ -50,7 +50,7 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
   }
 
   return (
-    <tr className="align-top">
+    <tr aria-busy={isPending} className="align-top">
       <td className="p-3">
         <p className="font-medium text-gray-900">{user.fullName ?? "Unnamed"}</p>
         <p className="text-xs text-gray-500">{user.email}</p>
@@ -68,7 +68,7 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
                   disabled={isPending}
                   onClick={() => handleRemove(r)}
                   aria-label={`Remove ${r} role`}
-                  className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded text-brand-900 hover:bg-white/70 hover:text-status-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded text-brand-900 transition-colors hover:bg-white/70 hover:text-status-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   ×
                 </button>
@@ -86,7 +86,7 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
               onChange={(e) => setSelectedRoleId(e.target.value)}
               disabled={isPending}
               aria-label={`Choose a role to assign to ${user.fullName ?? user.email ?? "this user"}`}
-              className="min-h-9 min-w-0 rounded-card border border-surface-border px-2 py-1 text-xs disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-11 min-w-0 rounded-card border border-surface-border bg-white px-2 py-1 text-xs text-navy-900 outline-none transition-colors hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {availableToAdd.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -98,7 +98,7 @@ export function StaffRow({ user, allRoles }: { user: StaffUser; allRoles: RoleOp
               type="button"
               disabled={isPending}
               onClick={handleAdd}
-              className="min-h-9 rounded-card border border-surface-border px-3 py-1 text-xs font-semibold hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-11 rounded-card border border-surface-border px-3 py-1 text-xs font-semibold transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isPending ? "Saving…" : "Add"}
             </button>
