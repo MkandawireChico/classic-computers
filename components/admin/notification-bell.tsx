@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { markNotificationRead } from "@/app/admin/notifications-actions";
@@ -19,6 +19,15 @@ export function NotificationBell({ notifications }: { notifications: AdminNotifi
   const [isPending, startTransition] = useTransition();
   const [actionError, setActionError] = useState<string | null>(null);
   const unreadCount = notifications.filter((n) => !n.is_read).length;
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   function handleMarkRead(id: string) {
     setActionError(null);
@@ -43,11 +52,11 @@ export function NotificationBell({ notifications }: { notifications: AdminNotifi
           setActionError(null);
           setOpen((v) => !v);
         }}
-        className="relative rounded-card p-2 text-gray-700 hover:bg-surface-muted"
+        className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-card p-2 text-gray-700 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
       >
         🔔
         {unreadCount > 0 ? (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger px-1 text-[10px] font-semibold text-white">
+          <span aria-live="polite" className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-status-danger px-1 text-[10px] font-semibold text-white">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         ) : null}
@@ -60,7 +69,7 @@ export function NotificationBell({ notifications }: { notifications: AdminNotifi
               <p className="text-sm font-semibold text-gray-900">Notifications</p>
               <p className="text-xs text-gray-500">{unreadCount} unread · latest {notifications.length}</p>
             </div>
-            <button type="button" onClick={() => setOpen(false)} className="rounded px-2 py-1 text-xs font-medium text-gray-500 hover:bg-surface-muted hover:text-gray-900">Close</button>
+            <button type="button" onClick={() => setOpen(false)} className="min-h-9 rounded-lg px-3 py-1 text-xs font-semibold text-gray-600 transition-colors hover:bg-surface-muted hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Close</button>
           </div>
           {actionError ? <p role="alert" className="border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700">{actionError}</p> : null}
           <div className="max-h-96 divide-y divide-surface-border overflow-y-auto">
@@ -81,7 +90,7 @@ export function NotificationBell({ notifications }: { notifications: AdminNotifi
                 return (
                   <div key={n.id} className="flex items-stretch">
                     {href ? (
-                      <Link href={href} className="flex-1 hover:bg-surface-muted" onClick={() => setOpen(false)}>
+                      <Link href={href} className="flex-1 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500" onClick={() => setOpen(false)}>
                         {content}
                       </Link>
                     ) : (
@@ -92,7 +101,7 @@ export function NotificationBell({ notifications }: { notifications: AdminNotifi
                         type="button"
                         disabled={isPending}
                         onClick={() => handleMarkRead(n.id)}
-                        className="px-2 text-xs text-gray-400 hover:text-brand-600"
+                        className="min-w-10 px-2 text-xs text-gray-500 transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-wait disabled:opacity-50"
                         aria-label={`Mark notification as read: ${n.title}`}
                       >
                         ✓
