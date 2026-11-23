@@ -170,7 +170,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         <ProductVariantProvider initialVariantId={schemaVariant?.id ?? null}>
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:gap-8 xl:gap-10">
           <div className="min-w-0">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm sm:rounded-3xl sm:p-5">
+            <div className="overflow-hidden rounded-2xl border border-surface-border bg-white p-2.5 shadow-sm sm:rounded-3xl sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-3 px-1">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Product images</p>
                 {product.condition !== "new" ? (
@@ -183,20 +183,20 @@ export default async function ProductPage({ params }: { params: Params }) {
               </div>
               <ProductGallery images={product.images} productName={product.name} productId={product.id} />
             </div>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:mt-4 sm:rounded-2xl">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-surface-border bg-white px-4 py-3 sm:mt-4 sm:rounded-2xl">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Product reference</p>
                 <p className="mt-1 font-mono text-xs font-semibold text-slate-700">{product.sku}</p>
               </div>
               <div className="text-right">
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Local support</p>
-                <p className="mt-1 text-xs font-semibold text-navy-900">Blantyre, Malawi</p>
+                <p className="mt-1 text-xs font-semibold text-navy-950">Blantyre, Malawi</p>
               </div>
             </div>
           </div>
 
           <div className="min-w-0 lg:self-start">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7 lg:p-8">
+            <div className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7 lg:p-8">
               <div className="mb-6">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   {product.brand ? (
@@ -254,29 +254,29 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
         </div>
 
-        <nav aria-label="On this page" className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <nav aria-label="On this page" className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white px-4 py-3 shadow-sm">
             <span className="mr-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">On this page</span>
-            {product.description ? <a href="#product-description" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-900 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Overview</a> : null}
-            {product.specifications.length > 0 ? <a href="#product-specifications" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-900 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Specifications</a> : null}
-            {ratingSummary.count > 0 ? <a href="#customer-reviews" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-900 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Customer reviews</a> : null}
-            {related.length > 0 ? <a href="#related-products" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-900 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Related products</a> : null}
+            {product.description ? <a href="#product-description" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Overview</a> : null}
+            {product.specifications.length > 0 ? <a href="#product-specifications" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Specifications</a> : null}
+            {ratingSummary.count > 0 ? <a href="#customer-reviews" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Customer reviews</a> : null}
+            {related.length > 0 ? <a href="#related-products" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Related products</a> : null}
         </nav>
 
         {product.description ? (
-          <section id="product-description" className="mt-7 scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:mt-10 sm:rounded-3xl sm:p-7">
+          <section id="product-description" className="mt-7 scroll-mt-28 rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:mt-10 sm:rounded-3xl sm:p-7">
             <div className="mb-4 flex items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-brand-600" />
-              <h2 className="text-xl font-extrabold text-navy-900 sm:text-2xl">Description</h2>
+              <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">Description</h2>
             </div>
             <p className="max-w-4xl whitespace-pre-line break-words text-sm leading-7 text-slate-700 sm:text-base">{product.description}</p>
           </section>
         ) : null}
 
         {product.specifications.length > 0 ? (
-          <section id="product-specifications" className="mt-7 scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 sm:mt-10 sm:rounded-3xl sm:p-7">
+          <section id="product-specifications" className="mt-7 scroll-mt-28 rounded-2xl border border-surface-border bg-white p-5 sm:mt-10 sm:rounded-3xl sm:p-7">
             <div className="mb-4 flex items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-brand-500" />
-              <h2 className="text-xl font-extrabold text-navy-900 sm:text-2xl">Specifications</h2>
+              <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">Specifications</h2>
             </div>
             <SpecificationsTable specifications={product.specifications} />
           </section>
@@ -287,7 +287,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 shrink-0 rounded-full bg-amber-500" />
-              <h2 id="customer-reviews-heading" className="text-xl font-extrabold text-navy-900 sm:text-2xl">Customer Reviews</h2>
+              <h2 id="customer-reviews-heading" className="text-xl font-extrabold text-navy-950 sm:text-2xl">Customer Reviews</h2>
             </div>
             <Link
               href="/reviews"
@@ -296,11 +296,11 @@ export default async function ProductPage({ params }: { params: Params }) {
               View all reviews
             </Link>
           </div>
-          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+          <div className="rounded-3xl border border-surface-border bg-white p-5 shadow-sm sm:p-7">
               <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
                   <div className="text-center">
-                    <div className="text-4xl font-extrabold text-navy-900">{ratingSummary.averageRating}</div>
+                    <div className="text-4xl font-extrabold text-navy-950">{ratingSummary.averageRating}</div>
                     <div className="flex text-amber-500" aria-label={`${ratingSummary.averageRating} out of 5 stars`}>
                       {Array.from({ length: 5 }).map((_, i) => (
                         <span key={i} aria-hidden="true">
@@ -321,7 +321,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               {reviews.length > 0 ? (
                 <div className="space-y-4">
                   {reviews.map((review) => (
-                    <article key={review.id} className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
+                    <article key={review.id} className="min-w-0 rounded-xl border border-surface-border bg-white p-4">
                       <div className="flex items-center gap-2">
                         <div className="flex text-amber-500" aria-label={`${review.rating} out of 5 stars`}>
                           {Array.from({ length: 5 }).map((_, i) => (
@@ -336,12 +336,12 @@ export default async function ProductPage({ params }: { params: Params }) {
                           </span>
                         ) : null}
                       </div>
-                      {review.title ? <h3 className="mt-2 break-words text-sm font-semibold text-navy-900">{review.title}</h3> : null}
+                      {review.title ? <h3 className="mt-2 break-words text-sm font-semibold text-navy-950">{review.title}</h3> : null}
                       {review.comment ? <p className="mt-1 break-words text-sm leading-6 text-slate-600">{review.comment}</p> : null}
                       <ReviewPhotos images={review.images} />
                       {review.admin_response ? (
-                        <div className="mt-3 rounded-lg bg-slate-50 p-3 text-sm">
-                          <p className="font-semibold text-navy-900">Response from Classic Computers:</p>
+                        <div className="mt-3 rounded-lg bg-surface-muted p-3 text-sm">
+                          <p className="font-semibold text-navy-950">Response from Classic Computers:</p>
                           <p className="mt-1 break-words leading-6 text-slate-600">{review.admin_response}</p>
                         </div>
                       ) : null}
