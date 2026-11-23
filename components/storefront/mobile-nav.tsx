@@ -91,7 +91,7 @@ export function MobileNav({
         aria-controls="mobile-nav-panel"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-surface-border bg-white text-navy-900 shadow-sm transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-surface-border bg-white text-navy-900 shadow-sm transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
@@ -119,7 +119,7 @@ export function MobileNav({
                     type="button"
                     aria-label="Close navigation"
                     onClick={() => setOpen(false)}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-navy-700 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-navy-700 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                   >
                     Close
                     <CloseIcon />
@@ -184,7 +184,7 @@ export function MobileNav({
                             key={link.href}
                             href={link.href}
                             onClick={() => setOpen(false)}
-                            className="rounded-xl px-3 py-3 text-base font-semibold text-navy-800 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+                            className="flex min-h-11 items-center rounded-xl px-3 py-3 text-base font-semibold text-navy-800 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
                           >
                             {link.label}
                           </Link>
