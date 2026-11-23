@@ -228,7 +228,7 @@ begin
  update public.supplier_reconciliations set status='submitted',submitted_by=v_user,submitted_at=now()
  where id=p_reconciliation_id;
  insert into public.supplier_reconciliation_events(reconciliation_id,event_type,actor_id,event_data)
- values(p_reconciliation_id,'submitted',v_user,jsonb_build_object('unmatched_lines',v_unmatched,'line_variance_total',v_variance,'balance_variance',v_rec.balance_variance));
+ values(p_reconciliation_id,'submitted',v_user,jsonb_build_object('unresolved_lines',v_unmatched,'line_variance_total',v_variance,'balance_variance',v_rec.balance_variance));
  perform public.log_audit_event('procurement.supplier_reconciliation_submitted','supplier_reconciliation',p_reconciliation_id,jsonb_build_object('unmatched_lines',v_unmatched,'balance_variance',v_rec.balance_variance));
 end;
 $function$;
