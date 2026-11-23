@@ -36,14 +36,14 @@ select extensions.throws_ok($$select public.set_procurement_budget_monthly_alloc
  jsonb_build_object('month_number',9,'allocation',200000),jsonb_build_object('month_number',10,'allocation',200000),
  jsonb_build_object('month_number',11,'allocation',200000),jsonb_build_object('month_number',12,'allocation',299999)
 ))$$,'23514','Monthly allocations must total the annual budget of 2500000.00 MWK','Monthly allocations must equal the annual budget');
-select extensions.lives_ok($$select public.set_procurement_budget_monthly_allocations((select id from budget_test_state),jsonb_build_array(
+select extensions.lives_ok($monthly$select public.set_procurement_budget_monthly_allocations((select id from budget_test_state),jsonb_build_array(
  jsonb_build_object('month_number',1,'allocation',200000),jsonb_build_object('month_number',2,'allocation',200000),
  jsonb_build_object('month_number',3,'allocation',200000),jsonb_build_object('month_number',4,'allocation',200000),
  jsonb_build_object('month_number',5,'allocation',200000),jsonb_build_object('month_number',6,'allocation',200000),
  jsonb_build_object('month_number',7,'allocation',200000),jsonb_build_object('month_number',8,'allocation',200000),
  jsonb_build_object('month_number',9,'allocation',200000),jsonb_build_object('month_number',10,'allocation',200000),
  jsonb_build_object('month_number',11,'allocation',200000),jsonb_build_object('month_number',12,'allocation',300000)
-))$,'Budget manager can configure twelve monthly amounts within the annual limit');
+))$monthly$,'Budget manager can configure twelve monthly amounts within the annual limit');
 
 select extensions.lives_ok($$select public.submit_procurement_budget((select id from budget_test_state))$$,'Budget manager can submit a draft');
 select extensions.is((select status from public.procurement_budgets where id=(select id from budget_test_state)),'submitted','Submitted budget awaits independent review');
