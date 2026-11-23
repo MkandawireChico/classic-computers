@@ -159,6 +159,34 @@ set local request.jwt.claim.sub = '12121212-1212-4121-8121-121212121212';
 set local role authenticated;
 
 select extensions.throws_ok(
+  $SELECT public.receive_supplier_stock(
+    '16161616-1616-4161-8161-161616161616'::uuid,
+    jsonb_build_array(
+      jsonb_build_object(
+        'inventory_id', (select id from public.inventory
+          where product_id = '15151515-1515-4151-8151-151515151515'::uuid
+            and variant_id is null),
+        'quantity', 1,
+        'unit_cost', 50
+      ),
+      jsonb_build_object(
+        'inventory_id', (select id from public.inventory
+          where product_id = '15151515-1515-4151-8151-151515151515'::uuid
+            and variant_id is null),
+        'quantity', 1,
+        'unit_cost', 50
+      )
+    ),
+    'SUPPLIER-INV-DUPLICATE',
+    'MWK',
+    'Duplicate item test'
+  )$,
+  '22023',
+  'Each inventory item must appear once per receipt',
+  'A receipt rejects duplicate inventory lines'
+);
+
+select extensions.throws_ok(
   $SELECT public.apply_inventory_movement(
     (select id from public.inventory
      where product_id = '15151515-1515-4151-8151-151515151515'::uuid
