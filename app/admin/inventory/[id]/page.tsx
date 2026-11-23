@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requirePermission } from "@/lib/auth/permissions";
 import { getInventoryDetail, getInventoryMovements, INVENTORY_MOVEMENT_TYPES } from "@/lib/data/admin/inventory";
