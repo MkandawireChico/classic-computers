@@ -39,6 +39,8 @@ export async function recordRentalPaymentAction(input: unknown) {
   if (result.success && typeof input === "object" && input && "bookingId" in input) {
     revalidatePath(`/admin/rentals/${(input as any).bookingId}`);
     revalidatePath("/admin/rentals");
+    revalidatePath(`/account/rentals/${(input as any).bookingId}`);
+    revalidatePath("/account/rentals");
   }
   return result;
 }
