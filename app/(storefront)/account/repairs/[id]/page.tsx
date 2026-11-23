@@ -24,13 +24,13 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-5 rounded-2xl border border-surface-border bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
         <div>
           <Link href="/account/repairs" className="text-sm font-semibold text-brand-700 hover:text-brand-700">
             ← Back to repairs
           </Link>
-          <h1 className="mt-2 text-2xl font-extrabold text-slate-900">{repair.ticket_number}</h1>
-          <p className="mt-1 text-sm text-slate-600">Submitted {formatDate(repair.created_at)}</p>
+          <h1 className="mt-2 text-2xl font-extrabold text-navy-950">{repair.ticket_number}</h1>
+          <p className="mt-1 text-sm text-navy-700">Submitted {formatDate(repair.created_at)}</p>
           <CustomerReviewAction
             type="repair"
             transactionId={repair.id}
@@ -49,50 +49,50 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6">
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Device information</h2>
             <dl className="mt-4 space-y-3">
               <div className="flex justify-between">
-                <dt className="text-sm text-slate-600">Device type</dt>
-                <dd className="text-sm font-semibold text-slate-900">{repair.device_type}</dd>
+                <dt className="text-sm text-navy-700">Device type</dt>
+                <dd className="text-sm font-semibold text-navy-950">{repair.device_type}</dd>
               </div>
               {repair.brand && (
                 <div className="flex justify-between">
-                  <dt className="text-sm text-slate-600">Brand</dt>
-                  <dd className="text-sm font-semibold text-slate-900">{repair.brand}</dd>
+                  <dt className="text-sm text-navy-700">Brand</dt>
+                  <dd className="text-sm font-semibold text-navy-950">{repair.brand}</dd>
                 </div>
               )}
               {repair.model && (
                 <div className="flex justify-between">
-                  <dt className="text-sm text-slate-600">Model</dt>
-                  <dd className="text-sm font-semibold text-slate-900">{repair.model}</dd>
+                  <dt className="text-sm text-navy-700">Model</dt>
+                  <dd className="text-sm font-semibold text-navy-950">{repair.model}</dd>
                 </div>
               )}
               {repair.serial_number && (
                 <div className="flex justify-between">
-                  <dt className="text-sm text-slate-600">Serial number</dt>
-                  <dd className="text-sm font-semibold text-slate-900">{repair.serial_number}</dd>
+                  <dt className="text-sm text-navy-700">Serial number</dt>
+                  <dd className="text-sm font-semibold text-navy-950">{repair.serial_number}</dd>
                 </div>
               )}
             </dl>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-sm">
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Problem description</h2>
-            <p className="mt-4 text-sm text-slate-700">{repair.problem_description}</p>
+            <p className="mt-4 text-sm text-navy-700">{repair.problem_description}</p>
             {repair.accessories_received && (
-              <div className="mt-4 pt-4 border-t border-slate-100">
-                <p className="text-xs text-slate-600">Accessories included: {repair.accessories_received}</p>
+              <div className="mt-4 pt-4 border-t border-surface-border">
+                <p className="text-xs text-navy-700">Accessories included: {repair.accessories_received}</p>
               </div>
             )}
           </div>
 
           {repair.quote_amount !== null ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-sm">
               <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Quote</h2>
               <div className="mt-4">
-                <p className="text-2xl font-extrabold text-slate-900">{formatMoney(repair.quote_amount)}</p>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="text-2xl font-extrabold text-navy-950">{formatMoney(repair.quote_amount)}</p>
+                <p className="mt-2 text-sm text-navy-700">
                   {repair.quote_approved_at ? "Approved" : "Awaiting your response"}
                 </p>
               </div>
@@ -100,21 +100,21 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
           ) : null}
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-sm">
           <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Repair updates</h2>
           {repair.updates.length > 0 ? (
-            <ol className="mt-4 space-y-4 border-l-2 border-slate-200 pl-4">
+            <ol className="mt-4 space-y-4 border-l-2 border-surface-border pl-4">
               {repair.updates.map((u, i) => (
                 <li key={i} className="relative">
                   <div className="absolute -left-[21px] top-1 h-3 w-3 rounded-full bg-brand-600 border-2 border-white" />
-                  <p className="text-sm text-slate-900">{u.note}</p>
+                  <p className="text-sm text-navy-950">{u.note}</p>
                   <p className="mt-1 text-xs text-slate-500">{formatDate(u.created_at)}</p>
                 </li>
               ))}
             </ol>
           ) : (
             <div className="mt-4 text-center">
-              <p className="text-sm text-slate-600">No updates have been posted yet. Our team will add updates as your repair progresses.</p>
+              <p className="text-sm text-navy-700">No updates have been posted yet. Our team will add updates as your repair progresses.</p>
             </div>
           )}
         </div>
