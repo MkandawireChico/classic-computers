@@ -127,6 +127,7 @@ declare
   v_inventory_id uuid;
   v_total numeric(14,2) := 0;
   v_line_count integer;
+  v_distinct_count integer;
 begin
   if v_user_id is null then
     raise exception 'Authentication required' using errcode = '28000';
@@ -168,7 +169,7 @@ begin
   end if;
 
   select count(*), count(distinct x.inventory_id)
-  into v_line_count, v_total
+  into v_line_count, v_distinct_count
   from jsonb_to_recordset(p_lines) as x(
     inventory_id uuid,
     quantity integer,
@@ -193,11 +194,20 @@ begin
     raise exception 'Receipt quantities must be positive and unit costs cannot be negative' using errcode = '22023';
   end if;
 
-  if v_line_count <> (
-    select count(distinct x.inventory_id)
-    from jsonb_to_recordset(p_lines) as x(inventory_id uuid)
-  ) then
+  if v_line_count <> v_distinct_count then
     raise exception 'Each inventory item must appear once per receipt' using errcode = '22023';
+  end if;
+
+  select coalesce(sum(x.quantity::numeric * x.unit_cost), 0)
+  into v_total
+  from jsonb_to_recordset(p_lines) as x(
+    inventory_id uuid,
+    quantity integer,
+    unit_cost numeric
+  );
+
+  if v_total > 999999999999.99 then
+    raise exception 'Receipt total exceeds the supported amount' using errcode = '22003';
   end if;
 
   -- Lock inventory rows in deterministic order to serialize concurrent
@@ -258,12 +268,7 @@ begin
       'Goods received on ' || v_receipt_number, v_user_id
     );
 
-    v_total := v_total + (v_line.quantity::numeric * v_line.unit_cost);
   end loop;
-
-  update public.stock_receipts
-  set total_cost = v_total
-  where id = v_receipt_id;
 
   perform public.log_audit_event(
     'inventory.stock_received',
