@@ -29,7 +29,7 @@ export default function ReturnsPage() {
             "Explain the issue and include the product model and order details.",
             "Keep the original accessories and packaging where available.",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-3 rounded-xl bg-slate-50 p-4">
+            <li key={item} className="flex items-start gap-3 rounded-xl bg-surface-muted p-4">
               <span
                 aria-hidden="true"
                 className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-800"
@@ -64,13 +64,13 @@ export default function ReturnsPage() {
         <div className="flex flex-wrap gap-3 pt-1">
           <Link
             href="/contact"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           >
             Contact us about a purchase
           </Link>
           <Link
             href="/warranty"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-surface-border bg-white px-5 text-sm font-bold text-navy-800 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           >
             View warranty information
           </Link>
