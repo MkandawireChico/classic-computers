@@ -50,12 +50,12 @@ export default async function AccountOverviewPage() {
       {metrics.length > 0 ? (
         <section aria-label="Account summary" className="grid gap-3 sm:grid-cols-3">
           {metrics.map((metric) => (
-            <Link key={metric.label} href={metric.href} className="group flex min-h-[112px] items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-[0_3px_14px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:p-5">
+            <Link key={metric.label} href={metric.href} className="group flex min-h-[112px] items-center justify-between gap-4 rounded-2xl border border-surface-border bg-white px-4 py-4 shadow-[0_3px_14px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:p-5">
               <span>
                 <span className="block text-sm font-semibold text-slate-700">{metric.label}</span>
                 <span className="mt-1 block text-xs text-slate-500">{metric.detail}</span>
               </span>
-              <span className="text-3xl font-extrabold tracking-tight tabular-nums text-slate-950 group-hover:text-brand-900">{metric.value}</span>
+              <span className="text-3xl font-extrabold tracking-tight tabular-nums text-navy-950 group-hover:text-brand-900">{metric.value}</span>
             </Link>
           ))}
         </section>
@@ -63,7 +63,7 @@ export default async function AccountOverviewPage() {
 
       <section aria-labelledby="account-shortcuts-heading">
         <div className="mb-3">
-          <h2 id="account-shortcuts-heading" className="text-lg font-extrabold text-slate-950">Useful shortcuts</h2>
+          <h2 id="account-shortcuts-heading" className="text-lg font-extrabold text-navy-950">Useful shortcuts</h2>
           <p className="mt-1 text-sm text-slate-600">Pick up where you need to.</p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
@@ -76,7 +76,7 @@ export default async function AccountOverviewPage() {
             ["/account/addresses", "Saved addresses"],
             ["/account/notifications", "Notifications"],
           ].map(([href, label]) => (
-            <Link key={href as string} href={href as string} className="flex min-h-[76px] items-center rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-4">
+            <Link key={href as string} href={href as string} className="flex min-h-[76px] items-center rounded-xl border border-surface-border bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-4">
               <span>{label}</span>
             </Link>
           ))}
@@ -100,14 +100,14 @@ export default async function AccountOverviewPage() {
 
       {/* Dashboard Cards */}
       <div>
-        <h2 className="text-lg font-extrabold text-slate-950">Recent activity</h2>
+        <h2 className="text-lg font-extrabold text-navy-950">Recent activity</h2>
         <p className="mt-1 text-sm text-slate-600">A quick look at your orders, services and account benefits.</p>
       </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {/* Recent Orders */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900">Recent Orders</h3>
+            <h3 className="text-base font-bold text-navy-950">Recent Orders</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400">
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
               <path d="M3 6h18" />
@@ -136,10 +136,10 @@ export default async function AccountOverviewPage() {
                 <Link
                   key={o.id}
                   href={`/account/orders/${o.id}`}
-                  className="flex flex-col gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm transition-colors hover:border-slate-200 hover:bg-slate-100 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:border-surface-border hover:bg-slate-100 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="break-all font-semibold text-slate-900">{o.order_number}</p>
+                    <p className="break-all font-semibold text-navy-950">{o.order_number}</p>
                     <p className="mt-1 text-xs text-slate-600">{formatMoney(o.total)} · {new Date(o.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", day: "numeric", month: "short", year: "numeric" })}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
@@ -156,9 +156,9 @@ export default async function AccountOverviewPage() {
         </div>
 
         {/* Active Repairs */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900">Active Repairs</h3>
+            <h3 className="text-base font-bold text-navy-950">Active Repairs</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400">
               <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
             </svg>
@@ -183,10 +183,10 @@ export default async function AccountOverviewPage() {
                 <Link
                   key={r.id}
                   href={`/account/repairs/${r.id}`}
-                  className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm transition-colors hover:bg-slate-100 hover:border-slate-200"
+                  className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:bg-slate-100 hover:border-surface-border"
                 >
                   <div className="min-w-0">
-                    <p className="break-all font-semibold text-slate-950">{r.ticket_number}</p>
+                    <p className="break-all font-semibold text-navy-950">{r.ticket_number}</p>
                     <p className="mt-1 text-xs text-slate-600">{r.device_type} · {new Date(r.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", day: "numeric", month: "short" })}</p>
                   </div>
                   <Badge variant="info" className="shrink-0 text-xs">{r.status.replace(/_/g, " ")}</Badge>
@@ -200,9 +200,9 @@ export default async function AccountOverviewPage() {
         </div>
 
         {/* Active Rentals */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900">Active Rentals</h3>
+            <h3 className="text-base font-bold text-navy-950">Active Rentals</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400">
               <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
               <line x1="16" x2="16" y1="2" y2="6" />
@@ -233,10 +233,10 @@ export default async function AccountOverviewPage() {
                 <Link
                   key={r.id}
                   href={`/account/rentals/${r.id}`}
-                  className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm transition-colors hover:bg-slate-100 hover:border-slate-200"
+                  className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:bg-slate-100 hover:border-surface-border"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-semibold text-slate-900">{r.product_name ?? "Rental"}</p>
+                    <p className="truncate font-semibold text-navy-950">{r.product_name ?? "Rental"}</p>
                     <p className="mt-1 text-xs text-slate-600">{r.start_date} to {r.end_date} · Qty {r.quantity}</p>
                   </div>
                   <Badge variant="info" className="shrink-0 text-xs">{r.status.replace(/_/g, " ")}</Badge>
@@ -250,9 +250,9 @@ export default async function AccountOverviewPage() {
         </div>
 
         {/* Student & Referrals */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900">Student & Referrals</h3>
+            <h3 className="text-base font-bold text-navy-950">Student & Referrals</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
               <circle cx="9" cy="7" r="4" />
@@ -261,7 +261,7 @@ export default async function AccountOverviewPage() {
             </svg>
           </div>
           <div className="space-y-3">
-            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3">
+            <div className="flex items-center justify-between rounded-xl bg-surface-muted p-3">
               <span className="text-sm font-medium text-slate-600">Student status</span>
               <Badge variant={studentStatus === "approved" ? "success" : studentStatus === "pending" ? "warning" : studentStatus === "rejected" ? "danger" : "neutral"} className="text-xs">
                 {studentStatus.replace(/_/g, " ")}
@@ -292,9 +292,9 @@ export default async function AccountOverviewPage() {
         </div>
 
         {/* Recent Enquiries */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900">Recent Enquiries</h3>
+            <h3 className="text-base font-bold text-navy-950">Recent Enquiries</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400">
               <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
             </svg>
@@ -316,8 +316,8 @@ export default async function AccountOverviewPage() {
           ) : (
             <div className="space-y-2">
               {summary.recentEnquiries.map((e) => (
-                <div key={e.id} className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm">
-                  <span className="min-w-0"><span className="block font-semibold capitalize text-slate-900">{e.topic}</span><span className="mt-1 block text-xs text-slate-500">{new Date(e.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", day: "numeric", month: "short", year: "numeric" })}</span></span>
+                <div key={e.id} className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-muted p-3 text-sm">
+                  <span className="min-w-0"><span className="block font-semibold capitalize text-navy-950">{e.topic}</span><span className="mt-1 block text-xs text-slate-500">{new Date(e.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", day: "numeric", month: "short", year: "numeric" })}</span></span>
                   <Badge variant="neutral" className="text-xs">
                     {e.status}
                   </Badge>
@@ -331,9 +331,9 @@ export default async function AccountOverviewPage() {
         </div>
 
         {/* Notifications */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900">Notifications</h3>
+            <h3 className="text-base font-bold text-navy-950">Notifications</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400">
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
               <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
@@ -347,7 +347,7 @@ export default async function AccountOverviewPage() {
                   <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
                 </svg>
               </div>
-              <p className="text-sm font-bold text-slate-900">{summary.unreadNotificationCount} unread</p>
+              <p className="text-sm font-bold text-navy-950">{summary.unreadNotificationCount} unread</p>
               <p className="mt-1 text-xs text-slate-500">notification{summary.unreadNotificationCount === 1 ? "" : "s"}</p>
             </div>
           ) : summary.unreadNotificationCount === null ? (
