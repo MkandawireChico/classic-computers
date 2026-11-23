@@ -63,9 +63,9 @@ export function RepairQuotationBuilder({ ticketId }: { ticketId: string }) {
       <div className="space-y-3">
         {lines.map((line, index) => (
           <div key={index} className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-[minmax(0,1fr)_90px_140px_auto]">
-            <input disabled={isPending} aria-label={`Description ${index + 1}`} value={line.description} maxLength={240} onChange={(e) => updateLine(index, { description: e.target.value })} placeholder="Description" className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
-            <input disabled={isPending} aria-label="Quantity" type="number" min="0.01" step="0.01" value={line.quantity} onChange={(e) => updateLine(index, { quantity: Number(e.target.value) })} className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
-            <input disabled={isPending} aria-label="Unit selling price excluding VAT" type="number" min="0" step="0.01" value={line.unitPrice} onChange={(e) => updateLine(index, { unitPrice: Number(e.target.value) })} placeholder="Unit price (MWK)" className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+            <input disabled={isPending} aria-label={`Description ${index + 1}`} value={line.description} maxLength={240} onChange={(e) => updateLine(index, { description: e.target.value })} placeholder="Description" className="min-w-0 min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
+            <input disabled={isPending} aria-label="Quantity" type="number" min="0.01" step="0.01" value={line.quantity} onChange={(e) => updateLine(index, { quantity: Number(e.target.value) })} className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
+            <input disabled={isPending} aria-label="Unit selling price excluding VAT" type="number" min="0" step="0.01" value={line.unitPrice} onChange={(e) => updateLine(index, { unitPrice: Number(e.target.value) })} placeholder="Unit price (MWK)" className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
             <Button type="button" size="sm" variant="ghost" disabled={lines.length === 1 || isPending} onClick={() => setLines((current) => current.filter((_, i) => i !== index))}>Remove</Button>
           </div>
         ))}
@@ -75,19 +75,19 @@ export function RepairQuotationBuilder({ ticketId }: { ticketId: string }) {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="repair-quotation-discount" className="mb-1 block text-xs font-medium text-slate-600">Discount authorised by Classic Computers (MWK)</label>
-          <input disabled={isPending} id="repair-quotation-discount" type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+          <input disabled={isPending} id="repair-quotation-discount" type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="w-full min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
         </div>
         <div>
           <label htmlFor="repair-quotation-discount-reason" className="mb-1 block text-xs font-medium text-slate-600">Reason for discount</label>
-          <input disabled={isPending} id="repair-quotation-discount-reason" value={discountReason} maxLength={300} onChange={(e) => setDiscountReason(e.target.value)} placeholder="Required when a discount is applied" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+          <input disabled={isPending} id="repair-quotation-discount-reason" value={discountReason} maxLength={300} onChange={(e) => setDiscountReason(e.target.value)} placeholder="Required when a discount is applied" className="w-full min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
         </div>
         <div>
           <label htmlFor="repair-quotation-valid-until" className="mb-1 block text-xs font-medium text-slate-600">Quotation valid until</label>
-          <input disabled={isPending} id="repair-quotation-valid-until" type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+          <input disabled={isPending} id="repair-quotation-valid-until" type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} className="w-full min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
         </div>
         <div>
           <label htmlFor="repair-quotation-notes" className="mb-1 block text-xs font-medium text-slate-600">Customer notes / terms</label>
-          <input disabled={isPending} id="repair-quotation-notes" value={notes} maxLength={2000} onChange={(e) => setNotes(e.target.value)} placeholder="Optional" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+          <input disabled={isPending} id="repair-quotation-notes" value={notes} maxLength={2000} onChange={(e) => setNotes(e.target.value)} placeholder="Optional" className="w-full min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
         </div>
       </div>
 
