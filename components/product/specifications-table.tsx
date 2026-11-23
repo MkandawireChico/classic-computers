@@ -51,15 +51,15 @@ export function SpecificationsTable({ specifications }: { specifications: Produc
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {orderedGroups.map((group) => (
-        <section key={group.title} aria-label={group.title} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-          <h3 className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-navy-900">
+        <section key={group.title} aria-label={group.title} className="overflow-hidden rounded-xl border border-surface-border bg-white">
+          <h3 className="border-b border-surface-border bg-surface-muted px-4 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-navy-950">
             {group.title}
           </h3>
           <table className="w-full table-fixed text-sm leading-6">
             <caption className="sr-only">{group.title} specifications</caption>
             <tbody>
               {group.items.map((spec, index) => (
-                <tr key={spec.key} className={index % 2 === 1 ? "bg-slate-50/70" : "bg-white"}>
+                <tr key={spec.key} className={index % 2 === 1 ? "bg-surface-muted" : "bg-white"}>
                   <th scope="row" className="w-[42%] break-words px-3 py-3 text-left align-top font-medium text-slate-600 sm:px-4">
                     {spec.label}
                   </th>
