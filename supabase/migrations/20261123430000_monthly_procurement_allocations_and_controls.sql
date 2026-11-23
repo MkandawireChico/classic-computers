@@ -179,3 +179,56 @@ $function$;
 
 revoke all on function public.set_procurement_budget_monthly_allocations(uuid,jsonb) from public,anon;
 grant execute on function public.set_procurement_budget_monthly_allocations(uuid,jsonb) to authenticated;
+
+-- A budget cannot be activated if existing approved commitments already exceed
+-- any one of its month allocations.
+create or replace function public.decide_procurement_budget(p_budget_id uuid,p_approve boolean,p_reason text default null)
+returns void language plpgsql security definer set search_path=''
+as $function$
+declare v_budget public.procurement_budgets%rowtype;v_committed numeric(16,2);v_over_month integer;
+begin
+ if auth.uid() is null or not public.has_permission(auth.uid(),'procurement.budgets.approve') then raise exception 'Missing permission: procurement.budgets.approve' using errcode='42501'; end if;
+ select * into v_budget from public.procurement_budgets where id=p_budget_id for update;
+ if not found or v_budget.status<>'submitted' then raise exception 'Only submitted budgets can be decided' using errcode='55000'; end if;
+ if v_budget.created_by=auth.uid() or v_budget.last_changed_by=auth.uid() or v_budget.submitted_by=auth.uid() then
+  raise exception 'A budget creator or submitter cannot approve their own budget' using errcode='42501';
+ end if;
+ if not p_approve and nullif(btrim(p_reason),'') is null then raise exception 'A rejection reason is required' using errcode='22023'; end if;
+ if p_reason is not null and length(p_reason)>1000 then raise exception 'Decision reason is too long' using errcode='22023'; end if;
+ if p_approve then
+  select coalesce(sum(x.order_total),0) into v_committed from (
+   select po.id,sum(poi.line_total)::numeric(16,2) as order_total
+   from public.purchase_orders po join public.purchase_order_items poi on poi.purchase_order_id=po.id
+   where po.currency_code=v_budget.currency_code and po.status in ('approved','partially_received','received')
+    and po.approved_at >= (make_date(v_budget.budget_year,1,1)::timestamp at time zone 'Africa/Blantyre')
+    and po.approved_at < (make_date(v_budget.budget_year+1,1,1)::timestamp at time zone 'Africa/Blantyre')
+   group by po.id
+  ) x;
+  if v_committed>v_budget.annual_limit then raise exception 'Budget limit is below existing purchase order commitments' using errcode='23514'; end if;
+  select a.month_number into v_over_month
+  from public.procurement_budget_monthly_allocations a
+  left join (
+   select extract(month from (po.approved_at at time zone 'Africa/Blantyre'))::integer as month_number,
+    sum(poi.line_total)::numeric(16,2) as committed
+   from public.purchase_orders po join public.purchase_order_items poi on poi.purchase_order_id=po.id
+   where po.currency_code=v_budget.currency_code and po.status in ('approved','partially_received','received')
+    and po.approved_at >= (make_date(v_budget.budget_year,1,1)::timestamp at time zone 'Africa/Blantyre')
+    and po.approved_at < (make_date(v_budget.budget_year+1,1,1)::timestamp at time zone 'Africa/Blantyre')
+   group by 1
+  ) m on m.month_number=a.month_number
+  where a.budget_id=p_budget_id and coalesce(m.committed,0)>a.allocation
+  order by a.month_number limit 1;
+  if v_over_month is not null then raise exception 'Monthly allocation for month % is below existing purchase order commitments',v_over_month using errcode='23514'; end if;
+ end if;
+ update public.procurement_budgets set status=case when p_approve then 'approved' else 'rejected' end,
+  approved_by=auth.uid(),approved_at=now(),decision_reason=nullif(btrim(p_reason),'') where id=p_budget_id;
+ insert into public.procurement_budget_revisions(budget_id,revision,budget_year,currency_code,annual_limit,status,changed_by,change_reason)
+ values(v_budget.id,v_budget.revision,v_budget.budget_year,v_budget.currency_code,v_budget.annual_limit,
+  case when p_approve then 'approved' else 'rejected' end,auth.uid(),nullif(btrim(p_reason),''));
+ insert into public.procurement_budget_events(budget_id,event_type,actor_id,reason,event_data)
+ values(p_budget_id,case when p_approve then 'approved' else 'rejected' end,auth.uid(),nullif(btrim(p_reason),''),
+  jsonb_build_object('revision',v_budget.revision,'annual_limit',v_budget.annual_limit,'existing_commitments',v_committed));
+ perform public.log_audit_event('procurement.budget_'||case when p_approve then 'approved' else 'rejected' end,'procurement_budget',p_budget_id,
+  jsonb_build_object('revision',v_budget.revision,'reason',p_reason,'existing_commitments',v_committed,'over_month',v_over_month));
+end;
+$function$;
