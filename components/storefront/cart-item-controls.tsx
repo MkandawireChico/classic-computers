@@ -9,6 +9,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
   const [value, setValue] = useState(quantity);
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => setValue(quantity), [quantity]);
 
@@ -16,6 +17,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
     if (isPending) return;
     const clamped = Math.max(1, Math.min(20, next));
     setError(null);
+    setNotice(null);
     setValue(clamped);
     setIsPending(true);
 
@@ -26,6 +28,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
         setError(result.error);
         return;
       }
+      setNotice(`${productName} quantity updated.`);
       router.refresh();
     } catch (err) {
       console.error("Cart quantity update failed:", err);
@@ -39,6 +42,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
   async function handleRemove() {
     if (isPending) return;
     setError(null);
+    setNotice(null);
     setIsPending(true);
 
     try {
@@ -90,8 +94,9 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
       >
         Remove
       </button>
-      {error ? <p role="alert" className="max-w-48 break-words text-right text-xs font-medium text-rose-700">{error}</p> : null}
-      {isPending ? <span className="text-[11px] text-navy-500" aria-live="polite">Updating…</span> : null}
+      {error ? <p role="alert" aria-atomic="true" className="max-w-48 break-words text-right text-xs font-medium text-rose-700">{error}</p> : null}
+      {notice ? <p role="status" aria-live="polite" className="max-w-48 text-right text-xs font-medium text-emerald-700">{notice}</p> : null}
+      {isPending ? <span role="status" aria-live="polite" className="text-[11px] text-navy-500">Updating…</span> : null}
     </div>
   );
 }
