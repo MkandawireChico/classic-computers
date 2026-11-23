@@ -10,7 +10,7 @@ const initialState: ProfileActionState = { error: null };
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" isLoading={pending} className="w-full">
+    <Button type="submit" isLoading={pending} className="min-h-11 w-full">
       Save changes
     </Button>
   );
