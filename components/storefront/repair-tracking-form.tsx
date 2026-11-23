@@ -55,7 +55,7 @@ export function RepairTrackingForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6">
+      <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-4 rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6">
         <div className="space-y-1.5">
           <label htmlFor="repair-ticket-number" className="text-sm font-semibold text-navy-800">
             Repair reference
@@ -69,6 +69,7 @@ export function RepairTrackingForm() {
             autoComplete="off"
             spellCheck={false}
             value={ticketNumber}
+            disabled={isPending}
             onChange={(event) => setTicketNumber(event.target.value)}
             placeholder="REP-2026-000001"
             className="min-h-12 w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -87,6 +88,7 @@ export function RepairTrackingForm() {
             autoComplete="off"
             spellCheck={false}
             value={trackingToken}
+            disabled={isPending}
             onChange={(event) => setTrackingToken(event.target.value)}
             placeholder="Enter the tracking code from your confirmation"
             className="min-h-12 w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
@@ -107,7 +109,7 @@ export function RepairTrackingForm() {
       ) : null}
 
       {repair ? (
-        <section aria-live="polite" aria-labelledby="repair-result-heading" className="space-y-5">
+        <section role="status" aria-live="polite" aria-labelledby="repair-result-heading" className="space-y-5">
           <div className="overflow-hidden rounded-2xl border border-surface-border bg-white shadow-sm">
             <div className="border-b border-surface-border bg-surface-muted p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
