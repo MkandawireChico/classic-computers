@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(16);
+SELECT extensions.plan(19);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -234,6 +234,22 @@ SELECT extensions.throws_ok(
   '23514',
   'new row for relation "inventory" violates check constraint "inventory_reserved_not_above_on_hand_check"',
   'Reserved stock cannot exceed physical stock'
+);
+
+SELECT extensions.ok(
+  NOT has_column_privilege('authenticated', 'public.inventory', 'quantity_on_hand', 'UPDATE'),
+  'Authenticated API users cannot directly change physical stock'
+);
+
+SELECT extensions.ok(
+  NOT has_column_privilege('authenticated', 'public.inventory', 'quantity_reserved', 'UPDATE'),
+  'Authenticated API users cannot directly change reserved stock'
+);
+
+SELECT extensions.ok(
+  has_column_privilege('authenticated', 'public.inventory', 'low_stock_threshold', 'UPDATE')
+  AND has_column_privilege('authenticated', 'public.inventory', 'status', 'UPDATE'),
+  'Staff retain column-level access to inventory metadata'
 );
 
 SELECT extensions.throws_ok(
