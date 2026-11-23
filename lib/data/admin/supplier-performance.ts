@@ -1,0 +1,65 @@
+import "server-only";
+import { createClient } from "@/lib/supabase/server";
+
+type RawOrder = {
+ id:string;order_number:string;supplier_name_snapshot:string;status:string;currency_code:string;
+ expected_delivery_date:string|null;created_at:string;
+ purchase_order_items:Array<{quantity_ordered:number;quantity_received:number;unit_cost:number;line_total:number}>;
+ purchase_order_receipts:Array<{linked_at:string}>;
+};
+
+export async function getSupplierPerformanceAnalytics() {
+ const supabase=createClient();
+ const {data,error}=await (supabase.from("purchase_orders" as any) as any)
+  .select("id,order_number,supplier_name_snapshot,status,currency_code,expected_delivery_date,created_at,purchase_order_items(quantity_ordered,quantity_received,unit_cost,line_total),purchase_order_receipts(linked_at)")
+  .order("created_at",{ascending:false})
+  .limit(2000);
+ if(error){console.error("getSupplierPerformanceAnalytics failed:",error.message);throw new Error("Could not load supplier performance. Refresh and try again.");}
+ const orders=(data??[]) as RawOrder[];
+ const now=new Date();
+ const groups=new Map<string,any>();
+ let totalOrders=0,completed=0,open=0,lateCompleted=0,overdueOpen=0,splitDeliveries=0;
+ let totalCompletionDays=0,completionCount=0;
+ for(const order of orders){
+  if(order.status==="cancelled")continue;
+  totalOrders++;
+  const key=order.supplier_name_snapshot+"::"+order.currency_code;
+  if(!groups.has(key))groups.set(key,{supplier:order.supplier_name_snapshot,currency:order.currency_code,orders:0,completed:0,open:0,late:0,overdue:0,split:0,ordered:0,received:0,spend:0,completionDays:0,completionCount:0,receipts:0});
+  const g=groups.get(key);
+  g.orders++;
+  const lines=order.purchase_order_items??[];
+  const ordered=lines.reduce((s,l)=>s+Number(l.quantity_ordered),0);
+  const received=lines.reduce((s,l)=>s+Number(l.quantity_received),0);
+  const spend=lines.reduce((s,l)=>s+Number(l.line_total),0);
+  g.ordered+=ordered;g.received+=received;g.spend+=spend;
+  const receiptDates=(order.purchase_order_receipts??[]).map(r=>new Date(r.linked_at)).filter(d=>!Number.isNaN(d.getTime())).sort((a,b)=>a.getTime()-b.getTime());
+  g.receipts+=receiptDates.length;
+  const isComplete=order.status==="received";
+  if(isComplete){
+   completed++;g.completed++;
+   if(receiptDates.length){
+    const days=Math.max(0,(receiptDates[receiptDates.length-1].getTime()-new Date(order.created_at).getTime())/86400000);
+    totalCompletionDays+=days;completionCount++;g.completionDays+=days;g.completionCount++;
+    if(order.expected_delivery_date && receiptDates[receiptDates.length-1].toISOString().slice(0,10)>order.expected_delivery_date){lateCompleted++;g.late++;}
+   }
+  }else if(["approved","partially_received","submitted"].includes(order.status)){
+   open++;g.open++;
+   if(order.expected_delivery_date && order.expected_delivery_date<now.toISOString().slice(0,10)){overdueOpen++;g.overdue++;}
+  }
+  if(receiptDates.length>1){splitDeliveries++;g.split++;}
+ }
+ const suppliers=Array.from(groups.values()).map(g=>({
+  ...g,deliveryRate:g.orders?g.completed/g.orders*100:0,
+  fillRate:g.ordered?g.received/g.ordered*100:0,
+  averageDays:g.completionCount?g.completionDays/g.completionCount:null,
+  lateRate:g.completed?g.late/g.completed*100:0,
+  splitRate:g.orders?g.split/g.orders*100:0,
+ })).sort((a,b)=>b.deliveryRate-a.deliveryRate||b.orders-a.orders||a.supplier.localeCompare(b.supplier));
+ return {
+  totals:{orders:totalOrders,completed,open,lateCompleted,overdueOpen,splitDeliveries,
+   completionRate:totalOrders?completed/totalOrders*100:0,
+   averageDays:completionCount?totalCompletionDays/completionCount:null},
+  suppliers,
+  generatedAt:now.toISOString(),
+ };
+}
