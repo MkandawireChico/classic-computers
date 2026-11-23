@@ -53,7 +53,7 @@ export default async function AdminOrdersPage({
           maxLength={100}
           defaultValue={query}
           placeholder="Search order number…"
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          className="min-h-11 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         />
         <select name="status" aria-label="Filter orders by fulfilment status" defaultValue={status ?? ""} className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="">All statuses</option>
@@ -63,7 +63,7 @@ export default async function AdminOrdersPage({
             </option>
           ))}
         </select>
-        <select name="payment" aria-label="Filter orders by payment status" defaultValue={paymentStatus ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select name="payment" aria-label="Filter orders by payment status" defaultValue={paymentStatus ?? ""} className="min-h-11 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="">All payment statuses</option>
           {["unpaid", "paid", "partial", "partially_refunded", "refunded"].map((s) => (
             <option key={s} value={s}>
@@ -116,16 +116,16 @@ export default async function AdminOrdersPage({
       </div>
 
       <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm md:block">
-        <table className="w-full min-w-[820px] text-sm">
+        <table aria-label="Orders and payment status" className="w-full min-w-[820px] text-sm">
           <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
-              <th className="p-3">Order</th>
-              <th className="p-3">Customer</th>
-              <th className="p-3">Total</th>
-              <th className="p-3">Status</th>
-              <th className="p-3">Payment</th>
-              <th className="p-3">Balance</th>
-              <th className="p-3">Fulfillment</th>
+              <th scope="col" className="p-3">Order</th>
+              <th scope="col" className="p-3">Customer</th>
+              <th scope="col" className="p-3">Total</th>
+              <th scope="col" className="p-3">Status</th>
+              <th scope="col" className="p-3">Payment</th>
+              <th scope="col" className="p-3">Balance</th>
+              <th scope="col" className="p-3">Fulfillment</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
