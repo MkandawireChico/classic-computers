@@ -1,4 +1,14 @@
--- Private supplier document repository with immutable metadata and record links.
+-- Private supplier document repository
+-- Document readers need read-only access to linked record labels and ownership.
+create policy "supplier document readers can read linked supplier records" on public.suppliers for select to authenticated using(public.has_permission(auth.uid(),'suppliers.documents.read'));
+create policy "supplier document readers can read linked invoices" on public.supplier_invoices for select to authenticated using(public.has_permission(auth.uid(),'suppliers.documents.read'));
+create policy "supplier document readers can read linked GRNs" on public.stock_receipts for select to authenticated using(public.has_permission(auth.uid(),'suppliers.documents.read'));
+create policy "supplier document readers can read linked purchase orders" on public.purchase_orders for select to authenticated using(public.has_permission(auth.uid(),'suppliers.documents.read'));
+create policy "supplier document readers can read linked reconciliations" on public.supplier_reconciliations for select to authenticated using(public.has_permission(auth.uid(),'suppliers.documents.read'));
+create policy "supplier document readers can read linked invoice adjustments" on public.supplier_invoice_adjustments for select to authenticated using(public.has_permission(auth.uid(),'suppliers.documents.read'));
+create policy "supplier document readers can read linked invoice payments" on public.supplier_invoice_payments for select to authenticated using(public.has_permission(auth.uid(),'suppliers.documents.read'));
+
+ with immutable metadata and record links.
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('supplier-documents','supplier-documents',false,15728640,
  array['application/pdf','image/jpeg','image/png','image/webp','text/csv','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
