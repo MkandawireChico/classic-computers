@@ -29,7 +29,7 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
           <Link href="/account/repairs" className="inline-flex min-h-11 items-center rounded-lg text-sm font-semibold text-brand-700 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
             ← Back to repairs
           </Link>
-          <h1 className="mt-2 text-2xl font-extrabold text-navy-950">{repair.ticket_number}</h1>
+          <h1 className="mt-2 break-all text-2xl font-extrabold text-navy-950">{repair.ticket_number}</h1>
           <p className="mt-1 text-sm text-navy-700">Submitted {formatDate(repair.created_at)}</p>
           <CustomerReviewAction
             type="repair"
@@ -50,8 +50,8 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-4">
           <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Device information</h2>
-            <dl className="mt-4 space-y-3">
+            <h2 id="repair-device-information-heading" className="text-sm font-bold uppercase tracking-wider text-slate-500">Device information</h2>
+            <dl aria-labelledby="repair-device-information-heading" className="mt-4 space-y-3">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                 <dt className="text-sm text-navy-700">Device type</dt>
                 <dd className="break-words text-sm font-semibold text-navy-950 sm:text-right">{repair.device_type}</dd>
@@ -78,7 +78,7 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
           </div>
 
           <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-sm">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Problem description</h2>
+            <h2 id="repair-problem-description-heading" className="text-sm font-bold uppercase tracking-wider text-slate-500">Problem description</h2>
             <p className="mt-4 whitespace-pre-wrap break-words text-sm text-navy-700">{repair.problem_description}</p>
             {repair.accessories_received && (
               <div className="mt-4 pt-4 border-t border-surface-border">
@@ -101,7 +101,7 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
         </div>
 
         <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-sm">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Repair updates</h2>
+          <h2 id="repair-updates-heading" className="text-sm font-bold uppercase tracking-wider text-slate-500">Repair updates</h2>
           {repair.updates.length > 0 ? (
             <ol aria-label="Repair progress updates" className="mt-4 space-y-4 border-l-2 border-surface-border pl-4">
               {repair.updates.map((u, i) => (
