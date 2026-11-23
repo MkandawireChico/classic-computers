@@ -11,7 +11,7 @@ export function DeleteAddressButton({ addressId }: { addressId: string }) {
   const [error, setError] = useState<string | null>(null);
 
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div aria-busy={isPending} className="flex flex-col items-start gap-2">
       <button
         type="button"
         disabled={isPending}
@@ -35,7 +35,7 @@ export function DeleteAddressButton({ addressId }: { addressId: string }) {
             }
           })();
         }}
-        className="inline-flex min-h-10 items-center rounded-lg border border-surface-border bg-white px-3 text-sm font-semibold text-navy-700 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:opacity-50"
+        className="inline-flex min-h-11 items-center rounded-lg border border-surface-border bg-white px-3 text-sm font-semibold text-navy-700 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:opacity-50"
       >
         {isPending ? "Deleting..." : "Delete"}
       </button>
