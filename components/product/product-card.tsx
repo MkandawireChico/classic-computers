@@ -34,9 +34,9 @@ export function ProductCard({
         productId={product.id}
         trackSearchResult={searchResult}
         ariaLabel={`View ${product.name}`}
-        className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:border-brand-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-surface-border bg-white transition-all duration-200 hover:border-brand-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100 bg-surface-muted sm:aspect-square">
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-surface-border bg-surface-muted sm:aspect-square">
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -76,13 +76,13 @@ export function ProductCard({
             {product.name}
           </h3>
 
-          <div className="mt-auto flex min-w-0 items-end justify-between gap-2 border-t border-slate-100 pt-3">
+          <div className="mt-auto flex min-w-0 items-end justify-between gap-2 border-t border-surface-border pt-3">
             <div className="flex min-w-0 flex-col">
               {hasListedPrice ? (
                 <>
                   {onSale ? (
                     <>
-                      <span className={"break-words font-extrabold text-brand-800 " + (isCatalog ? "text-lg sm:text-xl" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
+                      <span className={"break-words font-extrabold text-brand-700 " + (isCatalog ? "text-lg sm:text-xl" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
                       <span className="text-xs font-medium text-slate-400 line-through">{formatMoney(product.regular_price)}</span>
                     </>
                   ) : (
@@ -98,13 +98,13 @@ export function ProductCard({
               )}
             </div>
             {product.condition !== "new" ? (
-              <span className="shrink-0 rounded-md bg-slate-100 px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-slate-600">{product.condition}</span>
+              <span className="shrink-0 rounded-md bg-surface-muted px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-slate-600">{product.condition}</span>
             ) : null}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-t border-surface-border pt-3">
             <StockBadge status={product.inventory_status} />
-            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-800 transition-colors group-hover:text-brand-950">
+            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-700 transition-colors group-hover:text-brand-900">
               View product
               <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5">
                 <path d="M3.25 8h9.5m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
