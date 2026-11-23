@@ -35,7 +35,7 @@ export function DeleteAddressButton({ addressId }: { addressId: string }) {
             }
           })();
         }}
-        className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700 disabled:opacity-50"
+        className="inline-flex min-h-10 items-center rounded-lg border border-surface-border bg-white px-3 text-sm font-semibold text-navy-700 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:opacity-50"
       >
         {isPending ? "Deleting..." : "Delete"}
       </button>
