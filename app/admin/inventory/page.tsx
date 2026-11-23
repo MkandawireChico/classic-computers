@@ -120,7 +120,9 @@ export default async function AdminInventoryPage({
                     {row.variant_name ? <p className="text-xs text-slate-500">{row.variant_name}</p> : null}
                   </td>
                   <td className="p-3 text-slate-600">{row.sku}</td>
-                  <td className="p-3 text-navy-900">{row.quantity_on_hand}</td>\n                  <td className="p-3 text-slate-600">{row.quantity_reserved}</td>\n                  <td className="p-3 font-semibold text-navy-900">{row.quantity_available}</td>
+                  <td className="p-3 text-navy-900">{row.quantity_on_hand}</td>
+                  <td className="p-3 text-slate-600">{row.quantity_reserved}</td>
+                  <td className="p-3 font-semibold text-navy-900">{row.quantity_available}</td>
                   <td className="p-3 text-slate-500">{row.low_stock_threshold}</td>
                   <td className="p-3">
                     <Badge variant={STATUS_VARIANT[row.status] ?? "neutral"}>{row.status.replace(/_/g, " ")}</Badge>
