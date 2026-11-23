@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(8);
+SELECT extensions.plan(14);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -73,6 +73,12 @@ INSERT INTO public.inventory (
   0,
   1,
   'in_stock'::public.inventory_status_enum
+);
+
+INSERT INTO public.carts (id, session_token)
+VALUES (
+  '44444444-4444-4444-8444-444444444444',
+  'pgtap-cart-mutation-session'
 );
 
 INSERT INTO public.orders (
@@ -245,6 +251,71 @@ SELECT extensions.throws_ok(
   '23505',
   'duplicate key value violates unique constraint "inventory_product_without_variant_unique_idx"',
   'A product without variants has exactly one inventory row'
+);
+
+
+-- Cart writes use the same parent-row lock as create_order(). Exercise the
+-- database functions as the trusted server role for this guest-cart fixture.
+SET LOCAL request.jwt.claim.role = 'service_role';
+SET LOCAL ROLE service_role;
+
+SELECT extensions.lives_ok(
+  $SELECT public.add_cart_item_quantity(
+    '44444444-4444-4444-8444-444444444444'::uuid,
+    'dddddddd-dddd-4ddd-8ddd-dddddddddddd'::uuid,
+    null,
+    2
+  )$,
+  'Atomic add-to-cart inserts a new cart line'
+);
+
+SELECT extensions.is(
+  (SELECT quantity FROM public.cart_items
+   WHERE cart_id = '44444444-4444-4444-8444-444444444444'::uuid
+     AND product_id = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'::uuid
+     AND variant_id is null),
+  2,
+  'Atomic add-to-cart records the requested quantity'
+);
+
+SELECT extensions.throws_ok(
+  $SELECT public.add_cart_item_quantity(
+    '44444444-4444-4444-8444-444444444444'::uuid,
+    'dddddddd-dddd-4ddd-8ddd-dddddddddddd'::uuid,
+    null,
+    4
+  )$,
+  'P0001',
+  'Requested quantity exceeds available stock',
+  'Concurrent-style additions cannot push a cart line above available stock'
+);
+
+SELECT extensions.throws_ok(
+  $SELECT public.set_cart_item_quantity(
+    '44444444-4444-4444-8444-444444444444'::uuid,
+    (SELECT id FROM public.cart_items
+     WHERE cart_id = '44444444-4444-4444-8444-444444444444'::uuid
+       AND product_id = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'::uuid
+       AND variant_id is null),
+    6
+  )$,
+  'P0001',
+  'Requested quantity exceeds available stock',
+  'Quantity updates reject requests above available stock'
+);
+
+SELECT extensions.lives_ok(
+  $SELECT public.clear_cart_items('44444444-4444-4444-8444-444444444444'::uuid)$,
+  'Cart clearing uses the same serialized mutation path'
+);
+
+RESET ROLE;
+
+SELECT extensions.is(
+  (SELECT count(*)::integer FROM public.cart_items
+   WHERE cart_id = '44444444-4444-4444-8444-444444444444'::uuid),
+  0,
+  'Atomic cart clearing removes the cart lines'
 );
 
 SELECT * FROM extensions.finish();
