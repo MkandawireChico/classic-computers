@@ -1,6 +1,6 @@
 -- Supplier invoices must match immutable GRNs and payments must never overrun balances.
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(12);
+select extensions.plan(20);
 
 insert into auth.users(id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
 values('31313131-3131-4131-8131-313131313131','authenticated','authenticated','supplier-finance-test@example.invalid','',now(),
@@ -46,7 +46,7 @@ select extensions.throws_ok(
 );
 select extensions.lives_ok(
  $$select public.register_supplier_invoice('35353535-3535-4535-8535-353535353535','SUP-INV-001',
- array(select id from public.stock_receipts where supplier_invoice_reference='SFIN-RECEIPT-001'),
+ array(select id from public.stock_receipts where notes='First supplier delivery'),
  current_date,current_date+14,250,'First supplier invoice')$$,
  'An invoice matching the exact GRN value is registered'
 );
@@ -90,6 +90,50 @@ select extensions.throws_ok(
  array(select id from public.stock_receipts where notes='Second supplier delivery'),
  current_date,null,50,'Duplicate supplier invoice reference')$$,
  '23505',null,'A supplier cannot register the same invoice reference twice'
+);
+
+
+select extensions.lives_ok(
+ $select public.record_supplier_payment_reversal(
+ (select id from public.supplier_invoice_payments where provider_reference='SFIN-PAY-001'),
+ 'Test Bank','SFIN-REV-001',true,'Payment returned by bank')$,
+ 'An original supplier payment can be reversed with a verified reference'
+);
+select extensions.is(
+ (select amount_paid from public.supplier_invoice_balances where supplier_invoice_reference='SUP-INV-001'),
+ 0::numeric,'A payment reversal restores the invoice balance'
+);
+select extensions.throws_ok(
+ $select public.record_supplier_payment_reversal(
+ (select id from public.supplier_invoice_payments where provider_reference='SFIN-PAY-001'),
+ 'Test Bank','SFIN-REV-002',true,'Second reversal attempt')$,
+ '23505',null,'The same supplier payment cannot be reversed twice'
+);
+select extensions.lives_ok(
+ $select public.record_supplier_invoice_adjustment(
+ (select id from public.supplier_invoices where supplier_invoice_reference='SUP-INV-001'),
+ 'credit_note','SUP-CN-001',50,'Returned damaged item')$,
+ 'A supplier credit note is recorded'
+);
+select extensions.is(
+ (select adjusted_total from public.supplier_invoice_balances where supplier_invoice_reference='SUP-INV-001'),
+ 200::numeric,'A credit note reduces the adjusted invoice value'
+);
+select extensions.lives_ok(
+ $select public.record_supplier_invoice_adjustment(
+ (select id from public.supplier_invoices where supplier_invoice_reference='SUP-INV-001'),
+ 'debit_note','SUP-DN-001',25,'Additional agreed delivery charge')$,
+ 'A supplier debit note is recorded'
+);
+select extensions.is(
+ (select adjusted_total from public.supplier_invoice_balances where supplier_invoice_reference='SUP-INV-001'),
+ 225::numeric,'A debit note increases the adjusted invoice value'
+);
+select extensions.throws_ok(
+ $select public.record_supplier_invoice_adjustment(
+ (select id from public.supplier_invoices where supplier_invoice_reference='SUP-INV-001'),
+ 'credit_note','SUP-CN-001',10,'Duplicate credit note reference')$,
+ '23505',null,'A supplier adjustment reference cannot be duplicated on an invoice'
 );
 
 reset role;
