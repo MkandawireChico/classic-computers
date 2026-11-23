@@ -187,6 +187,7 @@ export const INVENTORY_MOVEMENT_TYPES = [
   "damage",
   "lost",
   "correction",
+  "supplier_receipt",
 ] as const;
 
 export interface InventoryMovementFilters {
