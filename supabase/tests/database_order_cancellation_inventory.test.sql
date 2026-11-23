@@ -521,13 +521,13 @@ SELECT extensions.throws_ok(
     'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid,
     'adjustment'::public.movement_type_enum,
     1,
-    'manual_admin_adjustment',
+    'untrusted_alternate_reference',
     null,
     'Attempted direct manual adjustment'
   )$,
   '42501',
   'Missing permission: inventory.adjust',
-  'Inventory writers cannot bypass the dedicated manual-adjustment permission'
+  'Inventory writers cannot bypass adjustment permission by changing the movement reference'
 );
 
 RESET ROLE;
