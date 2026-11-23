@@ -48,12 +48,21 @@ export async function getMyRepairById(id: string): Promise<MyRepairDetail | null
     )
     .eq("id", id)
     .maybeSingle();
-  if (error || !ticket) return null;
+  if (error) {
+    console.error("getMyRepairById failed:", error.message);
+    throw new Error("Could not load this repair. Please refresh the page and try again.");
+  }
+  if (!ticket) return null;
 
-  const { data: updates } = await (supabase.from("repair_updates") as any)
+  const { data: updates, error: updatesError } = await (supabase.from("repair_updates") as any)
     .select("note, created_at")
     .eq("ticket_id", id)
     .order("created_at", { ascending: true });
+
+  if (updatesError) {
+    console.error("getMyRepairById updates failed:", updatesError.message);
+    throw new Error("Could not load the repair updates. Please refresh the page and try again.");
+  }
 
   return { ...ticket, quote_amount: ticket.quote_amount !== null ? Number(ticket.quote_amount) : null, updates: updates ?? [] };
 }
