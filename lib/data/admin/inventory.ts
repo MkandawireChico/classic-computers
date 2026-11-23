@@ -177,14 +177,48 @@ export async function getInventoryDetail(inventoryId: string) {
   };
 }
 
-export async function getInventoryMovements(inventoryId: string, limit = 50): Promise<MovementRow[]> {
-  const safeLimit = Number.isSafeInteger(limit) && limit > 0 ? Math.min(limit, 200) : 50;
+export const INVENTORY_MOVEMENT_TYPES = [
+  "opening",
+  "sale",
+  "return",
+  "adjustment",
+  "rental_checkout",
+  "rental_return",
+  "damage",
+  "lost",
+  "correction",
+] as const;
+
+export interface InventoryMovementFilters {
+  page?: number;
+  pageSize?: number;
+  movementType?: string;
+}
+
+export async function getInventoryMovements(
+  inventoryId: string,
+  filters: InventoryMovementFilters = {},
+): Promise<{ items: MovementRow[]; total: number; page: number; pageSize: number; movementType: string }> {
+  const requestedPage = filters.page ?? 1;
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 100_000) : 1;
+  const requestedPageSize = filters.pageSize ?? 25;
+  const pageSize = Number.isSafeInteger(requestedPageSize) && requestedPageSize > 0 ? Math.min(requestedPageSize, 100) : 25;
+  const movementType = filters.movementType && (INVENTORY_MOVEMENT_TYPES as readonly string[]).includes(filters.movementType)
+    ? filters.movementType
+    : "";
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize - 1;
   const supabase = createClient();
-  const { data, error } = await (supabase.from("inventory_movements") as any)
-    .select("id, movement_type, quantity_delta, reference_type, reference_id, note, created_at, created_by")
+
+  let query = (supabase.from("inventory_movements") as any)
+    .select("id, movement_type, quantity_delta, reference_type, reference_id, note, created_at, created_by", { count: "exact" })
     .eq("inventory_id", inventoryId)
     .order("created_at", { ascending: false })
-    .limit(safeLimit);
+    .order("id", { ascending: false });
+
+  if (movementType) query = query.eq("movement_type", movementType);
+
+  const { data, error, count } = await query.range(from, to);
   if (error) {
     console.error("getInventoryMovements failed:", error.message);
     throw new Error("Could not load stock movement history. Please refresh the page and try again.");
@@ -201,14 +235,20 @@ export async function getInventoryMovements(inventoryId: string, limit = 50): Pr
   }
   const actorNames = new Map((profiles ?? []).map((profile: any) => [profile.id, profile.full_name]));
 
-  return rows.map((row: any) => ({
-    id: row.id,
-    movement_type: row.movement_type,
-    quantity_delta: row.quantity_delta,
-    reference_type: row.reference_type,
-    reference_id: row.reference_id,
-    note: row.note,
-    created_at: row.created_at,
-    actor_name: row.created_by ? actorNames.get(row.created_by) ?? "Staff member" : "System",
-  }));
+  return {
+    items: rows.map((row: any) => ({
+      id: row.id,
+      movement_type: row.movement_type,
+      quantity_delta: row.quantity_delta,
+      reference_type: row.reference_type,
+      reference_id: row.reference_id,
+      note: row.note,
+      created_at: row.created_at,
+      actor_name: row.created_by ? actorNames.get(row.created_by) ?? "Staff member" : "System",
+    })),
+    total: count ?? rows.length,
+    page,
+    pageSize,
+    movementType,
+  };
 }
