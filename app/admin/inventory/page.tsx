@@ -59,7 +59,7 @@ export default async function AdminInventoryPage({
           maxLength={100}
           className="min-h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
-        <select name="status" defaultValue={status ?? ""} aria-label="Filter inventory by stock status" className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select name="status" defaultValue={status ?? ""} aria-label="Filter inventory by stock status" className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="">All statuses</option>
           <option value="in_stock">In stock</option>
           <option value="low_stock">Low stock</option>
@@ -76,7 +76,7 @@ export default async function AdminInventoryPage({
         {result.items.length === 0 ? (
           <div className="rounded-2xl border border-surface-border bg-white p-6 text-center text-sm text-slate-500">No inventory records found.</div>
         ) : result.items.map((row) => (
-          <Link key={row.id} href={`/admin/inventory/${row.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200">
+          <Link key={row.id} href={`/admin/inventory/${row.id}`} className="block rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-200 hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold text-slate-950">{row.product_name}</p>
@@ -126,7 +126,7 @@ export default async function AdminInventoryPage({
                     <Badge variant={STATUS_VARIANT[row.status] ?? "neutral"}>{row.status.replace(/_/g, " ")}</Badge>
                   </td>
                   <td className="p-3">
-                    <Link href={`/admin/inventory/${row.id}`} className="text-xs text-brand-600 hover:underline">
+                    <Link href={`/admin/inventory/${row.id}`} className="rounded-sm text-xs font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                       Adjust / history
                     </Link>
                   </td>
