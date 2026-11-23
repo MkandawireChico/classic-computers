@@ -103,6 +103,13 @@ export async function updateOrderStatus(input: unknown): Promise<ServiceResult> 
     .maybeSingle();
   if (error) {
     console.error("Order status update failed:", { orderId, code: error.code, message: error.message });
+    const message = error.message.toLowerCase();
+    if (message.includes("payment position requires reconciliation")) {
+      return { success: false, error: "This historical order needs payment reconciliation before cancellation." };
+    }
+    if (message.includes("verified funds remaining")) {
+      return { success: false, error: "This order still has verified funds. Record the required refund before cancellation." };
+    }
     return { success: false, error: "Could not update order status. Check database permissions and try again." };
   }
   if (!updated) {
