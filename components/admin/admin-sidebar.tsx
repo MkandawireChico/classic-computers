@@ -12,8 +12,9 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
   const groups = ADMIN_NAV_GROUPS.map((group) => ({
     ...group,
     items: group.items.filter((item) =>
-      item.permission === null || permSet.has(item.permission) ||
-      item.anyPermissions?.some((permission) => permSet.has(permission))
+      (item.permission === null || permSet.has(item.permission) ||
+      item.anyPermissions?.some((permission) => permSet.has(permission))) &&
+      (item.allPermissions?.every((permission) => permSet.has(permission)) ?? true)
     ),
   })).filter((group) => group.items.length > 0);
 
