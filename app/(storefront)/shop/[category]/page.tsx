@@ -92,18 +92,18 @@ export default async function CategoryShopPage({
         </aside>
 
         <section aria-label="Products" className="min-w-0">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-surface-border bg-white px-4 py-3">
+          <div className="mb-5 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-surface-border bg-white px-4 py-3.5 shadow-sm sm:flex-row sm:items-center lg:px-5">
             <div>
               <p className="text-sm font-semibold text-navy-900" aria-live="polite" aria-atomic="true">
                 {result.total === 0 ? "No matching products" : `${result.total} product${result.total === 1 ? "" : "s"} found` }
               </p>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-1 text-xs leading-5 text-slate-500">
                 {result.total > 0
                   ? `Showing ${((result.page - 1) * result.pageSize) + 1}–${Math.min(result.page * result.pageSize, result.total)} · Prices in MWK, excluding VAT and PPDA`
                   : "Prices in MWK, excluding VAT and PPDA"}
               </p>
             </div>
-            <SortSelect />
+            <div className="w-full border-t border-slate-100 pt-3 sm:w-auto sm:border-0 sm:pt-0"><SortSelect /></div>
           </div>
 
           {result.items.length > 0 ? (
