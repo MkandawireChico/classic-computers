@@ -40,7 +40,7 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
           <h1 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">{rental.product_name ?? "Rental booking"}</h1>
           <Badge variant={STATUS_VARIANT[rental.status] ?? "info"}>{rental.status.replace(/_/g, " ")}</Badge>
         </div>
-        <Link href="/account/rentals" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand-700 transition-colors hover:text-brand-900">
+        <Link href="/account/rentals" className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-lg text-sm font-medium text-brand-700 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m15 18-6-6 6" />
             <path d="M9 18h6" />
@@ -57,15 +57,15 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
       </header>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm sm:p-6">
+        <section aria-labelledby="rental-information-heading" className="rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm sm:p-6">
           {rental.image_url ? (
             <Image src={rental.image_url} alt="" width={96} height={96} className="mb-4 h-24 w-24 rounded-lg border border-slate-200 object-contain" />
           ) : null}
-          <h2 className="mb-4 text-base font-semibold text-slate-950">Rental information</h2>
+          <h2 id="rental-information-heading" className="mb-4 text-base font-semibold text-slate-950">Rental information</h2>
           <div className="space-y-3">
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
               <span className="font-medium text-slate-700">Start date</span>
-              <span className="text-slate-900">{formatDate(rental.start_date)}</span>
+              <span className="break-words text-slate-900 sm:text-right">{formatDate(rental.start_date)}</span>
             </div>
             <div className="flex justify-between">
               <span className="font-medium text-slate-700">End date</span>
@@ -90,7 +90,7 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
             {rental.total_charge !== null && (
               <div className="flex justify-between border-t border-slate-200 pt-3">
                 <span className="font-semibold text-slate-900">Total charge</span>
-                <span className="font-semibold text-slate-900">{formatMoney(rental.total_charge)}</span>
+                <span className="break-words font-semibold text-slate-900 sm:text-right">{formatMoney(rental.total_charge)}</span>
               </div>
             )}
           </div>
@@ -99,7 +99,7 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
         {rental.notes ? (
           <section className="rounded-xl border border-slate-200 bg-white p-5 text-sm sm:p-6">
             <h2 className="mb-4 text-base font-semibold text-slate-950">Additional requirements</h2>
-            <p className="text-slate-700">{rental.notes}</p>
+            <p className="whitespace-pre-wrap break-words text-slate-700">{rental.notes}</p>
           </section>
         ) : null}
       </div>
@@ -107,12 +107,12 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
       {rental.statusHistory.length > 0 ? (
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
           <h2 className="mb-4 text-base font-semibold text-slate-950">Status history</h2>
-          <ol className="space-y-4 border-l border-slate-200 pl-4">
+          <ol aria-label="Rental status history" className="space-y-4 border-l border-slate-200 pl-4">
             {rental.statusHistory.map((event, i) => (
               <li key={i} className="relative text-sm text-slate-700">
                 <div className="absolute -left-[21px] flex h-3 w-3 items-center justify-center rounded-full bg-brand-700 ring-4 ring-white"></div>
                 <span className="font-semibold capitalize text-slate-950">{event.to_status.replace(/_/g, " ")}</span>
-                <span className="ml-2 text-xs text-slate-500">{formatDateTime(event.created_at)}</span>
+                <span className="mt-1 block text-xs text-slate-500 sm:ml-2 sm:mt-0 sm:inline">{formatDateTime(event.created_at)}</span>
               </li>
             ))}
           </ol>
