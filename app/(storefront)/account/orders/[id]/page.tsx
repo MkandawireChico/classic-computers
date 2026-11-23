@@ -79,7 +79,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       ) : null}
 
       {order.payment_status === "partial" && !hasVerifiedTransactions ? (
-        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6" aria-live="polite">
+        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6" role="status">
           <p className="text-sm font-bold text-amber-950">Partial payment recorded</p>
           <p className="mt-1 text-sm leading-6 text-amber-900">
             Our payment records do not yet show a verified remaining balance. Contact our team before sending another payment so we confirm the exact amount due.
@@ -87,7 +87,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
         </section>
       ) : null}
       {!hasVerifiedTransactions && ["paid", "partial"].includes(order.payment_status) ? (
-        <section className="rounded-2xl border border-surface-border bg-surface-muted p-5 sm:p-6">
+        <section className="rounded-2xl border border-surface-border bg-surface-muted p-5 sm:p-6" role="status">
           <p className="text-sm font-bold text-navy-950">Payment record</p>
           <p className="mt-1 text-sm leading-6 text-navy-700">
             The payment status is available, but detailed transaction history is not available for this order. Contact our team if you need payment or refund confirmation.
@@ -96,7 +96,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       ) : null}
 
       {order.payment_status === "partially_refunded" ? (
-        <section className="rounded-2xl border border-surface-border bg-surface-muted p-5 sm:p-6">
+        <section className="rounded-2xl border border-surface-border bg-surface-muted p-5 sm:p-6" role="status">
           <p className="text-sm font-bold text-navy-950">Partial refund recorded</p>
           <p className="mt-1 text-sm leading-6 text-navy-700">
             {hasVerifiedTransactions
@@ -106,7 +106,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
         </section>
       ) : null}
       {order.payment_status === "refunded" ? (
-        <section className="rounded-2xl border border-surface-border bg-surface-muted p-5 sm:p-6">
+        <section className="rounded-2xl border border-surface-border bg-surface-muted p-5 sm:p-6" role="status">
           <p className="text-sm font-bold text-navy-950">Payment marked as refunded</p>
           <p className="mt-1 text-sm leading-6 text-navy-700">Contact our team if you need the refund transaction details.</p>
         </section>
@@ -161,8 +161,8 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       ) : null}
 
       {order.fulfillment_type === "delivery" && order.delivery_snapshot ? (
-        <section className="rounded-2xl border border-surface-border bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
-          <h2 className="mb-2 text-sm font-bold text-navy-950">Delivery address</h2>
+        <section aria-labelledby="order-delivery-address-heading" className="rounded-2xl border border-surface-border bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
+          <h2 id="order-delivery-address-heading" className="mb-2 text-sm font-bold text-navy-950">Delivery address</h2>
           {order.delivery_snapshot.full_name ? <p>{order.delivery_snapshot.full_name}</p> : null}
           {order.delivery_snapshot.line1 ? <p className="break-words">{order.delivery_snapshot.line1}</p> : null}
           {order.delivery_snapshot.line2 ? <p className="break-words">{order.delivery_snapshot.line2}</p> : null}
