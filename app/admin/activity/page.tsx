@@ -62,7 +62,7 @@ export default async function AdminActivityLogPage() {
                   <pre className="mt-2 max-h-64 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-3 text-[11px] leading-5 text-slate-100 [overflow-wrap:anywhere]">{JSON.stringify(entry.metadata, null, 2)}</pre>
                 </details>
               ) : null}
-            </Card>
+            </Card></li>
           ))}
         </ol>
       )}
