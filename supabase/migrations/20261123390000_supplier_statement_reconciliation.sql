@@ -147,6 +147,12 @@ begin
  if p_notes is not null and length(btrim(p_notes))>500 then raise exception 'Line notes are too long' using errcode='22023'; end if;
  if (p_matched_record_type is null)<>(p_matched_record_id is null) then raise exception 'Choose both a matched record type and record' using errcode='22023'; end if;
  if p_matched_record_id is not null then
+  if (p_matched_record_type='supplier_invoice' and p_document_type<>'invoice')
+   or (p_matched_record_type='supplier_payment' and p_document_type<>'payment')
+   or (p_matched_record_type='stock_receipt' and p_document_type<>'goods_received')
+   or (p_matched_record_type='purchase_order' and p_document_type<>'purchase_order') then
+   raise exception 'Statement document type does not match the selected internal record' using errcode='22023';
+  end if;
   case p_matched_record_type
    when 'supplier_invoice' then
     select i.supplier_id,i.currency_code,i.total_amount,'charge' into v_supplier,v_currency,v_expected,v_expected_direction from public.supplier_invoices i where i.id=p_matched_record_id;
@@ -156,6 +162,10 @@ begin
    when 'supplier_adjustment' then
     select i.supplier_id,a.currency_code,a.amount,case when a.adjustment_type='credit_note' then 'credit' else 'charge' end into v_supplier,v_currency,v_expected,v_expected_direction
     from public.supplier_invoice_adjustments a join public.supplier_invoices i on i.id=a.supplier_invoice_id where a.id=p_matched_record_id;
+    if not exists(select 1 from public.supplier_invoice_adjustments a where a.id=p_matched_record_id and a.adjustment_type=case when p_document_type='credit_note' then 'credit_note' else 'debit_note' end)
+      or p_document_type not in ('credit_note','debit_note') then
+      raise exception 'Statement adjustment type does not match the selected supplier note' using errcode='22023';
+    end if;
    when 'stock_receipt' then
     select r.supplier_id,r.currency_code,r.total_cost,'charge' into v_supplier,v_currency,v_expected,v_expected_direction from public.stock_receipts r where r.id=p_matched_record_id;
    when 'purchase_order' then
