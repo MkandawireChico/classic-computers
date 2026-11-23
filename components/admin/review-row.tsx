@@ -60,7 +60,7 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
   }
 
   return (
-    <div className="flex flex-col gap-3 border-b border-surface-border p-4">
+    <div aria-busy={isPending} className="flex flex-col gap-3 border-b border-surface-border p-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -83,17 +83,17 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
         </div>
         {canModerate ? <div className="flex gap-2 sm:flex-col sm:items-end">
           {review.status !== "approved" ? (
-            <button type="button" disabled={isPending} onClick={() => moderate("approved")} className="text-xs text-status-success hover:underline">
+            <button type="button" disabled={isPending} onClick={() => moderate("approved")} className="min-h-9 rounded-md px-2 text-xs text-status-success transition-colors hover:bg-emerald-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50">
               Approve
             </button>
           ) : null}
           {review.status !== "rejected" ? (
-            <button type="button" disabled={isPending} onClick={() => moderate("rejected")} className="text-xs text-status-danger hover:underline">
+            <button type="button" disabled={isPending} onClick={() => moderate("rejected")} className="min-h-9 rounded-md px-2 text-xs text-status-danger transition-colors hover:bg-rose-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50">
               Reject
             </button>
           ) : null}
           {review.status !== "hidden" ? (
-            <button type="button" disabled={isPending} onClick={() => moderate("hidden")} className="text-xs text-slate-500 hover:underline">
+            <button type="button" disabled={isPending} onClick={() => moderate("hidden")} className="min-h-9 rounded-md px-2 text-xs text-slate-600 transition-colors hover:bg-slate-100 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50">
               Hide
             </button>
           ) : null}
@@ -101,7 +101,7 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
             type="button"
             disabled={isPending}
             onClick={() => setShowResponseForm(!showResponseForm)}
-            className="text-xs text-brand-700 hover:underline"
+            className="min-h-9 rounded-md px-2 text-xs text-brand-700 transition-colors hover:bg-blue-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {review.admin_response ? "Edit response" : "Respond"}
           </button>
@@ -112,12 +112,15 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
       {actionMessage ? <p role="status" className="text-sm text-status-success">{actionMessage}</p> : null}
       {showResponseForm && (
         <div className="space-y-2 rounded-lg border border-surface-border bg-surface-muted p-3">
+          <label htmlFor={`review-response-${review.id}`} className="text-xs font-semibold text-navy-800">Response to customer</label>
           <textarea
+            id={`review-response-${review.id}`}
+            disabled={isPending}
             value={response}
             onChange={(e) => setResponse(e.target.value)}
             placeholder="Write a response to this review..."
             rows={3}
-            className="w-full rounded-lg border border-surface-border p-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="min-h-11 w-full rounded-lg border border-surface-border bg-white p-2 text-sm text-navy-900 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
           {responseError && <p className="text-xs text-status-danger">{responseError}</p>}
           <div className="flex gap-2">
@@ -125,7 +128,7 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
               type="button"
               disabled={isPending}
               onClick={submitResponse}
-              className="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800"
+              className="min-h-10 rounded-lg bg-brand-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Save response
             </button>
@@ -133,7 +136,7 @@ export function ReviewRow({ review, canModerate }: { review: AdminReview; canMod
               type="button"
               disabled={isPending}
               onClick={() => setShowResponseForm(false)}
-              className="rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-surface-muted"
+              className="min-h-10 rounded-lg border border-surface-border px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
