@@ -22,11 +22,11 @@ export default async function AdminDocumentsPage() {
     <div className="space-y-6">
       {canCreate ? <div className="flex justify-end"><Link href="/admin/documents/new" className="inline-flex min-h-11 items-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">New quotation +</Link></div> : null}
       <AdminDetailHeader eyebrow="Commerce · Customer documents" title="Quotations & invoices" description="Review issued quotations and invoices across repairs, sales and rentals." backHref="/admin" backLabel="Back to dashboard" />
-      {error ? <p className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">Documents could not be loaded. Confirm the document migration is installed.</p> : null}
-      {!documents?.length ? <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h2 className="font-bold text-slate-950">No documents yet</h2><p className="mt-1 text-sm text-slate-600">New quotations and invoices will appear here.</p></div> : (
+      {error ? <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">Documents could not be loaded. Confirm the document migration is installed.</p> : null}
+      {!error && !documents?.length ? <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h2 className="font-bold text-slate-950">No documents yet</h2><p className="mt-1 text-sm text-slate-600">New quotations and invoices will appear here.</p></div> : (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
           <div className="divide-y divide-slate-100">
-            {documents.map((doc: any) => {
+            {(documents ?? []).map((doc: any) => {
               const canRead = doc.source_type === "repair" ? permissions.has("repairs.read")
                 : doc.source_type === "order" ? permissions.has("orders.read")
                 : doc.source_type === "rental" ? permissions.has("rentals.read") : readable;
