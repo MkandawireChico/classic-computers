@@ -215,7 +215,7 @@ $function$;
 create or replace function public.submit_supplier_reconciliation(p_reconciliation_id uuid)
 returns void language plpgsql security definer set search_path=''
 as $function$
-declare v_user uuid:=auth.uid();v_rec public.supplier_reconciliations%rowtype;v_unresolved integer;v_unmatched integer;v_variance numeric(14,2);v_line_count integer;
+declare v_user uuid:=auth.uid();v_rec public.supplier_reconciliations%rowtype;v_unmatched integer;v_variance numeric(14,2);v_line_count integer;
 begin
  if v_user is null or not public.has_permission(v_user,'suppliers.finance.manage') then raise exception 'Missing permission: suppliers.finance.manage' using errcode='42501'; end if;
  select * into v_rec from public.supplier_reconciliations where id=p_reconciliation_id for update;
@@ -234,7 +234,7 @@ $function$;
 create or replace function public.decide_supplier_reconciliation(p_reconciliation_id uuid,p_approve boolean,p_reason text default null)
 returns void language plpgsql security definer set search_path=''
 as $function$
-declare v_user uuid:=auth.uid();v_rec public.supplier_reconciliations%rowtype;
+declare v_user uuid:=auth.uid();v_rec public.supplier_reconciliations%rowtype;v_unresolved integer;
 begin
  if v_user is null or not public.has_permission(v_user,'suppliers.finance.approve') then raise exception 'Missing permission: suppliers.finance.approve' using errcode='42501'; end if;
  select * into v_rec from public.supplier_reconciliations where id=p_reconciliation_id for update;
