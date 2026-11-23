@@ -38,7 +38,7 @@ export default async function BookRentalPage({
   return (
     <main className="min-h-screen bg-surface-muted">
       <div className="section-shell max-w-6xl py-8 sm:py-12">
-        <Link href="/rentals" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 transition-colors hover:text-brand-950">
+        <Link href="/rentals" className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-brand-800 transition-colors hover:text-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <span aria-hidden="true">←</span> Back to equipment rentals
         </Link>
 
@@ -75,7 +75,7 @@ export default async function BookRentalPage({
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Selected equipment</p>
                 </div>
                 <div className="p-5">
-                  <h2 className="text-lg font-semibold leading-snug text-slate-950">{selectedProduct.productName}</h2>
+                  <h2 className="break-words text-lg font-semibold leading-snug text-slate-950">{selectedProduct.productName}</h2>
                   {selectedProduct.variantName ? <p className="mt-1 text-sm text-slate-600">{selectedProduct.variantName}</p> : null}
                   <div className="mt-4 space-y-2 border-t border-slate-100 pt-4">
                     {selectedProduct.dailyRate ? <p className="text-sm font-semibold text-slate-900">{formatMoney(selectedProduct.dailyRate)} <span className="font-normal text-slate-500">/ day</span></p> : null}
@@ -119,7 +119,7 @@ Availability depends on your requested dates and quantity. Our team will confirm
             <div className="rounded-2xl bg-navy-900 p-5 text-white">
               <h2 className="text-base font-semibold">Need help choosing?</h2>
               <p className="mt-2 text-sm leading-6 text-slate-200">Contact the team if you are unsure which equipment suits your project or training needs.</p>
-              <Link href="/contact" className="mt-4 inline-flex items-center text-sm font-bold text-brand-200 underline decoration-brand-200/50 underline-offset-4 hover:text-white">Contact Classic Computers</Link>
+              <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded-lg text-sm font-bold text-brand-200 underline decoration-brand-200/50 underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900">Contact Classic Computers</Link>
             </div>
           </aside>
         </div>
