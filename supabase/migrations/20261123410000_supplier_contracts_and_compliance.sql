@@ -227,6 +227,13 @@ begin
  if v_user is null or not public.has_permission(v_user,'suppliers.compliance.manage') then raise exception 'Missing permission: suppliers.compliance.manage' using errcode='42501'; end if;
  if p_requirement_code not in ('business_registration','tax_clearance','taxpayer_identification','bank_confirmation','insurance','operating_licence','health_and_safety','other') then raise exception 'Unsupported compliance requirement' using errcode='22023'; end if;
  if p_requirement_name is null or length(btrim(p_requirement_name)) not between 3 and 160 then raise exception 'Enter a valid compliance requirement name' using errcode='22023'; end if;
+ if p_requirement_code in ('business_registration','tax_clearance') and p_is_required is distinct from true then
+  raise exception 'Business registration and tax clearance are mandatory requirements' using errcode='22023';
+ end if;
+ if p_document_id is null then raise exception 'Attach supporting evidence before submitting compliance information' using errcode='22023'; end if;
+ if p_requirement_code in ('tax_clearance','insurance','operating_licence') and p_expires_at is null then
+  raise exception 'An expiry date is required for this compliance document' using errcode='22023';
+ end if;
  if p_expires_at is not null and p_issued_at is not null and p_expires_at<p_issued_at then raise exception 'Expiry date cannot precede issue date' using errcode='22023'; end if;
  if p_reference_number is not null and length(p_reference_number)>120 then raise exception 'Compliance reference is too long' using errcode='22023'; end if;
  if not exists(select 1 from public.suppliers where id=p_supplier_id) then raise exception 'Supplier not found' using errcode='P0002'; end if;
@@ -275,6 +282,10 @@ begin
  if p_reason is null or length(btrim(p_reason))<5 or length(p_reason)>1000 then raise exception 'Provide a reason for the supplier compliance decision' using errcode='22023'; end if;
  perform 1 from public.suppliers where id=p_supplier_id for update;
  if not found then raise exception 'Supplier not found' using errcode='P0002'; end if;
+ if exists(select 1 from public.suppliers s where s.id=p_supplier_id and s.created_by=v_user)
+  or exists(select 1 from public.supplier_compliance_records r where r.supplier_id=p_supplier_id and r.is_required and r.submitted_by=v_user) then
+  raise exception 'A supplier creator or compliance evidence submitter cannot decide the supplier profile' using errcode='42501';
+ end if;
  if p_decision='approved' then
   select count(*) into v_missing from public.supplier_compliance_records
   where supplier_id=p_supplier_id and is_required and (status<>'verified' or (expires_at is not null and expires_at<current_date));
@@ -319,7 +330,7 @@ $function$;
 create trigger suppliers_initialize_compliance after insert on public.suppliers
  for each row execute function public.initialize_supplier_compliance();
 
-create trigger purchase_orders_supplier_compliance_guard before insert on public.purchase_orders
+create trigger purchase_orders_supplier_compliance_guard before insert or update of status on public.purchase_orders
  for each row execute function public.enforce_supplier_compliance_eligibility();
 create trigger stock_receipts_supplier_compliance_guard before insert on public.stock_receipts
  for each row execute function public.enforce_supplier_compliance_eligibility();
