@@ -12,7 +12,7 @@ const STATUS_CLASS = {
   pending: "bg-amber-50 text-amber-800",
   approved: "bg-brand-50 text-brand-800",
   rejected: "bg-rose-50 text-rose-800",
-  hidden: "bg-slate-100 text-slate-700",
+  hidden: "bg-slate-100 text-navy-700",
 } as const;
 
 function resubmitHref(review: Awaited<ReturnType<typeof getMyReviews>>[number]): string | null {
@@ -35,11 +35,11 @@ export default async function MyReviewsPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-surface-border pb-5">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">My activity</p>
-          <h1 className="mt-1 text-2xl font-extrabold text-slate-950 sm:text-3xl">My reviews</h1>
-          <p className="mt-2 text-sm text-slate-600">Track moderation and read responses to your feedback.</p>
+          <h1 className="mt-1 text-2xl font-extrabold text-navy-950 sm:text-3xl">My reviews</h1>
+          <p className="mt-2 text-sm text-navy-700">Track moderation and read responses to your feedback.</p>
         </div>
         <Link href="/account/reviews/write" className="inline-flex min-h-11 items-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800">
           Find an eligible transaction
@@ -47,9 +47,9 @@ export default async function MyReviewsPage() {
       </header>
 
       {reviews.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-7 text-center shadow-sm">
-          <h2 className="font-bold text-slate-950">You haven&apos;t submitted any reviews yet</h2>
-          <p className="mt-2 text-sm text-slate-600">Review links are available on completed orders, returned rentals and completed repairs.</p>
+        <div className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm">
+          <h2 className="font-bold text-navy-950">You haven&apos;t submitted any reviews yet</h2>
+          <p className="mt-2 text-sm text-navy-700">Review links are available on completed orders, returned rentals and completed repairs.</p>
           <Link href="/account/reviews/write" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white">Find a transaction</Link>
         </div>
       ) : (
@@ -57,11 +57,11 @@ export default async function MyReviewsPage() {
           {reviews.map((review) => {
             const retryHref = review.status === "rejected" ? resubmitHref(review) : null;
             return (
-              <article key={review.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <article key={review.id} className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wide text-brand-800">{review.review_type} review</p>
-                    <h2 className="mt-1 font-bold text-slate-950">{review.product?.name ?? review.title ?? "Customer experience"}</h2>
+                    <h2 className="mt-1 font-bold text-navy-950">{review.product?.name ?? review.title ?? "Customer experience"}</h2>
                   </div>
                   <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_CLASS[review.status]}`}>
                     {STATUS_LABEL[review.status]}
@@ -70,11 +70,11 @@ export default async function MyReviewsPage() {
                 <p className="mt-3 text-amber-500" aria-label={`${review.rating} out of 5 stars`}>
                   {"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}
                 </p>
-                {review.title ? <h3 className="mt-2 font-semibold text-slate-900">{review.title}</h3> : null}
-                <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-700">{review.comment}</p>
+                {review.title ? <h3 className="mt-2 font-semibold text-navy-950">{review.title}</h3> : null}
+                <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-navy-700">{review.comment}</p>
                 <p className="mt-3 text-xs text-slate-500">Submitted {new Date(review.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "long" })}</p>
                 {review.admin_response ? (
-                  <div className="mt-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+                  <div className="mt-4 rounded-lg bg-surface-muted p-3 text-sm text-navy-700">
                     <p className="font-semibold">Response from Classic Computers</p>
                     <p className="mt-1">{review.admin_response}</p>
                     {review.admin_response_at ? <p className="mt-2 text-xs text-slate-500">{new Date(review.admin_response_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "long" })}</p> : null}
