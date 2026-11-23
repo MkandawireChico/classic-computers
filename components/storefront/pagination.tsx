@@ -37,8 +37,8 @@ export function Pagination({
         href={hrefFor(Math.max(1, page - 1))}
         aria-disabled={page === 1}
         tabIndex={page === 1 ? -1 : undefined}
-        className={`inline-flex min-h-10 items-center rounded-card border border-surface-border bg-white text-navy-800 transition px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
-          page === 1 ? "pointer-events-none opacity-40" : "hover:bg-surface-muted"
+        className={`inline-flex min-h-11 items-center rounded-card border border-surface-border bg-white px-4 text-sm font-medium text-navy-800 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${
+          page === 1 ? "pointer-events-none cursor-not-allowed opacity-40" : "hover:bg-surface-muted hover:border-slate-300"
         }`}
       >
         Previous
