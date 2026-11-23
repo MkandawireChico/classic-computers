@@ -240,11 +240,12 @@ begin
     lpad(nextval('public.stock_receipt_number_seq')::text, 6, '0');
 
   insert into public.stock_receipts (
-    receipt_number, supplier_id, supplier_invoice_reference,
-    currency_code, received_by, notes
+    receipt_number, supplier_id, supplier_name_snapshot,
+    supplier_invoice_reference, currency_code, total_cost, received_by, notes
   ) values (
-    v_receipt_number, p_supplier_id, nullif(btrim(p_supplier_invoice_reference), ''),
-    p_currency_code, v_user_id, nullif(btrim(p_notes), '')
+    v_receipt_number, p_supplier_id, v_supplier.name,
+    nullif(btrim(p_supplier_invoice_reference), ''),
+    p_currency_code, v_total, v_user_id, nullif(btrim(p_notes), '')
   )
   returning id into v_receipt_id;
 
