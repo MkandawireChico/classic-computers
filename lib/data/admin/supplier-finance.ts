@@ -7,40 +7,68 @@ export type SupplierInvoiceRow={id:string;invoice_number:string;supplier_id:stri
 
 export async function getSupplierFinanceWorkspace(){
  const supabase=createClient();
- const [suppliersResult,receiptsResult,invoicesResult]=await Promise.all([
-  (supabase.from("suppliers" as any) as any).select("id,name,is_active").order("name"),
-  (supabase.from("stock_receipts" as any) as any).select("id,receipt_number,supplier_id,supplier_name_snapshot,currency_code,total_cost,received_at,supplier_invoice_reference").order("received_at",{ascending:false}).limit(3000),
-  (supabase.from("supplier_invoice_balances" as any) as any).select("*").order("invoice_date",{ascending:false}).limit(2000),
- ]);
- for(const [label,result] of [["suppliers",suppliersResult],["goods-received notes",receiptsResult],["supplier invoices",invoicesResult]] as const){
-  if(result.error){console.error("getSupplierFinanceWorkspace "+label+" failed:",result.error.message);throw new Error("Could not load supplier financial records. Refresh and try again.");}
+ const {data:suppliers,error:supplierError}=await (supabase.from("suppliers" as any) as any)
+  .select("id,name,is_active").order("name");
+ if(supplierError){console.error("Supplier finance supplier query failed:",supplierError.message);throw new Error("Could not load suppliers.");}
+
+ const receipts:UnmatchedReceipt[]=[];
+ for(let offset=0;;offset+=500){
+  const {data,error}=await (supabase.from("stock_receipts" as any) as any)
+   .select("id,receipt_number,supplier_id,supplier_name_snapshot,currency_code,total_cost,received_at,supplier_invoice_reference")
+   .order("received_at",{ascending:false}).order("id",{ascending:false}).range(offset,offset+499);
+  if(error){console.error("Supplier finance GRN query failed:",error.message);throw new Error("Could not load goods-received notes.");}
+  receipts.push(...(data??[]) as UnmatchedReceipt[]);
+  if(!data||data.length<500)break;
  }
- const invoiceRows=(invoicesResult.data??[]) as any[];
- const ids=invoiceRows.map(x=>x.id);
- let paymentRows:any[]=[];\n let matchRows:any[]=[];
- if(ids.length){
-  const {data,error}=await (supabase.from("supplier_invoice_payments" as any) as any)
-   .select("id,supplier_invoice_id,amount,currency_code,payment_method,provider,provider_reference,provider_checked,recorded_at,notes")
-   .in("supplier_invoice_id",ids).order("recorded_at",{ascending:false});
-  if(error){console.error("Supplier payment ledger failed:",error.message);throw new Error("Could not load supplier payment records.");}
-  paymentRows=data??[];
+
+ const invoiceRows:any[]=[];
+ for(let offset=0;;offset+=500){
+  const {data,error}=await (supabase.from("supplier_invoice_balances" as any) as any)
+   .select("*").order("invoice_date",{ascending:false}).order("id",{ascending:false}).range(offset,offset+499);
+  if(error){console.error("Supplier invoice balance query failed:",error.message);throw new Error("Could not load supplier invoices.");}
+  invoiceRows.push(...(data??[]));
+  if(!data||data.length<500)break;
  }
- const matched=new Set<string>();
- if(ids.length){
-  const {data,error}=await (supabase.from("supplier_invoice_receipts" as any) as any)
-   .select("stock_receipt_id").in("supplier_invoice_id",ids);
-  if(error){console.error("Supplier invoice receipt links failed:",error.message);throw new Error("Could not load invoice matching records.");}
-  for(const row of data??[])matched.add(row.stock_receipt_id);
+
+ const paymentRows:any[]=[];
+ const matchRows:any[]=[];
+ for(let offset=0;offset<invoiceRows.length;offset+=400){
+  const ids=invoiceRows.slice(offset,offset+400).map(row=>row.id);
+  if(!ids.length)continue;
+  const [paymentsResult,matchesResult]=await Promise.all([
+   (supabase.from("supplier_invoice_payments" as any) as any)
+    .select("id,supplier_invoice_id,amount,currency_code,payment_method,provider,provider_reference,provider_checked,recorded_at,notes")
+    .in("supplier_invoice_id",ids).order("recorded_at",{ascending:false}),
+   (supabase.from("supplier_invoice_receipts" as any) as any)
+    .select("supplier_invoice_id,stock_receipt_id,stock_receipts(receipt_number,total_cost,currency_code,received_at)")
+    .in("supplier_invoice_id",ids),
+  ]);
+  if(paymentsResult.error){console.error("Supplier payment ledger failed:",paymentsResult.error.message);throw new Error("Could not load supplier payment records.");}
+  if(matchesResult.error){console.error("Supplier invoice receipt links failed:",matchesResult.error.message);throw new Error("Could not load invoice matching records.");}
+  paymentRows.push(...(paymentsResult.data??[]));
+  matchRows.push(...(matchesResult.data??[]));
  }
  const paymentsByInvoice=new Map<string,any[]>();
  for(const payment of paymentRows){
-  const current=paymentsByInvoice.get(payment.supplier_invoice_id)??[];
-  current.push(payment);paymentsByInvoice.set(payment.supplier_invoice_id,current);
+  const rows=paymentsByInvoice.get(payment.supplier_invoice_id)??[];
+  rows.push(payment);paymentsByInvoice.set(payment.supplier_invoice_id,rows);
  }
- const receiptsByInvoice=new Map<string,any[]>();\n for(const row of matchRows){const list=receiptsByInvoice.get(row.supplier_invoice_id)??[];if(row.stock_receipts)list.push(row.stock_receipts);receiptsByInvoice.set(row.supplier_invoice_id,list);}\n const invoices:SupplierInvoiceRow[]=invoiceRows.map(row=>({...row,payments:paymentsByInvoice.get(row.id)??[],receipts:receiptsByInvoice.get(row.id)??[]}));
+ const receiptsByInvoice=new Map<string,any[]>();
+ const matchedReceiptIds=new Set<string>();
+ for(const row of matchRows){
+  matchedReceiptIds.add(row.stock_receipt_id);
+  const rows=receiptsByInvoice.get(row.supplier_invoice_id)??[];
+  if(row.stock_receipts)rows.push(row.stock_receipts);
+  receiptsByInvoice.set(row.supplier_invoice_id,rows);
+ }
+ const invoices:SupplierInvoiceRow[]=invoiceRows.map(row=>({
+  ...row,
+  payments:paymentsByInvoice.get(row.id)??[],
+  receipts:receiptsByInvoice.get(row.id)??[],
+ }));
  return {
-  suppliers:(suppliersResult.data??[]) as SupplierFinanceSupplier[],
-  unmatchedReceipts:((receiptsResult.data??[]) as UnmatchedReceipt[]).filter(r=>!matched.has(r.id)),
+  suppliers:(suppliers??[]) as SupplierFinanceSupplier[],
+  unmatchedReceipts:receipts.filter(r=>!matchedReceiptIds.has(r.id)),
   invoices,
  };
 }
