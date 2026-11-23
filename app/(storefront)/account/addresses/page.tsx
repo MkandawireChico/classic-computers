@@ -13,12 +13,12 @@ export default async function AddressesPage() {
       <AccountPageHeader eyebrow="Account · Checkout details" title="Addresses" description="Manage the delivery addresses saved to your account." />
 
       {addresses.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-7 text-center shadow-sm sm:p-10">
+        <div className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm sm:p-10">
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-4 text-slate-300">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
             <circle cx="12" cy="10" r="3" />
           </svg>
-          <h3 className="text-lg font-semibold text-slate-900">No saved addresses</h3>
+          <h3 className="text-lg font-semibold text-navy-950">No saved addresses</h3>
           <p className="mt-2 text-sm text-slate-600">Add a delivery address for faster checkout</p>
         </div>
       ) : (
@@ -26,12 +26,12 @@ export default async function AddressesPage() {
           {addresses.map((address) => (
             <div
               key={address.id}
-              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+              className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-3">
-                  {address.label ? <span className="text-base font-bold text-slate-900">{address.label}</span> : null}
+                  {address.label ? <span className="text-base font-bold text-navy-950">{address.label}</span> : null}
                   {address.is_default ? <Badge variant="info" className="text-xs">Default</Badge> : null}
                 </div>
                 <div className="mt-2 space-y-1 text-sm text-slate-600">
@@ -50,8 +50,8 @@ export default async function AddressesPage() {
         </div>
       )}
 
-      <section className="border-t border-slate-200 pt-6">
-        <h2 className="text-lg font-bold text-slate-950">Add an address</h2>
+      <section className="border-t border-surface-border pt-6">
+        <h2 className="text-lg font-bold text-navy-950">Add an address</h2>
         <p className="mt-1 text-sm leading-6 text-slate-600">Save another delivery address for checkout.</p>
         <NewAddressForm />
       </section>
