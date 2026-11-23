@@ -32,7 +32,7 @@ export function SupplierReconciliationManager({suppliers,reconciliations,candida
  const [pending,startTransition]=useTransition();
  const active=reconciliations.find((r:any)=>r.id===selectedId);
  const availableCandidates=useMemo(()=>active?candidates.filter(c=>c.supplier_id===active.supplier_id&&c.currency_code===active.currency_code&&c.transaction_date>=active.statement_period_start&&c.transaction_date<=active.statement_period_end):[],[active,candidates]);
- const filteredCandidates=availableCandidates.filter(c=>c.record_type===targetType(documentType));
+ const filteredCandidates=availableCandidates.filter(c=>c.record_type===targetType(documentType)&&(documentType==="credit_note"?c.label.startsWith("Credit note "):documentType==="debit_note"?c.label.startsWith("Debit note "):true));
  function create(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();setError(null);setNotice(null);
   startTransition(async()=>{const result=await createSupplierReconciliationAction({supplierId,currencyCode:currency,periodStart,periodEnd,statementDate,statementBalance:Number(statementBalance),notes});if(!result.success){setError(result.error);return;}setNotice("Supplier reconciliation created. Add statement lines and submit for review.");setSelectedId(result.id);setStatementBalance("");setNotes("");router.refresh();});
