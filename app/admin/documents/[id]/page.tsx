@@ -71,7 +71,7 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
         </div>
       </div>
 
-      <article className="border border-slate-200 bg-white print:border-0">
+      <article className="border border-slate-200 bg-white print:border-0 print:break-inside-avoid">
         <header className="grid gap-5 bg-[#08265f] px-6 py-7 text-white sm:grid-cols-[1.2fr_1fr] sm:px-9">
           <div className="flex flex-col justify-center">
             <p className="text-xl font-bold tracking-wide">CLASSIC COMPUTERS LLC</p>
@@ -105,8 +105,8 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
             </div>
           </div>
 
-          <div className="mt-6 overflow-hidden">
-            <table className="w-full border-collapse text-left text-xs">
+          <div className="mt-6 overflow-x-auto print:overflow-visible">
+            <table aria-label="Document line items" className="w-full min-w-[560px] border-collapse text-left text-xs print:min-w-0">
               <thead className="bg-emerald-600 text-white">
                 <tr>
                   <th className="border border-emerald-700 px-2 py-2">QTY</th>
@@ -117,9 +117,9 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
               </thead>
               <tbody>
                 {(items ?? []).map((item: any, index: number) => (
-                  <tr key={index}>
+                  <tr key={index} className="print:break-inside-avoid">
                     <td className="border border-slate-300 px-2 py-2 align-top">{item.quantity}</td>
-                    <td className="border border-slate-300 px-2 py-2">{item.description}</td>
+                    <td className="break-words border border-slate-300 px-2 py-2">{item.description}</td>
                     <td className="border border-slate-300 px-2 py-2 text-right">{formatMoney(Number(item.unit_price))}</td>
                     <td className="border border-slate-300 px-2 py-2 text-right">{formatMoney(Number(item.line_total))}</td>
                   </tr>
