@@ -91,7 +91,7 @@ export function RentalDetailControls({ rental }: { rental: AdminRentalDetail }) 
         <p className="mb-1 text-xs font-medium uppercase text-gray-500">Agreed rental charge (MWK)</p>
         <p className="mb-2 text-xs text-slate-500">Recording a charge does not confirm payment. Verify deposits and balances separately before handing over equipment.</p>
         <div className="flex items-center gap-2">
-          <input type="number" min="0" max="1000000000" step="0.01" aria-label="Agreed rental charge in Malawi kwacha" value={charge} disabled={isPending} onChange={(e) => setCharge(Number(e.target.value))} className="w-32 rounded-card border border-surface-border px-2 py-1.5 text-sm" />
+          <input type="number" min="0" max="1000000000" step="0.01" aria-label="Agreed rental charge in Malawi kwacha" value={charge} disabled={isPending} onChange={(e) => setCharge(Number(e.target.value))} className="min-h-10 w-36 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" />
           <Button size="sm" variant="outline" disabled={isPending || !Number.isFinite(charge) || charge < 0 || charge > 1_000_000_000 || Math.abs(charge * 100 - Math.round(charge * 100)) > 1e-7} isLoading={isPending} onClick={() => run(() => setRentalChargeAction({ bookingId: rental.id, totalCharge: charge }))}>
             Save
           </Button>
@@ -108,7 +108,7 @@ export function RentalDetailControls({ rental }: { rental: AdminRentalDetail }) 
       <div>
         <p className="mb-1 text-xs font-medium uppercase text-gray-500">Internal notes (staff only — never shown to the customer)</p>
         <label htmlFor="rental-internal-notes" className="sr-only">Internal notes for staff</label>
-        <textarea id="rental-internal-notes" disabled={isPending} value={internalNotes} maxLength={1000} onChange={(e) => setInternalNotes(e.target.value)} rows={4} className="w-full rounded-card border border-surface-border px-2 py-1.5 text-sm" />
+        <textarea id="rental-internal-notes" disabled={isPending} value={internalNotes} maxLength={1000} onChange={(e) => setInternalNotes(e.target.value)} rows={4} className="min-h-24 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" />
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-slate-500">{internalNotes.length}/1,000</span>
           <Button size="sm" disabled={isPending || internalNotes.length > 1000} className="mt-1" isLoading={isPending} onClick={() => run(() => updateRentalInternalNotesAction({ bookingId: rental.id, notes: internalNotes }))}>
