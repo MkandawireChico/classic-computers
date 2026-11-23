@@ -59,7 +59,7 @@ export async function ServicesSection() {
             return (
               <Link key={service.href} href={service.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
                 {media.length > 0 ? (
-                  <div className="grid aspect-[16/8] grid-cols-2 gap-1 overflow-hidden bg-slate-100">
+                  <div className="grid aspect-[16/7] grid-cols-2 gap-1 overflow-hidden bg-slate-100">
                     {media.slice(0, 2).map((item, index) => (
                       <div key={item.id} className={"relative min-w-0 overflow-hidden " + (index === 0 && media.length === 1 ? "col-span-2" : "")}>
                         <Image src={getPublicStorageUrl("site-media", item.storage_path)} alt={item.alt_text} fill sizes="(max-width: 1023px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -67,7 +67,7 @@ export async function ServicesSection() {
                     ))}
                   </div>
                 ) : (
-                  <div className="flex aspect-[16/8] items-center justify-center bg-gradient-to-br from-navy-950 to-brand-800 text-white">
+                  <div className="flex aspect-[16/7] items-center justify-center bg-gradient-to-br from-navy-950 to-brand-800 text-white">
                     <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10">{service.icon}</span>
                   </div>
                 )}
