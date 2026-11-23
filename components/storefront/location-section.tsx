@@ -23,7 +23,7 @@ export async function LocationSection() {
 
   return (
     <section aria-labelledby="location-heading" className="border-t border-slate-200 bg-white">
-      <div className="section-shell grid gap-8 py-14 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
+      <div className="section-shell grid gap-8 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:py-[4.5rem]">
         {storePhotoUrl ? (
           <div className="grid grid-cols-2 gap-3">
             {gallery.slice(0, 4).map((photo, index) => (
@@ -77,7 +77,7 @@ export async function LocationSection() {
             ) : null}
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-2.5 md:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-2.5 xl:grid-cols-3">
             {businessInfo.phone ? (
               <a
                 href={`tel:${businessInfo.phone.replace(/[^\d+]/g, "")}`}
