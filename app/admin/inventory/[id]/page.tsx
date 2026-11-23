@@ -29,7 +29,7 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
       <AdminDetailHeader
         eyebrow="Commerce · Stock control"
         title={inventory.products?.name ?? "Inventory item"}
-        description={`${inventory.product_variants?.name ? inventory.product_variants.name + " · " : ""}${inventory.quantity_on_hand} units on hand · ${inventory.status.replace(/_/g, " ")}. Review stock adjustments and movement history.`}
+        description={`${inventory.product_variants?.name ? inventory.product_variants.name + " · " : ""}${inventory.quantity_on_hand} units on hand, ${inventory.quantity_reserved} reserved, ${inventory.quantity_on_hand - inventory.quantity_reserved} available · ${inventory.status.replace(/_/g, " ")}. Review stock adjustments and movement history.`}
         backHref="/admin/inventory"
         backLabel="Back to inventory"
       />
