@@ -63,8 +63,8 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
 
   return (
     <main className="mx-auto max-w-4xl space-y-5 bg-white p-4 text-slate-900 sm:p-8 print:max-w-none print:p-0">
-      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <p className="text-sm text-slate-500">Document preview · {document.status}</p>
+      <div aria-label="Document actions and status" className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <p role="status" className="text-sm text-slate-500">Document preview · {document.status}</p>
         <div className="flex flex-wrap items-center gap-2">
           {canConvert ? <ConvertQuotationToInvoiceButton quotationId={document.id} /> : null}
           <PrintDocumentButton />
@@ -96,12 +96,12 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
               <p className="mt-1 text-xs text-slate-500">Date: {date}</p>
               {document.valid_until ? <p className="mt-1 text-xs text-slate-500">Valid until: {new Date(document.valid_until).toLocaleDateString("en-GB", { timeZone: "Africa/Blantyre" })}</p> : null}
             </div>
-            <div className="min-w-52 text-sm">
+            <div className="min-w-0 max-w-full break-words text-sm sm:min-w-52">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Billed to</p>
-              <p className="mt-2 font-semibold">{document.customer_name}</p>
-              {document.customer_phone ? <p className="mt-1 text-xs text-slate-600">{document.customer_phone}</p> : null}
-              {document.customer_email ? <p className="mt-1 break-all text-xs text-slate-600">{document.customer_email}</p> : null}
-              {document.billing_address ? <p className="mt-1 whitespace-pre-line text-xs text-slate-600">{document.billing_address}</p> : null}
+              <p className="mt-2 break-words font-semibold">{document.customer_name}</p>
+              {document.customer_phone ? <a href={`tel:${document.customer_phone}`} className="mt-1 inline-flex min-h-11 max-w-full items-center break-words text-xs text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">{document.customer_phone}</a> : null}
+              {document.customer_email ? <a href={`mailto:${document.customer_email}`} className="mt-1 inline-flex min-h-11 max-w-full items-center break-all text-xs text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">{document.customer_email}</a> : null}
+              {document.billing_address ? <p className="mt-1 whitespace-pre-wrap break-words text-xs text-slate-600">{document.billing_address}</p> : null}
             </div>
           </div>
 
@@ -109,10 +109,10 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
             <table aria-label="Document line items" className="w-full min-w-[560px] border-collapse text-left text-xs print:min-w-0">
               <thead className="bg-emerald-600 text-white">
                 <tr>
-                  <th className="border border-emerald-700 px-2 py-2">QTY</th>
-                  <th className="border border-emerald-700 px-2 py-2">DESCRIPTION</th>
-                  <th className="border border-emerald-700 px-2 py-2 text-right">UNIT PRICE (MWK)</th>
-                  <th className="border border-emerald-700 px-2 py-2 text-right">TOTAL (MWK)</th>
+                  <th scope="col" className="border border-emerald-700 px-2 py-2">QTY</th>
+                  <th scope="col" className="border border-emerald-700 px-2 py-2">DESCRIPTION</th>
+                  <th scope="col" className="border border-emerald-700 px-2 py-2 text-right">UNIT PRICE (MWK)</th>
+                  <th scope="col" className="border border-emerald-700 px-2 py-2 text-right">TOTAL (MWK)</th>
                 </tr>
               </thead>
               <tbody>
@@ -140,7 +140,7 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
             </div>
           </div>
 
-          {document.notes ? <div className="mt-7 border-t border-slate-200 pt-4 text-xs"><p className="font-semibold">Notes / Terms</p><p className="mt-2 whitespace-pre-line">{document.notes}</p></div> : null}
+          {document.notes ? <div className="mt-7 border-t border-slate-200 pt-4 text-xs"><p className="font-semibold">Notes / Terms</p><p className="mt-2 whitespace-pre-wrap break-words">{document.notes}</p></div> : null}
 
           <footer className="mt-8 grid gap-5 border-t border-slate-200 pt-4 text-xs sm:grid-cols-2">
             <div>
@@ -156,7 +156,7 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
           </footer>
         </div>
       </article>
-      {decision ? <section className="rounded-2xl border border-slate-200 bg-white p-4 print:hidden"><p className="font-bold capitalize text-slate-950">Customer {decision.decision}</p><p className="mt-1 text-xs text-slate-500">{decision.decision_channel === "staff_recorded" ? "Recorded by staff" : "Customer account response"} · {new Date(decision.created_at).toLocaleString("en-GB", { timeZone: "Africa/Blantyre" })}</p>{decision.comment ? <p className="mt-2 text-sm text-slate-700">{decision.comment}</p> : null}</section> : null}
+      {decision ? <section className="rounded-2xl border border-slate-200 bg-white p-4 print:hidden"><p className="font-bold capitalize text-slate-950">Customer {decision.decision}</p><p className="mt-1 text-xs text-slate-500">{decision.decision_channel === "staff_recorded" ? "Recorded by staff" : "Customer account response"} · {new Date(decision.created_at).toLocaleString("en-GB", { timeZone: "Africa/Blantyre" })}</p>{decision.comment ? <p className="mt-2 whitespace-pre-wrap break-words text-sm text-slate-700">{decision.comment}</p> : null}</section> : null}
       {canRecordDecision ? <div className="print:hidden"><StaffQuotationDecisionControls documentId={document.id} /></div> : null}
       {document.document_type === "invoice" ? (
         <section aria-labelledby="invoice-transactions-heading" className="space-y-4 print:hidden">
@@ -167,12 +167,12 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
               <div><p className="text-xs text-slate-500">Refunded</p><p className="mt-1 font-bold tabular-nums">{formatMoney(refunded)}</p></div>
               <div><p className="text-xs text-slate-500">Outstanding</p><p className="mt-1 font-bold tabular-nums">{formatMoney(outstanding)}</p></div>
             </div>
-            {transactions?.length ? <div className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
+            {transactions?.length ? <div aria-label="Invoice transaction history" className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
               {transactions.map((row: any) => <div key={row.id} className="flex flex-wrap justify-between gap-3 py-3 text-sm">
-                <div><p className="font-semibold capitalize text-slate-800">{row.transaction_type} · {row.provider}</p><p className="text-xs text-slate-500">{row.provider_reference} · {new Date(row.created_at).toLocaleString("en-GB", { timeZone: "Africa/Blantyre" })}</p>{row.notes ? <p className="mt-1 text-xs text-slate-500">{row.notes}</p> : null}</div>
+                <div><p className="font-semibold capitalize text-slate-800">{row.transaction_type} · {row.provider}</p><p className="break-words text-xs text-slate-500">{row.provider_reference} · {new Date(row.created_at).toLocaleString("en-GB", { timeZone: "Africa/Blantyre" })}</p>{row.notes ? <p className="mt-1 text-xs text-slate-500">{row.notes}</p> : null}</div>
                 <p className="font-bold tabular-nums">{row.transaction_type === "refund" ? "-" : ""}{formatMoney(Number(row.amount))}</p>
               </div>)}
-            </div> : <p className="mt-3 text-sm text-slate-500">No payment transactions recorded.</p>}
+            </div> : <p role="status" className="mt-3 text-sm text-slate-500">No payment transactions recorded.</p>}
           </div>
           {canRecordTransactions ? <InvoiceTransactionControls documentId={document.id} outstanding={outstanding} refundable={refundable} hasRefund={refunded > 0} /> : null}
         </section>
