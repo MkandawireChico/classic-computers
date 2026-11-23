@@ -27,19 +27,19 @@ set local role authenticated;
 select extensions.lives_ok(
  $$select public.receive_supplier_stock('35353535-3535-4535-8535-353535353535',
  jsonb_build_array(jsonb_build_object('inventory_id',(select id from public.inventory where product_id='34343434-3434-4434-8434-343434343434' and variant_id is null),'quantity',5,'unit_cost',50)),
- 'SFIN-RECEIPT-001','MWK','First supplier delivery')$$,
+ 'SUP-INV-001','MWK','First supplier delivery')$$,
  'A supplier delivery creates a goods-received note for invoice matching'
 );
 select extensions.lives_ok(
  $$select public.receive_supplier_stock('35353535-3535-4535-8535-353535353535',
  jsonb_build_array(jsonb_build_object('inventory_id',(select id from public.inventory where product_id='34343434-3434-4434-8434-343434343434' and variant_id is null),'quantity',1,'unit_cost',50)),
- 'SFIN-RECEIPT-002','MWK','Second supplier delivery')$$,
+ 'SUP-INV-001','MWK','Second supplier delivery')$$,
  'A second delivery remains available for a separate invoice'
 );
 
 select extensions.throws_ok(
  $$select public.register_supplier_invoice('35353535-3535-4535-8535-353535353535','SUP-INV-001',
- array(select id from public.stock_receipts where supplier_invoice_reference='SFIN-RECEIPT-001'),
+ array(select id from public.stock_receipts where notes='First supplier delivery'),
  current_date,null,251,'Incorrect invoice amount')$$,
  '22023','Invoice total must equal the total value of the matched goods-received notes',
  'Invoice matching rejects a total that differs from the matched receipts'
@@ -87,7 +87,7 @@ select extensions.throws_ok(
 );
 select extensions.throws_ok(
  $$select public.register_supplier_invoice('35353535-3535-4535-8535-353535353535','SUP-INV-001',
- array(select id from public.stock_receipts where supplier_invoice_reference='SFIN-RECEIPT-002'),
+ array(select id from public.stock_receipts where notes='Second supplier delivery'),
  current_date,null,50,'Duplicate supplier invoice reference')$$,
  '23505',null,'A supplier cannot register the same invoice reference twice'
 );
