@@ -4,11 +4,7 @@ import {getSupplierFinanceWorkspace} from "@/lib/data/admin/supplier-finance";
 import {SupplierFinanceManager} from "@/components/admin/supplier-finance-manager";
 
 export default async function SupplierFinancePage(){
- await Promise.all([
-  requirePermission("suppliers.finance.read"),
-  requirePermission("suppliers.read"),
-  requirePermission("inventory.read"),
- ]);
+ await requirePermission("suppliers.finance.read");
  const [data,permissions]=await Promise.all([getSupplierFinanceWorkspace(),getMyPermissions()]);
  const totalOutstanding=new Map<string,number>();
  for(const invoice of data.invoices){
