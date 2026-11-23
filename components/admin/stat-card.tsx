@@ -18,7 +18,7 @@ export function StatCard({
   const valueColor = tone === "danger" ? "text-rose-700" : tone === "warning" ? "text-amber-700" : "text-slate-950";
 
   const content = (
-    <Card className="relative flex h-full min-h-[142px] flex-col justify-between overflow-hidden border-slate-200 bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.07)]">
+    <Card className={`relative flex h-full min-h-[142px] flex-col justify-between overflow-hidden border-slate-200 bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.035)] ${href ? "transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_10px_24px_rgba(15,23,42,0.07)]" : ""}`}>
       <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-[3px] ${accent}`} />
       <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">{label}</p>
       <div className="mt-5">
@@ -29,6 +29,6 @@ export function StatCard({
   );
 
   return href ? (
-    <Link href={href} className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">{content}</Link>
+    <Link href={href} className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" aria-label={`${label}: ${value}${description ? `. ${description}` : ""}`}>{content}</Link>
   ) : content;
 }
