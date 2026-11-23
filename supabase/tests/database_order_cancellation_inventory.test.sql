@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(25);
+SELECT extensions.plan(26);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -419,5 +419,10 @@ SELECT extensions.is(
 );
 
 RESET ROLE;
+
+SELECT extensions.ok(
+  NOT has_table_privilege('authenticated', 'public.inventory', 'INSERT'),
+  'Authenticated API users cannot create inventory rows outside trusted workflows'
+);
 
 SELECT * FROM extensions.finish();
