@@ -3,7 +3,7 @@
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT extensions.plan(6);
+SELECT extensions.plan(8);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -218,6 +218,33 @@ SELECT extensions.is(
    WHERE id = '22222222-2222-4222-8222-222222222222'::uuid),
   'pending',
   'Blocked cancellation leaves the historical order unchanged'
+);
+
+
+SELECT extensions.throws_ok(
+  $UPDATE public.inventory
+    SET quantity_reserved = 6
+    WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid$,
+  '23514',
+  'new row for relation "inventory" violates check constraint "inventory_reserved_not_above_on_hand_check"',
+  'Reserved stock cannot exceed physical stock'
+);
+
+SELECT extensions.throws_ok(
+  $INSERT INTO public.inventory (
+    product_id, variant_id, quantity_on_hand, quantity_reserved,
+    low_stock_threshold, status
+  ) VALUES (
+    'dddddddd-dddd-4ddd-8ddd-dddddddddddd'::uuid,
+    null,
+    1,
+    0,
+    1,
+    'in_stock'::public.inventory_status_enum
+  )$,
+  '23505',
+  'duplicate key value violates unique constraint "inventory_product_without_variant_unique_idx"',
+  'A product without variants has exactly one inventory row'
 );
 
 SELECT * FROM extensions.finish();
