@@ -42,8 +42,8 @@ export function ReferralRow({ referral }: { referral: AdminReferral }) {
           {referral.reward_amount ? ` · ${formatMoney(referral.reward_amount)} (${referral.reward_status})` : ""}
         </p>
       </div>
-      <div className="flex flex-col items-end gap-1">
-      <select aria-label={`Status for referral from ${referral.referrer_name ?? "unknown referrer"}`} value={referral.status} onChange={(e) => updateStatus(e.target.value)} disabled={isPending} className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-xs text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60">
+      <div className="flex w-full flex-col items-stretch gap-1 sm:w-auto sm:items-end">
+      <select aria-label={`Status for referral from ${referral.referrer_name ?? "unknown referrer"}`} value={referral.status} onChange={(e) => updateStatus(e.target.value)} disabled={isPending} className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-xs text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:opacity-60 sm:w-auto">
         {STATUSES.map((s) => (
           <option key={s} value={s}>
             {s}
