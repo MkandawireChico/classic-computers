@@ -43,7 +43,7 @@ select extensions.lives_ok($$select public.set_procurement_budget_monthly_alloca
  jsonb_build_object('month_number',7,'allocation',200000),jsonb_build_object('month_number',8,'allocation',200000),
  jsonb_build_object('month_number',9,'allocation',200000),jsonb_build_object('month_number',10,'allocation',200000),
  jsonb_build_object('month_number',11,'allocation',200000),jsonb_build_object('month_number',12,'allocation',300000)
-))$,'Budget manager can configure twelve monthly amounts within the annual limit');
+))$,$$Budget manager can configure twelve monthly amounts within the annual limit');
 
 select extensions.lives_ok($$select public.submit_procurement_budget((select id from budget_test_state))$$,'Budget manager can submit a draft');
 select extensions.is((select status from public.procurement_budgets where id=(select id from budget_test_state)),'submitted','Submitted budget awaits independent review');
