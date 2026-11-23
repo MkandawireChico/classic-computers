@@ -150,7 +150,31 @@ export async function getInventoryDetail(inventoryId: string) {
     console.error("getInventoryDetail failed:", error.message);
     throw new Error("Could not load this inventory record. Please refresh the page and try again.");
   }
-  return data;
+  if (!data) return null;
+
+  const { data: movementTotals, error: reconciliationError } = await (supabase.from("inventory_movement_totals") as any)
+    .select("net_quantity_delta, movement_count, last_movement_at")
+    .eq("inventory_id", inventoryId)
+    .maybeSingle();
+
+  if (reconciliationError) {
+    console.error("getInventoryDetail reconciliation failed:", reconciliationError.message);
+    throw new Error("Could not reconcile this inventory record. Please refresh the page and try again.");
+  }
+
+  const ledgerQuantity = Number(movementTotals?.net_quantity_delta ?? 0);
+  const movementCount = Number(movementTotals?.movement_count ?? 0);
+
+  return {
+    ...data,
+    reconciliation: {
+      ledger_quantity: ledgerQuantity,
+      movement_count: movementCount,
+      last_movement_at: movementTotals?.last_movement_at ?? null,
+      difference: Number(data.quantity_on_hand) - ledgerQuantity,
+      is_reconciled: Number(data.quantity_on_hand) === ledgerQuantity,
+    },
+  };
 }
 
 export async function getInventoryMovements(inventoryId: string, limit = 50): Promise<MovementRow[]> {
