@@ -32,6 +32,10 @@ export default async function AdminInventoryPage({
   return (
     <div>
       <AdminPageHeader eyebrow="Commerce · Stock control" title="Inventory" description="Monitor stock availability, low-stock items and adjustment history." />
+      <div className="mb-5 flex flex-wrap gap-2">
+        <Link href="/admin/inventory/receiving" className="inline-flex min-h-10 items-center rounded-xl bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Receive stock</Link>
+        <Link href="/admin/inventory/receipts" className="inline-flex min-h-10 items-center rounded-xl border border-surface-border bg-white px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Goods-received history</Link>
+      </div>
 
       <section aria-label="Inventory overview" className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-5">
         {[
