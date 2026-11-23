@@ -1,4 +1,5 @@
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { requirePermission } from "@/lib/auth/permissions";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { getAdminCustomerInterestAnalytics } from "@/lib/data/admin/interest-analytics";
@@ -156,7 +157,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
           <select
             name="period"
             defaultValue={preset}
-            className="min-h-10 w-full rounded-card border border-surface-border bg-white px-3"
+            className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           >
             <option value="today">Today</option>
             <option value="7">Last 7 days</option>
@@ -171,7 +172,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
             type="date"
             name="from"
             defaultValue={firstString(searchParams.from)}
-            className="min-h-10 w-full rounded-card border border-surface-border px-3"
+            className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           />
         </label>
         <label className="space-y-1 text-sm font-medium text-slate-700">
@@ -183,12 +184,9 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
             className="min-h-10 w-full rounded-card border border-surface-border px-3"
           />
         </label>
-        <button
-          type="submit"
-          className="mt-auto min-h-10 rounded-card bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800"
-        >
+        <Button type="submit" size="md" className="mt-auto w-full sm:w-auto">
           Apply dates
-        </button>
+        </Button>
       </form>
 
       {invalidCustomRange ? (
