@@ -77,7 +77,7 @@ export default async function CategoryShopPage({
         <span aria-hidden="true" className="mx-2 text-slate-300">/</span>
         <span aria-current="page" className="text-navy-800">{categoryName}</span>
       </nav>
-      <header className="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 px-5 py-7 text-white shadow-elevated sm:px-8 sm:py-9">
+      <header className="rounded-2xl bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 px-5 py-7 text-white shadow-elevated sm:rounded-3xl sm:px-8 sm:py-9 lg:px-10 lg:py-10">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300">Browse by category</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{categoryName}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Explore available {categoryName.toLowerCase()} from Classic Computers, Blantyre.</p>
@@ -86,8 +86,8 @@ export default async function CategoryShopPage({
         </div>
       </header>
 
-      <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[245px_minmax(0,1fr)] lg:gap-8">
-        <aside aria-label="Filters" className="h-fit rounded-2xl border border-surface-border bg-white p-4 shadow-sm lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto lg:overscroll-contain lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+      <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-7 xl:gap-9">
+        <aside aria-label="Filters" className="h-fit rounded-2xl border border-surface-border bg-white p-4 shadow-sm lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:p-5">
           <ShopFilters brands={brands} categories={categories} />
         </aside>
 
