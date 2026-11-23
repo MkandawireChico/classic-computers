@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 
-export async function getProcurementBudgetWorkspace() {
+export async function getProcurementBudgetWorkspace(canReadReceipts:boolean) {
  const supabase=createClient();
  const [budgetsResult,ordersResult,receiptsResult]=await Promise.all([
   (supabase.from("procurement_budgets" as any) as any)
@@ -11,7 +11,7 @@ export async function getProcurementBudgetWorkspace() {
    .select("id,currency_code,status,approved_at,purchase_order_items(line_total,quantity_received,unit_cost)")
    .in("status",["approved","partially_received","received"])
    .not("approved_at","is",null),
-  (supabase.from("purchase_order_receipts" as any) as any).select("purchase_order_id,stock_receipts(received_at,currency_code,total_cost)").order("purchase_order_id",{ascending:true}),
+  canReadReceipts?(supabase.from("purchase_order_receipts" as any) as any).select("purchase_order_id,stock_receipts(received_at,currency_code,total_cost)").order("purchase_order_id",{ascending:true}):Promise.resolve({data:[],error:null}),
  ]);
  const failure=budgetsResult.error??ordersResult.error??receiptsResult.error;
  if(failure){console.error("getProcurementBudgetWorkspace:",failure.message);throw new Error("Could not load procurement budgets.");}
@@ -34,7 +34,7 @@ export async function getProcurementBudgetWorkspace() {
     return Number(new Intl.DateTimeFormat("en",{timeZone:"Africa/Blantyre",year:"numeric"}).format(date))===b.budget_year&&Number(new Intl.DateTimeFormat("en",{timeZone:"Africa/Blantyre",month:"numeric"}).format(date))===month;
    }).reduce((sum:number,r:any)=>sum+Number(r.stock_receipts.total_cost??0),0);
    const allocation=(b.procurement_budget_monthly_allocations??[]).find((a:any)=>a.month_number===month);
-   return {month,allocation:Number(allocation?.allocation??0),committed,received,available:Number(allocation?.allocation??0)-committed};
+   return {month,allocation:Number(allocation?.allocation??0),committed,received:canReadReceipts?received:null,available:Number(allocation?.allocation??0)-committed};
   });
   return {
    id:b.id,year:b.budget_year,currency:b.currency_code,limit:Number(b.annual_limit),revision:b.revision,status:b.status,
