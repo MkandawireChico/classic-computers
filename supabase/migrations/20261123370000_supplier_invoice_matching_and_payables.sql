@@ -165,6 +165,7 @@ begin
  select * into v_invoice from public.supplier_invoices where id=p_supplier_invoice_id for update;
  if not found then raise exception 'Supplier invoice not found' using errcode='P0002'; end if;
  if p_amount is null or p_amount<=0 then raise exception 'Payment amount must be positive' using errcode='22023'; end if;
+ if p_provider_checked is distinct from true then raise exception 'Verify the supplier payment reference before recording payment' using errcode='22023'; end if;
  if p_payment_method not in ('bank_transfer','cash','cheque','mobile_money','other') then raise exception 'Invalid payment method' using errcode='22023'; end if;
  if v_provider is null or length(v_provider)>80 or v_reference is null or length(v_reference)>120 then raise exception 'A valid provider and payment reference are required' using errcode='22023'; end if;
  if p_notes is not null and length(btrim(p_notes))>500 then raise exception 'Payment notes are too long' using errcode='22023'; end if;
@@ -186,7 +187,7 @@ select i.id,i.invoice_number,i.supplier_id,i.supplier_name_snapshot,i.supplier_i
  (i.total_amount-coalesce(sum(case when p.transaction_type='payment' then p.amount else -p.amount end),0))::numeric(14,2) as balance_due,
  case when coalesce(sum(case when p.transaction_type='payment' then p.amount else -p.amount end),0)>=i.total_amount then 'paid'
       when coalesce(sum(case when p.transaction_type='payment' then p.amount else -p.amount end),0)>0 then 'partially_paid'
-      when i.due_date is not null and i.due_date<current_date then 'overdue'
+      when i.due_date is not null and i.due_date<(now() at time zone 'Africa/Blantyre')::date then 'overdue'
       else 'unpaid' end as payment_status
 from public.supplier_invoices i
 left join public.supplier_invoice_payments p on p.supplier_invoice_id=i.id
@@ -208,4 +209,4 @@ where r.name='admin' and p.key in ('suppliers.finance.read','suppliers.finance.m
 on conflict do nothing;
 
 comment on table public.supplier_invoices is 'Immutable supplier invoices matched to one or more goods-received notes.';
-comment on table public.supplier_invoice_payments is 'Append-only supplier payment ledger. Corrections require separately recorded reversals.';
+comment on table public.supplier_invoice_payments is 'Append-only supplier payment ledger. Direct updates and deletes are prohibited.';
