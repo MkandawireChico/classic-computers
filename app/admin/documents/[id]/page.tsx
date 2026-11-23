@@ -159,9 +159,9 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
       {decision ? <section className="rounded-2xl border border-slate-200 bg-white p-4 print:hidden"><p className="font-bold capitalize text-slate-950">Customer {decision.decision}</p><p className="mt-1 text-xs text-slate-500">{decision.decision_channel === "staff_recorded" ? "Recorded by staff" : "Customer account response"} · {new Date(decision.created_at).toLocaleString("en-GB", { timeZone: "Africa/Blantyre" })}</p>{decision.comment ? <p className="mt-2 text-sm text-slate-700">{decision.comment}</p> : null}</section> : null}
       {canRecordDecision ? <div className="print:hidden"><StaffQuotationDecisionControls documentId={document.id} /></div> : null}
       {document.document_type === "invoice" ? (
-        <section className="space-y-4 print:hidden">
+        <section aria-labelledby="invoice-transactions-heading" className="space-y-4 print:hidden">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h2 className="font-bold text-slate-950">Payment summary</h2>
+            <h2 id="invoice-transactions-heading" className="font-bold text-slate-950">Payment summary</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-3">
               <div><p className="text-xs text-slate-500">Verified received</p><p className="mt-1 font-bold tabular-nums">{formatMoney(paid)}</p></div>
               <div><p className="text-xs text-slate-500">Refunded</p><p className="mt-1 font-bold tabular-nums">{formatMoney(refunded)}</p></div>
