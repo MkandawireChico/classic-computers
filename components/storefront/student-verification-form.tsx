@@ -63,10 +63,10 @@ export function StudentVerificationForm() {
 
       {/* Personal Information */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">Personal information</h3>
+        <h3 className="text-sm font-semibold uppercase tracking-wider text-navy-700">Personal information</h3>
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <label htmlFor="student-full-name" className="text-sm font-medium text-slate-700">
+            <label htmlFor="student-full-name" className="text-sm font-medium text-navy-700">
               Full name
             </label>
             <input
@@ -75,11 +75,11 @@ export function StudentVerificationForm() {
               required
               autoComplete="name"
               maxLength={120}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="student-phone" className="text-sm font-medium text-slate-700">
+            <label htmlFor="student-phone" className="text-sm font-medium text-navy-700">
               Phone number
             </label>
             <input
@@ -89,7 +89,7 @@ export function StudentVerificationForm() {
               required
               autoComplete="tel"
               maxLength={30}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
             />
           </div>
         </div>
@@ -97,10 +97,10 @@ export function StudentVerificationForm() {
 
       {/* Institution Information */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">Institution details</h3>
+        <h3 className="text-sm font-semibold uppercase tracking-wider text-navy-700">Institution details</h3>
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <label htmlFor="student-institution" className="text-sm font-medium text-slate-700">
+            <label htmlFor="student-institution" className="text-sm font-medium text-navy-700">
               Institution name
             </label>
             <input
@@ -108,11 +108,11 @@ export function StudentVerificationForm() {
               name="institution"
               required
               maxLength={160}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="student-id-number" className="text-sm font-medium text-slate-700">
+            <label htmlFor="student-id-number" className="text-sm font-medium text-navy-700">
               Student ID number
             </label>
             <input
@@ -120,11 +120,11 @@ export function StudentVerificationForm() {
               name="studentIdNumber"
               required
               maxLength={80}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="student-email" className="text-sm font-medium text-slate-700">
+            <label htmlFor="student-email" className="text-sm font-medium text-navy-700">
               Contact email
             </label>
             <input
@@ -134,7 +134,7 @@ export function StudentVerificationForm() {
               required
               autoComplete="email"
               maxLength={254}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
             />
             <p className="mt-2 text-xs text-slate-500">
               Use an email address you check. A university-issued address is helpful but not required. Our team verifies your student status using your details and any supporting document.
@@ -145,9 +145,9 @@ export function StudentVerificationForm() {
 
       {/* Supporting Document */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">Supporting document (optional)</h3>
+        <h3 className="text-sm font-semibold uppercase tracking-wider text-navy-700">Supporting document (optional)</h3>
         <div className="space-y-1.5">
-          <label htmlFor="student-document" className="text-sm font-medium text-slate-700">
+          <label htmlFor="student-document" className="text-sm font-medium text-navy-700">
             Upload document
           </label>
           <input
@@ -155,7 +155,7 @@ export function StudentVerificationForm() {
             name="document"
             type="file"
             accept="image/jpeg,image/png,application/pdf"
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 file:mr-4 file:rounded-lg file:border-0 file:bg-slate-100 file:px-4 file:py-2 file:text-sm file:font-medium file:text-slate-700 hover:file:bg-slate-200 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+            className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 file:mr-4 file:rounded-lg file:border-0 file:bg-surface-muted file:px-4 file:py-2 file:text-sm file:font-medium file:text-navy-700 hover:file:bg-surface-border focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
           />
           <p className="mt-2 text-xs text-slate-500">
             JPEG, PNG, or PDF. Max 5MB. Kept private — only reviewed by authorized staff.
