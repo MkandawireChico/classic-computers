@@ -27,11 +27,11 @@ export function StudentDecisionControls({ verificationId, status }: { verificati
   return (
     <div className="space-y-2">
       {error ? <Alert variant="danger">{error}</Alert> : null}
-      <div className="flex gap-2">
-        <Button size="sm" isLoading={isPending} onClick={() => decide("approved")}>
+      <div aria-busy={isPending} className="flex flex-wrap gap-2">
+        <Button size="sm" isLoading={isPending} disabled={isPending} onClick={() => decide("approved")}>
           Approve
         </Button>
-        <Button size="sm" variant="outline" isLoading={isPending} onClick={() => decide("rejected")}>
+        <Button size="sm" variant="outline" isLoading={isPending} disabled={isPending} onClick={() => decide("rejected")}>
           Reject
         </Button>
       </div>
