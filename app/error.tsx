@@ -22,16 +22,19 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-md space-y-4">
-        <Alert variant="danger">
+    <main className="flex min-h-screen items-center justify-center bg-surface-muted px-4 py-10">
+      <div className="w-full max-w-md space-y-5 rounded-2xl border border-surface-border bg-white p-6 shadow-sm sm:p-8">
+        <div>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-status-danger">Application error</p>
+          <Alert variant="danger">
           Something went wrong on our end. Please try again, or contact us if the problem
           continues.
-        </Alert>
-        <Button onClick={reset} className="w-full">
+          </Alert>
+        </div>
+        <Button onClick={reset} className="min-h-11 w-full">
           Try again
         </Button>
       </div>
-    </div>
+    </main>
   );
 }
