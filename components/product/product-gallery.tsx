@@ -39,7 +39,7 @@ export function ProductGallery({ images, productName, productId }: { images: Pro
       <div
         role="img"
         aria-label={`No product image available for ${productName}`}
-        className="flex aspect-[4/3] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-surface-muted text-sm font-medium text-slate-500"
+        className="flex aspect-[4/3] items-center justify-center rounded-2xl border border-dashed border-surface-border bg-surface-muted text-sm font-medium text-slate-500"
       >
         Product image coming soon
       </div>
@@ -65,7 +65,7 @@ export function ProductGallery({ images, productName, productId }: { images: Pro
       }}
       className="min-w-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-4"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-100 bg-surface-muted">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-surface-border bg-surface-muted">
         <Image
           key={active!.id}
           src={getPublicStorageUrl("product-images", active!.storage_path)}
@@ -81,7 +81,7 @@ export function ProductGallery({ images, productName, productId }: { images: Pro
               type="button"
               onClick={() => selectImage((activeIndex - 1 + visibleImages.length) % visibleImages.length)}
               aria-label="Show previous product image"
-              className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-xl font-semibold text-slate-800 shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+              className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-surface-border bg-white/95 text-xl font-semibold text-slate-800 shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
             >
               <span aria-hidden="true">‹</span>
             </button>
@@ -89,7 +89,7 @@ export function ProductGallery({ images, productName, productId }: { images: Pro
               type="button"
               onClick={() => selectImage((activeIndex + 1) % visibleImages.length)}
               aria-label="Show next product image"
-              className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-xl font-semibold text-slate-800 shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+              className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-surface-border bg-white/95 text-xl font-semibold text-slate-800 shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
             >
               <span aria-hidden="true">›</span>
             </button>
@@ -109,8 +109,8 @@ export function ProductGallery({ images, productName, productId }: { images: Pro
               onClick={() => selectImage(index)}
               aria-label={`Show image ${index + 1} of ${visibleImages.length}`}
               aria-pressed={index === activeIndex}
-              className={`relative h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-xl border-2 bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${
-                index === activeIndex ? "border-brand-500 shadow-sm" : "border-slate-200 hover:border-brand-300"
+              className={`relative h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-xl border-2 bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${
+                index === activeIndex ? "border-brand-500 shadow-sm" : "border-surface-border hover:border-brand-300"
               }`}
             >
               <Image
