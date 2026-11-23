@@ -25,7 +25,7 @@ export function ChangePasswordForm() {
       {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Password updated.</Alert></div> : null}
 
       <div className="space-y-1">
-        <label htmlFor="currentPassword" className="text-sm font-semibold text-slate-700">
+        <label htmlFor="currentPassword" className="text-sm font-semibold text-navy-700">
           Current password
         </label>
         <input
@@ -34,11 +34,11 @@ export function ChangePasswordForm() {
           type="password"
           autoComplete="current-password"
           required
-          className="w-full min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+          className="w-full min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
         />
       </div>
       <div className="space-y-1">
-        <label htmlFor="newPassword" className="text-sm font-semibold text-slate-700">
+        <label htmlFor="newPassword" className="text-sm font-semibold text-navy-700">
           New password
         </label>
         <input
@@ -48,7 +48,7 @@ export function ChangePasswordForm() {
           autoComplete="new-password"
           required
           minLength={8}
-          className="w-full min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+          className="w-full min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
         />
       </div>
       <p id="account-new-password-help" className="text-sm text-slate-500">Use at least 8 characters for your new password.</p>\n      <SubmitButton />
