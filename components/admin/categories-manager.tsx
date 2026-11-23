@@ -139,7 +139,6 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
             disabled={isPending}
             value={newCat.name}
             onChange={(e) => setNewCat((v) => ({ ...v, name: e.target.value, slug: v.slug || slugify(e.target.value) }))}
-            disabled={isPending}
             className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
@@ -147,9 +146,10 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
           <label className="text-xs font-medium text-gray-700">Slug</label>
           <input
             disabled={isPending}
+            disabled={isPending}
             value={newCat.slug}
             onChange={(e) => setNewCat((v) => ({ ...v, slug: e.target.value }))}
-            className="rounded-card border border-surface-border px-2 py-1.5 text-sm"
+            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
         <Button type="submit" size="sm" isLoading={isPending}>
