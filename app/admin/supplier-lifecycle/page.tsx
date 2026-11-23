@@ -1,4 +1,4 @@
-import {requirePermission,getMyPermissions} from "@/lib/auth/permissions";
+import {requirePermission} from "@/lib/auth/permissions";
 import {AdminPageHeader} from "@/components/admin/admin-page-header";
 import {getSupplierLifecycleWorkspace} from "@/lib/data/admin/supplier-lifecycle";
 import {SupplierLifecycleManager} from "@/components/admin/supplier-lifecycle-manager";
