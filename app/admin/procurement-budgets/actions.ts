@@ -47,3 +47,9 @@ export async function decideProcurementBudgetAction(id:string,approve:boolean,re
  if(!parsed.success)return{success:false as const,error:"Invalid budget decision."};
  return invoke("procurement.budgets.approve","decide_procurement_budget",{p_budget_id:parsed.data.id,p_approve:parsed.data.approve,p_reason:parsed.data.reason||null});
 }
+
+export async function saveMonthlyProcurementAllocationsAction(id:string,allocations:{month_number:number;allocation:number}[]){
+ const parsed=z.object({id:z.string().uuid(),allocations:z.array(z.object({month_number:z.number().int().min(1).max(12),allocation:z.number().finite().min(0).max(99999999999999.99)})).length(12)}).safeParse({id,allocations});
+ if(!parsed.success)return{success:false as const,error:parsed.error.issues[0]?.message??"Enter twelve valid monthly allocations."};
+ return invoke("procurement.budgets.manage","set_procurement_budget_monthly_allocations",{p_budget_id:parsed.data.id,p_allocations:parsed.data.allocations});
+}
