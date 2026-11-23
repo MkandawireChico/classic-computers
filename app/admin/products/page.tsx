@@ -37,13 +37,18 @@ export default async function AdminProductsPage({
       <AdminPageHeader eyebrow="Commerce · Catalogue" title="Products" description="Manage the catalogue, product information and publication status." action={<Link href="/admin/products/new" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Add product <span aria-hidden="true" className="ml-2">+</span></Link>} />
 
       <form aria-label="Filter products" className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get">
-        <input
+        <label className="min-w-[220px] flex-1">
+          <span className="sr-only">Search products by name or SKU</span>
+          <input
           type="search"
           name="q"
           defaultValue={query}
           placeholder="Search name or SKU…"
-          className="min-h-11 min-w-[220px] flex-1 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-        />
+          className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-slate-400 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          />
+        </label>
+        <label>
+          <span className="sr-only">Filter by publication status</span>
         <select
           name="status"
           defaultValue={status ?? ""}
@@ -54,10 +59,13 @@ export default async function AdminProductsPage({
           <option value="published">Published</option>
           <option value="archived">Archived</option>
         </select>
+        </label>
+        <label>
+          <span className="sr-only">Filter by category</span>
         <select
           name="category"
           defaultValue={categoryId ?? ""}
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          className="min-h-11 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         >
           <option value="">All categories</option>
           {categories.map((c) => (
@@ -66,12 +74,13 @@ export default async function AdminProductsPage({
             </option>
           ))}
         </select>
-        <button type="submit" className="min-h-10 rounded-card border border-surface-border bg-white px-4 text-sm font-semibold text-navy-800 transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+        </label>
+        <button type="submit" className="min-h-11 rounded-card border border-surface-border bg-white px-4 text-sm font-semibold text-navy-800 transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Filter
         </button>
       </form>
 
-      <div className="overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm">
+      <div role="region" aria-label="Product catalogue results" tabIndex={0} className="overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
         <table aria-label="Product catalogue" className="w-full min-w-[700px] text-sm">
           <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
@@ -87,7 +96,7 @@ export default async function AdminProductsPage({
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-slate-500">
+                <td colSpan={7} role="status" className="p-6 text-center text-slate-500">
                   No products found.
                 </td>
               </tr>
@@ -107,14 +116,14 @@ export default async function AdminProductsPage({
                           />
                         ) : null}
                       </div>
-                      <div>
-                        <p className="font-medium text-navy-900">{p.name}</p>
-                        <p className="text-xs text-slate-500">{p.brand_name ?? "—"}</p>
+                      <div className="min-w-0">
+                        <p className="break-words font-medium text-navy-900">{p.name}</p>
+                        <p className="break-words text-xs text-slate-500">{p.brand_name ?? "—"}</p>
                       </div>
                     </Link>
                   </td>
-                  <td className="p-3 text-slate-600">{p.sku}</td>
-                  <td className="p-3 text-slate-600">{p.category_name ?? "—"}</td>
+                  <td className="break-all p-3 text-slate-600">{p.sku}</td>
+                  <td className="break-words p-3 text-slate-600">{p.category_name ?? "—"}</td>
                   <td className="p-3 text-navy-900">
                     {formatMoney(p.sale_price ?? p.base_price)}
                     {p.sale_price ? <span className="ml-1 text-xs text-slate-400 line-through">{formatMoney(p.base_price)}</span> : null}
@@ -123,13 +132,13 @@ export default async function AdminProductsPage({
                     <Badge variant={STATUS_VARIANT[p.status] ?? "neutral"}>{p.status}</Badge>
                     {p.is_featured ? <Badge variant="info" className="ml-1">Featured</Badge> : null}
                   </td>
-                  <td className="p-3 text-slate-500">
-                    {new Date(p.updated_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}
+                  <td className="whitespace-nowrap p-3 text-slate-500">
+                    <time dateTime={p.updated_at}>{new Date(p.updated_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre" })}</time>
                   </td>
                   <td className="p-3 text-right">
                     <Link
                       href={`/admin/products/${p.id}`}
-                      className="inline-flex min-h-10 items-center rounded-md px-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                      className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                     >
                       Edit
                     </Link>
