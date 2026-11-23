@@ -69,6 +69,15 @@ export default async function AccountRentalsPage() {
                     {formatDate(r.start_date)} to {formatDate(r.end_date)} · Quantity {r.quantity}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">Booked {formatDate(r.created_at)}</p>
+                  {r.total_charge !== null ? (
+                    <p className="mt-2 text-xs font-semibold text-navy-700">
+                      {r.total_refunded > 0
+                        ? `Refunded: ${new Intl.NumberFormat("en-MW", { style: "currency", currency: "MWK", maximumFractionDigits: 2 }).format(r.total_refunded)} · No further payment due`
+                        : r.outstanding_balance !== null && r.outstanding_balance > 0
+                          ? `Outstanding: ${new Intl.NumberFormat("en-MW", { style: "currency", currency: "MWK", maximumFractionDigits: 2 }).format(r.outstanding_balance)}`
+                          : r.total_paid > 0 ? "Payment verified in full" : "Payment not yet recorded"}
+                    </p>
+                  ) : <p className="mt-2 text-xs text-slate-500">Rental charge not yet set</p>}
                 </div>
                 <span className="shrink-0 text-xs font-semibold text-brand-700 transition-colors group-hover:text-brand-900">View details</span>
               </Link>
