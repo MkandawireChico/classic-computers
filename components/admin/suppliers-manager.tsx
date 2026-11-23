@@ -137,6 +137,13 @@ export function SuppliersManager({ suppliers, canWrite }: { suppliers: SupplierR
                   <div className="flex flex-wrap items-center gap-2"><h3 className="font-semibold text-navy-950">{supplier.name}</h3><span className={"rounded-full px-2.5 py-1 text-[11px] font-bold " + (supplier.is_active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600")}>{supplier.is_active ? "Active" : "Inactive"}</span></div>
                   <p className="mt-1 text-sm text-slate-600">{supplier.contact_name || "No contact person"}{supplier.email ? " · " + supplier.email : ""}</p>
                   <p className="mt-0.5 text-xs text-slate-500">{supplier.phone || "No phone recorded"}{supplier.tax_reference ? " · Tax ref: " + supplier.tax_reference : ""}</p>
+                  {(supplier.address || supplier.notes) ? (
+                    <details className="mt-2 text-xs text-slate-600">
+                      <summary className="w-fit cursor-pointer font-semibold text-brand-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">View supplier details</summary>
+                      {supplier.address ? <p className="mt-2 whitespace-pre-line"><span className="font-semibold text-slate-700">Address:</span> {supplier.address}</p> : null}
+                      {supplier.notes ? <p className="mt-1 whitespace-pre-line"><span className="font-semibold text-slate-700">Notes:</span> {supplier.notes}</p> : null}
+                    </details>
+                  ) : null}
                 </div>
                 {canWrite ? <div className="flex shrink-0 gap-2"><button type="button" onClick={() => startEdit(supplier)} className="min-h-10 rounded-lg border border-surface-border px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Edit</button><button type="button" disabled={isPending} onClick={() => toggleStatus(supplier)} className="min-h-10 rounded-lg border border-surface-border px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50">{supplier.is_active ? "Deactivate" : "Reactivate"}</button></div> : null}
               </div>
