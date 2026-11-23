@@ -35,6 +35,6 @@ export default async function ProcurementAlertsPage() {
           <div className="flex shrink-0 items-center justify-between gap-4 sm:flex-col sm:items-end"><span className="text-xs text-slate-500">{displayDate(alert.date)}</span><Link href={alert.href} className="text-sm font-semibold text-brand-700 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Review record <span aria-hidden="true">→</span></Link></div>
         </article>)}</div>}
     </section>
-    <p className="text-xs text-slate-500">Alerts are calculated when this page loads. They are not yet persisted, emailed or pushed to staff devices. Each section respects the signed-in staff member's existing permissions.</p>
+    <p className="text-xs text-slate-500">This page recalculates alerts when loaded. A daily scheduled job also sends deduplicated in-app notifications through the admin bell. Email and mobile push delivery are not included. Each alert source respects the signed-in staff member's existing permissions.</p>
   </div>;
 }
