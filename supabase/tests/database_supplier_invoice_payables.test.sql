@@ -1,6 +1,6 @@
 -- Supplier invoices must match immutable GRNs and payments must never overrun balances.
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(37);
+select extensions.plan(38);
 
 insert into auth.users(id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
 values('31313131-3131-4131-8131-313131313131','authenticated','authenticated','supplier-finance-test@example.invalid','',now(),
@@ -159,6 +159,11 @@ select extensions.is(
 select extensions.is(
  (select balance_variance from public.supplier_reconciliations order by created_at desc limit 1),
  0::numeric,'The supplier statement and internal ledger balances agree'
+);
+select extensions.throws_ok(
+ $$select public.submit_supplier_reconciliation((select id from public.supplier_reconciliations order by created_at desc limit 1))$$,
+ '22023','Add at least one supplier statement line before submission',
+ 'An empty supplier reconciliation cannot be submitted'
 );
 select extensions.lives_ok(
  $$select public.add_supplier_reconciliation_line(
