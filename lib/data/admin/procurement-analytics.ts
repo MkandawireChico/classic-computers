@@ -48,7 +48,7 @@ export async function getProcurementAnalytics(permissions:Set<string>){
   const invoice=invoiceById.get(p.supplier_invoice_id);if(invoice){const key=invoice.supplier_id+"::"+p.currency_code;const item=suppliers.get(key)??{supplier_id:invoice.supplier_id,supplier:invoice.supplier_name_snapshot,currency:p.currency_code,orders:0,committed:0,received:0,invoiced:0,outstanding:0,paid:0,overdue:0};item.paid+=amount;suppliers.set(key,item);}
  }
  for(const a of adjustments){if(a.adjustment_type==="credit_note"){creditNotes+=Number(a.amount);add(creditByCurrency,a.currency_code,Number(a.amount));}else{debitNotes+=Number(a.amount);add(debitByCurrency,a.currency_code,Number(a.amount));}}
- const supplierRows=Array.from(suppliers.values()).sort((a,b)=>b.outstanding-a.outstanding||b.committed-a.committed||a.supplier.localeCompare(b.supplier));
+ const supplierRows=Array.from(suppliers.values()).sort((a,b)=>a.currency.localeCompare(b.currency)||b.outstanding-a.outstanding||b.committed-a.committed||a.supplier.localeCompare(b.supplier));
  const expiringContracts=contracts.filter(c=>c.effective_status==="renewal_due"||c.effective_status==="expired");
  const contractsExpired=contracts.filter(c=>c.effective_status==="expired").length;
  const complianceExpired=compliance.filter(c=>c.effective_status==="expired").length;
