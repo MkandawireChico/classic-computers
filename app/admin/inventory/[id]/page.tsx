@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { requirePermission } from "@/lib/auth/permissions";
-import { getInventoryDetail, getInventoryMovements } from "@/lib/data/admin/inventory";
+import { getInventoryDetail, getInventoryMovements, INVENTORY_MOVEMENT_TYPES } from "@/lib/data/admin/inventory";
+import { Pagination } from "@/components/storefront/pagination";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { StockAdjustForm } from "@/components/admin/stock-adjust-form";
@@ -18,12 +19,15 @@ const REFERENCE_LABELS: Record<string, string> = {
   variant_initial_stock: "Variant opening stock",
 };
 
-export default async function InventoryDetailPage({ params }: { params: { id: string } }) {
+export default async function InventoryDetailPage({ params, searchParams }: { params: { id: string }; searchParams: Record<string, string | string[] | undefined> }) {
   await requirePermission("inventory.read");
+
+  const movementPage = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
+  const movementType = typeof searchParams.type === "string" ? searchParams.type : undefined;
 
   const [inventory, movements] = await Promise.all([
     getInventoryDetail(params.id),
-    getInventoryMovements(params.id),
+    getInventoryMovements(params.id, { page: movementPage, pageSize: 25, movementType }),
   ]);
   if (!inventory) notFound();
 
@@ -102,8 +106,38 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
         <CardHeader>
           <CardTitle>Movement history</CardTitle>
         </CardHeader>
-        {movements.length === 0 ? (
-          <p role="status" className="text-sm text-gray-500">No stock movements have been recorded yet.</p>
+        <form method="get" className="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-surface-border bg-surface-muted p-3">
+          <div className="min-w-[190px] flex-1">
+            <label htmlFor="movement-type" className="mb-1 block text-xs font-semibold text-slate-600">Movement type</label>
+            <select
+              id="movement-type"
+              name="type"
+              defaultValue={movements.movementType}
+              className="min-h-11 w-full rounded-lg border border-surface-border bg-white px-3 text-sm text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            >
+              <option value="">All movement types</option>
+              {INVENTORY_MOVEMENT_TYPES.map((type) => (
+                <option key={type} value={type}>{type.replace(/_/g, " ")}</option>
+              ))}
+            </select>
+          </div>
+          <button type="submit" className="min-h-11 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white transition hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+            Apply filter
+          </button>
+          {movements.movementType ? (
+            <Link href={`/admin/inventory/${params.id}`} className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-brand-700 hover:underline">
+              Clear filter
+            </Link>
+          ) : null}
+        </form>
+        <p className="mb-3 text-sm text-gray-500" aria-live="polite">
+          Showing {movements.items.length === 0 ? 0 : (movements.page - 1) * movements.pageSize + 1}–{Math.min(movements.page * movements.pageSize, movements.total)} of {movements.total} movements
+          {movements.movementType ? ` · filtered by ${movements.movementType.replace(/_/g, " ")}` : ""}
+        </p>
+        {movements.items.length === 0 ? (
+          <p role="status" className="text-sm text-gray-500">
+            {movements.movementType ? "No movements match this type filter." : "No stock movements have been recorded yet."}
+          </p>
         ) : (
           <div role="region" aria-label="Inventory movement history table" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <table className="w-full min-w-[680px] text-sm">
@@ -118,7 +152,7 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
                 </tr>
               </thead>
               <tbody className="divide-y divide-surface-border">
-                {movements.map((m) => (
+                {movements.items.map((m) => (
                   <tr key={m.id} className="transition-colors hover:bg-surface-muted">
                     <td className="p-2 text-gray-500">
                       {new Date(m.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}
@@ -142,6 +176,13 @@ export default async function InventoryDetailPage({ params }: { params: { id: st
             </table>
           </div>
         )}
+        <Pagination
+          page={movements.page}
+          pageSize={movements.pageSize}
+          total={movements.total}
+          basePath={`/admin/inventory/${params.id}`}
+          searchParams={searchParams}
+        />
       </Card>
     </div>
   );
