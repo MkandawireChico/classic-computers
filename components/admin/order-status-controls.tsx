@@ -62,7 +62,7 @@ export function OrderStatusControls({
       {statusOptions.length > 0 ? (
         <div>
           <p id="order-status-actions-label" className="mb-1 text-xs font-medium uppercase text-gray-500">Move order to</p>
-          <div className="flex flex-wrap gap-2" aria-labelledby="order-status-actions-label">
+          <div className="flex flex-wrap gap-2" aria-labelledby="order-status-actions-label" aria-busy={isPending}>
             {statusOptions.map((s) => (
               <Button
                 key={s}
