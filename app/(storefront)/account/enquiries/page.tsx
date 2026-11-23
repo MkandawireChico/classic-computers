@@ -11,7 +11,7 @@ export default async function AccountEnquiriesPage() {
       <AccountPageHeader eyebrow="Support · Your requests" title="My enquiries" description="Follow up on the questions and quote requests you have sent us." />
 
       {enquiries.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm sm:p-10">
+        <div role="status" className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm sm:p-10">
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-4 text-slate-300">
             <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
           </svg>
@@ -19,7 +19,7 @@ export default async function AccountEnquiriesPage() {
           <p className="mt-2 text-sm leading-6 text-navy-700">Your quote requests and questions will be listed here.</p>
           <Link
             href="/contact"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+            className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
@@ -30,7 +30,7 @@ export default async function AccountEnquiriesPage() {
       ) : (
         <div className="space-y-3">
           {enquiries.map((e) => (
-            <div key={e.id} className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
+            <article key={e.id} className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -39,7 +39,7 @@ export default async function AccountEnquiriesPage() {
                       {e.status}
                     </Badge>
                   </div>
-                  <p className="mt-2 text-sm text-navy-700 line-clamp-2">{e.message}</p>
+                  <p className="mt-2 break-words text-sm text-navy-700 line-clamp-2">{e.message}</p>
                   <p className="mt-3 text-xs text-slate-500">
                     Reference {e.id.slice(0, 8)} · {new Date(e.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", year: "numeric", month: "long", day: "numeric" })}
                   </p>
