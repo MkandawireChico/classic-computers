@@ -58,17 +58,17 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
 
   return (
     <div className="flex flex-col items-end gap-1.5">
-      <div role="group" aria-label={`Quantity for ${productName}`} className="flex items-center rounded-xl border border-slate-200 bg-white" aria-busy={isPending}>
+      <div role="group" aria-label={`Quantity for ${productName}`} className="flex items-center rounded-xl border border-surface-border bg-white" aria-busy={isPending}>
         <button
           type="button"
           aria-label={`Decrease ${productName} quantity`}
           onClick={() => commitQuantity(value - 1)}
           disabled={isPending || value <= 1}
-          className="flex h-9 w-9 items-center justify-center rounded-l-xl text-slate-700 transition hover:bg-slate-100 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
+          className="flex h-9 w-9 items-center justify-center rounded-l-xl text-navy-700 transition hover:bg-surface-muted focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
         >
           −
         </button>
-        <span className="w-8 text-center text-sm font-semibold tabular-nums text-slate-900" aria-live="polite" aria-label={`Quantity: ${value}`}>
+        <span className="w-8 text-center text-sm font-semibold tabular-nums text-navy-950" aria-live="polite" aria-label={`Quantity: ${value}`}>
           {value}
         </span>
         <button
@@ -76,7 +76,7 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
           aria-label={`Increase ${productName} quantity`}
           onClick={() => commitQuantity(value + 1)}
           disabled={isPending || value >= 20}
-          className="flex h-9 w-9 items-center justify-center rounded-r-xl text-slate-700 transition hover:bg-slate-100 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
+          className="flex h-9 w-9 items-center justify-center rounded-r-xl text-navy-700 transition hover:bg-surface-muted focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-35"
         >
           +
         </button>
@@ -86,12 +86,12 @@ export function CartItemControls({ cartItemId, quantity, productName }: { cartIt
         onClick={handleRemove}
         aria-label={`Remove ${productName} from cart`}
         disabled={isPending}
-        className="rounded-sm text-xs font-semibold text-slate-500 underline-offset-4 transition hover:text-rose-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-40"
+        className="rounded-sm text-xs font-semibold text-navy-500 underline-offset-4 transition hover:text-rose-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-40"
       >
         Remove
       </button>
       {error ? <p role="alert" className="max-w-40 text-right text-xs font-medium text-rose-700">{error}</p> : null}
-      {isPending ? <span className="text-[11px] text-slate-500" aria-live="polite">Updating…</span> : null}
+      {isPending ? <span className="text-[11px] text-navy-500" aria-live="polite">Updating…</span> : null}
     </div>
   );
 }
