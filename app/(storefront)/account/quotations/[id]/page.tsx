@@ -24,7 +24,7 @@ export default async function AccountQuotationDetailPage({ params }: { params: {
 
   return (
     <div className="space-y-5">
-      <AccountPageHeader eyebrow="My documents" title={`Quotation #${document.document_number}`} description="Review the itemised costs, charges and terms before responding." action={<Link href="/account/quotations" className="text-sm font-semibold text-brand-700 hover:underline">All quotations</Link>} />
+      <AccountPageHeader eyebrow="My documents" title={`Quotation #${document.document_number}`} description="Review the itemised costs, charges and terms before responding." action={<Link href="/account/quotations" className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">All quotations</Link>} />
       <div className="rounded-2xl border border-surface-border bg-white p-4 sm:p-6">
         <div className="flex flex-wrap justify-between gap-3 border-b border-surface-border pb-4">
           <div><p className="text-xs uppercase tracking-wide text-slate-500">Issued</p><p className="mt-1 font-semibold text-navy-950">{date}</p></div>
@@ -32,8 +32,8 @@ export default async function AccountQuotationDetailPage({ params }: { params: {
         </div>
         <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[480px] text-left text-sm">
-            <thead><tr className="border-b border-surface-border text-xs uppercase text-slate-500"><th className="py-2">Description</th><th className="px-2 py-2 text-right">Qty</th><th className="px-2 py-2 text-right">Unit price</th><th className="py-2 text-right">Total</th></tr></thead>
-            <tbody>{(items ?? []).map((item: any) => <tr key={item.sort_order} className="border-b border-surface-border"><td className="py-3 pr-2">{item.description}</td><td className="px-2 py-3 text-right">{item.quantity}</td><td className="px-2 py-3 text-right">{formatMoney(Number(item.unit_price))}</td><td className="py-3 text-right font-medium">{formatMoney(Number(item.line_total))}</td></tr>)}</tbody>
+            <thead><tr className="border-b border-surface-border text-xs uppercase text-slate-500"><th scope="col" className="py-2">Description</th><th scope="col" className="px-2 py-2 text-right">Qty</th><th scope="col" className="px-2 py-2 text-right">Unit price</th><th scope="col" className="py-2 text-right">Total</th></tr></thead>
+            <tbody>{(items ?? []).map((item: any) => <tr key={item.sort_order} className="border-b border-surface-border"><td className="break-words py-3 pr-2">{item.description}</td><td className="px-2 py-3 text-right">{item.quantity}</td><td className="px-2 py-3 text-right">{formatMoney(Number(item.unit_price))}</td><td className="py-3 text-right font-medium">{formatMoney(Number(item.line_total))}</td></tr>)}</tbody>
           </table>
         </div>
         <div className="ml-auto mt-5 max-w-sm space-y-2 text-sm">
