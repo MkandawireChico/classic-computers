@@ -72,12 +72,12 @@ export default async function AdminEmailNotificationsPage() {
       </header>
 
       {notifications.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-surface-border bg-white p-6 text-center">
+        <div role="status" className="rounded-xl border border-dashed border-surface-border bg-white p-6 text-center">
           <h2 className="font-bold text-navy-950">No email notifications yet</h2>
           <p className="mt-1 text-sm text-slate-600">New request notifications will appear here after customers submit a request.</p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <section aria-label="Email delivery records" className="space-y-3">
           {notifications.map((notification: any) => {
             const type = notification.request_type as AdminEmailRequestType;
             const payload = (notification.payload ?? {}) as Record<string, unknown>;
@@ -101,14 +101,14 @@ export default async function AdminEmailNotificationsPage() {
                   <Badge variant={STATUS_VARIANT[notification.status] ?? "neutral"}>{notification.status}</Badge>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-surface-border pt-4">
-                  <Link href={requestLink(type, notification.request_id)} className="inline-flex min-h-10 items-center text-sm font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Open request</Link>
+                  <Link href={requestLink(type, notification.request_id)} className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold text-brand-700 underline underline-offset-4 transition-colors hover:bg-brand-50 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Open request</Link>
                   {notification.status === "failed" || notification.status === "pending" ? <RetryAdminEmailButton notificationId={notification.id} /> : null}
                   {notification.status === "sent" && notification.sent_at ? <span className="text-xs text-slate-500">Sent {new Date(notification.sent_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "medium", timeStyle: "short" })}</span> : null}
                 </div>
               </article>
             );
           })}
-        </div>
+        </section>
       )}
     </div>
   );
