@@ -143,17 +143,17 @@ export function AccountNavigation() {
       </nav>
 
       <div className="relative lg:hidden">
-        <button ref={triggerRef} type="button" aria-expanded={isOpen} aria-controls="mobile-account-navigation" onClick={() => setIsOpen((open) => !open)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-brand-700 px-4 text-left text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+        <button ref={triggerRef} type="button" aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="mobile-account-navigation" onClick={() => setIsOpen((open) => !open)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-brand-700 px-4 text-left text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
           <span className="flex min-w-0 items-center gap-3"><Icon name={active?.[2] ?? "home"} /><span className="truncate">{active?.[1] ?? "Account menu"}</span></span>
           <svg aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
         {isOpen ? (
           <div className="fixed inset-0 z-50 lg:hidden">
             <button type="button" aria-label="Close account menu" onClick={() => setIsOpen(false)} className="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]" />
-            <nav ref={panelRef} id="mobile-account-navigation" aria-label="Account navigation" aria-modal="true" role="dialog" className="absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-2xl">
+            <nav ref={panelRef} id="mobile-account-navigation" aria-label="Account navigation" aria-labelledby="mobile-account-navigation-title" aria-modal="true" role="dialog" className="absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-2xl">
               <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-5">
-                <div><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-700">Classic Computers</p><p className="mt-1 text-lg font-extrabold text-slate-950">Your account</p></div>
-                <button type="button" onClick={() => setIsOpen(false)} aria-label="Close account menu" className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-xl text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">×</button>
+                <div><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-700">Classic Computers</p><p id="mobile-account-navigation-title" className="mt-1 text-lg font-extrabold text-slate-950">Your account</p></div>
+                <button type="button" onClick={() => setIsOpen(false)} aria-label="Close account menu" className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-xl text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">×</button>
               </div>
               {GROUPS.map((group) => (
                 <section key={group.title} className="mb-5 last:mb-0">
