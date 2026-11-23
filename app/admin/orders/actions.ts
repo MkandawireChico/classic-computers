@@ -24,6 +24,8 @@ export async function recordPaymentTransactionAction(input: unknown) {
   if (result.success && typeof input === "object" && input && "orderId" in input) {
     revalidatePath(`/admin/orders/${(input as any).orderId}`);
     revalidatePath("/admin/orders");
+    revalidatePath("/admin/invoices");
+    revalidatePath("/account/invoices");
   }
   return result;
 }
