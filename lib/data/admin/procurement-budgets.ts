@@ -1,22 +1,27 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 
+async function readAll(query:(from:number,to:number)=>PromiseLike<{data:any[]|null;error:{message:string}|null}>,label:string){
+ const rows:any[]=[];const size=500;
+ for(let from=0;;from+=size){const {data,error}=await query(from,from+size-1);if(error){console.error("Procurement budgets "+label+":",error.message);throw new Error("Could not load procurement budget "+label+".");}rows.push(...(data??[]));if(!data||data.length<size)break;}
+ return rows;
+}
+
 export async function getProcurementBudgetWorkspace(canReadReceipts:boolean) {
  const supabase=createClient();
- const [budgetsResult,ordersResult,receiptsResult]=await Promise.all([
+ const [budgetsResult,orders,receipts]=await Promise.all([
   (supabase.from("procurement_budgets" as any) as any)
    .select("id,budget_year,currency_code,annual_limit,revision,status,created_by,last_changed_by,submitted_by,submitted_at,approved_by,approved_at,decision_reason,created_at,procurement_budget_monthly_allocations(month_number,allocation),procurement_budget_revisions(id,revision,annual_limit,status,changed_by,change_reason,created_at),procurement_budget_events(id,event_type,actor_id,reason,event_data,created_at)")
    .order("budget_year",{ascending:false}).order("currency_code",{ascending:true}),
-  (supabase.from("purchase_orders" as any) as any)
+  readAll((from,to)=>(supabase.from("purchase_orders" as any) as any)
    .select("id,currency_code,status,approved_at,purchase_order_items(line_total,quantity_received,unit_cost)")
-   .in("status",["approved","partially_received","received"])
-   .not("approved_at","is",null),
-  canReadReceipts?(supabase.from("purchase_order_receipts" as any) as any).select("purchase_order_id,stock_receipts(received_at,currency_code,total_cost)").order("purchase_order_id",{ascending:true}):Promise.resolve({data:[],error:null}),
+   .in("status",["approved","partially_received","received"]).not("approved_at","is",null)
+   .order("approved_at",{ascending:true}).order("id",{ascending:true}).range(from,to),"purchase orders"),
+  canReadReceipts?readAll((from,to)=>(supabase.from("purchase_order_receipts" as any) as any)
+   .select("id,purchase_order_id,stock_receipts(received_at,currency_code,total_cost)")
+   .order("purchase_order_id",{ascending:true}).order("id",{ascending:true}).range(from,to),"purchase order receipts"):Promise.resolve([]),
  ]);
- const failure=budgetsResult.error??ordersResult.error??receiptsResult.error;
- if(failure){console.error("getProcurementBudgetWorkspace:",failure.message);throw new Error("Could not load procurement budgets.");}
- const orders=ordersResult.data??[];
- const receipts=receiptsResult.data??[];
+ if(budgetsResult.error){console.error("getProcurementBudgetWorkspace:",budgetsResult.error.message);throw new Error("Could not load procurement budgets.");}
  const budgets=(budgetsResult.data??[]).map((b:any)=>{
    const matching=orders.filter((o:any)=>{
    const approvedYear=Number(new Intl.DateTimeFormat("en",{timeZone:"Africa/Blantyre",year:"numeric"}).format(new Date(o.approved_at)));
