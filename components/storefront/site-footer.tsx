@@ -130,7 +130,6 @@ export async function SiteFooter() {
         {FOOTER_COLUMNS.map((column) => (
           <nav key={column.title} aria-label={column.title} className="min-w-0">
             <h2 className="text-xs font-extrabold uppercase tracking-[0.16em] text-white">{column.title}</h2>
-            <p >{column.description}</p>
             <ul className="mt-3 space-y-1.5">
               {column.links.map((link) => (
                 <li key={link.href}>
