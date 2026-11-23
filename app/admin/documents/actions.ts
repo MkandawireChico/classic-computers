@@ -10,6 +10,9 @@ export async function convertQuotationToInvoiceAction(quotationId: string) {
   if (result.success) {
     revalidatePath(`/admin/documents/${quotationId}`);
     revalidatePath("/admin/documents");
+    revalidatePath("/admin/repairs");
+    revalidatePath("/account/quotations");
+    revalidatePath("/account/invoices");
   }
   return result;
 }
@@ -21,6 +24,7 @@ export async function recordBusinessDocumentTransactionAction(input: unknown) {
   if (result.success && typeof input === "object" && input && "documentId" in input) {
     revalidatePath(`/admin/documents/${(input as any).documentId}`);
     revalidatePath("/admin/documents");
+    revalidatePath("/account/invoices");
   }
   return result;
 }
