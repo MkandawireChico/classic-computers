@@ -145,7 +145,7 @@ export function PaymentTransactionForm({
             value={reference}
             onChange={(event) => setReference(event.target.value)}
             placeholder="Optional"
-            className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium"
+            className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm font-medium text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </label>
       </div>
