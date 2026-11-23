@@ -28,7 +28,7 @@ insert into public.roles(id,name,description)
 values('42424242-4242-4242-8242-424242424242','pgTAP Supplier Finance Approver','Supplier statement reconciliation approval test');
 insert into public.role_permissions(role_id,permission_id)
 select '42424242-4242-4242-8242-424242424242'::uuid,p.id
-from public.permissions p where p.key='suppliers.finance.approve';
+from public.permissions p where p.key in ('suppliers.finance.read','suppliers.finance.approve');
 insert into public.user_roles(user_id,role_id)
 values('41414141-4141-4141-8141-414141414141','42424242-4242-4242-8242-424242424242');
 
