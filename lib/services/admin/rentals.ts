@@ -226,6 +226,7 @@ export async function setRentalCharge(input: unknown): Promise<ServiceResult> {
   if (error) {
     console.error("setRentalCharge failed:", { code: error.code, message: error.message });
     const message = error.message.toLowerCase();
+    if (message.includes("cannot change after its invoice")) return { success: false, error: "This rental charge is locked because an invoice has already been issued." };
     if (message.includes("cannot be lower than verified funds")) {
       return { success: false, error: "The agreed charge cannot be lower than verified funds already received." };
     }
