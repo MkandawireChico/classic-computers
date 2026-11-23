@@ -68,14 +68,14 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       <div className="overflow-x-auto rounded-card border border-surface-border">
-        <table className="w-full min-w-[700px] text-sm">
+        <table aria-label="Discount rules" className="w-full min-w-[700px] text-sm">
           <thead className="bg-surface-muted text-left text-xs uppercase text-slate-500">
             <tr>
-              <th className="p-3">Name</th>
-              <th className="p-3">Type</th>
-              <th className="p-3">Scope</th>
-              <th className="p-3">Conditions</th>
-              <th className="p-3">Active</th>
+              <th scope="col" className="p-3">Name</th>
+              <th scope="col" className="p-3">Type</th>
+              <th scope="col" className="p-3">Scope</th>
+              <th scope="col" className="p-3">Conditions</th>
+              <th scope="col" className="p-3">Active</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
@@ -111,7 +111,9 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                       type="button"
                       disabled={isPending}
                       onClick={() => handleToggle(d.id, !d.is_active)}
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                      aria-label={`${d.is_active ? "Deactivate" : "Activate"} discount ${d.name}`}
+                      aria-pressed={d.is_active}
+                      className={`min-h-11 rounded-full px-3 py-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50 ${
                         d.is_active ? "bg-emerald-50 text-emerald-800" : "bg-surface-muted text-slate-500"
                       }`}
                     >
@@ -131,15 +133,17 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
             <label className="text-xs font-medium text-navy-800">Name</label>
             <input
               required
+              disabled={isPending}
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+              className="w-full h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-xs font-medium text-navy-800">Type</label>
               <select
+                disabled={isPending}
                 value={form.type}
                 onChange={(e) => setForm((f) => ({ ...f, type: e.target.value as "percentage" | "fixed" }))}
                 className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
@@ -152,6 +156,8 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
               <label className="text-xs font-medium text-navy-800">Value</label>
               <input
                 required
+                disabled={isPending}
+                min="0"
                 type="number"
                 value={form.value}
                 onChange={(e) => setForm((f) => ({ ...f, value: Number(e.target.value) }))}
@@ -162,6 +168,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
           <div className="space-y-1">
             <label className="text-xs font-medium text-navy-800">Scope</label>
             <select
+              disabled={isPending}
               value={form.scope}
               onChange={(e) => setForm((f) => ({ ...f, scope: e.target.value as any }))}
               className="w-full h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
@@ -184,6 +191,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
                     <label key={product.id} className="flex items-center gap-2 py-1 text-sm text-navy-800">
                       <input
                         type="checkbox"
+                        disabled={isPending}
                         checked={form.productIds.includes(product.id)}
                         onChange={(event) => setForm((current) => ({
                           ...current,
@@ -203,6 +211,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
             <div className="space-y-1">
               <label className="text-xs font-medium text-navy-800">Min quantity</label>
               <input
+                disabled={isPending}
                 type="number"
                 value={form.minQuantity}
                 onChange={(e) => setForm((f) => ({ ...f, minQuantity: e.target.value }))}
@@ -212,6 +221,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
             <div className="space-y-1">
               <label className="text-xs font-medium text-navy-800">Min order total</label>
               <input
+                disabled={isPending}
                 type="number"
                 value={form.minOrderTotal}
                 onChange={(e) => setForm((f) => ({ ...f, minOrderTotal: e.target.value }))}
@@ -221,6 +231,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
             <div className="space-y-1">
               <label className="text-xs font-medium text-navy-800">Max discount</label>
               <input
+                disabled={isPending}
                 type="number"
                 value={form.maxDiscountAmount}
                 onChange={(e) => setForm((f) => ({ ...f, maxDiscountAmount: e.target.value }))}
@@ -232,6 +243,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
             <div className="space-y-1">
               <label className="text-xs font-medium text-navy-800">Starts</label>
               <input
+                disabled={isPending}
                 type="date"
                 value={form.startsAt}
                 onChange={(e) => setForm((f) => ({ ...f, startsAt: e.target.value }))}
@@ -241,6 +253,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
             <div className="space-y-1">
               <label className="text-xs font-medium text-navy-800">Ends</label>
               <input
+                disabled={isPending}
                 type="date"
                 value={form.endsAt}
                 onChange={(e) => setForm((f) => ({ ...f, endsAt: e.target.value }))}
@@ -252,13 +265,13 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
             <Button type="submit" size="sm" isLoading={isPending}>
               Create discount
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setShowNew(false)}>
+            <Button type="button" size="sm" variant="ghost" disabled={isPending} onClick={() => setShowNew(false)}>
               Cancel
             </Button>
           </div>
         </form>
       ) : (
-        <Button size="sm" variant="outline" onClick={() => setShowNew(true)}>
+        <Button size="sm" variant="outline" disabled={isPending} onClick={() => setShowNew(true)}>
           New discount
         </Button>
       )}
