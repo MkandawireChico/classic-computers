@@ -1,6 +1,6 @@
 -- Private supplier documents must be linked to the correct supplier record and remain protected.
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(5);
+select extensions.plan(7);
 
 insert into auth.users(id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
 values('51515151-5151-4151-8151-515151515151','authenticated','authenticated','supplier-docs-test@example.invalid','',now(),
@@ -51,5 +51,14 @@ select extensions.is(
  true,'Supplier document metadata has row-level security enabled'
 );
 
+select extensions.is(
+ (select count(*)::integer from pg_policies where schemaname='storage' and tablename='objects'
+  and policyname in ('supplier document readers can download private files','supplier document managers can upload private files','supplier document managers can remove unregistered uploads')),
+ 3,'Private storage has scoped read, upload and orphan-cleanup policies'
+);
+select extensions.is(
+ (select count(*)::integer from pg_trigger where tgrelid='public.supplier_documents'::regclass and not tgisinternal and tgname='supplier_documents_append_only'),
+ 1,'Supplier document metadata is protected by an append-only trigger'
+);
 reset role;
 select * from extensions.finish();
