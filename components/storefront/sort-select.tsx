@@ -30,13 +30,13 @@ export function SortSelect() {
   }
 
   return (
-    <label className="flex min-h-11 w-full items-center justify-between gap-2 text-sm text-navy-700 sm:w-auto sm:justify-start">
+    <label className="flex min-h-11 w-full items-center justify-between gap-3 text-sm text-navy-700 sm:w-auto sm:justify-start">
       <span className="shrink-0 font-medium">Sort by</span>
       <select
         value={current}
         onChange={(e) => handleChange(e.target.value)}
         aria-label="Sort products"
-        className="h-11 min-w-0 flex-1 rounded-xl border border-surface-border bg-white px-3 text-sm text-navy-950 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:min-w-36 sm:flex-none"
+        className="h-11 min-w-0 flex-1 rounded-lg border border-surface-border bg-white px-3 text-sm font-medium text-navy-950 shadow-sm transition-colors hover:border-brand-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:min-w-44 sm:flex-none"
       >
         {SORT_OPTIONS.map((option) => (
           <option key={option.value} value={option.value}>
