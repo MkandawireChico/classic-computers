@@ -110,6 +110,9 @@ begin
  if p_adjustment_type='credit_note' and round(p_amount,2)>v_adjusted_total then
   raise exception 'Credit note exceeds the remaining adjusted invoice value' using errcode='22023';
  end if;
+ if p_adjustment_type='debit_note' and v_adjusted_total+round(p_amount,2)>999999999999.99 then
+  raise exception 'Debit note exceeds the supported adjusted invoice value' using errcode='22023';
+ end if;
  insert into public.supplier_invoice_adjustments(
   supplier_invoice_id,adjustment_type,adjustment_reference,amount,currency_code,reason,recorded_by
  ) values (
