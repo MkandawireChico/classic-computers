@@ -103,12 +103,13 @@ export function ProductForm({
 
   return (
     <form onSubmit={handleSubmit} aria-busy={isPending} className="max-w-2xl space-y-4">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-1 sm:col-span-2">
           <label htmlFor="product-name" className="text-sm font-medium text-slate-700">Name</label>
-          <input\n            id="product-name"
+          <input
+            id="product-name"
             required
             maxLength={160}
             disabled={isPending}
@@ -123,7 +124,8 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-slug" className="text-sm font-medium text-slate-700">Slug</label>
-          <input\n            id="product-slug"
+          <input
+            id="product-slug"
             required
             maxLength={180}
             disabled={isPending}
@@ -138,7 +140,8 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-sku" className="text-sm font-medium text-slate-700">SKU</label>
-          <input\n            id="product-sku"
+          <input
+            id="product-sku"
             required
             maxLength={80}
             disabled={isPending}
@@ -150,11 +153,12 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-brand" className="text-sm font-medium text-slate-700">Brand</label>
-          <select\n            id="product-brand"
+          <select
+            id="product-brand"
             disabled={isPending}
             value={values.brandId ?? ""}
             onChange={(e) => update("brandId", e.target.value || null)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           >
             <option value="">No brand</option>
             {brands.map((b) => (
@@ -167,12 +171,13 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-category" className="text-sm font-medium text-slate-700">Category</label>
-          <select\n            id="product-category"
+          <select
+            id="product-category"
             required
             disabled={isPending}
             value={values.categoryId}
             onChange={(e) => update("categoryId", e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           >
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
@@ -184,7 +189,8 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-type" className="text-sm font-medium text-slate-700">Product type</label>
-          <select\n            id="product-type"
+          <select
+            id="product-type"
             disabled={isPending}
             value={values.productType}
             onChange={(e) => update("productType", e.target.value)}
@@ -200,7 +206,8 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-condition" className="text-sm font-medium text-slate-700">Condition</label>
-          <select\n            id="product-condition"
+          <select
+            id="product-condition"
             disabled={isPending}
             value={values.condition}
             onChange={(e) => update("condition", e.target.value)}
@@ -214,7 +221,8 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-status" className="text-sm font-medium text-slate-700">Status</label>
-          <select\n            id="product-status"
+          <select
+            id="product-status"
             disabled={isPending}
             value={values.status}
             onChange={(e) => update("status", e.target.value)}
@@ -228,7 +236,8 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-base-price" className="text-sm font-medium text-slate-700">Base price (MWK)</label>
-          <input\n            id="product-base-price"
+          <input
+            id="product-base-price"
             required
             type="number"
             min={0}
@@ -242,7 +251,8 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-sale-price" className="text-sm font-medium text-slate-700">Sale price (optional)</label>
-          <input\n            id="product-sale-price"
+          <input
+            id="product-sale-price"
             type="number"
             min={0}
             disabled={isPending}
@@ -258,14 +268,15 @@ export function ProductForm({
             checked={values.isFeatured}
             onChange={(e) => update("isFeatured", e.target.checked)}
             disabled={isPending}
-            className="h-4 w-4 rounded border-surface-border text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="h-5 w-5 rounded border-surface-border text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           />
           Featured on homepage
         </label>
 
         <div className="space-y-1 sm:col-span-2">
           <label htmlFor="product-description" className="text-sm font-medium text-slate-700">Description</label>
-          <textarea\n            id="product-description"
+          <textarea
+            id="product-description"
             disabled={isPending}
             rows={4}
             value={values.description ?? ""}
@@ -276,7 +287,8 @@ export function ProductForm({
 
         <div className="space-y-1 sm:col-span-2">
           <label htmlFor="product-warranty" className="text-sm font-medium text-slate-700">Warranty</label>
-          <input\n            id="product-warranty"
+          <input
+            id="product-warranty"
             maxLength={500}
             disabled={isPending}
             value={values.warrantyText ?? ""}
@@ -287,7 +299,8 @@ export function ProductForm({
 
         <div className="space-y-1">
           <label htmlFor="product-seo-title" className="text-sm font-medium text-slate-700">SEO title (optional)</label>
-          <input\n            id="product-seo-title"
+          <input
+            id="product-seo-title"
             maxLength={200}
             disabled={isPending}
             value={values.seoTitle ?? ""}
@@ -297,7 +310,8 @@ export function ProductForm({
         </div>
         <div className="space-y-1">
           <label htmlFor="product-seo-description" className="text-sm font-medium text-slate-700">SEO description (optional)</label>
-          <input\n            id="product-seo-description"
+          <input
+            id="product-seo-description"
             maxLength={300}
             disabled={isPending}
             value={values.seoDescription ?? ""}
