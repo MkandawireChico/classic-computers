@@ -26,9 +26,9 @@ export async function getSupplierFinanceWorkspace(){
   paymentRows=data??[];
  }
  const matched=new Set<string>();
- for(const invoice of invoiceRows){
+ if(ids.length){
   const {data,error}=await (supabase.from("supplier_invoice_receipts" as any) as any)
-   .select("stock_receipt_id").eq("supplier_invoice_id",invoice.id);
+   .select("stock_receipt_id").in("supplier_invoice_id",ids);
   if(error){console.error("Supplier invoice receipt links failed:",error.message);throw new Error("Could not load invoice matching records.");}
   for(const row of data??[])matched.add(row.stock_receipt_id);
  }
