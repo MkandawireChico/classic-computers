@@ -49,7 +49,7 @@ export async function getProcurementAlerts(permissions: Set<string>) {
       ? readAll((from, to) => (db.from("purchase_orders" as any) as any).select("id,order_number,supplier_name_snapshot,status,currency_code,expected_delivery_date,approved_at,purchase_order_items(line_total)").in("status", ["approved", "partially_received", "received"]).order("approved_at", { ascending: true }).order("id", { ascending: true }).range(from, to), "purchase orders")
       : Promise.resolve([]),
     permissions.has("suppliers.contracts.read")
-      ? readAll((from, to) => (db.from("supplier_contract_register" as any) as any).select("id,supplier_id,title,contract_number,effective_status,expiry_date,renewal_notice_days,currency_code,contract_value").not("expiry_date", "is", null).order("expiry_date").order("id").range(from, to), "supplier contracts")
+      ? readAll((from, to) => (db.from("supplier_contract_register" as any) as any).select("id,supplier_id,title,contract_number,status,effective_status,expiry_date,renewal_notice_days,currency_code,contract_value").not("expiry_date", "is", null).order("expiry_date").order("id").range(from, to), "supplier contracts")
       : Promise.resolve([]),
     permissions.has("suppliers.compliance.read")
       ? readAll((from, to) => (db.from("supplier_compliance_register" as any) as any).select("id,supplier_id,requirement_name,is_required,status,effective_status,expires_at").not("expires_at", "is", null).order("expires_at").order("id").range(from, to), "supplier compliance")
@@ -100,14 +100,14 @@ export async function getProcurementAlerts(permissions: Set<string>) {
   }
 
   for (const contract of contracts) {
-    if (!contract.expiry_date) continue;
+    if (contract.status !== "active" || !contract.expiry_date) continue;
     const days = daysFromToday(contract.expiry_date, today);
     const notice = Math.max(1, Number(contract.renewal_notice_days ?? 30));
     if (days < 0 || days <= notice) alerts.push({ id: "contract-" + contract.id, category: "contract", severity: days < 0 ? "critical" : days <= 7 ? "warning" : "info", title: days < 0 ? "Supplier contract expired" : "Supplier contract renewal window", detail: (contract.contract_number || contract.title || "Supplier contract") + " · " + Math.abs(days) + " day(s) " + (days < 0 ? "past expiry" : "until expiry") + ".", date: contract.expiry_date, href: "/admin/supplier-lifecycle" });
   }
 
   for (const record of compliance) {
-    if (!record.expires_at) continue;
+    if (record.status !== "verified" || !record.expires_at) continue;
     const days = daysFromToday(record.expires_at, today);
     if (days < 0 || days <= 30) alerts.push({ id: "compliance-" + record.id, category: "compliance", severity: days < 0 ? "critical" : days <= 7 ? "warning" : "info", title: days < 0 ? "Supplier compliance evidence expired" : "Supplier compliance evidence expiring", detail: record.requirement_name + (record.is_required ? " · Mandatory evidence" : " · Optional evidence") + " · " + Math.abs(days) + " day(s) " + (days < 0 ? "past expiry" : "until expiry") + ".", date: record.expires_at, href: "/admin/supplier-lifecycle" });
   }
