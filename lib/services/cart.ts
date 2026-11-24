@@ -250,24 +250,21 @@ export async function mergeGuestCartIntoCustomerCart(customerId: string): Promis
     if (!customerCart) return;
 
     for (const item of guestItems) {
-      const existingItemQuery = (supabase.from("cart_items") as any)
-        .select("id, quantity")
-        .eq("cart_id", customerCart.id)
-        .eq("product_id", item.product_id);
-      const { data: existing } = await (
-        item.variant_id ? existingItemQuery.eq("variant_id", item.variant_id) : existingItemQuery.is("variant_id", null)
-      ).maybeSingle();
+      // Reuse the same database guard as normal add-to-cart. This prevents
+      // sign-in cart merging from reintroducing discontinued configurations
+      // or quantities which exceed current stock.
+      const { error } = await (supabase as any).rpc("add_cart_item_quantity", {
+        p_cart_id: customerCart.id,
+        p_product_id: item.product_id,
+        p_variant_id: item.variant_id,
+        p_quantity: item.quantity,
+      });
 
-      if (existing) {
-        await (supabase.from("cart_items") as any)
-          .update({ quantity: Math.min(existing.quantity + item.quantity, 20) })
-          .eq("id", existing.id);
-      } else {
-        await (supabase.from("cart_items") as any).insert({
-          cart_id: customerCart.id,
-          product_id: item.product_id,
-          variant_id: item.variant_id,
-          quantity: item.quantity,
+      if (error) {
+        console.warn("Guest cart item was not merged:", {
+          productId: item.product_id,
+          variantId: item.variant_id,
+          message: error.message,
         });
       }
     }
