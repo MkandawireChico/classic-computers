@@ -11,6 +11,7 @@ import { getProductReviews, getProductRatingSummary } from "@/lib/data/reviews";
 import { RatingBreakdown } from "@/components/storefront/rating-breakdown";
 import { ReviewPhotos } from "@/components/storefront/review-photos";
 import { ProductGallery } from "@/components/product/product-gallery";
+import { SelectedProductReference } from "@/components/product/selected-product-reference";
 import { ProductVariantProvider } from "@/components/product/product-variant-context";
 import { PurchasePanel } from "@/components/product/purchase-panel";
 import { SpecificationsTable } from "@/components/product/specifications-table";
@@ -184,10 +185,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               <ProductGallery images={product.images} productName={product.name} productId={product.id} variants={product.variants} />
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-surface-border bg-white px-4 py-3 sm:mt-4 sm:rounded-2xl">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Product reference</p>
-                <p className="mt-1 font-mono text-xs font-semibold text-slate-700">{product.sku}</p>
-              </div>
+              <SelectedProductReference productSku={product.sku} variants={product.variants} />
               <div className="text-right">
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Local support</p>
                 <p className="mt-1 text-xs font-semibold text-navy-950">Blantyre, Malawi</p>
