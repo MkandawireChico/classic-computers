@@ -84,19 +84,29 @@ export function ProductForm({
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    startTransition(async () => {
-      const result = isEdit
-        ? await updateProductAction({ ...values, id: initial!.id })
-        : await createProductAction(values);
+    if (values.salePrice !== null && values.salePrice >= values.basePrice) {
+      setError("Sale price must be lower than the base price.");
+      return;
+    }
 
-      if (!result.success) {
-        setError(result.error);
-        return;
-      }
-      if (isEdit) {
-        router.refresh();
-      } else {
-        router.push(`/admin/products/${(result.data as { id: string }).id}`);
+    startTransition(async () => {
+      try {
+        const result = isEdit
+          ? await updateProductAction({ ...values, id: initial!.id })
+          : await createProductAction(values);
+
+        if (!result.success) {
+          setError(result.error);
+          return;
+        }
+        if (isEdit) {
+          router.refresh();
+        } else {
+          router.push(`/admin/products/${(result.data as { id: string }).id}`);
+        }
+      } catch (cause) {
+        console.error("Product save failed:", cause);
+        setError("The product could not be saved. Check your connection and try again. Your entries are still on this form.");
       }
     });
   }
@@ -340,13 +350,15 @@ export function ProductForm({
         </section>
       </div>
 
-      <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur">
-        <p className="text-xs text-slate-500">{isEdit ? "Your changes are saved when you select Save changes." : "Create the product first, then add configurations, specifications and photos."}</p>
+      <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-xl backdrop-blur">
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-slate-800">{isPending ? "Saving product…" : isEdit ? "Ready to update this product?" : "Ready to create this product?"}</p>
+          <p className="mt-0.5 text-xs text-slate-500">{isEdit ? "Your changes are saved when you select Save changes." : "After creation, add configurations, specifications and photos."}</p>
+        </div>
+        <Button type="submit" isLoading={isPending} disabled={isPending}>
+          {isPending ? "Saving…" : isEdit ? "Save changes" : "Create product"}
+        </Button>
       </div>
-
-      <Button type="submit" isLoading={isPending} disabled={isPending}>
-        {isEdit ? "Save changes" : "Create product"}
-      </Button>
       </div>
     </form>
   );
