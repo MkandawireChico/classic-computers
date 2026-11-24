@@ -233,7 +233,8 @@ export async function updateVariant(input: unknown): Promise<ServiceResult> {
       is_default: d.isDefault ?? false,
       status: d.status,
     })
-    .eq("id", d.id);
+    .eq("id", d.id)
+    .eq("product_id", d.productId);
 
   if (error) {
     if (error.code === "23505") return fail("A variant with that SKU already exists.");
