@@ -37,6 +37,10 @@ export function SpecificationsTable({ specifications }: { specifications: Produc
 
   if (visibleSpecifications.length === 0) return null;
 
+  const hasVariantSpecificValues = Boolean(
+    selectedVariantId && specifications.some((spec) => spec.variant_id === selectedVariantId),
+  );
+
   const groups = new Map<string, ProductSpecification[]>();
   for (const spec of visibleSpecifications) {
     const title = groupForSpecification(spec.key);
@@ -49,7 +53,15 @@ export function SpecificationsTable({ specifications }: { specifications: Produc
     .filter((group) => group.items.length > 0);
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="space-y-3">
+      {selectedVariantId ? (
+        <p className="text-xs text-slate-500" aria-live="polite">
+          {hasVariantSpecificValues
+            ? "Specifications below combine shared product details with values for the selected configuration."
+            : "Specifications below show shared product details. No separate specification values are listed for this configuration."}
+        </p>
+      ) : null}
+      <div className="grid gap-4 md:grid-cols-2">
       {orderedGroups.map((group) => (
         <section key={group.title} aria-label={group.title} className="overflow-hidden rounded-xl border border-surface-border bg-white">
           <h3 className="border-b border-surface-border bg-surface-muted px-4 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-navy-950">
@@ -72,6 +84,7 @@ export function SpecificationsTable({ specifications }: { specifications: Produc
           </table>
         </section>
       ))}
+      </div>
     </div>
   );
 }
