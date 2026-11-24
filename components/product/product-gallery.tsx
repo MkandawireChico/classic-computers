@@ -107,7 +107,7 @@ export function ProductGallery({ images, productName, productId, variants = [] }
           <span className="pointer-events-none absolute bottom-3 left-3 z-[2] rounded-full border border-white/80 bg-white/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600 shadow-sm opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
             Click to enlarge
           </span>
-          {selectedVariantHasImages ? (
+          {selectedVariantId && active!.variant_id === selectedVariantId ? (
             <span className="pointer-events-none absolute left-3 top-3 z-[2] rounded-full bg-navy-950/85 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white">
               {selectedVariantName}
             </span>
