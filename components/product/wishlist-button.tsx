@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
@@ -27,6 +27,11 @@ export function WishlistButton({
     ? initialSavedVariantIds.includes(variantId)
     : initialProductLevelSaved;
   const inWishlist = savedOverrides[entryKey] ?? initiallySaved;
+
+  // Clear feedback from the previous configuration when the selection changes.
+  useEffect(() => {
+    setError(null);
+  }, [entryKey]);
 
   async function handleClick() {
     if (isPending) return;
