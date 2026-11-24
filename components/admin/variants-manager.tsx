@@ -108,6 +108,25 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
     if (failures.length) setError(failures.join(" "));
   }
 
+  function beginDuplicate(variantId: string) {
+    const variant = product.variants.find((item) => item.id === variantId);
+    if (!variant) return;
+    setError(null);
+    setNotice("Configuration copied into the new-variant form. Enter a unique SKU and confirm the stock count. Photos and stock are not copied.");
+    setEditingVariantId(null);
+    setNewVariant({
+      sku: "",
+      name: `${variant.name} (copy)`,
+      price: variant.price,
+      salePrice: variant.sale_price === null ? "" : String(variant.sale_price),
+      initialQuantity: 0,
+      isDefault: false,
+    });
+    setNewVariantImages([]);
+    if (newVariantImagesRef.current) newVariantImagesRef.current.value = "";
+    setShowNew(true);
+  }
+
   function beginEdit(variantId: string) {
     const variant = product.variants.find((item) => item.id === variantId);
     if (!variant) return;
@@ -354,6 +373,14 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                       className="min-h-11 rounded px-3 text-xs font-semibold text-brand-700 hover:bg-brand-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Edit
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isPending}
+                      onClick={() => beginDuplicate(v.id)}
+                      className="min-h-11 rounded px-3 text-xs font-semibold text-brand-700 hover:bg-brand-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      Duplicate
                     </button>
                     {!v.is_default ? (
                       <button
