@@ -340,37 +340,43 @@ export async function saveProductSpecifications(
   const d = parsed.data;
   const supabase = createClient();
 
-  let savedCount = 0;
-  for (const item of d.values) {
-    try {
-      await saveSpecificationRow(supabase, item.productId, item.variantId ?? null, item.specDefinitionId, item.value);
-      savedCount += 1;
-    } catch (error) {
-      return fail(`Could not save specification: ${error instanceof Error ? error.message : "Unknown error"}`);
-    }
-  }
+  // Run independent specification writes concurrently. The previous sequential
+  // loop made each field wait for several network round trips, which became
+  // noticeably slow on products with many specification definitions.
+  const saveResults = await Promise.all(
+    d.values.map(async (item) => {
+      try {
+        await saveSpecificationRow(supabase, item.productId, item.variantId ?? null, item.specDefinitionId, item.value);
+        return null;
+      } catch (error) {
+        return error instanceof Error ? error.message : "Unknown error";
+      }
+    }),
+  );
+  const saveError = saveResults.find((message): message is string => message !== null);
+  if (saveError) return fail(`Could not save specification: ${saveError}`);
 
-  let deletedCount = 0;
-  for (const item of d.cleared) {
-    let query = (supabase.from("product_specifications") as any)
-      .delete()
-      .eq("product_id", item.productId)
-      .eq("spec_definition_id", item.specDefinitionId);
+  const deleteResults = await Promise.all(
+    d.cleared.map(async (item) => {
+      let query = (supabase.from("product_specifications") as any)
+        .delete()
+        .eq("product_id", item.productId)
+        .eq("spec_definition_id", item.specDefinitionId);
 
-    if (item.variantId === null || item.variantId === undefined) {
-      query = query.is("variant_id", null);
-    } else {
-      query = query.eq("variant_id", item.variantId);
-    }
+      if (item.variantId === null || item.variantId === undefined) {
+        query = query.is("variant_id", null);
+      } else {
+        query = query.eq("variant_id", item.variantId);
+      }
 
-    const { error } = await query;
-    if (error) {
-      return fail(`Could not remove specification: ${error.message}`);
-    }
-    deletedCount += 1;
-  }
+      const { error } = await query;
+      return error?.message ?? null;
+    }),
+  );
+  const deleteError = deleteResults.find((message): message is string => message !== null);
+  if (deleteError) return fail(`Could not remove specification: ${deleteError}`);
 
-  return { success: true, data: { savedCount, deletedCount } };
+  return { success: true, data: { savedCount: d.values.length, deletedCount: d.cleared.length } };
 }
 
 export async function deleteSpecificationValue(id: string): Promise<ServiceResult> {
