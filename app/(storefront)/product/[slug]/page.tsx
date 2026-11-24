@@ -168,7 +168,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           <span aria-current="page" className="min-w-0 break-words text-slate-600">{product.name}</span>
         </nav>
 
-        <ProductVariantProvider initialVariantId={schemaVariant?.id ?? null}>
+        <ProductVariantProvider initialVariantId={schemaVariant?.id ?? null} availableVariantIds={activeSchemaVariants.map((variant) => variant.id)}>
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:gap-8 xl:gap-10">
           <div className="min-w-0">
             <div className="overflow-hidden rounded-2xl border border-surface-border bg-white p-2.5 shadow-sm sm:rounded-3xl sm:p-5">
