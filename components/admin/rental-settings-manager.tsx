@@ -124,23 +124,27 @@ function RentalConfigurationForm({
     };
 
     startTransition(async () => {
-      const result = await saveRentalConfigurationAction({
-        productId,
-        variantId: target.variantId,
-        isAvailable,
-        dailyRate: amount("dailyRate"),
-        weeklyRate: amount("weeklyRate"),
-        monthlyRate: amount("monthlyRate"),
-        depositAmount: amount("depositAmount"),
-      });
+      try {
+        const result = await saveRentalConfigurationAction({
+          productId,
+          variantId: target.variantId,
+          isAvailable,
+          dailyRate: amount("dailyRate"),
+          weeklyRate: amount("weeklyRate"),
+          monthlyRate: amount("monthlyRate"),
+          depositAmount: amount("depositAmount"),
+        });
 
-      if (!result.success) {
-        setError(result.error);
-        return;
+        if (!result.success) {
+          setError(result.error);
+          return;
+        }
+
+        setSaved(true);
+        router.refresh();
+      } catch {
+        setError("Rental settings could not be saved. Check your connection and try again.");
       }
-
-      setSaved(true);
-      router.refresh();
     });
   }
 
@@ -166,7 +170,11 @@ function RentalConfigurationForm({
           type="checkbox"
           checked={isAvailable}
           disabled={isPending || (target.variantId !== null && target.status !== "active" && !isAvailable)}
-          onChange={(event) => setIsAvailable(event.target.checked)}
+          onChange={(event) => {
+            setIsAvailable(event.target.checked);
+            setSaved(false);
+            setError(null);
+          }}
           className="h-5 w-5 rounded border-surface-border text-brand-600 focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
         />
         Available for rental
