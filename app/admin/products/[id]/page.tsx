@@ -51,6 +51,14 @@ export default async function EditProductPage({ params }: { params: { id: string
         isDefault: true,
       }];
 
+  const editorSections = [
+    { href: "#product-information", label: "Details" },
+    { href: "#product-variants", label: `Configurations (${product.variants.length})` },
+    { href: "#product-rentals", label: "Rental" },
+    { href: "#product-specifications", label: "Specifications" },
+    { href: "#product-images", label: "Photos" },
+  ];
+
   return (
     <main className="space-y-6">
       <AdminDetailHeader
@@ -61,66 +69,90 @@ export default async function EditProductPage({ params }: { params: { id: string
         backLabel="Back to products"
       />
 
-      <Card aria-label="Product information">
-        <CardHeader>
-          <CardTitle>Product information</CardTitle>
-        </CardHeader>
-        <ProductForm
-          initial={{
-            id: product.id,
-            name: product.name,
-            slug: product.slug,
-            sku: product.sku,
-            brandId: product.brand_id,
-            categoryId: product.category_id,
-            productType: product.product_type,
-            condition: product.condition,
-            description: product.description,
-            basePrice: product.base_price,
-            salePrice: product.sale_price,
-            warrantyText: product.warranty_text,
-            status: product.status,
-            isFeatured: product.is_featured,
-            seoTitle: product.seo_title,
-            seoDescription: product.seo_description,
-          }}
-          brands={brands}
-          categories={categories}
-        />
-      </Card>
+      <nav aria-label="Product editor sections" className="sticky top-2 z-30 -mx-1 overflow-x-auto rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-sm backdrop-blur">
+        <div className="flex min-w-max gap-2">
+          {editorSections.map((section) => (
+            <a
+              key={section.href}
+              href={section.href}
+              className="inline-flex min-h-10 items-center rounded-xl px-3 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            >
+              {section.label}
+            </a>
+          ))}
+        </div>
+      </nav>
 
-      <Card aria-label="Product variants">
-        <CardHeader>
-          <CardTitle>Variants</CardTitle>
-        </CardHeader>
-        <VariantsManager product={product} />
-      </Card>
+      <section id="product-information" aria-label="Product information" className="scroll-mt-24">
+        <Card>
+          <CardHeader>
+            <CardTitle>Product information</CardTitle>
+          </CardHeader>
+          <ProductForm
+            initial={{
+              id: product.id,
+              name: product.name,
+              slug: product.slug,
+              sku: product.sku,
+              brandId: product.brand_id,
+              categoryId: product.category_id,
+              productType: product.product_type,
+              condition: product.condition,
+              description: product.description,
+              basePrice: product.base_price,
+              salePrice: product.sale_price,
+              warrantyText: product.warranty_text,
+              status: product.status,
+              isFeatured: product.is_featured,
+              seoTitle: product.seo_title,
+              seoDescription: product.seo_description,
+            }}
+            brands={brands}
+            categories={categories}
+          />
+        </Card>
+      </section>
 
-      <Card aria-label="Product rental settings">
-        <CardHeader>
-          <CardTitle>Rental Settings</CardTitle>
-        </CardHeader>
-        <RentalSettingsManager
-          productId={product.id}
-          targets={rentalTargets}
-          configurations={rentalConfigurations}
-          canManage={canManageRentals}
-        />
-      </Card>
+      <section id="product-variants" aria-label="Product configurations" className="scroll-mt-24">
+        <Card>
+          <CardHeader>
+            <CardTitle>Configurations and stock</CardTitle>
+          </CardHeader>
+          <VariantsManager product={product} />
+        </Card>
+      </section>
 
-      <Card aria-label="Product specifications">
-        <CardHeader>
-          <CardTitle>Specifications</CardTitle>
-        </CardHeader>
-        <SpecificationsManager product={product} specDefinitions={specDefinitions as any} />
-      </Card>
+      <section id="product-rentals" aria-label="Product rental settings" className="scroll-mt-24">
+        <Card>
+          <CardHeader>
+            <CardTitle>Rental settings</CardTitle>
+          </CardHeader>
+          <RentalSettingsManager
+            productId={product.id}
+            targets={rentalTargets}
+            configurations={rentalConfigurations}
+            canManage={canManageRentals}
+          />
+        </Card>
+      </section>
 
-      <Card aria-label="Product images">
-        <CardHeader>
-          <CardTitle>Images</CardTitle>
-        </CardHeader>
-        <ImagesManager product={product} />
-      </Card>
+      <section id="product-specifications" aria-label="Product specifications" className="scroll-mt-24">
+        <Card>
+          <CardHeader>
+            <CardTitle>Specifications</CardTitle>
+          </CardHeader>
+          <SpecificationsManager product={product} specDefinitions={specDefinitions as any} />
+        </Card>
+      </section>
+
+      <section id="product-images" aria-label="Product photos" className="scroll-mt-24">
+        <Card>
+          <CardHeader>
+            <CardTitle>Product photos</CardTitle>
+          </CardHeader>
+          <ImagesManager product={product} />
+        </Card>
+      </section>
     </main>
   );
 }
