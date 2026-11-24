@@ -14,9 +14,12 @@ export function ProductGallery({ images, productName, productId, variants = [] }
     const selectedVariantImages = selectedVariantId
       ? images.filter((image) => image.variant_id === selectedVariantId)
       : [];
+    // Never show another configuration's photos as a fallback. When a
+    // selected variant has no dedicated photos, shared product photos remain
+    // the only safe fallback.
     if (selectedVariantImages.length > 0) return [...productImages, ...selectedVariantImages];
     if (productImages.length > 0) return productImages;
-    return images;
+    return selectedVariantId ? [] : images.filter((image) => image.variant_id === null);
   }, [images, selectedVariantId]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
