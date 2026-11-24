@@ -116,7 +116,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
     setEditingVariantId(null);
     setNewVariant({
       sku: "",
-      name: `${variant.name} (copy)`,
+      name: `${variant.name.slice(0, 153).trimEnd()} (copy)`,
       price: variant.price,
       salePrice: variant.sale_price === null ? "" : String(variant.sale_price),
       initialQuantity: 0,
