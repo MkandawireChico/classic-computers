@@ -34,6 +34,39 @@ export async function toggleWishlist(
   if (!customerId) return { success: false, error: "Sign in to use your wishlist." };
 
   const supabase = createClient();
+
+  // Revalidate the selected configuration on the server. Client-side
+  // selection is not trusted because a configuration may be discontinued
+  // or removed after the product page has loaded.
+  const { data: product, error: productError } = await (supabase
+    .from("products") as any)
+    .select("id, status")
+    .eq("id", productId)
+    .maybeSingle();
+
+  if (productError) {
+    return { success: false, error: "Could not verify this product. Please try again." };
+  }
+  if (!product || product.status !== "published") {
+    return { success: false, error: "This product is no longer available." };
+  }
+
+  if (variantId) {
+    const { data: variant, error: variantError } = await (supabase
+      .from("product_variants") as any)
+      .select("id, product_id, status")
+      .eq("id", variantId)
+      .eq("product_id", productId)
+      .maybeSingle();
+
+    if (variantError) {
+      return { success: false, error: "Could not verify this configuration. Please try again." };
+    }
+    if (!variant || variant.status !== "active") {
+      return { success: false, error: "This configuration is no longer available. Refresh the page and select an active configuration." };
+    }
+  }
+
   const wishlistId = await getOrCreateWishlistId(customerId);
 
   const { data: existing, error: lookupError } = await (supabase.from("wishlist_items") as any)
