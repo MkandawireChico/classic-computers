@@ -58,8 +58,12 @@ export function RentalSettingsManager({
                 <p className="text-xs text-gray-500">Inventory on hand: {target.inventoryQuantity}</p>
               </div>
               {configuration ? (
-                <span className={`text-sm font-semibold ${configuration.is_available ? "text-status-success" : "text-gray-500"}`}>
-                  {configuration.is_available ? "Available for rental" : "Not available for rental"}
+                <span className={`text-sm font-semibold ${configuration.is_available && (target.variantId === null || target.status === "active") ? "text-status-success" : "text-gray-500"}`}>
+                  {configuration.is_available && target.variantId !== null && target.status !== "active"
+                    ? "Configured, but variant inactive"
+                    : configuration.is_available
+                      ? "Available for rental"
+                      : "Not available for rental"}
                 </span>
               ) : (
                 <span role="status" className="text-sm text-gray-600">Not configured for rental</span>
