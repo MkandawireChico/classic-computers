@@ -198,6 +198,25 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
     });
   }
 
+  const visibleVariants = product.variants.filter((variant) => {
+    const term = variantSearch.trim().toLowerCase();
+    return !term || variant.name.toLowerCase().includes(term) || variant.sku.toLowerCase().includes(term);
+  });
+  const stockCounts = product.variants.reduce(
+    (counts, variant) => {
+      if (variant.status !== "active") counts.inactive += 1;
+      if (variant.inventory) {
+        const available = Math.max(0, variant.inventory.quantity_on_hand - variant.inventory.quantity_reserved);
+        if (available <= 0) counts.out += 1;
+        else if (available <= variant.inventory.low_stock_threshold) counts.low += 1;
+      } else {
+        counts.missing += 1;
+      }
+      return counts;
+    },
+    { low: 0, out: 0, inactive: 0, missing: 0 },
+  );
+
   return (
     <div aria-busy={isPending} className="space-y-3">
       {error ? <div role="alert"><Alert variant="danger">{error}</Alert></div> : null}
