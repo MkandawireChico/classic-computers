@@ -182,7 +182,7 @@ export function PurchasePanel({
                 status === "in_stock" ? " · In stock" : " · Availability unconfirmed";
               return (
                 <option key={variant.id} value={variant.id}>
-                  {variant.name} — {priceLabel}{availabilityLabel}
+                  {variant.name} · {variant.sku} — {priceLabel}{availabilityLabel}
                 </option>
               );
             })}
