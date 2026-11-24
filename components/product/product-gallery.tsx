@@ -98,7 +98,7 @@ export function ProductGallery({ images, productName, productId, variants = [] }
           <Image
             key={active!.id}
             src={getPublicStorageUrl("product-images", active!.storage_path)}
-            alt={active!.alt_text?.trim() || productName}
+            alt={active!.alt_text?.trim() || (active!.variant_id ? productName + " " + selectedVariantName : productName)}
             fill
             priority
             sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(100vw - 3rem), (max-width: 1279px) 52vw, 600px"
@@ -201,7 +201,7 @@ export function ProductGallery({ images, productName, productId, variants = [] }
             <Image
               key={active!.id + "-lightbox"}
               src={getPublicStorageUrl("product-images", active!.storage_path)}
-              alt={active!.alt_text?.trim() || productName}
+              alt={active!.alt_text?.trim() || (active!.variant_id ? productName + " " + selectedVariantName : productName)}
               fill
               sizes="100vw"
               className="object-contain"
