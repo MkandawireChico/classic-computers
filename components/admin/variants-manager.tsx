@@ -202,7 +202,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
       {error ? <div role="alert"><Alert variant="danger">{error}</Alert></div> : null}
       {notice ? <div role="status" aria-live="polite"><Alert variant="success">{notice}</Alert></div> : null}
 
-      <p className="text-xs leading-5 text-gray-500">The storefront uses the lowest-priced active configuration as the product starting price. Product base price applies only when no active configurations exist.</p>
+      <p className="text-xs leading-5 text-gray-500">The storefront uses the lowest-priced active configuration as the product starting price. Stock health below uses available units after reservations and each configuration’s saved reorder threshold.</p>
 
       {product.variants.length === 0 ? (
         <p role="status" className="text-sm text-gray-500">
@@ -218,7 +218,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                 <th scope="col" className="p-2">Photos</th>
                 <th scope="col" className="p-2">SKU</th>
                 <th scope="col" className="p-2">Price</th>
-                <th scope="col" className="p-2">Stock</th>
+                <th scope="col" className="p-2">Stock health</th>
                 <th scope="col" className="p-2">Status</th>
                 <th scope="col" className="p-2"><span className="sr-only">Actions</span></th>
               </tr>
@@ -251,7 +251,25 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                     {formatMoney(v.sale_price ?? v.price)}
                     {v.sale_price ? <span className="ml-1 text-xs text-gray-400 line-through">{formatMoney(v.price)}</span> : null}
                   </td>
-                  <td className="p-2">{v.inventory?.quantity_on_hand ?? "—"}</td>
+                  <td className="p-2">
+                    {v.inventory ? (() => {
+                      const available = Math.max(0, v.inventory.quantity_on_hand - v.inventory.quantity_reserved);
+                      const threshold = v.inventory.low_stock_threshold;
+                      const stockStatus = available <= 0 ? "Out of stock" : available <= threshold ? "Low stock" : "In stock";
+                      const stockVariant = available <= 0 ? "danger" : available <= threshold ? "warning" : "success";
+                      return (
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-semibold tabular-nums text-navy-900">{available} available</span>
+                            <Badge variant={stockVariant}>{stockStatus}</Badge>
+                          </div>
+                          <p className="text-[11px] text-slate-500">
+                            {v.inventory.quantity_on_hand} on hand · {v.inventory.quantity_reserved} reserved · Alert at {threshold}
+                          </p>
+                        </div>
+                      );
+                    })() : <Badge variant="neutral">No inventory record</Badge>}
+                  </td>
                   <td className="p-2">
                     <Badge variant={v.status === "active" ? "success" : "neutral"}>{v.status}</Badge>
                   </td>
