@@ -116,7 +116,7 @@ export interface AdminProductDetail {
     sale_price: number | null;
     is_default: boolean;
     status: string;
-    inventory: { id: string; quantity_on_hand: number; status: string } | null;
+    inventory: { id: string; quantity_on_hand: number; quantity_reserved: number; low_stock_threshold: number; status: string } | null;
   }>;
   images: Array<{
     id: string;
@@ -153,7 +153,7 @@ export async function getAdminProductById(id: string): Promise<AdminProductDetai
         id, spec_definition_id, variant_id, value,
         specification_definitions ( key, label )
       ),
-      inventory ( id, quantity_on_hand, status, variant_id )
+      inventory ( id, quantity_on_hand, quantity_reserved, low_stock_threshold, status, variant_id )
     `)
     .eq("id", id)
     .maybeSingle();
