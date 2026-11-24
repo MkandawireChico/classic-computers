@@ -59,8 +59,17 @@ export async function updateCartItemQuantity(input: unknown): Promise<CartAction
     if (error.message?.includes("exceeds available stock")) {
       return { success: false, error: "The requested quantity exceeds available stock." };
     }
-    if (error.message?.includes("not found") || error.message?.includes("not available")) {
-      return { success: false, error: "Item not found in your cart." };
+    if (error.message?.includes("configuration is no longer available")) {
+      return { success: false, error: "This configuration is no longer available. Remove it from your cart and choose an active configuration." };
+    }
+    if (error.message?.includes("product is no longer available")) {
+      return { success: false, error: "This product is no longer available. Remove it from your cart." };
+    }
+    if (error.message?.includes("currently out of stock") || error.message?.includes("No inventory record")) {
+      return { success: false, error: "This item is no longer available in the requested quantity. Review your cart before continuing." };
+    }
+    if (error.message?.includes("not found") || error.message?.includes("not available") || error.message?.includes("Cart is not available")) {
+      return { success: false, error: "Item not found in your cart. Refresh the page and try again." };
     }
     console.error("Atomic cart quantity update failed:", { code: error.code, message: error.message });
     return { success: false, error: "Could not update quantity. Please try again." };
