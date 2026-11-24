@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { saveProductSpecificationsAction } from "@/app/admin/products/actions";
@@ -15,6 +15,17 @@ interface SpecDef {
   display_order: number;
 }
 
+type SpecValue = {
+  productId: string;
+  variantId: string | null;
+  specDefinitionId: string;
+  value: string;
+};
+
+function fieldKey(variantId: string | null, definitionId: string) {
+  return `${variantId ?? "product"}:${definitionId}`;
+}
+
 export function SpecificationsManager({
   product,
   specDefinitions,
@@ -22,102 +33,146 @@ export function SpecificationsManager({
   product: AdminProductDetail;
   specDefinitions: SpecDef[];
 }) {
-  const [values, setValues] = useState<Record<string, string>>({});
+  const initialValues = useMemo(() => {
+    const values: Record<string, string> = {};
+    for (const spec of product.specifications) {
+      values[fieldKey(spec.variant_id, spec.spec_definition_id)] = spec.value;
+    }
+    return values;
+  }, [product.specifications]);
+  const [values, setValues] = useState<Record<string, string>>(initialValues);
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const existingByDefId = new Map(
-      product.specifications.filter((s) => s.variant_id === null).map((s) => [s.spec_definition_id, s]),
-    );
+  const groups = [
+    { id: null, title: "General product specifications", description: "Shared details which apply to every configuration." },
+    ...product.variants.map((variant) => ({
+      id: variant.id,
+      title: variant.name,
+      description: `Configuration-specific details for SKU ${variant.sku}.`,
+    })),
+  ];
 
-    setValues(
-      Object.fromEntries(specDefinitions.map((def) => [def.id, existingByDefId.get(def.id)?.value ?? ""])),
-    );
-  }, [product.specifications, specDefinitions]);
+  function getCurrentValue(variantId: string | null, definitionId: string) {
+    return values[fieldKey(variantId, definitionId)] ?? "";
+  }
+
+  function setFieldValue(variantId: string | null, definitionId: string, value: string) {
+    setValues((current) => ({ ...current, [fieldKey(variantId, definitionId)]: value }));
+    setSaveMessage(null);
+  }
 
   async function handleSave() {
     if (isSaving) return;
-
-    const saveValues: Array<{ productId: string; variantId: string | null; specDefinitionId: string; value: string }> = [];
+    const saveValues: SpecValue[] = [];
     const cleared: Array<{ productId: string; variantId: string | null; specDefinitionId: string }> = [];
 
-    for (const def of specDefinitions) {
-      const value = (values[def.id] ?? "").trim();
-      const existing = product.specifications.find(
-        (spec) => spec.spec_definition_id === def.id && spec.variant_id === null,
-      );
-
-      if (value) {
-        saveValues.push({
-          productId: product.id,
-          variantId: null,
-          specDefinitionId: def.id,
-          value,
-        });
-      } else if (existing) {
-        cleared.push({
-          productId: product.id,
-          variantId: null,
-          specDefinitionId: def.id,
-        });
+    for (const group of groups) {
+      for (const definition of specDefinitions) {
+        const value = getCurrentValue(group.id, definition.id).trim();
+        const existing = product.specifications.some(
+          (spec) => spec.variant_id === group.id && spec.spec_definition_id === definition.id,
+        );
+        if (value) {
+          saveValues.push({
+            productId: product.id,
+            variantId: group.id,
+            specDefinitionId: definition.id,
+            value,
+          });
+        } else if (existing) {
+          cleared.push({ productId: product.id, variantId: group.id, specDefinitionId: definition.id });
+        }
       }
     }
 
     setSaveError(null);
     setSaveMessage(null);
     setIsSaving(true);
-
-    const result = await saveProductSpecificationsAction({
-      productId: product.id,
-      values: saveValues,
-      cleared,
-    });
-
-    setIsSaving(false);
-
-    if (!result.success) {
-      setSaveError(result.error);
-      return;
+    try {
+      const result = await saveProductSpecificationsAction({
+        productId: product.id,
+        values: saveValues,
+        cleared,
+      });
+      if (!result.success) {
+        setSaveError(result.error);
+        return;
+      }
+      setSaveMessage(`Saved ${result.data.savedCount} specification value(s) and removed ${result.data.deletedCount} cleared value(s).`);
+    } catch {
+      setSaveError("Specifications could not be saved. Check your connection and try again.");
+    } finally {
+      setIsSaving(false);
     }
-
-    setSaveMessage("Specifications saved successfully.");
   }
 
   if (specDefinitions.length === 0) {
     return (
-      <p role="status" className="text-sm text-gray-500">
-        No specification fields are defined for this product type yet — add them via a migration
-        (specification_definitions) or the future spec-definition admin screen.
-      </p>
+      <Alert variant="warning">
+        No specification fields are configured for this product type. Add definitions to the specification_definitions table before entering product specifications.
+      </Alert>
     );
   }
 
   return (
-    <div aria-busy={isSaving} className="space-y-3">
+    <div aria-busy={isSaving} className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p className="text-sm font-medium text-slate-800">Manage shared and configuration-specific details</p>
+          <p className="mt-1 text-xs text-slate-500">Save all sections together. Leave a field blank to remove its saved value.</p>
+        </div>
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{specDefinitions.length} fields · {groups.length} sections</span>
+      </div>
+
       {saveError ? <div role="alert" aria-live="assertive"><Alert variant="danger">{saveError}</Alert></div> : null}
       {saveMessage ? <div role="status" aria-live="polite"><Alert variant="success">{saveMessage}</Alert></div> : null}
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {specDefinitions.map((def) => (
-          <div key={def.id} className="space-y-1">
-            <label htmlFor={`product-spec-${def.id}`} className="text-sm font-medium text-gray-700">
-              {def.label} {def.unit ? <span className="text-xs text-gray-400">({def.unit})</span> : null}
-            </label>
-            <input
-              id={`product-spec-${def.id}`}
-              value={values[def.id] ?? ""}
-              onChange={(e) => setValues((v) => ({ ...v, [def.id]: e.target.value }))}
-              className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
-              disabled={isSaving}
-            />
+      {groups.map((group) => (
+        <section key={group.id ?? "product"} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 className="text-sm font-bold text-navy-950">{group.title}</h3>
+              <p className="mt-1 text-xs text-slate-500">{group.description}</p>
+            </div>
+            <span className="rounded-full bg-slate-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              {group.id === null ? "Shared" : "Variant"}
+            </span>
           </div>
-        ))}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {specDefinitions.map((definition) => {
+              const inputId = `product-spec-${group.id ?? "shared"}-${definition.id}`;
+              const value = getCurrentValue(group.id, definition.id);
+              return (
+                <div key={definition.id} className="min-w-0 space-y-1.5">
+                  <label htmlFor={inputId} className="block text-xs font-semibold text-slate-700">
+                    {definition.label}
+                    {definition.unit ? <span className="ml-1 font-normal text-slate-400">({definition.unit})</span> : null}
+                  </label>
+                  <input
+                    id={inputId}
+                    type={definition.data_type === "number" ? "number" : "text"}
+                    step={definition.data_type === "number" ? "any" : undefined}
+                    value={value}
+                    onChange={(event) => setFieldValue(group.id, definition.id, event.target.value)}
+                    disabled={isSaving}
+                    placeholder={definition.data_type === "boolean" ? "e.g. Yes or No" : `Enter ${definition.label.toLowerCase()}`}
+                    className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-navy-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:opacity-60"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3">
+        <p className="text-xs text-slate-500">One save updates shared and variant specifications.</p>
+        <Button size="sm" onClick={handleSave} isLoading={isSaving} disabled={isSaving}>
+          {isSaving ? "Saving specifications…" : "Save all specifications"}
+        </Button>
       </div>
-      <Button size="sm" onClick={handleSave} isLoading={isSaving} disabled={isSaving}>
-        {isSaving ? "Saving..." : "Save specifications"}
-      </Button>
     </div>
   );
 }
