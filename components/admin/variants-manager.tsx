@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,8 @@ import type { AdminProductDetail } from "@/lib/data/admin/products";
 
 export function VariantsManager({ product }: { product: AdminProductDetail }) {
   const router = useRouter();
+  const newVariantImagesRef = useRef<HTMLInputElement>(null);
+  const [newVariantImages, setNewVariantImages] = useState<File[]>([]);
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -44,9 +46,34 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
         setError(result.error);
         return;
       }
-      setNotice("Variant added successfully.");
+      const selectedImages = [...newVariantImages];
+      let uploadedImages = 0;
+      const imageFailures: string[] = [];
+      for (const file of selectedImages) {
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+          imageFailures.push(`${file.name}: choose JPEG, PNG or WebP up to 5MB.`);
+          continue;
+        }
+        const formData = new FormData();
+        formData.set("productId", product.id);
+        formData.set("variantId", result.data.id);
+        formData.set("altText", `${product.name} ${newVariant.name}`);
+        formData.set("file", file);
+        const imageResult = await uploadProductImageAction(formData);
+        if (imageResult.success) uploadedImages += 1;
+        else imageFailures.push(`${file.name}: ${imageResult.error}`);
+      }
+
+      setNotice(
+        imageFailures.length
+          ? `Variant created. ${uploadedImages} photo(s) uploaded; ${imageFailures.length} photo(s) need attention.`
+          : `Variant created successfully${uploadedImages ? ` with ${uploadedImages} photo(s)` : ""}.`,
+      );
+      if (imageFailures.length) setError(imageFailures.join(" "));
       setShowNew(false);
       setNewVariant({ sku: "", name: "", price: product.base_price, salePrice: "", initialQuantity: 0, isDefault: false });
+      setNewVariantImages([]);
+      if (newVariantImagesRef.current) newVariantImagesRef.current.value = "";
       router.refresh();
     });
   }
@@ -484,9 +511,24 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
               />
             </div>
           </div>
+          <div className="space-y-1">
+            <label htmlFor="variant-images" className="block text-sm font-medium text-gray-800">Configuration photos (optional)</label>
+            <input
+              ref={newVariantImagesRef}
+              id="variant-images"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              disabled={isPending}
+              onChange={(event) => setNewVariantImages(Array.from(event.target.files ?? []))}
+              className="block min-h-11 w-full rounded-card border border-surface-border bg-white p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:text-xs file:font-semibold"
+            />
+            <p className="text-xs text-slate-500">JPEG, PNG or WebP. Maximum 5MB per photo. Photos attach to this configuration only.</p>
+            {newVariantImages.length ? <p className="text-xs font-medium text-brand-700">{newVariantImages.length} photo(s) selected</p> : null}
+          </div>
           <div className="flex gap-2">
             <Button type="submit" size="sm" isLoading={isPending}>
-              Add variant
+              Add variant{newVariantImages.length ? " and upload photos" : ""}
             </Button>
             <Button type="button" size="sm" variant="ghost" onClick={() => setShowNew(false)} disabled={isPending}>
               Cancel
