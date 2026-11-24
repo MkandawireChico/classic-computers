@@ -102,10 +102,12 @@ export function ProductForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="max-w-2xl space-y-4">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="max-w-5xl space-y-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="space-y-6">
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Product identity</h3><p className="mt-1 text-xs leading-5 text-slate-500">Set the product name, web address and internal stock reference.</p></div>
         <div className="space-y-1 sm:col-span-2">
           <label htmlFor="product-name" className="text-sm font-medium text-slate-700">Name</label>
           <input
@@ -151,6 +153,10 @@ export function ProductForm({
           />
         </div>
 
+        </section>
+
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Classification and publishing</h3><p className="mt-1 text-xs leading-5 text-slate-500">Organise the catalogue and control how customers see this listing.</p></div>
         <div className="space-y-1">
           <label htmlFor="product-brand" className="text-sm font-medium text-slate-700">Brand</label>
           <select
@@ -234,6 +240,10 @@ export function ProductForm({
           </select>
         </div>
 
+        </section>
+
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Pricing</h3><p className="mt-1 text-xs leading-5 text-slate-500">Enter the standard price and an optional promotional price in MWK.</p></div>
         <div className="space-y-1">
           <label htmlFor="product-base-price" className="text-sm font-medium text-slate-700">Base price (MWK)</label>
           <input
@@ -273,6 +283,10 @@ export function ProductForm({
           Featured on homepage
         </label>
 
+        </section>
+
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Product description and warranty</h3><p className="mt-1 text-xs leading-5 text-slate-500">Give customers useful information about the item, what is included and warranty coverage.</p></div>
         <div className="space-y-1 sm:col-span-2">
           <label htmlFor="product-description" className="text-sm font-medium text-slate-700">Description</label>
           <textarea
@@ -297,6 +311,10 @@ export function ProductForm({
           />
         </div>
 
+        </section>
+
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Search engine information</h3><p className="mt-1 text-xs leading-5 text-slate-500">Optional metadata used when search engines display this product.</p></div>
         <div className="space-y-1">
           <label htmlFor="product-seo-title" className="text-sm font-medium text-slate-700">SEO title (optional)</label>
           <input
@@ -319,11 +337,17 @@ export function ProductForm({
             className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
+        </section>
       </div>
 
-      <Button type="submit" isLoading={isPending}>
+      <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur">
+        <p className="text-xs text-slate-500">{isEdit ? "Your changes are saved when you select Save changes." : "Create the product first, then add configurations, specifications and photos."}</p>
+      </div>
+
+      <Button type="submit" isLoading={isPending} disabled={isPending}>
         {isEdit ? "Save changes" : "Create product"}
       </Button>
+      </div>
     </form>
   );
 }
