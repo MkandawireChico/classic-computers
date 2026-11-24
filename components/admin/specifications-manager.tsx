@@ -71,6 +71,30 @@ export function SpecificationsManager({
     setSaveError(null);
   }
 
+  const sharedValuesToCopy = specDefinitions.filter((definition) => {
+    const sharedValue = getCurrentValue(null, definition.id).trim();
+    if (!sharedValue) return false;
+    return product.variants.some((variant) => !getCurrentValue(variant.id, definition.id).trim());
+  });
+
+  function copySharedValuesToEmptyVariants() {
+    if (isSaving || sharedValuesToCopy.length === 0) return;
+    setValues((current) => {
+      const next = { ...current };
+      for (const variant of product.variants) {
+        for (const definition of specDefinitions) {
+          const source = (current[fieldKey(null, definition.id)] ?? "").trim();
+          const targetKey = fieldKey(variant.id, definition.id);
+          const target = (current[targetKey] ?? "").trim();
+          if (source && !target) next[targetKey] = source;
+        }
+      }
+      return next;
+    });
+    setSaveMessage(null);
+    setSaveError(null);
+  }
+
   async function handleSave() {
     if (isSaving) return;
     const saveValues: SpecValue[] = [];
@@ -139,6 +163,26 @@ export function SpecificationsManager({
 
       {saveError ? <div role="alert" aria-live="assertive"><Alert variant="danger">{saveError}</Alert></div> : null}
       {saveMessage ? <div role="status" aria-live="polite"><Alert variant="success">{saveMessage}</Alert></div> : null}
+
+      {product.variants.length > 0 ? (
+        <div className="flex flex-col gap-3 rounded-2xl border border-brand-100 bg-brand-50/50 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-navy-950">Reuse shared specifications</p>
+            <p className="mt-1 text-xs leading-5 text-slate-600">
+              Copy shared values into blank fields across all configurations. Existing configuration-specific values stay unchanged.
+            </p>
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={copySharedValuesToEmptyVariants}
+            disabled={isSaving || sharedValuesToCopy.length === 0}
+          >
+            Copy to empty fields
+          </Button>
+        </div>
+      ) : null}
 
       {groups.map((group) => {
         const completedCount = specDefinitions.filter(
