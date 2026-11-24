@@ -9,6 +9,7 @@ import { Alert } from "@/components/ui/alert";
 import { formatMoney } from "@/lib/format/money";
 import { getPublicStorageUrl } from "@/lib/storage";
 import { createVariantAction, updateVariantAction, deactivateVariantAction, uploadProductImageAction } from "@/app/admin/products/actions";
+import { adjustInventoryAction } from "@/app/admin/inventory/actions";
 import type { AdminProductDetail } from "@/lib/data/admin/products";
 
 export function VariantsManager({ product }: { product: AdminProductDetail }) {
@@ -19,6 +20,9 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
   const [showNew, setShowNew] = useState(false);
   const [newVariant, setNewVariant] = useState({ sku: "", name: "", price: product.base_price, salePrice: "", initialQuantity: 0, isDefault: product.variants.length === 0 });
   const [uploadingVariantId, setUploadingVariantId] = useState<string | null>(null);
+  const [editingVariantId, setEditingVariantId] = useState<string | null>(null);
+  const [editDraft, setEditDraft] = useState({ sku: "", name: "", price: "", salePrice: "", stock: "" });
+  const [stockNote, setStockNote] = useState("Product configuration stock update");
 
   function handleCreate(e: React.FormEvent) {
     e.preventDefault();
@@ -74,6 +78,84 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
       router.refresh();
     }
     if (failures.length) setError(failures.join(" "));
+  }
+
+  function beginEdit(variantId: string) {
+    const variant = product.variants.find((item) => item.id === variantId);
+    if (!variant) return;
+    setError(null);
+    setNotice(null);
+    setEditingVariantId(variantId);
+    setEditDraft({
+      sku: variant.sku,
+      name: variant.name,
+      price: String(variant.price),
+      salePrice: variant.sale_price === null ? "" : String(variant.sale_price),
+      stock: String(variant.inventory?.quantity_on_hand ?? 0),
+    });
+  }
+
+  function handleSaveVariant(e: React.FormEvent) {
+    e.preventDefault();
+    const variant = product.variants.find((item) => item.id === editingVariantId);
+    if (!variant) return;
+    setError(null);
+    setNotice(null);
+    startTransition(async () => {
+      const result = await updateVariantAction({
+        id: variant.id,
+        productId: product.id,
+        sku: editDraft.sku,
+        name: editDraft.name,
+        price: Number(editDraft.price),
+        salePrice: editDraft.salePrice.trim() ? Number(editDraft.salePrice) : null,
+        status: variant.status,
+        isDefault: variant.is_default,
+      });
+      if (!result.success) {
+        setError(result.error);
+        return;
+      }
+      setNotice("Configuration details saved.");
+      setEditingVariantId(null);
+      router.refresh();
+    });
+  }
+
+  function handleSaveStock(e: React.FormEvent) {
+    e.preventDefault();
+    const variant = product.variants.find((item) => item.id === editingVariantId);
+    if (!variant?.inventory?.id) {
+      setError("No inventory record exists for this configuration.");
+      return;
+    }
+    const target = Number(editDraft.stock);
+    const current = variant.inventory.quantity_on_hand;
+    if (!Number.isInteger(target) || target < 0) {
+      setError("Enter a whole-number stock quantity of zero or more.");
+      return;
+    }
+    const delta = target - current;
+    if (delta === 0) {
+      setNotice("Stock is already at the entered quantity.");
+      return;
+    }
+    setError(null);
+    setNotice(null);
+    startTransition(async () => {
+      const result = await adjustInventoryAction({
+        inventoryId: variant.inventory!.id,
+        movementType: "adjustment",
+        quantityDelta: delta,
+        note: stockNote.trim() || "Variant stock adjustment",
+      });
+      if (!result.success) {
+        setError(result.error);
+        return;
+      }
+      setNotice("Stock quantity updated and recorded in the inventory movement ledger.");
+      router.refresh();
+    });
   }
 
   function handleDeactivate(id: string) {
@@ -174,6 +256,14 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                     <Badge variant={v.status === "active" ? "success" : "neutral"}>{v.status}</Badge>
                   </td>
                   <td className="p-2 space-x-2">
+                    <button
+                      type="button"
+                      disabled={isPending}
+                      onClick={() => beginEdit(v.id)}
+                      className="min-h-11 rounded px-3 text-xs font-semibold text-brand-700 hover:bg-brand-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      Edit
+                    </button>
                     {!v.is_default ? (
                       <button
                         type="button"
@@ -201,6 +291,62 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
           </table>
         </div>
       )}
+
+      {editingVariantId ? (
+        <section aria-labelledby="edit-variant-heading" className="space-y-4 rounded-card border border-brand-200 bg-brand-50/40 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="edit-variant-heading" className="text-sm font-semibold text-navy-900">Edit configuration</h3>
+              <p className="text-xs text-gray-600">Update the configuration details and record stock changes separately.</p>
+            </div>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setEditingVariantId(null)} disabled={isPending}>Close</Button>
+          </div>
+          <form onSubmit={handleSaveVariant} className="space-y-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="space-y-1">
+                <label htmlFor="edit-variant-name" className="block text-xs font-medium text-gray-700">Configuration name</label>
+                <input id="edit-variant-name" required maxLength={160} value={editDraft.name} onChange={(e) => setEditDraft((d) => ({ ...d, name: e.target.value }))} disabled={isPending} className="min-h-11 w-full rounded-lg border border-surface-border bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" />
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="edit-variant-sku" className="block text-xs font-medium text-gray-700">SKU</label>
+                <input id="edit-variant-sku" required maxLength={80} value={editDraft.sku} onChange={(e) => setEditDraft((d) => ({ ...d, sku: e.target.value }))} disabled={isPending} className="min-h-11 w-full rounded-lg border border-surface-border bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" />
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="edit-variant-price" className="block text-xs font-medium text-gray-700">Price (MWK)</label>
+                <input id="edit-variant-price" required type="number" min={0} step="1" value={editDraft.price} onChange={(e) => setEditDraft((d) => ({ ...d, price: e.target.value }))} disabled={isPending} className="min-h-11 w-full rounded-lg border border-surface-border bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" />
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="edit-variant-sale-price" className="block text-xs font-medium text-gray-700">Sale price (optional)</label>
+                <input id="edit-variant-sale-price" type="number" min={0} step="1" value={editDraft.salePrice} onChange={(e) => setEditDraft((d) => ({ ...d, salePrice: e.target.value }))} disabled={isPending} className="min-h-11 w-full rounded-lg border border-surface-border bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" />
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" size="sm" isLoading={isPending}>Save configuration</Button>
+              <Button type="button" size="sm" variant="outline" onClick={() => setEditingVariantId(null)} disabled={isPending}>Cancel</Button>
+            </div>
+          </form>
+          <div className="border-t border-surface-border pt-4">
+            <form onSubmit={handleSaveStock} className="space-y-3">
+              <div>
+                <h4 className="text-sm font-semibold text-navy-900">Stock quantity</h4>
+                <p className="text-xs text-gray-600">Current stock: {product.variants.find((item) => item.id === editingVariantId)?.inventory?.quantity_on_hand ?? 0}. Enter the new physical count. The difference is posted as an audited adjustment.</p>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <label htmlFor="edit-variant-stock" className="block text-xs font-medium text-gray-700">New quantity on hand</label>
+                  <input id="edit-variant-stock" required type="number" min={0} step="1" value={editDraft.stock} onChange={(e) => setEditDraft((d) => ({ ...d, stock: e.target.value }))} disabled={isPending || !product.variants.find((item) => item.id === editingVariantId)?.inventory?.id} className="min-h-11 w-full rounded-lg border border-surface-border bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" />
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="edit-variant-stock-note" className="block text-xs font-medium text-gray-700">Reason for adjustment</label>
+                  <input id="edit-variant-stock-note" required minLength={3} maxLength={500} value={stockNote} onChange={(e) => setStockNote(e.target.value)} disabled={isPending} className="min-h-11 w-full rounded-lg border border-surface-border bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" />
+                </div>
+              </div>
+              {!product.variants.find((item) => item.id === editingVariantId)?.inventory?.id ? <p className="text-xs text-status-danger">Inventory record unavailable. Refresh the product before adjusting stock.</p> : null}
+              <Button type="submit" size="sm" variant="outline" isLoading={isPending} disabled={!product.variants.find((item) => item.id === editingVariantId)?.inventory?.id}>Save stock adjustment</Button>
+            </form>
+          </div>
+        </section>
+      ) : null}
 
       {showNew ? (
         <form onSubmit={handleCreate} aria-busy={isPending} className="max-w-xl space-y-3 rounded-card border border-surface-border p-4">
