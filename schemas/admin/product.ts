@@ -37,7 +37,7 @@ const productBaseSchema = z.object({
 });
 
 export const productSchema = productBaseSchema.refine(
-  (data) => !data.salePrice || data.salePrice < data.basePrice,
+  (data) => data.salePrice == null || data.salePrice < data.basePrice,
   {
     message: "Sale price must be less than base price",
     path: ["salePrice"],
@@ -48,8 +48,8 @@ export const productUpdateSchema = productBaseSchema.extend({ id: z.string().uui
 
 const variantBaseSchema = z.object({
   productId: z.string().uuid(),
-  sku: z.string().trim().min(1, "SKU is required"),
-  name: z.string().trim().min(1, "Name is required"),
+  sku: z.string().trim().min(1, "SKU is required").max(80, "SKU must be 80 characters or fewer"),
+  name: z.string().trim().min(1, "Name is required").max(160, "Configuration name must be 160 characters or fewer"),
   price: z.coerce.number().min(0),
   salePrice: z.coerce.number().min(0).nullable().optional(),
   isDefault: z.coerce.boolean().optional(),
@@ -58,7 +58,7 @@ const variantBaseSchema = z.object({
 });
 
 export const variantSchema = variantBaseSchema.refine(
-  (data) => !data.salePrice || data.salePrice < data.price,
+  (data) => data.salePrice == null || data.salePrice < data.price,
   {
     message: "Sale price must be less than price",
     path: ["salePrice"],
