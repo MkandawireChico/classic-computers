@@ -23,6 +23,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
   const [editingVariantId, setEditingVariantId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState({ sku: "", name: "", price: "", salePrice: "", stock: "" });
   const [stockNote, setStockNote] = useState("Product configuration stock update");
+  const [variantSearch, setVariantSearch] = useState("");
 
   function handleCreate(e: React.FormEvent) {
     e.preventDefault();
@@ -204,6 +205,27 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
 
       <p className="text-xs leading-5 text-gray-500">The storefront uses the lowest-priced active configuration as the product starting price. Stock health below uses available units after reservations and each configuration’s saved reorder threshold.</p>
 
+      {product.variants.length > 0 ? (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="rounded-xl border border-surface-border bg-white p-3">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">Configurations</p>
+            <p className="mt-1 text-xl font-bold tabular-nums text-navy-900">{product.variants.length}</p>
+          </div>
+          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-amber-800">Low stock</p>
+            <p className="mt-1 text-xl font-bold tabular-nums text-amber-900">{stockCounts.low}</p>
+          </div>
+          <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-3">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-rose-800">Out of stock</p>
+            <p className="mt-1 text-xl font-bold tabular-nums text-rose-900">{stockCounts.out}</p>
+          </div>
+          <div className="rounded-xl border border-surface-border bg-white p-3">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">Inactive / missing stock</p>
+            <p className="mt-1 text-xl font-bold tabular-nums text-navy-900">{stockCounts.inactive} / {stockCounts.missing}</p>
+          </div>
+        </div>
+      ) : null}
+
       {product.variants.length === 0 ? (
         <p role="status" className="text-sm text-gray-500">
           No variants — this product uses its own base price and product-level stock (
@@ -211,6 +233,11 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
         </p>
       ) : (
         <div className="overflow-x-auto rounded-card border border-surface-border">
+          <div className="border-b border-surface-border bg-white p-3">
+            <label htmlFor="variant-search" className="sr-only">Find a configuration by name or SKU</label>
+            <input id="variant-search" type="search" value={variantSearch} onChange={(event) => setVariantSearch(event.target.value)} placeholder="Find configuration by name or SKU…" className="min-h-10 w-full max-w-sm rounded-lg border border-surface-border px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" />
+            <p className="mt-1 text-[11px] text-slate-500">Showing {visibleVariants.length} of {product.variants.length} configurations</p>
+          </div>
           <table aria-label="Product variants" className="w-full min-w-[680px] text-sm">
             <thead className="bg-surface-muted text-left text-xs uppercase text-gray-500">
               <tr>
@@ -224,7 +251,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
               </tr>
             </thead>
             <tbody className="divide-y divide-surface-border">
-              {product.variants.map((v) => (
+              {visibleVariants.map((v) => (
                 <tr key={v.id}>
                   <td className="p-2">
                     <div className="font-medium text-navy-900">{v.name}</div>
