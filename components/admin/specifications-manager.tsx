@@ -54,6 +54,13 @@ export function SpecificationsManager({
     })),
   ];
 
+  const hasUnsavedChanges = groups.some((group) =>
+    specDefinitions.some((definition) => {
+      const key = fieldKey(group.id, definition.id);
+      return (values[key] ?? "") !== (initialValues[key] ?? "");
+    }),
+  );
+
   function getCurrentValue(variantId: string | null, definitionId: string) {
     return values[fieldKey(variantId, definitionId)] ?? "";
   }
@@ -61,6 +68,7 @@ export function SpecificationsManager({
   function setFieldValue(variantId: string | null, definitionId: string, value: string) {
     setValues((current) => ({ ...current, [fieldKey(variantId, definitionId)]: value }));
     setSaveMessage(null);
+    setSaveError(null);
   }
 
   async function handleSave() {
@@ -122,6 +130,9 @@ export function SpecificationsManager({
         <div>
           <p className="text-sm font-medium text-slate-800">Manage shared and configuration-specific details</p>
           <p className="mt-1 text-xs text-slate-500">Save all sections together. Leave a field blank to remove its saved value.</p>
+          <p role="status" aria-live="polite" className={hasUnsavedChanges ? "mt-2 text-xs font-semibold text-amber-700" : "mt-2 text-xs text-emerald-700"}>
+            {hasUnsavedChanges ? "Unsaved changes" : "All specification changes saved"}
+          </p>
         </div>
         <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{specDefinitions.length} fields · {groups.length} sections</span>
       </div>
@@ -168,8 +179,8 @@ export function SpecificationsManager({
       ))}
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3">
-        <p className="text-xs text-slate-500">One save updates shared and variant specifications.</p>
-        <Button size="sm" onClick={handleSave} isLoading={isSaving} disabled={isSaving}>
+        <p className="text-xs text-slate-500">One save updates shared and variant specifications. Your entries stay in place if saving fails.</p>
+        <Button size="sm" onClick={handleSave} isLoading={isSaving} disabled={isSaving || !hasUnsavedChanges}>
           {isSaving ? "Saving specifications…" : "Save all specifications"}
         </Button>
       </div>
