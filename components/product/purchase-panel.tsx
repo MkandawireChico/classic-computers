@@ -87,12 +87,12 @@ export function PurchasePanel({
           : currentStatus === null
             ? "Availability has not been confirmed for this configuration. Please contact our team before ordering."
             : null;
-  // Prefer a configuration-specific rental listing. If none exists,
-  // allow a product-level listing to serve as the fallback for the selected
-  // configuration rather than hiding an otherwise valid rental option.
-  const rentalOffer = (effectiveVariantId
-    ? rentalOffers.find((offer) => offer.variantId === effectiveVariantId)
-    : null) ?? rentalOffers.find((offer) => offer.variantId === null || offer.variantId === undefined) ?? null;
+  const rentalOffer = rentalOffers.find((offer) => {
+    if (effectiveVariantId) {
+      return offer.variantId === effectiveVariantId;
+    }
+    return offer.variantId === null || offer.variantId === undefined;
+  }) ?? null;
   const rentalPrice = rentalOffer?.dailyRate ?? rentalOffer?.weeklyRate ?? rentalOffer?.monthlyRate ?? null;
   const quickSpecifications = useMemo(() => {
     const byKey = new Map<string, (typeof specifications)[number]>();
