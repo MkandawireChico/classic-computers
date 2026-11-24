@@ -149,10 +149,15 @@ export async function createVariant(input: unknown): Promise<ServiceResult<{ id:
   const supabase = createClient();
 
   if (d.isDefault) {
-    await (supabase.from("product_variants") as any)
+    const { error: defaultError } = await (supabase.from("product_variants") as any)
       .update({ is_default: false })
       .eq("product_id", d.productId)
       .eq("is_default", true);
+
+    if (defaultError) {
+      console.error("createVariant could not clear the previous default:", defaultError.message);
+      return fail("Could not update the default configuration. No new variant was created. Please retry.");
+    }
   }
 
   const { data, error } = await (supabase.from("product_variants") as any)
@@ -217,11 +222,16 @@ export async function updateVariant(input: unknown): Promise<ServiceResult> {
   const supabase = createClient();
 
   if (d.isDefault) {
-    await (supabase.from("product_variants") as any)
+    const { error: defaultError } = await (supabase.from("product_variants") as any)
       .update({ is_default: false })
       .eq("product_id", d.productId)
       .eq("is_default", true)
       .neq("id", d.id);
+
+    if (defaultError) {
+      console.error("updateVariant could not clear the previous default:", defaultError.message);
+      return fail("Could not change the default configuration. Your existing configuration was not updated. Please retry.");
+    }
   }
 
   const { error } = await (supabase.from("product_variants") as any)
