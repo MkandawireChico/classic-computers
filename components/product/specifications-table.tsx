@@ -76,7 +76,12 @@ export function SpecificationsTable({ specifications }: { specifications: Produc
                     {spec.label}
                   </th>
                   <td className="break-words px-3 py-3 font-semibold text-slate-900 sm:px-4">
-                    {spec.value}{spec.unit ? ` ${spec.unit}` : ""}
+                    <span>{spec.value}{spec.unit ? ` ${spec.unit}` : ""}</span>
+                    {spec.variant_id ? (
+                      <span className="ml-2 inline-flex rounded-full bg-brand-50 px-2 py-0.5 align-middle text-[9px] font-bold uppercase tracking-wide text-brand-800">
+                        Selected configuration
+                      </span>
+                    ) : null}
                   </td>
                 </tr>
               ))}
