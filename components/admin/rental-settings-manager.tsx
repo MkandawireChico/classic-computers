@@ -151,12 +151,17 @@ function RentalConfigurationForm({
     <form onSubmit={handleSubmit} aria-busy={isPending} className="mt-4 max-w-3xl space-y-4 rounded-card border border-surface-border bg-surface-muted/40 p-4">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       {saved ? <div role="status" aria-live="polite"><Alert variant="success">Rental settings saved.</Alert></div> : null}
+      {target.variantId !== null && target.status !== "active" ? (
+        <Alert variant="warning">
+          This configuration is not active. Disable its rental listing here. The listing cannot be enabled again until the configuration is active.
+        </Alert>
+      ) : null}
 
       <label className="flex min-h-11 items-center gap-3 text-sm font-medium text-gray-800">
         <input
           type="checkbox"
           checked={isAvailable}
-          disabled={isPending || (target.variantId !== null && target.status !== "active")}
+          disabled={isPending || (target.variantId !== null && target.status !== "active" && !isAvailable)}
           onChange={(event) => setIsAvailable(event.target.checked)}
           className="h-5 w-5 rounded border-surface-border text-brand-600 focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
         />
@@ -174,6 +179,10 @@ function RentalConfigurationForm({
               step="0.01"
               defaultValue={field.value ?? ""}
               disabled={isPending}
+              onChange={() => {
+                setSaved(false);
+                setError(null);
+              }}
               className="block min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm font-normal transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
             />
           </label>
