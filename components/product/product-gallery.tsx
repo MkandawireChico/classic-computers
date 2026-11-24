@@ -106,7 +106,7 @@ export function ProductGallery({ images, productName, productId, variants = [] }
           </span>
           {selectedVariantHasImages ? (
             <span className="pointer-events-none absolute left-3 top-3 z-[2] rounded-full bg-navy-950/85 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white">
-              Selected configuration
+              {selectedVariantName}
             </span>
           ) : null}
           {visibleImages.length > 1 ? (
@@ -134,6 +134,14 @@ export function ProductGallery({ images, productName, productId, variants = [] }
           ) : null}
         </div>
 
+        {selectedVariantId ? (
+          <p className="mt-3 text-xs text-slate-500" aria-live="polite">
+            {selectedVariantHasImages
+              ? "Showing shared product photos and photos for " + selectedVariantName + "."
+              : "Showing shared product photos. No separate photos are listed for " + selectedVariantName + "."}
+          </p>
+        ) : null}
+
         {visibleImages.length > 1 ? (
           <div className="mt-4 flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Choose product image">
             {visibleImages.map((image, index) => (
@@ -147,7 +155,7 @@ export function ProductGallery({ images, productName, productId, variants = [] }
                   index === activeIndex ? "border-brand-500 ring-2 ring-brand-100" : "border-surface-border hover:border-brand-300"
                 }`}
               >
-                <span className="relative block h-full w-full overflow-hidden rounded-lg bg-slate-50">\n                  <span className="absolute bottom-1 left-1 z-10 rounded bg-slate-950/75 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white">{image.variant_id ? "Variant" : "Product"}</span>
+                <span className="relative block h-full w-full overflow-hidden rounded-lg bg-slate-50">\n                  <span className="absolute bottom-1 left-1 z-10 max-w-[calc(100%-0.5rem)] truncate rounded bg-slate-950/75 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white">{image.variant_id ? (variants.find((variant) => variant.id === image.variant_id)?.name ?? "Configuration") : "Product"}</span>
                   <Image
                     src={getPublicStorageUrl("product-images", image.storage_path)}
                     alt=""
