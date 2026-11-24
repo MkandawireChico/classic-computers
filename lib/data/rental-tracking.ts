@@ -65,7 +65,7 @@ export interface RentableProduct {
 /** Public listing — real rentable products only, never hard-coded. RLS
  * (0022) already restricts this to is_available = true for anon/
  * authenticated readers; the .eq() here is defense in depth. */
-export async function getRentableProducts(): Promise<RentableProduct[]> {
+export async function getRentableProducts(includeUnavailable = false): Promise<RentableProduct[]> {
   const supabase = createClient();
   const { data, error } = await (supabase.from("rental_products") as any)
     .select(`
@@ -132,14 +132,20 @@ export async function getRentableProducts(): Promise<RentableProduct[]> {
       return null;
     }
     const availableQuantity = Number(quantity ?? 0);
-    if (availableQuantity <= 0) return null;
-    return { ...product, availableQuantity, inventoryStatus: "in_stock" };
+    if (availableQuantity <= 0 && !includeUnavailable) return null;
+    return {
+      ...product,
+      availableQuantity,
+      inventoryStatus: availableQuantity > 0 ? "in_stock" : "out_of_stock",
+    };
   }));
 
   return withAvailability.filter(Boolean) as RentableProduct[];
 }
 
 export async function getRentableProductsForProduct(productId: string): Promise<RentableProduct[]> {
-  const products = await getRentableProducts();
+  // Product detail pages should still show a configured rental offer when
+  // the item is temporarily out of stock, so customers see its status.
+  const products = await getRentableProducts(true);
   return products.filter((product) => product.productId === productId);
 }
