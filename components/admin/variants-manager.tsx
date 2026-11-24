@@ -481,6 +481,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
             <input
               id="variant-name"
               required
+              maxLength={160}
               placeholder="e.g. 8 GB RAM / 512 GB SSD"
               value={newVariant.name}
               onChange={(e) => setNewVariant((v) => ({ ...v, name: e.target.value }))}
@@ -493,6 +494,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
             <input
               id="variant-sku"
               required
+              maxLength={80}
               value={newVariant.sku}
               onChange={(e) => setNewVariant((v) => ({ ...v, sku: e.target.value }))}
               disabled={isPending}
@@ -507,6 +509,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                 required
                 type="number"
                 min={0}
+                step="1"
                 value={newVariant.price}
                 onChange={(e) => setNewVariant((v) => ({ ...v, price: Number(e.target.value) }))}
                 disabled={isPending}
@@ -519,11 +522,13 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                 id="variant-sale-price"
                 type="number"
                 min={0}
+                step="1"
                 value={newVariant.salePrice}
                 onChange={(e) => setNewVariant((v) => ({ ...v, salePrice: e.target.value }))}
                 disabled={isPending}
                 className="min-h-11 w-full rounded-card border border-surface-border px-3 py-2 text-sm text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
               />
+              <p className="text-[11px] text-slate-500">Leave blank for no discount. A sale price must be lower than the regular price.</p>
             </div>
             <div className="space-y-1">
               <label htmlFor="variant-initial-stock" className="block text-sm font-medium text-gray-800">Initial stock</label>
@@ -531,6 +536,7 @@ export function VariantsManager({ product }: { product: AdminProductDetail }) {
                 id="variant-initial-stock"
                 type="number"
                 min={0}
+                step="1"
                 value={newVariant.initialQuantity}
                 onChange={(e) => setNewVariant((v) => ({ ...v, initialQuantity: Number(e.target.value) }))}
                 disabled={isPending}
