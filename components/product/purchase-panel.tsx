@@ -229,7 +229,10 @@ export function PurchasePanel({
             {quickSpecifications.map((spec) => (
               <div key={spec.key} className="min-w-0">
                 <dt className="text-[11px] font-medium text-slate-500">{spec.label}</dt>
-                <dd className="mt-0.5 break-words text-sm font-bold text-navy-950">{spec.value}{spec.unit ? " " + spec.unit : ""}</dd>
+                <dd className="mt-0.5 break-words text-sm font-bold text-navy-950">
+                  {spec.value}{spec.unit ? " " + spec.unit : ""}
+                  {spec.variant_id ? <span className="ml-1 text-[9px] font-semibold uppercase tracking-wide text-brand-700">Selected config</span> : null}
+                </dd>
               </div>
             ))}
           </dl>
