@@ -9,7 +9,7 @@ async function readAll(query:(from:number,to:number)=>PromiseLike<{data:Row[]|nu
 }
 function localDate(value:string|Date){return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Blantyre",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));}
 function monthKey(value:string){return localDate(value).slice(0,7);}
-function monthWindow(now:Date){const today=localDate(now);const [year,month]=today.split("-").map(Number);const start=new Date(Date.UTC(year,month-1-11,1));return Array.from({length:12},(_,i)=>{const d=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+i,1));return d.toISOString().slice(0,7);});}
+function monthWindow(now:Date){const today=localDate(now);const parts=today.split("-").map(Number);const year=parts[0] ?? now.getFullYear();const month=parts[1] ?? now.getMonth()+1;const start=new Date(Date.UTC(year,month-1-11,1));return Array.from({length:12},(_,i)=>{const d=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+i,1));return d.toISOString().slice(0,7);});}
 function add(map:Map<string,number>,key:string,value:number){map.set(key,(map.get(key)??0)+value);}
 export async function getProcurementAnalytics(permissions:Set<string>){
  const db=createClient();const now=new Date();const today=localDate(now);const months=monthWindow(now);const monthSet=new Set(months);
