@@ -10,14 +10,14 @@ import {
 } from "@/app/admin/orders/actions";
 
 type Item = { id: string; product_name_snapshot: string; sku_snapshot: string; quantity: number };
-type Check = { order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string; picked_by: string | null; picked_at: string | null; inspected_by: string | null; inspected_at: string | null };
-type Task = { status: string; picked_by: string | null; picked_at: string | null; packed_by: string | null; packed_at: string | null; checks: Check[] };
+type Check = { order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string; picked_by: string | null; picked_by_name: string | null; picked_at: string | null; inspected_by: string | null; inspected_by_name: string | null; inspected_at: string | null };
+type Task = { status: string; picked_by: string | null; picked_by_name: string | null; picked_at: string | null; packed_by: string | null; packed_by_name: string | null; packed_at: string | null; checks: Check[] };
 
 export function OrderPhysicalFulfilment({
   orderId, items, initial,
 }: { orderId: string; items: Item[]; initial: Task }) {
   const router = useRouter();
-  const [checks, setChecks] = useState(() => new Map<string, Omit<Check, "order_item_id">>(initial.checks.map((check) => [check.order_item_id, { picked: check.picked, inspected: check.inspected, updated_by: check.updated_by, updated_at: check.updated_at, picked_by: check.picked_by, picked_at: check.picked_at, inspected_by: check.inspected_by, inspected_at: check.inspected_at }])));
+  const [checks, setChecks] = useState(() => new Map<string, Omit<Check, "order_item_id">>(initial.checks.map((check) => [check.order_item_id, { picked: check.picked, inspected: check.inspected, updated_by: check.updated_by, updated_at: check.updated_at, picked_by: check.picked_by, picked_by_name: check.picked_by_name, picked_at: check.picked_at, inspected_by: check.inspected_by, inspected_by_name: check.inspected_by_name, inspected_at: check.inspected_at }])));
   useEffect(() => {
     setChecks(new Map(initial.checks.map((check) => [check.order_item_id, {
       picked: check.picked, inspected: check.inspected, updated_by: check.updated_by,
@@ -39,7 +39,7 @@ export function OrderPhysicalFulfilment({
 
   async function updateItem(itemId: string, field: "picked" | "inspected", value: boolean) {
     if (packed || pendingItem) return;
-    const previous = checks.get(itemId) ?? { picked: false, inspected: false, updated_by: null, updated_at: "", picked_by: null, picked_at: null, inspected_by: null, inspected_at: null };
+    const previous = checks.get(itemId) ?? { picked: false, inspected: false, updated_by: null, updated_at: "", picked_by: null, picked_by_name: null, picked_at: null, inspected_by: null, inspected_by_name: null, inspected_at: null };
     const next = { ...previous, [field]: value, ...(field === "picked" && !value ? { inspected: false } : {}) };
     setChecks((current) => new Map(current).set(itemId, next));
     setPendingItem(itemId);
@@ -110,8 +110,8 @@ export function OrderPhysicalFulfilment({
               <div className="min-w-0">
                 <p className="break-words text-sm font-bold text-slate-900">{item.product_name_snapshot}</p>
                 <p className="mt-1 text-xs text-slate-500">SKU: {item.sku_snapshot} · Quantity: {item.quantity}</p>
-                {check?.picked_by ? <p className="mt-1 text-xs text-slate-500">Picked by staff {check.picked_by.slice(0, 8)}{check.picked_at ? ` · ${new Date(check.picked_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p> : null}
-                {check?.inspected_by ? <p className="mt-1 text-xs text-slate-500">Inspected by staff {check.inspected_by.slice(0, 8)}{check.inspected_at ? ` · ${new Date(check.inspected_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p> : null}
+                {check?.picked_by ? <p className="mt-1 text-xs text-slate-500">Picked by {check.picked_by_name ?? `staff account ${check.picked_by.slice(0, 8)}`}{check.picked_at ? ` · ${new Date(check.picked_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p> : null}
+                {check?.inspected_by ? <p className="mt-1 text-xs text-slate-500">Inspected by {check.inspected_by_name ?? `staff account ${check.inspected_by.slice(0, 8)}`}{check.inspected_at ? ` · ${new Date(check.inspected_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p> : null}
               </div>
               <div className="flex flex-wrap gap-4">
                 <label className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-slate-700">
@@ -130,8 +130,8 @@ export function OrderPhysicalFulfilment({
 
       {packed ? (
         <div className="mt-4 space-y-1 text-sm text-slate-600">
-          <p>Picked by staff account: {initial.picked_by?.slice(0, 8) ?? "Recorded"}{initial.picked_at ? ` · ${new Date(initial.picked_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p>
-          <p>Packed by staff account: {initial.packed_by?.slice(0, 8) ?? "Recorded"}{initial.packed_at ? ` · ${new Date(initial.packed_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p>
+          <p>Picked by: {initial.picked_by_name ?? (initial.picked_by ? `staff account ${initial.picked_by.slice(0, 8)}` : "Recorded")}{initial.picked_at ? ` · ${new Date(initial.picked_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p>
+          <p>Packed by: {initial.packed_by_name ?? (initial.packed_by ? `staff account ${initial.packed_by.slice(0, 8)}` : "Recorded")}{initial.packed_at ? ` · ${new Date(initial.packed_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p>
         </div>
       ) : (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
