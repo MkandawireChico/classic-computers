@@ -244,6 +244,9 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
     customer_phone: order.customers?.profiles?.phone ?? null,
     delivery_snapshot: order.delivery_snapshot,
     courierDispatch: courierDispatchResult.data ?? null,
+    physicalFulfilment: fulfilmentTaskResult.data
+      ? { ...fulfilmentTaskResult.data, checks: fulfilmentChecksResult.data ?? [] }
+      : { status: "pending", picked_by: null, picked_at: null, packed_by: null, packed_at: null, checks: fulfilmentChecksResult.data ?? [] },
     stockAllocation,
     items,
     statusHistory: history ?? [],
