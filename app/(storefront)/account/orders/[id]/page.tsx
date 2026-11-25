@@ -174,6 +174,16 @@ export default async function OrderDetailPage({ params }: { params: { id: string
           {courierName ? <p className="mt-2 font-semibold text-navy-950">Courier: {courierName}</p> : null}
           {courier ? <p>{courier.delivery_mode === "office_pickup" ? "Collect from the courier's office" : "Home / business delivery"}</p> : null}
           {courier ? <p className="mt-2 rounded-lg bg-amber-50 p-3 text-amber-950">The usual courier charge is around MWK 30,000 per laptop. The final amount depends on the courier, route and delivery method. Home delivery usually costs extra. Pay the courier directly when collecting the parcel or receiving delivery. No courier charge is included in your order total.</p> : null}
+          {order.courierDispatch ? (
+            <div className="mt-4 rounded-xl border border-brand-200 bg-brand-50 p-4" aria-live="polite">
+              <p className="text-xs font-bold uppercase tracking-wide text-brand-800">Courier progress</p>
+              <p className="mt-1 font-semibold capitalize text-navy-950">{order.courierDispatch.dispatch_status.replace(/_/g, " ")}</p>
+              {order.courierDispatch.tracking_reference ? <p className="mt-1 text-sm text-navy-800">Tracking reference: <span className="font-semibold">{order.courierDispatch.tracking_reference}</span></p> : null}
+              {order.courierDispatch.customer_update ? <p className="mt-2 text-sm leading-6 text-navy-800">{order.courierDispatch.customer_update}</p> : null}
+              {order.courierDispatch.dispatched_at ? <p className="mt-2 text-xs text-slate-600">Handed to courier: {new Date(order.courierDispatch.dispatched_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}</p> : null}
+              {order.courierDispatch.delivered_at ? <p className="mt-1 text-xs text-slate-600">Delivered: {new Date(order.courierDispatch.delivered_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}</p> : null}
+            </div>
+          ) : null}
           <p className="mt-3 text-xs leading-5 text-slate-500">
             This is the address recorded when the order was placed and won&apos;t change if your
             saved address changes later.
