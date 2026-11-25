@@ -273,7 +273,7 @@ export function CheckoutForm({
             </div>
 
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm leading-5 text-amber-950">
-              Courier charges are separate from your laptop price and order total. A typical laptop courier charge is around MWK 30,000, depending on the route and courier. Pay the courier directly when collecting the parcel or receiving home delivery. Classic Computers does not collect this fee at checkout.
+              Courier charges are separate from your laptop price and order total. The usual courier charge is around MWK 30,000 per laptop. The final amount depends on the courier, route and delivery method. Home delivery usually costs extra. Pay the courier directly when collecting the parcel or receiving home delivery. This charge is separate from your laptop price and order total.
             </div>
 
             {courierDeliveryMode === "office_pickup" ? (
