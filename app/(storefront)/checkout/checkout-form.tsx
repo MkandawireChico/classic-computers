@@ -40,7 +40,7 @@ type PaymentMethod = keyof typeof PAYMENT_LABELS;
 const PAYMENT_DESCRIPTIONS: Record<PaymentMethod, string> = {
   pay_at_shop: "Pay in person at our shop.",
   bank_transfer: "Choose a bank and transfer to our account.",
-  mobile_money: "Choose Airtel Money or TNM Mpamba.",
+  mobile_money: "Manual wallet transfer to Airtel Money or TNM Mpamba. Our team verifies the transaction before marking your order paid.",
   cash_on_delivery: "Pay when your order is delivered.",
 };
 
@@ -359,6 +359,28 @@ export function CheckoutForm({
             </label>
           ))}
         </div>
+
+        <section aria-labelledby="online-payments-heading" className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <div>
+            <h3 id="online-payments-heading" className="text-sm font-extrabold text-slate-950">Online payments</h3>
+            <p className="mt-1 text-sm leading-5 text-slate-600">Automatic payments are being prepared. These options are not available yet. Choose one of the available manual methods above to place your order.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="flex min-h-[88px] items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+              <div className="flex items-center gap-3"><Image src={PAYMENT_PROVIDER_LOGOS.airtel_money} alt="" width={38} height={38} className="h-9 w-9 object-contain" /><span className="text-sm font-bold text-slate-800">Airtel Money</span></div>
+              <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-extrabold text-amber-900">Coming soon</span>
+            </div>
+            <div className="flex min-h-[88px] items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+              <div className="flex items-center gap-3"><Image src={PAYMENT_PROVIDER_LOGOS.tnm_mpamba} alt="" width={38} height={38} className="h-9 w-9 object-contain" /><span className="text-sm font-bold text-slate-800">TNM Mpamba</span></div>
+              <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-extrabold text-amber-900">Coming soon</span>
+            </div>
+            <div className="flex min-h-[88px] items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+              <div className="flex items-center gap-3"><span aria-hidden="true" className="rounded-md border border-slate-200 px-2 py-1 text-lg font-black italic tracking-tight text-blue-800">VISA</span><span className="text-sm font-bold text-slate-800">Visa card</span></div>
+              <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-extrabold text-amber-900">Coming soon</span>
+            </div>
+          </div>
+          <p className="text-xs text-slate-500">Online checkout is not active for these providers yet. No card or wallet details are collected here.</p>
+        </section>
 
         {selectedMethod === "bank_transfer" ? (
           <ProviderPanel title="Choose a bank" accent="emerald">
