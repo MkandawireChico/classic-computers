@@ -99,7 +99,7 @@ The permission-aware `/admin` area contains modules for:
 
 - Dashboard summaries and recent business activity.
 - Products, brands, categories, variants, product media and inventory.
-- Orders, customers and customer records.
+- Orders, customers and customer records, including physical picking, inspection and packing records with staff attribution.
 - Rental requests and repair tickets.
 - General and corporate enquiries.
 - Student verification and discounts.
@@ -397,9 +397,10 @@ reference. Placing an order or entering a reference does **not** confirm
 payment.
 
 There is no integrated payment gateway, card processor, payment-initiation
-flow or automatic payment reconciliation in this repository. Staff review
-orders and verify manual payments through the administration workflow before
-marking them paid. Availability, final totals and order creation are checked
+flow or automatic payment reconciliation in this repository. Automatic Airtel
+Money, TNM Mpamba and Visa options are labelled as coming soon in checkout and
+are not selectable. Staff review orders and verify manual payments through
+the administration workflow before marking them paid. Availability, final totals and order creation are checked
 server-side and in the database; an order is not accepted solely on the basis
 of client-submitted prices.
 
