@@ -133,7 +133,7 @@ export interface AdminOrderDetail {
   delivery_snapshot: any;
   stockAllocation: { expectedQuantity: number; recordedQuantity: number; movementCount: number; reconciled: boolean };
   courierDispatch: { dispatch_status: string; tracking_reference: string | null; customer_update: string | null; dispatched_at: string | null; delivered_at: string | null } | null;
-  physicalFulfilment: { status: string; picked_by: string | null; picked_at: string | null; packed_by: string | null; packed_at: string | null; checks: Array<{ order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string; picked_by: string | null; picked_at: string | null; inspected_by: string | null; inspected_at: string | null }> } | null;
+  physicalFulfilment: { status: string; picked_by: string | null; picked_by_name: string | null; picked_at: string | null; packed_by: string | null; packed_by_name: string | null; packed_at: string | null; checks: Array<{ order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string; picked_by: string | null; picked_by_name: string | null; picked_at: string | null; inspected_by: string | null; inspected_by_name: string | null; inspected_at: string | null }> } | null;
   items: Array<{
     id: string;
     product_name_snapshot: string;
@@ -214,6 +214,19 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
     throw new Error("Could not load the full order history. Please refresh the page and try again.");
   }
   const items = itemsResult.data ?? [];
+  const fulfilmentChecks = fulfilmentChecksResult.data ?? [];
+  const staffIds = Array.from(new Set([
+    fulfilmentTaskResult.data?.picked_by,
+    fulfilmentTaskResult.data?.packed_by,
+    ...fulfilmentChecks.flatMap((check: any) => [check.picked_by, check.inspected_by]),
+  ].filter((value): value is string => Boolean(value))));
+  const staffProfilesResult = staffIds.length
+    ? await (supabase.from("profiles") as any).select("id, full_name").in("id", staffIds)
+    : { data: [], error: null };
+  if (staffProfilesResult.error) {
+    console.error("Order fulfilment staff lookup failed:", staffProfilesResult.error.message);
+  }
+  const staffNames = new Map((staffProfilesResult.data ?? []).map((profile: any) => [profile.id, profile.full_name]));
   const history = historyResult.data;
   const expectedQuantity = items.reduce((sum: number, item: any) => sum + Number(item.quantity), 0);
   const stockMovements = stockMovementsResult.data ?? [];
@@ -247,9 +260,20 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
     customer_phone: order.customers?.profiles?.phone ?? null,
     delivery_snapshot: order.delivery_snapshot,
     courierDispatch: courierDispatchResult.data ?? null,
-    physicalFulfilment: fulfilmentTaskResult.data
-      ? { ...fulfilmentTaskResult.data, checks: fulfilmentChecksResult.data ?? [] }
-      : { status: "pending", picked_by: null, picked_at: null, packed_by: null, packed_at: null, checks: fulfilmentChecksResult.data ?? [] },
+    physicalFulfilment: {
+      status: fulfilmentTaskResult.data?.status ?? "pending",
+      picked_by: fulfilmentTaskResult.data?.picked_by ?? null,
+      picked_by_name: staffNames.get(fulfilmentTaskResult.data?.picked_by) ?? null,
+      picked_at: fulfilmentTaskResult.data?.picked_at ?? null,
+      packed_by: fulfilmentTaskResult.data?.packed_by ?? null,
+      packed_by_name: staffNames.get(fulfilmentTaskResult.data?.packed_by) ?? null,
+      packed_at: fulfilmentTaskResult.data?.packed_at ?? null,
+      checks: fulfilmentChecks.map((check: any) => ({
+        ...check,
+        picked_by_name: staffNames.get(check.picked_by) ?? null,
+        inspected_by_name: staffNames.get(check.inspected_by) ?? null,
+      })),
+    },
     stockAllocation,
     items,
     statusHistory: history ?? [],
