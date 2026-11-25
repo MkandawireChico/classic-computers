@@ -10,7 +10,7 @@ import {
 } from "@/app/admin/orders/actions";
 
 type Item = { id: string; product_name_snapshot: string; sku_snapshot: string; quantity: number };
-type Check = { order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string };
+type Check = { order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string; picked_by: string | null; picked_at: string | null; inspected_by: string | null; inspected_at: string | null };
 type Task = { status: string; picked_by: string | null; picked_at: string | null; packed_by: string | null; packed_at: string | null; checks: Check[] };
 
 export function OrderPhysicalFulfilment({
@@ -32,7 +32,7 @@ export function OrderPhysicalFulfilment({
 
   async function updateItem(itemId: string, field: "picked" | "inspected", value: boolean) {
     if (packed || pendingItem) return;
-    const previous = checks.get(itemId) ?? { picked: false, inspected: false, updated_by: null, updated_at: "" };
+    const previous = checks.get(itemId) ?? { picked: false, inspected: false, updated_by: null, updated_at: "", picked_by: null, picked_at: null, inspected_by: null, inspected_at: null };
     const next = { ...previous, [field]: value, ...(field === "picked" && !value ? { inspected: false } : {}) };
     setChecks((current) => new Map(current).set(itemId, next));
     setPendingItem(itemId);
@@ -103,7 +103,8 @@ export function OrderPhysicalFulfilment({
               <div className="min-w-0">
                 <p className="break-words text-sm font-bold text-slate-900">{item.product_name_snapshot}</p>
                 <p className="mt-1 text-xs text-slate-500">SKU: {item.sku_snapshot} · Quantity: {item.quantity}</p>
-                {check?.updated_by ? <p className="mt-1 text-xs text-slate-500">Last checked by staff account {check.updated_by.slice(0, 8)}</p> : null}
+                {check?.picked_by ? <p className="mt-1 text-xs text-slate-500">Picked by staff {check.picked_by.slice(0, 8)}{check.picked_at ? ` · ${new Date(check.picked_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p> : null}
+                {check?.inspected_by ? <p className="mt-1 text-xs text-slate-500">Inspected by staff {check.inspected_by.slice(0, 8)}{check.inspected_at ? ` · ${new Date(check.inspected_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}` : ""}</p> : null}
               </div>
               <div className="flex flex-wrap gap-4">
                 <label className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-slate-700">
