@@ -1,6 +1,10 @@
 -- Record courier choice and collection method inside the immutable order delivery snapshot.
 -- Courier charges are paid directly to the courier and are never included in order totals.
-create or replace function public.create_order_with_courier(
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to authenticated, service_role;
+
+create or replace function private.create_order_with_courier_internal(
   p_cart_id uuid,
   p_fulfillment_type fulfillment_type_enum,
   p_payment_method text,
@@ -145,10 +149,56 @@ begin
 end;
 $$;
 
-revoke all on function public.create_order_with_courier(
+revoke all on function private.create_order_with_courier_internal(
   uuid, fulfillment_type_enum, text, text, text, text, uuid, text,
   text, text, text, text, text, text, text, text, text, text
 ) from public;
+grant execute on function private.create_order_with_courier_internal(
+  uuid, fulfillment_type_enum, text, text, text, text, uuid, text,
+  text, text, text, text, text, text, text, text, text, text
+) to authenticated, service_role;
+
+
+-- Expose only an invoker wrapper through PostgREST. The privileged implementation
+-- lives in the unexposed private schema and still delegates cart ownership and
+-- inventory validation to the existing create_order() transaction.
+create or replace function public.create_order_with_courier(
+  p_cart_id uuid,
+  p_fulfillment_type fulfillment_type_enum,
+  p_payment_method text,
+  p_guest_name text,
+  p_guest_phone text,
+  p_guest_email text,
+  p_delivery_address_id uuid,
+  p_notes text,
+  p_guest_delivery_line1 text,
+  p_guest_delivery_line2 text,
+  p_guest_delivery_city text,
+  p_guest_delivery_district text,
+  p_courier_provider text,
+  p_courier_other_name text,
+  p_courier_delivery_mode text,
+  p_courier_city text,
+  p_courier_district text
+)
+returns table(order_id uuid, order_number text)
+language sql
+security invoker
+set search_path = public, private
+as $$
+  select * from private.create_order_with_courier_internal(
+    p_cart_id, p_fulfillment_type, p_payment_method, p_guest_name, p_guest_phone,
+    p_guest_email, p_delivery_address_id, p_notes, p_guest_delivery_line1,
+    p_guest_delivery_line2, p_guest_delivery_city, p_guest_delivery_district,
+    p_courier_provider, p_courier_other_name, p_courier_delivery_mode,
+    p_courier_city, p_courier_district
+  );
+$$;
+
+revoke all on function public.create_order_with_courier(
+  uuid, fulfillment_type_enum, text, text, text, text, uuid, text,
+  text, text, text, text, text, text, text, text, text, text
+) from public, anon;
 grant execute on function public.create_order_with_courier(
   uuid, fulfillment_type_enum, text, text, text, text, uuid, text,
   text, text, text, text, text, text, text, text, text, text
