@@ -46,14 +46,21 @@ begin
   ) then
     raise exception 'Choose a valid courier';
   end if;
-  if p_courier_provider = 'other' and nullif(btrim(p_courier_other_name), '') is null then
-    raise exception 'Enter the courier name';
+  if p_courier_provider = 'other' and (
+    nullif(btrim(p_courier_other_name), '') is null
+    or length(btrim(p_courier_other_name)) > 120
+  ) then
+    raise exception 'Enter a valid courier name';
   end if;
   if p_courier_delivery_mode not in ('office_pickup', 'home_delivery') then
     raise exception 'Choose a courier collection method';
   end if;
-  if p_courier_delivery_mode = 'office_pickup' and nullif(btrim(p_courier_city), '') is null then
-    raise exception 'Enter the courier collection town or city';
+  if p_courier_delivery_mode = 'office_pickup' and (
+    nullif(btrim(p_courier_city), '') is null
+    or length(btrim(p_courier_city)) > 100
+    or length(btrim(coalesce(p_courier_district, ''))) > 100
+  ) then
+    raise exception 'Enter a valid courier collection town or city';
   end if;
 
   v_effective_fulfillment := case
@@ -84,7 +91,7 @@ begin
     if exists (
       select 1 from orders where id = v_created.order_id and customer_id is not null
     ) then
-      select * into v_profile
+      select p.full_name, p.phone into v_profile
       from profiles p
       join orders o on o.customer_id = p.id
       where o.id = v_created.order_id;
