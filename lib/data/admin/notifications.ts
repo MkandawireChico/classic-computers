@@ -28,7 +28,7 @@ export async function getMyAdminNotifications(limit = 20): Promise<AdminNotifica
   if (!user) return [];
 
   const roleAssignments = await getMyRoleAssignments();
-  const roleIds = roleAssignments.map((assignment) => assignment.role_id);
+  const roleIds = roleAssignments.map((assignment: { role_id: string }) => assignment.role_id);
 
   let query = (supabase.from("notifications") as any)
     .select("id, type, title, body, is_read, related_entity_type, related_entity_id, created_at, recipient_role_id, recipient_user_id")
