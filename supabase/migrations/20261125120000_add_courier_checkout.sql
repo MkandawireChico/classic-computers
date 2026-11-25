@@ -151,11 +151,11 @@ $$;
 
 revoke all on function private.create_order_with_courier_internal(
   uuid, fulfillment_type_enum, text, text, text, text, uuid, text,
-  text, text, text, text, text, text, text, text, text, text
+  text, text, text, text, text, text, text, text, text
 ) from public;
 grant execute on function private.create_order_with_courier_internal(
   uuid, fulfillment_type_enum, text, text, text, text, uuid, text,
-  text, text, text, text, text, text, text, text, text, text
+  text, text, text, text, text, text, text, text, text
 ) to authenticated, service_role;
 
 
@@ -197,9 +197,9 @@ $$;
 
 revoke all on function public.create_order_with_courier(
   uuid, fulfillment_type_enum, text, text, text, text, uuid, text,
-  text, text, text, text, text, text, text, text, text, text
+  text, text, text, text, text, text, text, text, text
 ) from public, anon;
 grant execute on function public.create_order_with_courier(
   uuid, fulfillment_type_enum, text, text, text, text, uuid, text,
-  text, text, text, text, text, text, text, text, text, text
+  text, text, text, text, text, text, text, text, text
 ) to authenticated, service_role;
