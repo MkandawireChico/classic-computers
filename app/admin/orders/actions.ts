@@ -51,3 +51,21 @@ export async function issueOrderInvoiceAction(input: unknown) {
   }
   return result;
 }
+
+
+export async function saveOrderFulfilmentItemCheckAction(input: unknown) {
+  const result = await orderService.saveOrderFulfilmentItemCheck(input);
+  if (result.success) {
+    revalidatePath("/admin/orders");
+  }
+  return result;
+}
+
+export async function completeOrderPackingAction(orderId: string) {
+  const result = await orderService.completeOrderPacking(orderId);
+  if (result.success) {
+    revalidatePath(`/admin/orders/${orderId}`);
+    revalidatePath("/admin/orders");
+  }
+  return result;
+}
