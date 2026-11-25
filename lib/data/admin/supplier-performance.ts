@@ -48,10 +48,11 @@ export async function getSupplierPerformanceAnalytics() {
   const isComplete=order.status==="received";
   if(isComplete){
    completed++;g.completed++;
-   if(receiptDates.length){
-    const days=Math.max(0,(receiptDates[receiptDates.length-1].getTime()-new Date(order.created_at).getTime())/86400000);
+   const lastReceiptDate = receiptDates.at(-1);
+   if(lastReceiptDate){
+    const days=Math.max(0,(lastReceiptDate.getTime()-new Date(order.created_at).getTime())/86400000);
     totalCompletionDays+=days;completionCount++;g.completionDays+=days;g.completionCount++;
-    if(order.expected_delivery_date && new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Blantyre",year:"numeric",month:"2-digit",day:"2-digit"}).format(receiptDates[receiptDates.length-1])>order.expected_delivery_date){lateCompleted++;g.late++;}
+    if(order.expected_delivery_date && new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Blantyre",year:"numeric",month:"2-digit",day:"2-digit"}).format(lastReceiptDate)>order.expected_delivery_date){lateCompleted++;g.late++;}
    }
   }else if(["approved","partially_received"].includes(order.status)){
    open++;g.open++;
