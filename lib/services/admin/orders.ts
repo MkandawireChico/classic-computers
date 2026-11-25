@@ -143,16 +143,20 @@ export async function saveCourierDispatch(input: unknown): Promise<ServiceResult
   if (value.dispatchStatus !== current && !(DISPATCH_TRANSITIONS[current] ?? []).includes(value.dispatchStatus)) {
     return { success: false, error: `Cannot move courier dispatch from "${current.replace(/_/g, " ")}" to "${value.dispatchStatus.replace(/_/g, " ")}".` };
   }
-  const { error } = await (supabase.from("order_courier_dispatches") as any).upsert({
-    order_id: value.orderId,
-    dispatch_status: value.dispatchStatus,
-    tracking_reference: value.trackingReference || null,
-    customer_update: value.customerUpdate || null,
-  }, { onConflict: "order_id" });
+  const { data: updated, error } = await (supabase.from("order_courier_dispatches") as any)
+    .update({
+      dispatch_status: value.dispatchStatus,
+      tracking_reference: value.trackingReference || null,
+      customer_update: value.customerUpdate || null,
+    })
+    .eq("order_id", value.orderId)
+    .select("order_id")
+    .maybeSingle();
   if (error) {
     console.error("Courier dispatch save failed:", { orderId: value.orderId, code: error.code, message: error.message });
     return { success: false, error: "Could not save courier dispatch details. Refresh and try again." };
   }
+  if (!updated) return { success: false, error: "Courier dispatch was not saved. Refresh the order and try again." };
   return { success: true };
 }
 
