@@ -48,7 +48,7 @@ export async function getSupplierPerformanceAnalytics() {
   const isComplete=order.status==="received";
   if(isComplete){
    completed++;g.completed++;
-   const lastReceiptDate = receiptDates.at(-1);
+   const lastReceiptDate: Date | undefined = receiptDates[receiptDates.length - 1];
    if(lastReceiptDate){
     const days=Math.max(0,(lastReceiptDate.getTime()-new Date(order.created_at).getTime())/86400000);
     totalCompletionDays+=days;completionCount++;g.completionDays+=days;g.completionCount++;
