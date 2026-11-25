@@ -18,10 +18,7 @@ const ORDER_STATUS_TRANSITIONS: Record<string, string[]> = {
 
 const statusSchema = z.object({
   orderId: z.string().uuid(),
-  newStatus: z.enum([
-    "pending", "confirmed", "processing", "ready_for_pickup",
-    "out_for_delivery", "completed", "cancelled",
-  ]),
+  newStatus: z.enum(["pending", "confirmed", "processing", "ready_for_pickup", "out_for_delivery", "completed", "cancelled"]),
 });
 
 async function guard(): Promise<ServiceResult | null> {
@@ -29,9 +26,7 @@ async function guard(): Promise<ServiceResult | null> {
     await requirePermission("orders.write");
     return null;
   } catch (e) {
-    if (e instanceof AuthorizationError) {
-      return { success: false, error: "You don't have permission to update orders." };
-    }
+    if (e instanceof AuthorizationError) return { success: false, error: "You don't have permission to update orders." };
     throw e;
   }
 }
@@ -39,16 +34,12 @@ async function guard(): Promise<ServiceResult | null> {
 export async function updateOrderStatus(input: unknown): Promise<ServiceResult> {
   const guardResult = await guard();
   if (guardResult) return guardResult;
-
   const parsed = statusSchema.safeParse(input);
   if (!parsed.success) return { success: false, error: "Invalid status." };
   const { orderId, newStatus } = parsed.data;
-
   const supabase = createClient();
   const { data: order, error: lookupError } = await (supabase.from("orders") as any)
-    .select("order_status, fulfillment_type, payment_status")
-    .eq("id", orderId)
-    .maybeSingle();
+    .select("order_status, fulfillment_type, payment_status").eq("id", orderId).maybeSingle();
   if (lookupError) {
     console.error("Order status lookup failed:", lookupError.message);
     return { success: false, error: "Could not load the current order status." };
@@ -56,91 +47,99 @@ export async function updateOrderStatus(input: unknown): Promise<ServiceResult> 
   if (!order) return { success: false, error: "Order not found." };
 
   if (newStatus === "cancelled") {
-    const { data: transactions, error: transactionError } = await supabase
-      .from("order_payment_transactions")
-      .select("transaction_type, amount")
-      .eq("order_id", orderId);
-    if (transactionError) {
-      console.error("Order cancellation payment check failed:", transactionError.message);
-      return { success: false, error: "Could not verify the order's payment position. Refresh and try again." };
-    }
-
+    const { data: transactions, error: transactionError } = await supabase.from("order_payment_transactions")
+      .select("transaction_type, amount").eq("order_id", orderId);
+    if (transactionError) return { success: false, error: "Could not verify the order's payment position. Refresh and try again." };
     const ledger = transactions ?? [];
-    const netReceived = ledger.reduce(
-      (total, transaction) => total + Number(transaction.amount) * (transaction.transaction_type === "refund" ? -1 : 1),
-      0,
-    );
-    const needsLegacyReconciliation = ledger.length === 0 && order.payment_status !== "unpaid";
-    if (needsLegacyReconciliation || netReceived > 0) {
-      return {
-        success: false,
-        error: "This order has recorded or unreconciled payments. Reconcile the payment and record any required refund before cancelling.",
-      };
+    const netReceived = ledger.reduce((total, transaction) => total + Number(transaction.amount) * (transaction.transaction_type === "refund" ? -1 : 1), 0);
+    if ((ledger.length === 0 && order.payment_status !== "unpaid") || netReceived > 0) {
+      return { success: false, error: "This order has recorded or unreconciled payments. Reconcile the payment and record any required refund before cancelling." };
     }
   }
 
   const allowed = ORDER_STATUS_TRANSITIONS[order.order_status] ?? [];
-  const fulfillmentAllowed = newStatus === "ready_for_pickup"
-    ? order.fulfillment_type === "pickup"
-    : newStatus === "out_for_delivery"
-      ? order.fulfillment_type === "delivery"
-      : true;
+  const fulfillmentAllowed = newStatus === "ready_for_pickup" ? order.fulfillment_type === "pickup"
+    : newStatus === "out_for_delivery" ? order.fulfillment_type === "delivery" : true;
   if (!allowed.includes(newStatus) || !fulfillmentAllowed) {
     return { success: false, error: `Cannot move this ${order.fulfillment_type} order from "${order.order_status}" to "${newStatus}".` };
   }
-
-  // The audit_order_status_trigger (0017) automatically writes an
-  // order_status_history row and an audit_logs entry on this update — no
-  // separate call needed here.
-  // Compare-and-set the status read above. This prevents two staff actions
-  // based on the same stale status from both succeeding and bypassing the
-  // transition map.
   const { data: updated, error } = await (supabase.from("orders") as any)
-    .update({ order_status: newStatus })
-    .eq("id", orderId)
-    .eq("order_status", order.order_status)
-    .select("id")
-    .maybeSingle();
+    .update({ order_status: newStatus }).eq("id", orderId).eq("order_status", order.order_status).select("id").maybeSingle();
   if (error) {
     console.error("Order status update failed:", { orderId, code: error.code, message: error.message });
     const message = error.message.toLowerCase();
-    if (message.includes("payment position requires reconciliation")) {
-      return { success: false, error: "This historical order needs payment reconciliation before cancellation." };
-    }
-    if (message.includes("verified funds remaining")) {
-      return { success: false, error: "This order still has verified funds. Record the required refund before cancellation." };
-    }
-    if (message.includes("order inventory requires reconciliation")) {
-      return { success: false, error: "This order's stock records do not match its original items. Reconcile inventory before cancellation." };
-    }
+    if (message.includes("payment position requires reconciliation")) return { success: false, error: "This historical order needs payment reconciliation before cancellation." };
+    if (message.includes("verified funds remaining")) return { success: false, error: "This order still has verified funds. Record the required refund before cancellation." };
+    if (message.includes("order inventory requires reconciliation")) return { success: false, error: "This order's stock records do not match its original items. Reconcile inventory before cancellation." };
     return { success: false, error: "Could not update order status. Check database permissions and try again." };
   }
-  if (!updated) {
-    return { success: false, error: "Another staff member changed this order. Refresh the page and review its current status." };
-  }
+  if (!updated) return { success: false, error: "Another staff member changed this order. Refresh the page and review its current status." };
   return { success: true };
 }
 
 export async function updateInternalNotes(orderId: string, internalNotes: string): Promise<ServiceResult> {
   const guardResult = await guard();
   if (guardResult) return guardResult;
-  if (!z.string().max(2000).safeParse(internalNotes).success || !z.string().uuid().safeParse(orderId).success) {
-    return { success: false, error: "Internal notes must be 2,000 characters or fewer." };
-  }
-
+  if (!z.string().max(2000).safeParse(internalNotes).success || !z.string().uuid().safeParse(orderId).success) return { success: false, error: "Internal notes must be 2,000 characters or fewer." };
   const supabase = createClient();
-  // internal_notes (0035) — separate from orders.notes, which is the
-  // customer's own checkout notes and must never be overwritten here.
-  const { data: updated, error } = await (supabase.from("orders") as any)
-    .update({ internal_notes: internalNotes })
-    .eq("id", orderId)
-    .select("id")
-    .maybeSingle();
+  const { data: updated, error } = await (supabase.from("orders") as any).update({ internal_notes: internalNotes }).eq("id", orderId).select("id").maybeSingle();
   if (error) {
     console.error("Order internal notes update failed:", { orderId, code: error.code, message: error.message });
     return { success: false, error: "Could not update internal notes. Check database permissions and try again." };
   }
   if (!updated) return { success: false, error: "Order not found or no longer available for updates." };
+  return { success: true };
+}
+
+const dispatchSchema = z.object({
+  orderId: z.string().uuid(),
+  dispatchStatus: z.enum(["ready_for_dispatch", "handed_to_courier", "in_transit", "delivered", "exception"]),
+  trackingReference: z.string().trim().max(120).optional().default(""),
+  customerUpdate: z.string().trim().max(500).optional().default(""),
+});
+const DISPATCH_TRANSITIONS: Record<string, string[]> = {
+  ready_for_dispatch: ["handed_to_courier", "exception"],
+  handed_to_courier: ["in_transit", "delivered", "exception"],
+  in_transit: ["delivered", "exception"],
+  exception: ["handed_to_courier", "in_transit"],
+  delivered: [],
+};
+
+export async function saveCourierDispatch(input: unknown): Promise<ServiceResult> {
+  const guardResult = await guard();
+  if (guardResult) return guardResult;
+  const parsed = dispatchSchema.safeParse(input);
+  if (!parsed.success) return { success: false, error: "Enter a valid dispatch status, tracking reference and customer update." };
+  const value = parsed.data;
+  const supabase = createClient();
+
+  const { data: order, error: orderError } = await (supabase.from("orders") as any)
+    .select("fulfillment_type, delivery_snapshot").eq("id", value.orderId).maybeSingle();
+  if (orderError || !order) return { success: false, error: "Could not find this order." };
+  if (order.fulfillment_type !== "delivery" || !order.delivery_snapshot?.courier?.provider) {
+    return { success: false, error: "Courier handoff is only available for orders placed with a courier." };
+  }
+
+  const { data: existing, error: existingError } = await (supabase.from("order_courier_dispatches") as any)
+    .select("dispatch_status").eq("order_id", value.orderId).maybeSingle();
+  if (existingError) {
+    console.error("Courier dispatch lookup failed:", existingError.message);
+    return { success: false, error: "Could not load the current courier handoff." };
+  }
+  const current = existing?.dispatch_status ?? "ready_for_dispatch";
+  if (value.dispatchStatus !== current && !(DISPATCH_TRANSITIONS[current] ?? []).includes(value.dispatchStatus)) {
+    return { success: false, error: `Cannot move courier dispatch from "${current.replace(/_/g, " ")}" to "${value.dispatchStatus.replace(/_/g, " ")}".` };
+  }
+  const { error } = await (supabase.from("order_courier_dispatches") as any).upsert({
+    order_id: value.orderId,
+    dispatch_status: value.dispatchStatus,
+    tracking_reference: value.trackingReference || null,
+    customer_update: value.customerUpdate || null,
+  }, { onConflict: "order_id" });
+  if (error) {
+    console.error("Courier dispatch save failed:", { orderId: value.orderId, code: error.code, message: error.message });
+    return { success: false, error: "Could not save courier dispatch details. Refresh and try again." };
+  }
   return { success: true };
 }
 
@@ -156,45 +155,23 @@ const paymentTransactionSchema = z.object({
 export async function recordPaymentTransaction(input: unknown): Promise<ServiceResult> {
   const guardResult = await guard();
   if (guardResult) return guardResult;
-
   const parsed = paymentTransactionSchema.safeParse(input);
   if (!parsed.success) return { success: false, error: "Enter a valid transaction type, provider and amount." };
-
   const value = parsed.data;
   const supabase = createClient();
   const { error } = await supabase.from("order_payment_transactions").insert({
-    order_id: value.orderId,
-    transaction_type: value.transactionType,
-    provider: value.provider,
-    amount: value.amount,
-    currency: value.currency.toUpperCase(),
-    provider_reference: value.providerReference || null,
+    order_id: value.orderId, transaction_type: value.transactionType, provider: value.provider,
+    amount: value.amount, currency: value.currency.toUpperCase(), provider_reference: value.providerReference || null,
   });
-
   if (error) {
-    console.error("recordPaymentTransaction failed:", {
-      orderId: value.orderId,
-      code: error.code,
-      message: error.message,
-    });
+    console.error("recordPaymentTransaction failed:", { orderId: value.orderId, code: error.code, message: error.message });
     const message = error.message.toLowerCase();
-    if (message.includes("exceeds the outstanding")) {
-      return { success: false, error: "This amount exceeds the remaining order balance." };
-    }
-    if (message.includes("exceeds the verified amount")) {
-      return { success: false, error: "The refund exceeds the verified amount received." };
-    }
-    if (message.includes("after a refund")) {
-      return { success: false, error: "This order has a recorded refund. Additional payments are disabled." };
-    }
-    if (message.includes("duplicate key")) {
-      return { success: false, error: "This provider reference has already been recorded." };
-    }
-    if (message.includes("permission")) {
-      return { success: false, error: "You do not have permission to record payment transactions." };
-    }
+    if (message.includes("exceeds the outstanding")) return { success: false, error: "This amount exceeds the remaining order balance." };
+    if (message.includes("exceeds the verified amount")) return { success: false, error: "The refund exceeds the verified amount received." };
+    if (message.includes("after a refund")) return { success: false, error: "This order has a recorded refund. Additional payments are disabled." };
+    if (message.includes("duplicate key")) return { success: false, error: "This provider reference has already been recorded." };
+    if (message.includes("permission")) return { success: false, error: "You do not have permission to record payment transactions." };
     return { success: false, error: "Could not record this transaction. Check the details and try again." };
   }
-
   return { success: true };
 }
