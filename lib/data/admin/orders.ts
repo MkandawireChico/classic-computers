@@ -228,3 +228,74 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
     paymentTransactions: transactionsResult.data ?? [],
   };
 }
+
+
+export interface AdminCourierQueueItem {
+  order_id: string;
+  order_number: string;
+  created_at: string;
+  order_status: string;
+  customer_name: string;
+  customer_phone: string | null;
+  provider: string;
+  other_name: string | null;
+  delivery_mode: string;
+  destination_city: string | null;
+  destination_district: string | null;
+  dispatch_status: string;
+  tracking_reference: string | null;
+  dispatched_at: string | null;
+  delivered_at: string | null;
+  updated_at: string | null;
+}
+
+export async function listAdminCourierQueue(): Promise<AdminCourierQueueItem[]> {
+  const supabase = createClient();
+  const { data: orders, error: ordersError } = await (supabase.from("orders") as any)
+    .select("id, order_number, created_at, order_status, guest_name, guest_phone, delivery_snapshot")
+    .eq("fulfillment_type", "delivery")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (ordersError) {
+    console.error("listAdminCourierQueue orders failed:", ordersError.message);
+    throw new Error("Could not load courier orders. Please refresh and try again.");
+  }
+
+  const courierOrders = (orders ?? []).filter((order: any) => Boolean(order.delivery_snapshot?.courier?.provider));
+  if (courierOrders.length === 0) return [];
+
+  const ids = courierOrders.map((order: any) => order.id);
+  const { data: dispatches, error: dispatchError } = await (supabase.from("order_courier_dispatches") as any)
+    .select("order_id, dispatch_status, tracking_reference, dispatched_at, delivered_at, updated_at")
+    .in("order_id", ids);
+
+  if (dispatchError) {
+    console.error("listAdminCourierQueue dispatches failed:", dispatchError.message);
+    throw new Error("Could not load courier dispatch updates. Please refresh and try again.");
+  }
+
+  const byOrder = new Map((dispatches ?? []).map((row: any) => [row.order_id, row]));
+  return courierOrders.map((order: any) => {
+    const courier = order.delivery_snapshot.courier;
+    const dispatch: any = byOrder.get(order.id);
+    return {
+      order_id: order.id,
+      order_number: order.order_number,
+      created_at: order.created_at,
+      order_status: order.order_status,
+      customer_name: order.delivery_snapshot.full_name ?? order.guest_name ?? "Customer details unavailable",
+      customer_phone: order.delivery_snapshot.phone ?? order.guest_phone ?? null,
+      provider: courier.provider,
+      other_name: courier.other_name ?? null,
+      delivery_mode: courier.delivery_mode,
+      destination_city: courier.destination_city ?? order.delivery_snapshot.city ?? null,
+      destination_district: courier.destination_district ?? order.delivery_snapshot.district ?? null,
+      dispatch_status: dispatch?.dispatch_status ?? "ready_for_dispatch",
+      tracking_reference: dispatch?.tracking_reference ?? null,
+      dispatched_at: dispatch?.dispatched_at ?? null,
+      delivered_at: dispatch?.delivered_at ?? null,
+      updated_at: dispatch?.updated_at ?? null,
+    };
+  });
+}
