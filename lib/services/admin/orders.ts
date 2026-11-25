@@ -120,13 +120,26 @@ export async function saveCourierDispatch(input: unknown): Promise<ServiceResult
     return { success: false, error: "Courier handoff is only available for orders placed with a courier." };
   }
 
-  const { data: existing, error: existingError } = await (supabase.from("order_courier_dispatches") as any)
+  let { data: existing, error: existingError } = await (supabase.from("order_courier_dispatches") as any)
     .select("dispatch_status").eq("order_id", value.orderId).maybeSingle();
   if (existingError) {
     console.error("Courier dispatch lookup failed:", existingError.message);
     return { success: false, error: "Could not load the current courier handoff." };
   }
-  const current = existing?.dispatch_status ?? "ready_for_dispatch";
+  if (!existing) {
+    const { error: initialiseError } = await (supabase.from("order_courier_dispatches") as any)
+      .upsert({ order_id: value.orderId, dispatch_status: "ready_for_dispatch" }, { onConflict: "order_id", ignoreDuplicates: true });
+    if (initialiseError) {
+      console.error("Courier dispatch initialisation failed:", initialiseError.message);
+      return { success: false, error: "Could not initialise courier dispatch. Refresh and try again." };
+    }
+    const refreshed = await (supabase.from("order_courier_dispatches") as any)
+      .select("dispatch_status").eq("order_id", value.orderId).maybeSingle();
+    existing = refreshed.data;
+    existingError = refreshed.error;
+  }
+  if (existingError || !existing) return { success: false, error: "Could not load the current courier handoff." };
+  const current = existing.dispatch_status;
   if (value.dispatchStatus !== current && !(DISPATCH_TRANSITIONS[current] ?? []).includes(value.dispatchStatus)) {
     return { success: false, error: `Cannot move courier dispatch from "${current.replace(/_/g, " ")}" to "${value.dispatchStatus.replace(/_/g, " ")}".` };
   }
