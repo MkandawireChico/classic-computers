@@ -192,3 +192,45 @@ export async function recordPaymentTransaction(input: unknown): Promise<ServiceR
   }
   return { success: true };
 }
+
+
+const fulfilmentItemSchema = z.object({
+  orderItemId: z.string().uuid(),
+  picked: z.boolean(),
+  inspected: z.boolean(),
+});
+
+export async function saveOrderFulfilmentItemCheck(input: unknown): Promise<ServiceResult> {
+  const guardResult = await guard();
+  if (guardResult) return guardResult;
+  const parsed = fulfilmentItemSchema.safeParse(input);
+  if (!parsed.success) return { success: false, error: "Choose a valid picking and inspection status." };
+  const supabase = createClient();
+  const { error } = await (supabase.rpc as any)("save_order_fulfilment_item_check", {
+    p_order_item_id: parsed.data.orderItemId,
+    p_picked: parsed.data.picked,
+    p_inspected: parsed.data.inspected,
+  });
+  if (error) {
+    console.error("saveOrderFulfilmentItemCheck failed:", { code: error.code, message: error.message });
+    return { success: false, error: error.message.includes("Packed orders are locked")
+      ? "This order is already packed and its checklist is locked."
+      : "Could not save the picking and inspection checklist. Refresh and try again." };
+  }
+  return { success: true };
+}
+
+export async function completeOrderPacking(orderId: string): Promise<ServiceResult> {
+  const guardResult = await guard();
+  if (guardResult) return guardResult;
+  if (!z.string().uuid().safeParse(orderId).success) return { success: false, error: "Invalid order." };
+  const supabase = createClient();
+  const { error } = await (supabase.rpc as any)("complete_order_packing", { p_order_id: orderId });
+  if (error) {
+    console.error("completeOrderPacking failed:", { orderId, code: error.code, message: error.message });
+    return { success: false, error: error.message.includes("Pick and inspect every")
+      ? "Pick and inspect every order line before marking the parcel packed."
+      : "Could not complete packing. Refresh the order and try again." };
+  }
+  return { success: true };
+}
