@@ -213,7 +213,7 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
     expectedQuantity,
     recordedQuantity,
     movementCount: stockMovements.length,
-    reconciled: expectedQuantity > 0 && recordedQuantity === expectedQuantity,
+    reconciled: expectedQuantity > 0 && recordedQuantity === expectedQuantity && stockMovements.length === items.length,
   };
 
   return {
