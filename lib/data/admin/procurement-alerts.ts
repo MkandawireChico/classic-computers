@@ -15,8 +15,11 @@ function dateKey(value: Date) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Blantyre", year: "numeric", month: "2-digit", day: "2-digit" }).format(value);
 }
 function daysFromToday(value: string, today: string) {
-  const [y, m, d] = value.slice(0, 10).split("-").map(Number);
-  const [ty, tm, td] = today.split("-").map(Number);
+  const parts = value.slice(0, 10).split("-").map(Number);
+  const todayParts = today.split("-").map(Number);
+  if (parts.length !== 3 || todayParts.length !== 3 || [...parts, ...todayParts].some((part) => !Number.isFinite(part))) return 0;
+  const [y, m, d] = parts as [number, number, number];
+  const [ty, tm, td] = todayParts as [number, number, number];
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 86400000);
 }
 function money(value: number, currency: string) {
