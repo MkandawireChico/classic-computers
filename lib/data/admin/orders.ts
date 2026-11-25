@@ -131,6 +131,7 @@ export interface AdminOrderDetail {
   customer_name: string | null;
   customer_phone: string | null;
   delivery_snapshot: any;
+  courierDispatch: { dispatch_status: string; tracking_reference: string | null; customer_update: string | null; dispatched_at: string | null; delivered_at: string | null } | null;
   items: Array<{
     id: string;
     product_name_snapshot: string;
@@ -165,7 +166,7 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
   }
   if (!order) return null;
 
-  const [itemsResult, historyResult, paymentHistoryResult, transactionsResult] = await Promise.all([
+  const [itemsResult, historyResult, paymentHistoryResult, transactionsResult, courierDispatchResult] = await Promise.all([
     (supabase.from("order_items") as any)
       .select("id, product_name_snapshot, sku_snapshot, unit_price, quantity, discount_amount, line_total")
       .eq("order_id", id),
@@ -181,13 +182,18 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
       .select("id, transaction_type, provider, amount, currency, provider_reference, created_at")
       .eq("order_id", id)
       .order("created_at", { ascending: true }),
+    (supabase.from("order_courier_dispatches") as any)
+      .select("dispatch_status, tracking_reference, customer_update, dispatched_at, delivered_at")
+      .eq("order_id", id)
+      .maybeSingle(),
   ]);
-  if (itemsResult.error || historyResult.error || paymentHistoryResult.error || transactionsResult.error) {
+  if (itemsResult.error || historyResult.error || paymentHistoryResult.error || transactionsResult.error || courierDispatchResult.error) {
     console.error("getAdminOrderById related data failed:", {
       items: itemsResult.error?.message,
       history: historyResult.error?.message,
       paymentHistory: paymentHistoryResult.error?.message,
       transactions: transactionsResult.error?.message,
+      courierDispatch: courierDispatchResult.error?.message,
     });
     throw new Error("Could not load the full order history. Please refresh the page and try again.");
   }
@@ -215,6 +221,7 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
     customer_name: order.customers?.profiles?.full_name ?? null,
     customer_phone: order.customers?.profiles?.phone ?? null,
     delivery_snapshot: order.delivery_snapshot,
+    courierDispatch: courierDispatchResult.data ?? null,
     items: items ?? [],
     statusHistory: history ?? [],
     paymentHistory: paymentHistoryResult.data ?? [],
