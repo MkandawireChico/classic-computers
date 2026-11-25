@@ -359,7 +359,6 @@ export function ProductForm({
           {isPending ? "Saving…" : isEdit ? "Save changes" : "Create product"}
         </Button>
       </div>
-      </div>
     </form>
   );
 }
