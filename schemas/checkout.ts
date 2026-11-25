@@ -11,6 +11,11 @@ const mobileMoneyProviderSchema = z.enum(["airtel_money", "tnm_mpamba"]);
 export const checkoutSchema = z
   .object({
     fulfillmentType: z.enum(["pickup", "delivery"]),
+    courierProvider: z.enum(["cts", "speed", "malawi_posts", "ankolo", "ampex", "g4s", "kwezy", "sososo", "nala", "smart_deliveries", "other"]).optional(),
+    courierOtherName: z.string().trim().max(120).optional(),
+    courierDeliveryMode: z.enum(["office_pickup", "home_delivery"]).optional(),
+    courierCity: z.string().trim().max(100).optional(),
+    courierDistrict: z.string().trim().max(100).optional(),
     paymentMethod: z.enum(["pay_at_shop", "bank_transfer", "mobile_money", "cash_on_delivery"]),
     paymentProvider: z.union([bankProviderSchema, mobileMoneyProviderSchema]).optional(),
     paymentReference: z.string().trim().max(120).regex(/^[^\r\n]*$/, "Payment reference must be a single line.").optional(),
@@ -31,8 +36,37 @@ export const checkoutSchema = z
     guestDeliveryDistrict: z.string().trim().max(100).optional(),
   })
   .superRefine((data, context) => {
+    if (data.fulfillmentType === "delivery" && !data.courierProvider) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Choose a courier.",
+        path: ["courierProvider"],
+      });
+    }
+    if (data.fulfillmentType === "delivery" && data.courierProvider === "other" && !data.courierOtherName?.trim()) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Enter the courier name.",
+        path: ["courierOtherName"],
+      });
+    }
+    if (data.fulfillmentType === "delivery" && !data.courierDeliveryMode) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Choose courier-office collection or home delivery.",
+        path: ["courierDeliveryMode"],
+      });
+    }
+    if (data.fulfillmentType === "delivery" && data.courierDeliveryMode === "office_pickup" && !data.courierCity?.trim()) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Enter the town or city for courier-office collection.",
+        path: ["courierCity"],
+      });
+    }
     if (
       data.fulfillmentType === "delivery" &&
+      data.courierDeliveryMode === "home_delivery" &&
       !data.deliveryAddressId &&
       !(data.guestDeliveryLine1 && data.guestDeliveryCity)
     ) {
