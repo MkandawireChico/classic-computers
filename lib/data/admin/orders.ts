@@ -226,7 +226,7 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
   if (staffProfilesResult.error) {
     console.error("Order fulfilment staff lookup failed:", staffProfilesResult.error.message);
   }
-  const staffNames = new Map((staffProfilesResult.data ?? []).map((profile: any) => [profile.id, profile.full_name]));
+  const staffNames = new Map<string, string | null>((staffProfilesResult.data ?? []).map((profile: any): [string, string | null] => [profile.id, profile.full_name ?? null]));
   const history = historyResult.data;
   const expectedQuantity = items.reduce((sum: number, item: any) => sum + Number(item.quantity), 0);
   const stockMovements = stockMovementsResult.data ?? [];
