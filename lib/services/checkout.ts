@@ -129,9 +129,8 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
     }
   }
 
-  // Guest delivery address is now passed as structured fields directly to
-  // create_order() (migration 0033), which builds orders.delivery_snapshot
-  // itself — notes stays plain, no more address-in-notes folding.
+  // Courier details are written into the immutable delivery snapshot by
+  // create_order_with_courier() in the same database transaction as the order.
   const notes =
     data.paymentProvider &&
     (data.paymentMethod === "bank_transfer" || data.paymentMethod === "mobile_money")
@@ -152,7 +151,7 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
   // getCartIdReadOnly() only returns a cart id that matches this guest's
   // own session_token cookie.
   const isDelivery = data.fulfillmentType === "delivery";
-  const { data: result, error } = await (client.rpc as any)("create_order", {
+  const { data: result, error } = await (client.rpc as any)("create_order_with_courier", {
     p_cart_id: cartId,
     p_fulfillment_type: data.fulfillmentType,
     p_payment_method: data.paymentMethod,
@@ -164,7 +163,12 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
     p_guest_delivery_line1: !user && isDelivery ? data.guestDeliveryLine1 ?? null : null,
     p_guest_delivery_line2: !user && isDelivery ? data.guestDeliveryLine2 ?? null : null,
     p_guest_delivery_city: !user && isDelivery ? data.guestDeliveryCity ?? null : null,
-    p_guest_delivery_district: !user && isDelivery ? data.guestDeliveryDistrict ?? null : null,
+    p_guest_delivery_district: !user && isDelivery && data.courierDeliveryMode === "home_delivery" ? data.guestDeliveryDistrict ?? null : null,
+    p_courier_provider: isDelivery ? data.courierProvider ?? null : null,
+    p_courier_other_name: isDelivery && data.courierProvider === "other" ? data.courierOtherName ?? null : null,
+    p_courier_delivery_mode: isDelivery ? data.courierDeliveryMode ?? null : null,
+    p_courier_city: isDelivery ? data.courierCity ?? null : null,
+    p_courier_district: isDelivery ? data.courierDistrict ?? null : null,
   } as any);
 
   if (error) {
