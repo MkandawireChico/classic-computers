@@ -192,6 +192,12 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
       .eq("reference_type", "order")
       .eq("reference_id", id)
       .eq("movement_type", "sale"),
+    (supabase.from("order_fulfilment_tasks") as any)
+      .select("status, picked_by, picked_at, packed_by, packed_at")
+      .eq("order_id", id).maybeSingle(),
+    (supabase.from("order_fulfilment_item_checks") as any)
+      .select("order_item_id, picked, inspected, updated_by, updated_at")
+      .eq("order_id", id),
   ]);
   if (itemsResult.error || historyResult.error || paymentHistoryResult.error || transactionsResult.error || courierDispatchResult.error || stockMovementsResult.error || fulfilmentTaskResult.error || fulfilmentChecksResult.error) {
     console.error("getAdminOrderById related data failed:", {
