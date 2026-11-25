@@ -133,7 +133,7 @@ export interface AdminOrderDetail {
   delivery_snapshot: any;
   stockAllocation: { expectedQuantity: number; recordedQuantity: number; movementCount: number; reconciled: boolean };
   courierDispatch: { dispatch_status: string; tracking_reference: string | null; customer_update: string | null; dispatched_at: string | null; delivered_at: string | null } | null;
-  physicalFulfilment: { status: string; picked_by: string | null; picked_at: string | null; packed_by: string | null; packed_at: string | null; checks: Array<{ order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string }> } | null;
+  physicalFulfilment: { status: string; picked_by: string | null; picked_at: string | null; packed_by: string | null; packed_at: string | null; checks: Array<{ order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string; picked_by: string | null; picked_at: string | null; inspected_by: string | null; inspected_at: string | null }> } | null;
   items: Array<{
     id: string;
     product_name_snapshot: string;
@@ -197,7 +197,7 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
       .select("status, picked_by, picked_at, packed_by, packed_at")
       .eq("order_id", id).maybeSingle(),
     (supabase.from("order_fulfilment_item_checks") as any)
-      .select("order_item_id, picked, inspected, updated_by, updated_at")
+      .select("order_item_id, picked, inspected, updated_by, updated_at, picked_by, picked_at, inspected_by, inspected_at")
       .eq("order_id", id),
   ]);
   if (itemsResult.error || historyResult.error || paymentHistoryResult.error || transactionsResult.error || courierDispatchResult.error || stockMovementsResult.error || fulfilmentTaskResult.error || fulfilmentChecksResult.error) {
