@@ -70,6 +70,11 @@ export function CheckoutForm({
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fulfillmentType, setFulfillmentType] = useState<"pickup" | "delivery">("pickup");
+  const [courierProvider, setCourierProvider] = useState("");
+  const [courierOtherName, setCourierOtherName] = useState("");
+  const [courierDeliveryMode, setCourierDeliveryMode] = useState<"office_pickup" | "home_delivery">("office_pickup");
+  const [courierCity, setCourierCity] = useState("");
+  const [courierDistrict, setCourierDistrict] = useState("");
   const defaultAddressId = addresses.find((a) => a.is_default)?.id ?? addresses[0]?.id;
   const enabledMethods = (Object.keys(PAYMENT_LABELS) as PaymentMethod[]).filter(
     (key) => paymentMethods[key as keyof PaymentMethodsSetting],
@@ -92,6 +97,11 @@ export function CheckoutForm({
     try {
         const result = await submitCheckoutAction({
           fulfillmentType,
+          courierProvider: fulfillmentType === "delivery" ? courierProvider : undefined,
+          courierOtherName: fulfillmentType === "delivery" && courierProvider === "other" ? courierOtherName : undefined,
+          courierDeliveryMode: fulfillmentType === "delivery" ? courierDeliveryMode : undefined,
+          courierCity: fulfillmentType === "delivery" ? courierCity : undefined,
+          courierDistrict: fulfillmentType === "delivery" ? courierDistrict : undefined,
           paymentMethod: formData.get("paymentMethod")?.toString(),
           paymentProvider: selectedProvider ?? undefined,
           paymentReference: formData.get("paymentReference")?.toString() || undefined,
@@ -209,128 +219,105 @@ export function CheckoutForm({
       )}
 
       <fieldset disabled={isPending} className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 transition-opacity disabled:opacity-70 sm:p-6">
-        <legend className="px-3 text-lg font-extrabold text-navy-950">Fulfillment</legend>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label
-            className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-4 transition-all duration-200 focus-within:ring-2 focus-within:ring-brand-500 focus-within:ring-offset-2 sm:px-5 ${fulfillmentType === "pickup" ? "border-brand-500 bg-brand-50 text-brand-950" : "border-slate-200 bg-white text-slate-700 hover:border-brand-300"}`}
-          >
-            <input
-              type="radio"
-              name="fulfillmentTypeChoice"
-              checked={fulfillmentType === "pickup"}
-              onChange={() => setFulfillmentType("pickup")}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-brand-700 focus:ring-brand-500"
-            />
-            <span className="min-w-0">
-              <span className="block text-sm font-bold">Pickup in-store</span>
-              <span className="mt-1 block text-xs font-normal leading-5 text-slate-600">Collect your order from the Classic Computers shop.</span>
-            </span>
+        <legend className="px-3 text-lg font-extrabold text-navy-950">Collection and delivery</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 ${fulfillmentType === "pickup" ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+            <input type="radio" name="fulfillmentTypeChoice" checked={fulfillmentType === "pickup"} onChange={() => setFulfillmentType("pickup")} className="mt-1 h-4 w-4 accent-brand-700" />
+            <span><span className="block text-sm font-bold">Collect from Classic Computers</span><span className="mt-1 block text-xs text-slate-600">No courier required.</span></span>
           </label>
-          <label
-            className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-4 transition-all duration-200 focus-within:ring-2 focus-within:ring-brand-500 focus-within:ring-offset-2 sm:px-5 ${fulfillmentType === "delivery" ? "border-brand-500 bg-brand-50 text-brand-950" : "border-slate-200 bg-white text-slate-700 hover:border-brand-300"}`}
-          >
-            <input
-              type="radio"
-              name="fulfillmentTypeChoice"
-              checked={fulfillmentType === "delivery"}
-              onChange={() => setFulfillmentType("delivery")}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-brand-700 focus:ring-brand-500"
-            />
-            <span className="min-w-0">
-              <span className="block text-sm font-bold">Delivery</span>
-              <span className="mt-1 block text-xs font-normal leading-5 text-slate-600">Provide the address where you want your order delivered. Any delivery charge is confirmed with your order.</span>
-            </span>
+          <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 ${fulfillmentType === "delivery" ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+            <input type="radio" name="fulfillmentTypeChoice" checked={fulfillmentType === "delivery"} onChange={() => setFulfillmentType("delivery")} className="mt-1 h-4 w-4 accent-brand-700" />
+            <span><span className="block text-sm font-bold">Send by courier</span><span className="mt-1 block text-xs text-slate-600">Choose a courier and collection method.</span></span>
           </label>
         </div>
 
         {fulfillmentType === "delivery" ? (
-          isAuthenticated ? (
-            addresses.length > 0 ? (
+          <div className="space-y-4 border-t border-slate-100 pt-4">
+            <div className="space-y-2">
+              <label htmlFor="courierProvider" className="text-sm font-bold text-slate-700">Courier company</label>
+              <select id="courierProvider" value={courierProvider} onChange={(event) => setCourierProvider(event.target.value)} required className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
+                <option value="">Choose a courier</option>
+                <option value="cts">CTS Courier</option>
+                <option value="speed">Speed Courier</option>
+                <option value="malawi_posts">Malawi Posts Corporation</option>
+                <option value="ankolo">Ankolo.com Courier</option>
+                <option value="ampex">Ampex Courier</option>
+                <option value="g4s">G4S Secure Logistics</option>
+                <option value="kwezy">Kwezy Courier</option>
+                <option value="sososo">SOSOSO Courier</option>
+                <option value="nala">Tam Tam / Nala Courier</option>
+                <option value="smart_deliveries">Smart Deliveries</option>
+                <option value="other">Other courier</option>
+              </select>
+            </div>
+            {courierProvider === "other" ? (
               <div className="space-y-2">
-                <label htmlFor="deliveryAddressId" className="text-sm font-bold text-slate-700">
-                  Delivery address
-                </label>
-                <select
-                  id="deliveryAddressId"
-                  name="deliveryAddressId"
-                  defaultValue={defaultAddressId}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-                >
-                  {addresses.map((address) => (
-                    <option key={address.id} value={address.id}>
-                      {address.label ? `${address.label} — ` : ""}
-                      {address.line1}, {address.city}
-                    </option>
-                  ))}
-                </select>
+                <label htmlFor="courierOtherName" className="text-sm font-bold text-slate-700">Courier name</label>
+                <input id="courierOtherName" value={courierOtherName} onChange={(event) => setCourierOtherName(event.target.value)} maxLength={120} required placeholder="Enter the courier company" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                <p className="text-xs text-slate-500">Other courier selections are subject to confirmation by our team.</p>
               </div>
-            ) : (
-              <Alert variant="warning">
-                You have no saved addresses yet. Add one in{" "}
-                <a href="/account/addresses" className="underline">
-                  your account
-                </a>{" "}
-                first, or choose pickup instead.
-              </Alert>
-            )
-          ) : (
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <label htmlFor="guestDeliveryLine1" className="text-sm font-bold text-slate-700">
-                  Address line 1
+            ) : null}
+
+            <div className="space-y-2">
+              <p className="text-sm font-bold text-slate-700">How will you collect your laptop?</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 ${courierDeliveryMode === "office_pickup" ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+                  <input type="radio" name="courierDeliveryMode" checked={courierDeliveryMode === "office_pickup"} onChange={() => setCourierDeliveryMode("office_pickup")} className="mt-1 h-4 w-4 accent-brand-700" />
+                  <span><span className="block text-sm font-bold">Courier office collection</span><span className="mt-1 block text-xs text-slate-600">Collect the parcel from the courier's office.</span></span>
                 </label>
-                <input
-                  id="guestDeliveryLine1"
-                  name="guestDeliveryLine1"
-                  autoComplete="address-line1"
-                  maxLength={200}
-                  required
-                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-                />
-              </div>
-              <div className="space-y-2">
-                <label htmlFor="guestDeliveryLine2" className="text-sm font-bold text-slate-700">
-                  Address line 2 (optional)
+                <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 ${courierDeliveryMode === "home_delivery" ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+                  <input type="radio" name="courierDeliveryMode" checked={courierDeliveryMode === "home_delivery"} onChange={() => setCourierDeliveryMode("home_delivery")} className="mt-1 h-4 w-4 accent-brand-700" />
+                  <span><span className="block text-sm font-bold">Home / business delivery</span><span className="mt-1 block text-xs text-slate-600">Have the courier deliver to your address.</span></span>
                 </label>
-                <input
-                  id="guestDeliveryLine2"
-                  name="guestDeliveryLine2"
-                  autoComplete="address-line2"
-                  maxLength={200}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-                />
-              </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <label htmlFor="guestDeliveryCity" className="text-sm font-bold text-slate-700">
-                    City
-                  </label>
-                  <input
-                    id="guestDeliveryCity"
-                    name="guestDeliveryCity"
-                    autoComplete="address-level2"
-                    maxLength={100}
-                    required
-                    className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label
-                    htmlFor="guestDeliveryDistrict"
-                    className="text-sm font-bold text-slate-700"
-                  >
-                    District (optional)
-                  </label>
-                  <input
-                    id="guestDeliveryDistrict"
-                    name="guestDeliveryDistrict"
-                    maxLength={100}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-                  />
-                </div>
               </div>
             </div>
-          )
+
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm leading-5 text-amber-950">
+              Courier charges are separate from your laptop price and order total. A typical laptop courier charge is around MWK 30,000, depending on the route and courier. Pay the courier directly when collecting the parcel or receiving home delivery. Classic Computers does not collect this fee at checkout.
+            </div>
+
+            {courierDeliveryMode === "office_pickup" ? (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <label htmlFor="courierCity" className="text-sm font-bold text-slate-700">Town / city for courier collection</label>
+                  <input id="courierCity" value={courierCity} onChange={(event) => setCourierCity(event.target.value)} required maxLength={100} placeholder="e.g. Lilongwe" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="courierDistrict" className="text-sm font-bold text-slate-700">District (optional)</label>
+                  <input id="courierDistrict" value={courierDistrict} onChange={(event) => setCourierDistrict(event.target.value)} maxLength={100} className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                </div>
+              </div>
+            ) : isAuthenticated ? (
+              addresses.length > 0 ? (
+                <div className="space-y-2">
+                  <label htmlFor="deliveryAddressId" className="text-sm font-bold text-slate-700">Home / business address</label>
+                  <select id="deliveryAddressId" name="deliveryAddressId" defaultValue={defaultAddressId} required className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
+                    {addresses.map((address) => <option key={address.id} value={address.id}>{address.label ? `${address.label} · ` : ""}{address.line1}, {address.city}</option>)}
+                  </select>
+                </div>
+              ) : (
+                <Alert variant="warning">Add a delivery address to your account before choosing home delivery, or select courier-office collection.</Alert>
+              )
+            ) : (
+              <div className="space-y-3">
+                <div className="space-y-2">
+                  <label htmlFor="guestDeliveryLine1" className="text-sm font-bold text-slate-700">Home / business address</label>
+                  <input id="guestDeliveryLine1" name="guestDeliveryLine1" autoComplete="address-line1" maxLength={200} required className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <label htmlFor="guestDeliveryCity" className="text-sm font-bold text-slate-700">City</label>
+                    <input id="guestDeliveryCity" name="guestDeliveryCity" autoComplete="address-level2" maxLength={100} required className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                  </div>
+                  <div className="space-y-2">
+                    <label htmlFor="guestDeliveryDistrict" className="text-sm font-bold text-slate-700">District (optional)</label>
+                    <input id="guestDeliveryDistrict" name="guestDeliveryDistrict" maxLength={100} className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                  </div>
+                </div>
+                <input type="hidden" name="guestDeliveryLine2" value="" />
+              </div>
+            )}
+          </div>
         ) : null}
       </fieldset>
 
