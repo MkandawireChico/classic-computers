@@ -14,20 +14,19 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
 
   const paymentProvider = getManualPaymentProviderFromNotes(order.payment_method, order.notes);
   const courier = (order.delivery_snapshot as any)?.courier as { provider?: string; other_name?: string | null; delivery_mode?: string } | undefined;
-  const courierName = courier?.provider === "other" ? courier.other_name : courier?.provider ? (const courierDisplayNames: Record<string, string> = {
-  cts: "CTS Courier",
-  speed: "Speed Courier",
-  malawi_posts: "Malawi Posts Corporation",
-  ankolo: "Ankolo.com Courier",
-  ampex: "Ampex Courier",
-  g4s: "G4S Secure Logistics",
-  kwezy: "Kwezy Courier",
-  sososo: "SOSOSO Courier",
-  nala: "Tam Tam / Nala Courier",
-  smart_deliveries: "Smart Deliveries",
-};
-
-courierDisplayNames[courier.provider]) : null;
+  const courierDisplayNames: Record<string, string> = {
+    cts: "CTS Courier",
+    speed: "Speed Courier",
+    malawi_posts: "Malawi Posts Corporation",
+    ankolo: "Ankolo.com Courier",
+    ampex: "Ampex Courier",
+    g4s: "G4S Secure Logistics",
+    kwezy: "Kwezy Courier",
+    sososo: "SOSOSO Courier",
+    nala: "Tam Tam / Nala Courier",
+    smart_deliveries: "Smart Deliveries",
+  };
+  const courierName = courier?.provider === "other" ? courier.other_name : courier?.provider ? courierDisplayNames[courier.provider] : null;
   const isBankProvider = paymentProvider && "accountNumber" in paymentProvider;
   const accountNumber = isBankProvider ? paymentProvider.accountNumber : null;
   const walletNumber = paymentProvider && "walletNumber" in paymentProvider ? paymentProvider.walletNumber : null;
