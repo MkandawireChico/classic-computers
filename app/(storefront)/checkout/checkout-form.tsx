@@ -440,7 +440,7 @@ export function CheckoutForm({
           enabledMethods.length === 0 ||
           ((selectedMethod === "bank_transfer" || selectedMethod === "mobile_money") &&
             !selectedProvider) ||
-          (fulfillmentType === "delivery" && isAuthenticated && addresses.length === 0)
+          (fulfillmentType === "delivery" && courierDeliveryMode === "home_delivery" && isAuthenticated && addresses.length === 0)
         }
         className="min-h-14 w-full rounded-2xl bg-brand-700 px-8 py-4 text-base font-extrabold text-white shadow-sm transition-colors hover:bg-brand-800"
       >
