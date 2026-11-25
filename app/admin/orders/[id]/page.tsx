@@ -10,6 +10,7 @@ import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 import { AdminOrderPaymentCard } from "@/components/admin/admin-order-payment-card";
 import { PaymentTransactionForm } from "@/components/admin/payment-transaction-form";
 import { OrderInvoiceControl } from "@/components/admin/order-invoice-control";
+import { CourierDispatchManager } from "@/components/admin/courier-dispatch-manager";
 
 export default async function AdminOrderDetailPage({ params }: { params: { id: string } }) {
   await requirePermission("orders.read");
@@ -102,6 +103,9 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
               ) : (
                 <p className="text-sm leading-6 text-amber-800">No delivery address snapshot is available for this historical order. Contact the customer before arranging dispatch.</p>
               )}
+              {order.delivery_snapshot?.courier?.provider ? (
+                <CourierDispatchManager orderId={order.id} initial={order.courierDispatch as any} />
+              ) : null}
             </Card>
           ) : (
             <Card>
