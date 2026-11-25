@@ -75,7 +75,7 @@ export async function getPermissionsForUser(userId: string): Promise<Set<string>
   const assignments = await getRoleAssignmentsForUser(userId);
   const keys = new Set<string>();
 
-  for (const row of assignments) {
+  for (const row of assignments as Array<{ roles?: { role_permissions?: Array<{ permissions?: { key?: string | null } | null }> | null } | null }>) {
     for (const rolePermission of row.roles?.role_permissions ?? []) {
       const key = rolePermission.permissions?.key;
       if (key) keys.add(key);
@@ -109,5 +109,5 @@ export const getMyPermissions = cache(async function getMyPermissions(): Promise
 
 export const getMyRoleNames = cache(async function getMyRoleNames(): Promise<Set<string>> {
   const assignments = await getMyRoleAssignments();
-  return new Set(assignments.map((row) => row.roles?.name).filter(Boolean));
+  return new Set(assignments.map((row: { roles?: { name?: string | null } | null }) => row.roles?.name).filter((name): name is string => Boolean(name)));
 });
