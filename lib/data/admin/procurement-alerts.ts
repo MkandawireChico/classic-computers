@@ -18,8 +18,8 @@ function daysFromToday(value: string, today: string) {
   const parts = value.slice(0, 10).split("-").map(Number);
   const todayParts = today.split("-").map(Number);
   if (parts.length !== 3 || todayParts.length !== 3 || [...parts, ...todayParts].some((part) => !Number.isFinite(part))) return 0;
-  const [y, m, d] = parts as [number, number, number];
-  const [ty, tm, td] = todayParts as [number, number, number];
+  const [y = 0, m = 1, d = 1] = parts;
+  const [ty = 0, tm = 1, td = 1] = todayParts;
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 86400000);
 }
 function money(value: number, currency: string) {
