@@ -8,15 +8,15 @@ export async function getSupplierDocumentsWorkspace(){
  await requirePermission("suppliers.documents.read");
  const db=createClient();
  const [suppliers,documents,invoices,receipts,orders,reconciliations,adjustments,payments,contracts]=await Promise.all([
-  db.from("suppliers" as any).select("id,name,is_active").order("name"),
-  db.from("supplier_documents" as any).select("id,supplier_id,record_type,record_id,document_type,document_reference,original_file_name,mime_type,file_size_bytes,description,uploaded_by,created_at").order("created_at",{ascending:false}).order("id",{ascending:false}).limit(500),
-  db.from("supplier_invoices" as any).select("id,supplier_id,invoice_number,supplier_invoice_reference,currency_code").order("created_at",{ascending:false}).limit(500),
-  db.from("stock_receipts" as any).select("id,supplier_id,receipt_number,currency_code").order("received_at",{ascending:false}).limit(500),
-  db.from("purchase_orders" as any).select("id,supplier_id,order_number,currency_code").order("created_at",{ascending:false}).limit(500),
-  db.from("supplier_reconciliations" as any).select("id,supplier_id,reconciliation_number,currency_code,statement_date").order("created_at",{ascending:false}).limit(500),
-  db.from("supplier_invoice_adjustments" as any).select("id,supplier_invoice_id,adjustment_type,adjustment_reference").order("recorded_at",{ascending:false}).limit(500),
-  db.from("supplier_invoice_payments" as any).select("id,supplier_invoice_id,transaction_type,provider_reference").order("recorded_at",{ascending:false}).limit(500),
-  db.from("supplier_contracts" as any).select("id,supplier_id,contract_number,title").order("created_at",{ascending:false}).limit(500)
+  (db.from("suppliers" as any) as any).select("id,name,is_active").order("name"),
+  (db.from("supplier_documents" as any) as any).select("id,supplier_id,record_type,record_id,document_type,document_reference,original_file_name,mime_type,file_size_bytes,description,uploaded_by,created_at").order("created_at",{ascending:false}).order("id",{ascending:false}).limit(500),
+  (db.from("supplier_invoices" as any) as any).select("id,supplier_id,invoice_number,supplier_invoice_reference,currency_code").order("created_at",{ascending:false}).limit(500),
+  (db.from("stock_receipts" as any) as any).select("id,supplier_id,receipt_number,currency_code").order("received_at",{ascending:false}).limit(500),
+  (db.from("purchase_orders" as any) as any).select("id,supplier_id,order_number,currency_code").order("created_at",{ascending:false}).limit(500),
+  (db.from("supplier_reconciliations" as any) as any).select("id,supplier_id,reconciliation_number,currency_code,statement_date").order("created_at",{ascending:false}).limit(500),
+  (db.from("supplier_invoice_adjustments" as any) as any).select("id,supplier_invoice_id,adjustment_type,adjustment_reference").order("recorded_at",{ascending:false}).limit(500),
+  (db.from("supplier_invoice_payments" as any) as any).select("id,supplier_invoice_id,transaction_type,provider_reference").order("recorded_at",{ascending:false}).limit(500),
+  (db.from("supplier_contracts" as any) as any).select("id,supplier_id,contract_number,title").order("created_at",{ascending:false}).limit(500)
  ]);
  for(const [label,result] of [["suppliers",suppliers],["documents",documents],["invoices",invoices],["goods received notes",receipts],["purchase orders",orders],["reconciliations",reconciliations],["adjustments",adjustments],["payments",payments],["contracts",contracts]] as const){
   if(result.error){console.error("getSupplierDocumentsWorkspace "+label+":",result.error.message);throw new Error("Could not load supplier document "+label+".");}
