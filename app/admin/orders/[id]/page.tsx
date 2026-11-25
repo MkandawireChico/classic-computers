@@ -11,6 +11,7 @@ import { AdminOrderPaymentCard } from "@/components/admin/admin-order-payment-ca
 import { PaymentTransactionForm } from "@/components/admin/payment-transaction-form";
 import { OrderInvoiceControl } from "@/components/admin/order-invoice-control";
 import { CourierDispatchManager } from "@/components/admin/courier-dispatch-manager";
+import { OrderFulfilmentReadiness } from "@/components/admin/order-fulfilment-readiness";
 
 export default async function AdminOrderDetailPage({ params }: { params: { id: string } }) {
   await requirePermission("orders.read");
@@ -34,6 +35,16 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
         description={`Placed ${new Date(order.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}. Review items, customer details, payment and fulfilment.`}
         backHref="/admin/orders"
         backLabel="Back to orders"
+      />
+
+      <OrderFulfilmentReadiness
+        fulfillmentType={order.fulfillment_type}
+        orderStatus={order.order_status}
+        total={order.total}
+        verifiedReceived={totalReceived}
+        stockAllocation={order.stockAllocation}
+        courierDispatch={order.courierDispatch}
+        hasCourier={Boolean(order.delivery_snapshot?.courier?.provider)}
       />
 
       <section aria-label="Order and customer information" className="grid grid-cols-1 gap-6 lg:grid-cols-3">
