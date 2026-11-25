@@ -19,6 +19,17 @@ export async function updateInternalNotesAction(orderId: string, notes: string) 
   return result;
 }
 
+export async function saveCourierDispatchAction(input: unknown) {
+  const result = await orderService.saveCourierDispatch(input);
+  if (result.success && typeof input === "object" && input && "orderId" in input) {
+    const orderId = (input as any).orderId;
+    revalidatePath(`/admin/orders/${orderId}`);
+    revalidatePath("/admin/orders");
+    revalidatePath("/account/orders");
+  }
+  return result;
+}
+
 export async function recordPaymentTransactionAction(input: unknown) {
   const result = await orderService.recordPaymentTransaction(input);
   if (result.success && typeof input === "object" && input && "orderId" in input) {
