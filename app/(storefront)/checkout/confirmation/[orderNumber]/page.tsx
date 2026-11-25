@@ -13,6 +13,21 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
   if (!order) notFound();
 
   const paymentProvider = getManualPaymentProviderFromNotes(order.payment_method, order.notes);
+  const courier = (order.delivery_snapshot as any)?.courier as { provider?: string; other_name?: string | null; delivery_mode?: string } | undefined;
+  const courierName = courier?.provider === "other" ? courier.other_name : courier?.provider ? (const courierDisplayNames: Record<string, string> = {
+  cts: "CTS Courier",
+  speed: "Speed Courier",
+  malawi_posts: "Malawi Posts Corporation",
+  ankolo: "Ankolo.com Courier",
+  ampex: "Ampex Courier",
+  g4s: "G4S Secure Logistics",
+  kwezy: "Kwezy Courier",
+  sososo: "SOSOSO Courier",
+  nala: "Tam Tam / Nala Courier",
+  smart_deliveries: "Smart Deliveries",
+};
+
+courierDisplayNames[courier.provider]) : null;
   const isBankProvider = paymentProvider && "accountNumber" in paymentProvider;
   const accountNumber = isBankProvider ? paymentProvider.accountNumber : null;
   const walletNumber = paymentProvider && "walletNumber" in paymentProvider ? paymentProvider.walletNumber : null;
@@ -138,13 +153,16 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
 
         {order.fulfillment_type === "delivery" && order.delivery_snapshot ? (
           <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="delivery-heading">
-            <h2 id="delivery-heading" className="text-base font-bold text-navy-950">Delivery address</h2>
+            <h2 id="delivery-heading" className="text-base font-bold text-navy-950">{courier ? "Courier delivery" : "Delivery address"}</h2>
             <div className="mt-3 text-sm leading-6 text-slate-600">
               {order.delivery_snapshot.full_name ? <p>{order.delivery_snapshot.full_name}</p> : null}
               {order.delivery_snapshot.line1 ? <p>{order.delivery_snapshot.line1}</p> : null}
               {order.delivery_snapshot.line2 ? <p>{order.delivery_snapshot.line2}</p> : null}
               <p>{[order.delivery_snapshot.city, order.delivery_snapshot.district].filter(Boolean).join(", ")}</p>
               {order.delivery_snapshot.phone ? <p>{order.delivery_snapshot.phone}</p> : null}
+              {courierName ? <p className="mt-2 font-semibold text-navy-950">Courier: {courierName}</p> : null}
+              {courier ? <p>{courier.delivery_mode === "office_pickup" ? "Collect from the courier's office" : "Home / business delivery"}</p> : null}
+              {courier ? <p className="mt-2 rounded-lg bg-amber-50 p-3 text-amber-950">Courier charges are separate from your order total. The usual laptop courier charge is around MWK 30,000. Pay the courier directly when you collect the parcel or receive delivery.</p> : null}
             </div>
           </section>
         ) : null}
