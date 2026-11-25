@@ -173,7 +173,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
           {order.delivery_snapshot.phone ? <p>{order.delivery_snapshot.phone}</p> : null}
           {courierName ? <p className="mt-2 font-semibold text-navy-950">Courier: {courierName}</p> : null}
           {courier ? <p>{courier.delivery_mode === "office_pickup" ? "Collect from the courier's office" : "Home / business delivery"}</p> : null}
-          {courier ? <p className="mt-2 rounded-lg bg-amber-50 p-3 text-amber-950">Courier charges are separate from your order total. The usual laptop courier charge is around MWK 30,000. Pay the courier directly when you collect the parcel or receive delivery.</p> : null}
+          {courier ? <p className="mt-2 rounded-lg bg-amber-50 p-3 text-amber-950">The usual courier charge is around MWK 30,000 per laptop. The final amount depends on the courier, route and delivery method. Home delivery usually costs extra. Pay the courier directly when collecting the parcel or receiving delivery. No courier charge is included in your order total.</p> : null}
           <p className="mt-3 text-xs leading-5 text-slate-500">
             This is the address recorded when the order was placed and won&apos;t change if your
             saved address changes later.
