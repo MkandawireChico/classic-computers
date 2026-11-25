@@ -84,6 +84,18 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
                   {order.delivery_snapshot.line1 ? <p className="break-words">{order.delivery_snapshot.line1}</p> : null}
                   {order.delivery_snapshot.line2 ? <p className="break-words">{order.delivery_snapshot.line2}</p> : null}
                   <p>{[order.delivery_snapshot.city, order.delivery_snapshot.district].filter(Boolean).join(", ") || "Location not recorded"}</p>
+                  {order.delivery_snapshot.courier?.provider ? (
+                    <div className="mt-3 rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-brand-950">
+                      <p className="font-bold">Courier: {order.delivery_snapshot.courier.provider === "other" ? order.delivery_snapshot.courier.other_name : ({
+                        cts: "CTS Courier", speed: "Speed Courier", malawi_posts: "Malawi Posts Corporation",
+                        ankolo: "Ankolo.com Courier", ampex: "Ampex Courier", g4s: "G4S Secure Logistics",
+                        kwezy: "Kwezy Courier", sososo: "SOSOSO Courier", nala: "Tam Tam / Nala Courier",
+                        smart_deliveries: "Smart Deliveries",
+                      } as Record<string, string>)[order.delivery_snapshot.courier.provider]}</p>
+                      <p>{order.delivery_snapshot.courier.delivery_mode === "office_pickup" ? "Courier office collection" : "Home / business delivery"}</p>
+                      <p className="mt-1 text-xs">Courier fee is paid directly to the courier by the customer. The fee is excluded from the order total.</p>
+                    </div>
+                  ) : null}
                   {order.delivery_snapshot.phone ? <a href={`tel:${order.delivery_snapshot.phone}`} className="mt-2 inline-flex font-semibold text-brand-700 hover:text-brand-900">{order.delivery_snapshot.phone}</a> : null}
                   <p className="pt-2 text-xs text-slate-500">Address snapshot captured when the order was placed.</p>
                 </div>
