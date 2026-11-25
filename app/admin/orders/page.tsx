@@ -44,6 +44,11 @@ export default async function AdminOrdersPage({
   return (
     <div>
       <AdminPageHeader eyebrow="Commerce · Order management" title="Orders" description="Review purchases, payment status and fulfilment progress." />
+      <div className="mb-5 flex justify-end">
+        <Link href="/admin/courier" className="inline-flex min-h-10 items-center rounded-lg border border-brand-200 bg-brand-50 px-4 text-sm font-semibold text-brand-800 transition hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+          Courier operations
+        </Link>
+      </div>
 
       <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get">
         <input
