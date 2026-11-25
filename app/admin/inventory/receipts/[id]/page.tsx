@@ -72,7 +72,7 @@ export default async function StockReceiptDetailPage({ params }: { params: { id:
                   <tr><th className="p-3">Product / variant</th><th className="p-3">SKU</th><th className="p-3 text-right">Quantity</th><th className="p-3 text-right">Unit cost</th><th className="p-3 text-right">Line total</th></tr>
                 </thead>
                 <tbody className="divide-y divide-surface-border">
-                  {receipt.lines.map((line) => <tr key={line.id}>
+                  {receipt.lines.map((line: { id: string; productName: string; variantName: string | null; sku: string | null; quantity: number; unitCost: number; lineTotal: number; inventoryId: string; movementId: string | null; movementQuantity: number | null; movementAt: string | null; movementNote: string | null }) => <tr key={line.id}>
                     <td className="p-3"><p className="font-semibold text-navy-950">{line.productName}</p>{line.variantName ? <p className="text-xs text-slate-500">{line.variantName}</p> : null}</td>
                     <td className="p-3 text-slate-600">{line.sku || "—"}</td>
                     <td className="p-3 text-right font-semibold tabular-nums">{line.quantity.toLocaleString("en-MW")}</td>
