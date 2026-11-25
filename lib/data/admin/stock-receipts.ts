@@ -92,7 +92,13 @@ export async function getStockReceiptDetail(receiptId: string) {
     receivedAt: receipt.received_at as string,
     receivedBy: receipt.received_by as string,
     receiverName: profileResult.data?.full_name ?? "Staff member",
-    notes: receipt.notes as string | null,\n    purchaseOrder: receipt.purchase_order_receipts?.[0]?.purchase_orders ? { id: receipt.purchase_order_receipts[0].purchase_order_id, number: receipt.purchase_order_receipts[0].purchase_orders.order_number } : null,
+    notes: receipt.notes as string | null,
+    purchaseOrder: receipt.purchase_order_receipts?.[0]?.purchase_orders
+      ? {
+          id: receipt.purchase_order_receipts[0].purchase_order_id,
+          number: receipt.purchase_order_receipts[0].purchase_orders.order_number,
+        }
+      : null,
     supplier: supplierResult.data ?? null,
     lines: (itemsResult.data ?? []).map((line: any) => {
       const movement: any = movementByInventory.get(line.inventory_id);
