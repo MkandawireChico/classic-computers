@@ -93,7 +93,7 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
                         smart_deliveries: "Smart Deliveries",
                       } as Record<string, string>)[order.delivery_snapshot.courier.provider]}</p>
                       <p>{order.delivery_snapshot.courier.delivery_mode === "office_pickup" ? "Courier office collection" : "Home / business delivery"}</p>
-                      <p className="mt-1 text-xs">Courier fee is paid directly to the courier by the customer. The fee is excluded from the order total.</p>
+                      <p className="mt-1 text-xs">Usual courier charge: around MWK 30,000 per laptop. Home delivery usually costs extra. Customer pays the courier directly. No courier charge is included in the order total.</p>
                     </div>
                   ) : null}
                   {order.delivery_snapshot.phone ? <a href={`tel:${order.delivery_snapshot.phone}`} className="mt-2 inline-flex font-semibold text-brand-700 hover:text-brand-900">{order.delivery_snapshot.phone}</a> : null}
