@@ -21,8 +21,8 @@ export function OrderPhysicalFulfilment({
   useEffect(() => {
     setChecks(new Map(initial.checks.map((check) => [check.order_item_id, {
       picked: check.picked, inspected: check.inspected, updated_by: check.updated_by,
-      updated_at: check.updated_at, picked_by: check.picked_by, picked_at: check.picked_at,
-      inspected_by: check.inspected_by, inspected_at: check.inspected_at,
+      updated_at: check.updated_at, picked_by: check.picked_by, picked_by_name: check.picked_by_name, picked_at: check.picked_at,
+      inspected_by: check.inspected_by, inspected_by_name: check.inspected_by_name, inspected_at: check.inspected_at,
     }])));
   }, [initial.checks]);
   const [pendingItem, setPendingItem] = useState<string | null>(null);
