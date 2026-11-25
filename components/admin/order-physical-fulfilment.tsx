@@ -17,7 +17,7 @@ export function OrderPhysicalFulfilment({
   orderId, items, initial,
 }: { orderId: string; items: Item[]; initial: Task }) {
   const router = useRouter();
-  const [checks, setChecks] = useState(() => new Map(initial.checks.map((check) => [check.order_item_id, { picked: check.picked, inspected: check.inspected, updated_by: check.updated_by, updated_at: check.updated_at }])));
+  const [checks, setChecks] = useState(() => new Map<string, Omit<Check, "order_item_id">>(initial.checks.map((check) => [check.order_item_id, { picked: check.picked, inspected: check.inspected, updated_by: check.updated_by, updated_at: check.updated_at, picked_by: check.picked_by, picked_at: check.picked_at, inspected_by: check.inspected_by, inspected_at: check.inspected_at }])));
   const [pendingItem, setPendingItem] = useState<string | null>(null);
   const [packing, setPacking] = useState(false);
   const [error, setError] = useState<string | null>(null);
