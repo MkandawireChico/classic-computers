@@ -131,6 +131,7 @@ export interface AdminOrderDetail {
   customer_name: string | null;
   customer_phone: string | null;
   delivery_snapshot: any;
+  stockAllocation: { expectedQuantity: number; recordedQuantity: number; movementCount: number; reconciled: boolean };
   courierDispatch: { dispatch_status: string; tracking_reference: string | null; customer_update: string | null; dispatched_at: string | null; delivered_at: string | null } | null;
   items: Array<{
     id: string;
@@ -166,7 +167,7 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
   }
   if (!order) return null;
 
-  const [itemsResult, historyResult, paymentHistoryResult, transactionsResult, courierDispatchResult] = await Promise.all([
+  const [itemsResult, historyResult, paymentHistoryResult, transactionsResult, courierDispatchResult, stockMovementsResult] = await Promise.all([
     (supabase.from("order_items") as any)
       .select("id, product_name_snapshot, sku_snapshot, unit_price, quantity, discount_amount, line_total")
       .eq("order_id", id),
@@ -186,19 +187,34 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
       .select("dispatch_status, tracking_reference, customer_update, dispatched_at, delivered_at")
       .eq("order_id", id)
       .maybeSingle(),
+    (supabase.from("inventory_movements") as any)
+      .select("quantity_delta, movement_type")
+      .eq("reference_type", "order")
+      .eq("reference_id", id)
+      .eq("movement_type", "sale"),
   ]);
-  if (itemsResult.error || historyResult.error || paymentHistoryResult.error || transactionsResult.error || courierDispatchResult.error) {
+  if (itemsResult.error || historyResult.error || paymentHistoryResult.error || transactionsResult.error || courierDispatchResult.error || stockMovementsResult.error) {
     console.error("getAdminOrderById related data failed:", {
       items: itemsResult.error?.message,
       history: historyResult.error?.message,
       paymentHistory: paymentHistoryResult.error?.message,
       transactions: transactionsResult.error?.message,
       courierDispatch: courierDispatchResult.error?.message,
+      stockMovements: stockMovementsResult.error?.message,
     });
     throw new Error("Could not load the full order history. Please refresh the page and try again.");
   }
-  const items = itemsResult.data;
+  const items = itemsResult.data ?? [];
   const history = historyResult.data;
+  const expectedQuantity = items.reduce((sum: number, item: any) => sum + Number(item.quantity), 0);
+  const stockMovements = stockMovementsResult.data ?? [];
+  const recordedQuantity = stockMovements.reduce((sum: number, movement: any) => sum + Math.abs(Number(movement.quantity_delta)), 0);
+  const stockAllocation = {
+    expectedQuantity,
+    recordedQuantity,
+    movementCount: stockMovements.length,
+    reconciled: expectedQuantity > 0 && recordedQuantity === expectedQuantity,
+  };
 
   return {
     id: order.id,
@@ -222,7 +238,8 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
     customer_phone: order.customers?.profiles?.phone ?? null,
     delivery_snapshot: order.delivery_snapshot,
     courierDispatch: courierDispatchResult.data ?? null,
-    items: items ?? [],
+    stockAllocation,
+    items,
     statusHistory: history ?? [],
     paymentHistory: paymentHistoryResult.data ?? [],
     paymentTransactions: transactionsResult.data ?? [],
