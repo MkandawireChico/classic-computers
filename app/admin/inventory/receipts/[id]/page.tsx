@@ -57,7 +57,8 @@ export default async function StockReceiptDetailPage({ params }: { params: { id:
           <div className="space-y-2 sm:text-right">
             <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500">Delivery reference</h2>
             <p className="text-sm text-slate-700">Supplier invoice: <span className="font-semibold text-navy-950">{receipt.supplierInvoiceReference || "Not provided"}</span></p>
-            <p className="text-sm text-slate-700">Receipt currency: <span className="font-semibold text-navy-950">{receipt.currencyCode}</span></p>\n            {receipt.purchaseOrder ? <p className="text-sm text-slate-700">Purchase order: <Link href={"/admin/purchase-orders/"+receipt.purchaseOrder.id} className="font-semibold text-brand-700 hover:underline">{receipt.purchaseOrder.number}</Link></p> : null}
+            <p className="text-sm text-slate-700">Receipt currency: <span className="font-semibold text-navy-950">{receipt.currencyCode}</span></p>
+            {receipt.purchaseOrder ? <p className="text-sm text-slate-700">Purchase order: <Link href={"/admin/purchase-orders/"+receipt.purchaseOrder.id} className="font-semibold text-brand-700 hover:underline">{receipt.purchaseOrder.number}</Link></p> : null}
             <p className="text-sm text-slate-700">Receipt lines: <span className="font-semibold text-navy-950">{receipt.lines.length}</span></p>
             <p className="text-sm text-slate-700">Inventory movements: <span className="font-semibold text-navy-950">{receipt.movementCount}</span></p>
           </div>
