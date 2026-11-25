@@ -15,6 +15,9 @@ export default async function OrderDetailPage({ params }: { params: { id: string
   if (!order) notFound();
   const reviewStatuses = await getMyReviewStatuses({ orderIds: [order.id] });
   const paymentProvider = getManualPaymentProviderFromNotes(order.payment_method, order.notes);
+  const courier = (order.delivery_snapshot as any)?.courier as { provider?: string; other_name?: string | null; delivery_mode?: string } | undefined;
+  const courierNames: Record<string, string> = { cts: "CTS Courier", speed: "Speed Courier", malawi_posts: "Malawi Posts Corporation", ankolo: "Ankolo.com Courier", ampex: "Ampex Courier", g4s: "G4S Secure Logistics", kwezy: "Kwezy Courier", sososo: "SOSOSO Courier", nala: "Tam Tam / Nala Courier", smart_deliveries: "Smart Deliveries" };
+  const courierName = courier?.provider === "other" ? courier.other_name : courier?.provider ? courierNames[courier.provider] : null;
   const totalPaid = order.paymentTransactions.reduce((sum, transaction) => sum + (transaction.transaction_type === "payment" ? Number(transaction.amount) : 0), 0);
   const totalRefunded = order.paymentTransactions.reduce((sum, transaction) => sum + (transaction.transaction_type === "refund" ? Number(transaction.amount) : 0), 0);
   const totalReceived = totalPaid - totalRefunded;
@@ -162,12 +165,15 @@ export default async function OrderDetailPage({ params }: { params: { id: string
 
       {order.fulfillment_type === "delivery" && order.delivery_snapshot ? (
         <section aria-labelledby="order-delivery-address-heading" className="rounded-2xl border border-surface-border bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
-          <h2 id="order-delivery-address-heading" className="mb-2 text-sm font-bold text-navy-950">Delivery address</h2>
+          <h2 id="order-delivery-address-heading" className="mb-2 text-sm font-bold text-navy-950">{courier ? "Courier delivery" : "Delivery address"}</h2>
           {order.delivery_snapshot.full_name ? <p>{order.delivery_snapshot.full_name}</p> : null}
           {order.delivery_snapshot.line1 ? <p className="break-words">{order.delivery_snapshot.line1}</p> : null}
           {order.delivery_snapshot.line2 ? <p className="break-words">{order.delivery_snapshot.line2}</p> : null}
           <p>{[order.delivery_snapshot.city, order.delivery_snapshot.district].filter(Boolean).join(", ")}</p>
           {order.delivery_snapshot.phone ? <p>{order.delivery_snapshot.phone}</p> : null}
+          {courierName ? <p className="mt-2 font-semibold text-navy-950">Courier: {courierName}</p> : null}
+          {courier ? <p>{courier.delivery_mode === "office_pickup" ? "Collect from the courier's office" : "Home / business delivery"}</p> : null}
+          {courier ? <p className="mt-2 rounded-lg bg-amber-50 p-3 text-amber-950">Courier charges are separate from your order total. The usual laptop courier charge is around MWK 30,000. Pay the courier directly when you collect the parcel or receive delivery.</p> : null}
           <p className="mt-3 text-xs leading-5 text-slate-500">
             This is the address recorded when the order was placed and won&apos;t change if your
             saved address changes later.
