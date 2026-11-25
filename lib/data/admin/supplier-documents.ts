@@ -22,7 +22,7 @@ export async function getSupplierDocumentsWorkspace(){
   if(result.error){console.error("getSupplierDocumentsWorkspace "+label+":",result.error.message);throw new Error("Could not load supplier document "+label+".");}
  }
  const supplierNames=new Map((suppliers.data??[]).map((s:any)=>[s.id,s.name]));
- const invoiceMap=new Map((invoices.data??[]).map((i:any)=>[i.id,i]));
+ const invoiceMap = new Map<string, { supplier_id: string }>(\n  (invoices.data ?? []).map((invoice: { id: string; supplier_id: string }) => [invoice.id, { supplier_id: invoice.supplier_id }] as const)\n );
  const recordOptions=[
   ...(suppliers.data??[]).map((s:any)=>({id:s.id,supplier_id:s.id,record_type:"supplier",label:"Supplier · "+s.name})),
   ...(orders.data??[]).map((r:any)=>({id:r.id,supplier_id:r.supplier_id,record_type:"purchase_order",label:"Purchase order · "+r.order_number})),
