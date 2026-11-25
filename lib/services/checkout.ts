@@ -167,8 +167,8 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
     p_courier_provider: isDelivery ? data.courierProvider ?? null : null,
     p_courier_other_name: isDelivery && data.courierProvider === "other" ? data.courierOtherName ?? null : null,
     p_courier_delivery_mode: isDelivery ? data.courierDeliveryMode ?? null : null,
-    p_courier_city: isDelivery ? data.courierCity ?? null : null,
-    p_courier_district: isDelivery ? data.courierDistrict ?? null : null,
+    p_courier_city: isDelivery && data.courierDeliveryMode === "office_pickup" ? data.courierCity ?? null : null,
+    p_courier_district: isDelivery && data.courierDeliveryMode === "office_pickup" ? data.courierDistrict ?? null : null,
   } as any);
 
   if (error) {
