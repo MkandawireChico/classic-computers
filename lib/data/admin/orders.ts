@@ -132,7 +132,8 @@ export interface AdminOrderDetail {
   customer_phone: string | null;
   delivery_snapshot: any;
   stockAllocation: { expectedQuantity: number; recordedQuantity: number; movementCount: number; reconciled: boolean };
-  courierDispatch: { dispatch_status: string; tracking_reference: string | null; customer_update: string | null; dispatched_at: string | null; delivered_at: string | null } | null;\n  physicalFulfilment: { status: string; picked_by: string | null; picked_at: string | null; packed_by: string | null; packed_at: string | null; checks: Array<{ order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string }> } | null;
+  courierDispatch: { dispatch_status: string; tracking_reference: string | null; customer_update: string | null; dispatched_at: string | null; delivered_at: string | null } | null;
+  physicalFulfilment: { status: string; picked_by: string | null; picked_at: string | null; packed_by: string | null; packed_at: string | null; checks: Array<{ order_item_id: string; picked: boolean; inspected: boolean; updated_by: string | null; updated_at: string }> } | null;
   items: Array<{
     id: string;
     product_name_snapshot: string;
@@ -206,7 +207,9 @@ export async function getAdminOrderById(id: string): Promise<AdminOrderDetail | 
       paymentHistory: paymentHistoryResult.error?.message,
       transactions: transactionsResult.error?.message,
       courierDispatch: courierDispatchResult.error?.message,
-      stockMovements: stockMovementsResult.error?.message,\n      fulfilmentTask: fulfilmentTaskResult.error?.message,\n      fulfilmentChecks: fulfilmentChecksResult.error?.message,
+      stockMovements: stockMovementsResult.error?.message,
+      fulfilmentTask: fulfilmentTaskResult.error?.message,
+      fulfilmentChecks: fulfilmentChecksResult.error?.message,
     });
     throw new Error("Could not load the full order history. Please refresh the page and try again.");
   }
