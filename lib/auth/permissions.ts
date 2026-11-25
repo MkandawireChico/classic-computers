@@ -109,5 +109,5 @@ export const getMyPermissions = cache(async function getMyPermissions(): Promise
 
 export const getMyRoleNames = cache(async function getMyRoleNames(): Promise<Set<string>> {
   const assignments = await getMyRoleAssignments();
-  return new Set(assignments.map((row: { roles?: { name?: string | null } | null }) => row.roles?.name).filter((name): name is string => Boolean(name)));
+  return new Set(assignments.map((row: { roles?: { name?: string | null } | null }) => row.roles?.name).filter((name: string | null | undefined): name is string => Boolean(name)));
 });
