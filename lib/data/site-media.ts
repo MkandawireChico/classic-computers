@@ -2,10 +2,10 @@ import "server-only";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { PublicPromotion, SiteMediaItem } from "@/types/catalog";
-import type { SiteMediaRow } from "@/types/supabase";
+import type { Tables } from "@/types/supabase";
 
 export const getSiteMedia = cache(async function getSiteMedia(
-  placement: SiteMediaRow["placement"],
+  placement: Tables<"site_media">["placement"],
   limit = 1,
 ): Promise<SiteMediaItem[]> {
   try {
