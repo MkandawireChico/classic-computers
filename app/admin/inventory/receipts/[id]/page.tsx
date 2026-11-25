@@ -90,7 +90,7 @@ export default async function StockReceiptDetailPage({ params }: { params: { id:
 
         <section className="space-y-3 border-t border-surface-border pt-5">
           <div><h2 className="font-bold text-navy-950">Inventory audit trail</h2><p className="mt-1 text-sm text-slate-500">Each receipt line should have one corresponding supplier-receipt movement.</p></div>
-          {receipt.lines.map((line) => <div key={line.id} className="rounded-xl border border-surface-border p-3">
+          {receipt.lines.map((line: { id: string; productName: string; variantName: string | null; sku: string | null; quantity: number; unitCost: number; lineTotal: number; inventoryId: string; movementId: string | null; movementQuantity: number | null; movementAt: string | null; movementNote: string | null }) => <div key={line.id} className="rounded-xl border border-surface-border p-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <div><p className="font-semibold text-navy-950">{line.productName}{line.variantName ? " · " + line.variantName : ""}</p><p className="text-xs text-slate-500">SKU: {line.sku || "Not recorded"} · Inventory ID: <span className="font-mono">{line.inventoryId}</span></p></div>
               <div className="sm:text-right">
