@@ -12,6 +12,7 @@ import { PaymentTransactionForm } from "@/components/admin/payment-transaction-f
 import { OrderInvoiceControl } from "@/components/admin/order-invoice-control";
 import { CourierDispatchManager } from "@/components/admin/courier-dispatch-manager";
 import { OrderFulfilmentReadiness } from "@/components/admin/order-fulfilment-readiness";
+import { OrderPhysicalFulfilment } from "@/components/admin/order-physical-fulfilment";
 
 export default async function AdminOrderDetailPage({ params }: { params: { id: string } }) {
   await requirePermission("orders.read");
@@ -46,6 +47,8 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
         courierDispatch={order.courierDispatch}
         hasCourier={Boolean(order.delivery_snapshot?.courier?.provider)}
       />
+
+      <OrderPhysicalFulfilment orderId={order.id} items={order.items} initial={order.physicalFulfilment} />
 
       <section aria-label="Order and customer information" className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
