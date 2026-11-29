@@ -45,7 +45,7 @@ export function EditAddressForm({ address }: { address: AddressRecord }) {
       <label htmlFor={`address-label-${address.id}`} className="space-y-1 text-sm font-semibold text-navy-700">Label
         <input id={`address-label-${address.id}`} name="label" defaultValue={address.label ?? ""} maxLength={50} autoComplete="off" className="mt-1 min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm font-normal text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30" />
       </label>
-      <label htmlFor={`address-city-${address.id}`} className="space-y-1 text-sm font-semibold text-navy-700">City
+      <label htmlFor={`address-city-${address.id}`} className="space-y-1 text-sm font-semibold text-navy-700">District / city
         <MalawiLocationSelect id={`address-city-${address.id}`} name="city" defaultValue={address.city} required autoComplete="address-level2" className="mt-1 cc-form-control" />
       </label>
       <label htmlFor={`address-line1-${address.id}`} className="space-y-1 text-sm font-semibold text-navy-700 sm:col-span-2">Address line 1
