@@ -95,7 +95,7 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
                       disabled={isPending}
                       value={v.name}
                       onChange={(e) => setEdits((s) => ({ ...s, [cat.id]: { ...v, name: e.target.value } }))}
-                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+                      className="cc-form-control min-h-10 py-2"
                     />
                   </td>
                   <td className="p-2">
@@ -104,17 +104,19 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
                       disabled={isPending}
                       value={v.slug}
                       onChange={(e) => setEdits((s) => ({ ...s, [cat.id]: { ...v, slug: e.target.value } }))}
-                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+                      className="cc-form-control min-h-10 py-2"
                     />
                   </td>
                   <td className="p-2 w-20">
                     <input
                       type="number"
+                      min="0"
+                      step="1"
                       aria-label={`Display order: ${cat.name}`}
                       disabled={isPending}
                       value={v.displayOrder}
                       onChange={(e) => setEdits((s) => ({ ...s, [cat.id]: { ...v, displayOrder: Number(e.target.value) } }))}
-                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+                      className="cc-form-control min-h-10 py-2"
                     />
                   </td>
                   <td className="space-x-2 whitespace-nowrap p-2 text-right">
@@ -161,7 +163,7 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
             disabled={isPending}
             value={newCat.slug}
             onChange={(e) => setNewCat((v) => ({ ...v, slug: e.target.value }))}
-            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
         <div className="min-w-0 space-y-2">
