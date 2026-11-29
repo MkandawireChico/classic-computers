@@ -85,7 +85,7 @@ export function CorporateEnquiryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-7">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <fieldset disabled={isPending} className="space-y-6 disabled:opacity-70">\n      <section className="cc-form-section">
@@ -113,8 +113,8 @@ export function CorporateEnquiryForm() {
               className="cc-form-control"
             />
           </div>
-          <div className="space-y-1">
-            <label htmlFor="corporate-contact" className="text-sm font-medium text-gray-700">
+          <div className="cc-form-field">
+            <label htmlFor="corporate-contact" className="cc-form-label">
               Contact person{" "}
               <span aria-hidden="true" className="text-rose-600">
                 *
@@ -126,11 +126,11 @@ export function CorporateEnquiryForm() {
               required
               maxLength={120}
               autoComplete="name"
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="cc-form-control"
             />
           </div>
-          <div className="space-y-1">
-            <label htmlFor="corporate-phone" className="text-sm font-medium text-gray-700">
+          <div className="cc-form-field">
+            <label htmlFor="corporate-phone" className="cc-form-label">
               Phone number{" "}
               <span aria-hidden="true" className="text-rose-600">
                 *
@@ -143,11 +143,11 @@ export function CorporateEnquiryForm() {
               type="tel"
               maxLength={30}
               autoComplete="tel"
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="cc-form-control"
             />
           </div>
-          <div className="space-y-1">
-            <label htmlFor="corporate-email" className="text-sm font-medium text-gray-700">
+          <div className="cc-form-field">
+            <label htmlFor="corporate-email" className="cc-form-label">
               Email address{" "}
               <span aria-hidden="true" className="text-rose-600">
                 *
@@ -160,7 +160,7 @@ export function CorporateEnquiryForm() {
               maxLength={254}
               required
               autoComplete="email"
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="cc-form-control"
             />
           </div>
         </div>
@@ -174,7 +174,7 @@ export function CorporateEnquiryForm() {
         </div>
       </section>
 
-      <section className="space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+      <section className="cc-form-section">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">02</p>
           <h3 className="mt-1 text-lg font-bold text-slate-950">Requirements</h3>
@@ -182,7 +182,7 @@ export function CorporateEnquiryForm() {
             Describe the products, quantity, and delivery details you have in mind.
           </p>
         </div>
-        <div className="space-y-1">
+        <div className="cc-form-field">
           <label htmlFor="corporate-products" className="cc-form-label">
             Equipment or products required <span aria-hidden="true" className="text-rose-600">*</span>
           </label>
@@ -198,8 +198,8 @@ export function CorporateEnquiryForm() {
           />
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="space-y-1">
-            <label htmlFor="corporate-quantity" className="text-sm font-bold text-slate-700">
+          <div className="cc-form-field">
+            <label htmlFor="corporate-quantity" className="cc-form-label">
               Quantity
             </label>
             <input
@@ -212,8 +212,8 @@ export function CorporateEnquiryForm() {
               className="cc-form-control"
             />
           </div>
-          <div className="space-y-1">
-            <label htmlFor="corporate-budget" className="text-sm font-bold text-slate-700">
+          <div className="cc-form-field">
+            <label htmlFor="corporate-budget" className="cc-form-label">
               Budget (MWK, optional)
             </label>
             <input
@@ -223,11 +223,11 @@ export function CorporateEnquiryForm() {
               min={1}
               max={1000000000000}
               placeholder="e.g. 5000000"
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="cc-form-control"
             />
           </div>
-          <div className="space-y-1">
-            <label htmlFor="corporate-location" className="text-sm font-bold text-slate-700">
+          <div className="cc-form-field">
+            <label htmlFor="corporate-location" className="cc-form-label">
               Delivery location
             </label>
             <input
@@ -235,13 +235,13 @@ export function CorporateEnquiryForm() {
               name="deliveryLocation"
               maxLength={200}
               placeholder="e.g. Blantyre"
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="cc-form-control"
             />
           </div>
         </div>
       </section>
 
-      <section className="space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+      <section className="cc-form-section">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">03</p>
           <h3 className="mt-1 text-lg font-bold text-slate-950">Additional information</h3>
@@ -249,8 +249,8 @@ export function CorporateEnquiryForm() {
             Add context that may help us understand your request.
           </p>
         </div>
-        <div className="space-y-1">
-          <label htmlFor="corporate-additional" className="text-sm font-bold text-slate-700">
+        <div className="cc-form-field">
+          <label htmlFor="corporate-additional" className="cc-form-label">
             Additional requirements (optional)
           </label>
           <textarea
@@ -264,7 +264,7 @@ export function CorporateEnquiryForm() {
         </div>
       </section>
 
-      </fieldset>\n\n      <div className="space-y-3 border-t border-slate-200 pt-6">
+      </fieldset>\n\n      <div className="cc-form-submit-bar space-y-3">
         <Button
           type="submit"
           isLoading={isPending}
