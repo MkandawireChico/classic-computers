@@ -7,9 +7,13 @@ import { AccountPageHeader } from "@/components/storefront/account-page-header";
 export default async function AccountInvoiceDetailPage({ params }: { params: { id: string } }) {
   const [supabase, user] = [createClient(), await getCurrentUser()];
   if (!user) notFound();
-  const { data: invoice } = await ((supabase as any).from("business_documents") as any)
+  const { data: invoice, error: invoiceError } = await ((supabase as any).from("business_documents") as any)
     .select("id,document_number,source_type,status,subtotal,discount_amount,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,created_at,issued_at")
     .eq("id", params.id).eq("document_type", "invoice").eq("customer_id", user.id).maybeSingle();
+  if (invoiceError) {
+    console.error("Account invoice lookup failed:", invoiceError.message);
+    throw new Error("Could not load this invoice. Please refresh the page and try again.");
+  }
   if (!invoice) notFound();
 
   const [
