@@ -81,6 +81,7 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
 
   return (
     <div className="space-y-6">
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Customer account</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Welcome back</h2><p className="mt-1 text-sm leading-6 text-slate-600">Sign in to view orders, manage bookings and update your account details.</p></header>
       <AuthProviderButtons onProviderSelect={handleOAuthSignIn} />
 
       <div className="relative">
