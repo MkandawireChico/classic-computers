@@ -94,7 +94,8 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
   }
 
   return (
-    <form onSubmit={submit} aria-busy={pending} className="max-w-6xl space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">\n      <header className="border-b border-slate-200 pb-4"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Inventory control</p><h2 className="mt-1 text-lg font-bold text-navy-950">Receive supplier delivery</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Record the goods physically received, supplier reference and acquisition costs. Posting updates stock and creates permanent inventory movement records.</p></header>
+    <form onSubmit={submit} aria-busy={pending} className="max-w-6xl space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <header className="border-b border-slate-200 pb-4"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Inventory control</p><h2 className="mt-1 text-lg font-bold text-navy-950">Receive supplier delivery</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Record the goods physically received, supplier reference and acquisition costs. Posting updates stock and creates permanent inventory movement records.</p></header>
       {error ? <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</div> : null}
       {success ? <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{success}</div> : null}
       {confirmReceipt ? (
@@ -121,7 +122,7 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
         <label className="space-y-1.5"><span className="cc-form-label">Receipt notes</span>
           <input disabled={pending || confirmReceipt} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} className={fieldClass} placeholder="Optional delivery or condition notes" />
         </label>
-      </div>
+      </div></section>
 
       <section className="cc-form-section space-y-3" aria-labelledby="receipt-lines-heading">
         <div className="flex items-center justify-between gap-3"><div><h2 id="receipt-lines-heading" className="font-bold text-navy-950">Delivered items</h2><p className="mt-1 text-sm text-slate-600">Select each inventory record once. Enter the quantity physically received and its supplier unit cost.</p></div>
