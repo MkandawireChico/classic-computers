@@ -1,5 +1,6 @@
 import { AccountPageHeader } from "@/components/storefront/account-page-header";
 import { createClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
 import { ProfileForm } from "./profile-form";
 
 export default async function ProfilePage() {
@@ -7,11 +8,12 @@ export default async function ProfilePage() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  if (!user) redirect("/sign-in");
 
   const { data: profile } = await (supabase
     .from("profiles") as any)
     .select("full_name, phone")
-    .eq("id", user!.id)
+    .eq("id", user.id)
     .maybeSingle();
 
   return (
