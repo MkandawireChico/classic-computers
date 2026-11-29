@@ -16,7 +16,7 @@ export const MALAWI_DISTRICTS_AND_CITIES = [
   "Mulanje",
   "Mwanza",
   "Mzimba",
-  "Mzuzu City",
+  "Mzuzu",
   "Neno",
   "Nkhata Bay",
   "Nkhotakota",
