@@ -263,7 +263,7 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
               ) : null}
               {!order.customer_id ? <Badge variant="neutral">Guest order</Badge> : null}
               <div className="border-t border-slate-100 pt-3 text-xs text-slate-500">
-                <p className="capitalize">{order.fulfillment_type} · {order.payment_method === "cash_on_delivery" ? "Contact team" : order.payment_method.replace(/_/g, " ")}</p>
+                <p className="capitalize">{order.fulfillment_type} · {["pay_at_shop", "bank_transfer", "mobile_money"].includes(order.payment_method) ? order.payment_method.replace(/_/g, " ") : "Contact team"}</p>
                 {order.delivery_snapshot?.phone && order.delivery_snapshot.phone !== (order.customer_phone ?? order.guest_phone) ? (
                   <p className="mt-1">Delivery contact: {order.delivery_snapshot.phone}</p>
                 ) : null}
