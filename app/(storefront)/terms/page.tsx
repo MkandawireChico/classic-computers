@@ -87,7 +87,7 @@ export default function TermsPage() {
         <p>
           Prices and the payment options available for an order are shown on the website or
           confirmed by our team. Checkout currently supports the payment methods enabled for the
-          site, which may include pay at the shop, bank transfer, mobile money or cash on delivery.
+          site, including pay at the shop, bank transfer or mobile money where enabled.
           Follow the instructions shown for your order and contact us if anything is unclear.
         </p>
         <p>
