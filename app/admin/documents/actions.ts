@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyPermissions } from "@/lib/auth/permissions";
-import { convertAcceptedQuotationToInvoice, createBusinessQuotation, recordBusinessDocumentTransaction } from "@/lib/services/admin/business-documents";\nimport { emailBusinessDocument } from "@/lib/services/admin/business-document-delivery";
+import { convertAcceptedQuotationToInvoice, createBusinessQuotation, recordBusinessDocumentTransaction } from "@/lib/services/admin/business-documents";
+import { emailBusinessDocument } from "@/lib/services/admin/business-document-delivery";
 
 export async function convertQuotationToInvoiceAction(quotationId: string) {
   const result = await convertAcceptedQuotationToInvoice({ quotationId });
