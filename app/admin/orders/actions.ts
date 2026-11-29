@@ -44,6 +44,11 @@ export async function recordPaymentTransactionAction(input: unknown) {
 
 export async function issueOrderInvoiceAction(input: unknown) {
   const result = await issueOrderInvoice(input);
+  if (result.success && result.documentId) {
+    const delivery = await emailBusinessDocument(result.documentId);
+    if (!delivery.success) console.info("Order invoice email not sent automatically", { documentId: result.documentId });
+    revalidatePath(`/admin/documents/${result.documentId}`);
+  }
   if (result.success && typeof input === "object" && input && "orderId" in input) {
     const orderId = (input as any).orderId;
     revalidatePath(`/admin/orders/${orderId}`);
