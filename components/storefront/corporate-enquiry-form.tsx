@@ -32,7 +32,13 @@ export function CorporateEnquiryForm() {
     if (isPending) return;
     setError(null);
     const formData = new FormData(event.currentTarget);
-    const attachmentValue = formData.get("supportingDocument");\n    const supportingDocument = attachmentValue instanceof File && attachmentValue.size > 0 ? attachmentValue : undefined;\n    if (supportingDocument && supportingDocument.size > 10 * 1024 * 1024) {\n      setError("The supporting document must be 10 MB or smaller.");\n      return;\n    }\n    const completedLines = equipmentLines.filter((line) => line.item.trim());
+    const attachmentValue = formData.get("supportingDocument");
+    const supportingDocument = attachmentValue instanceof File && attachmentValue.size > 0 ? attachmentValue : undefined;
+    if (supportingDocument && supportingDocument.size > 10 * 1024 * 1024) {
+      setError("The supporting document must be 10 MB or smaller.");
+      return;
+    }
+    const completedLines = equipmentLines.filter((line) => line.item.trim());
     if (completedLines.length === 0) {
       setError("Add at least one equipment or product line.");
       return;
