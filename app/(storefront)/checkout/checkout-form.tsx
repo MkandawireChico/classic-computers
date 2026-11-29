@@ -54,14 +54,12 @@ const PAYMENT_ACCENTS: Record<PaymentMethod, string> = {
 export function CheckoutForm({
   isAuthenticated,
   userEmail,
-  subtotal,
   addresses,
   paymentMethods,
   hasUnavailableItems,
 }: {
   isAuthenticated: boolean;
   userEmail: string | null;
-  subtotal: number;
   addresses: AddressRecord[];
   paymentMethods: PaymentMethodsSetting;
   hasUnavailableItems: boolean;
@@ -397,7 +395,7 @@ export function CheckoutForm({
               ))}
             </div>
             {selectedBank ? (
-              <BankDetails provider={selectedBank} subtotal={subtotal} key={selectedProvider} />
+              <BankDetails provider={selectedBank} key={selectedProvider} />
             ) : (
               <p className="text-base text-slate-600">
                 Select a bank to view its account details and transfer instructions.
@@ -423,7 +421,6 @@ export function CheckoutForm({
             {selectedMobileProvider ? (
               <MobileMoneyDetails
                 provider={selectedMobileProvider}
-                subtotal={subtotal}
                 key={selectedProvider}
               />
             ) : (
@@ -540,17 +537,14 @@ function ProviderChoice({
 
 function BankDetails({
   provider,
-  subtotal,
 }: {
   provider: (typeof BANK_PROVIDERS)[number];
-  subtotal: number;
 }) {
   const paymentDetails = [
     provider.name,
     `Account holder: ${provider.accountHolder}`,
     `Account number: ${provider.accountNumber}`,
     `Branch: ${provider.branch}`,
-    `Current cart subtotal: ${formatMoney(subtotal)}`,
   ].join("\n");
 
   return (
@@ -565,7 +559,6 @@ function BankDetails({
         <PaymentDetail label="Account holder" value={provider.accountHolder} />
         <PaymentDetail label="Account number" value={provider.accountNumber} />
         <PaymentDetail label="Branch" value={provider.branch} />
-        <PaymentDetail label="Current cart subtotal" value={formatMoney(subtotal)} />
       </dl>
       <p className="rounded-xl bg-brand-50 p-3 text-sm leading-relaxed text-brand-950">
         Place your order first. Then transfer the exact final total shown on the order confirmation
@@ -594,10 +587,8 @@ function BankDetails({
 
 function MobileMoneyDetails({
   provider,
-  subtotal,
 }: {
   provider: (typeof MOBILE_MONEY_PROVIDERS)[number];
-  subtotal: number;
 }) {
   const paymentDetails = [
     provider.name,
@@ -617,7 +608,6 @@ function MobileMoneyDetails({
       <dl className="grid gap-3 text-sm sm:grid-cols-2">
         <PaymentDetail label="Wallet number" value={provider.walletNumber} />
         <PaymentDetail label="Account holder" value={provider.accountHolder} />
-        <PaymentDetail label="Current cart subtotal" value={formatMoney(subtotal)} />
       </dl>
       <p className="rounded-xl bg-brand-50 p-3 text-sm leading-relaxed text-brand-950">
         Place your order, then use your provider&apos;s normal transfer process to send the exact
