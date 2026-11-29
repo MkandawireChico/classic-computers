@@ -87,7 +87,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
 
   return (
     <div className="space-y-5">
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <section className="cc-form-section">
         <h2 className="font-bold text-slate-950">Quotation type</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button type="button" size="sm" disabled={!allowSales || pending} variant={sourceType === "order" ? "primary" : "outline"} onClick={() => { setSourceType("order"); setLines([{ description: "", quantity: 1, unitPrice: 0, optionId: "" }]); }}>Product sales</Button>
@@ -96,7 +96,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
         <p className="mt-2 text-xs text-slate-500">Catalogue prices and rental rates are VAT-exclusive. Tax is added below.</p>
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <section className="cc-form-section space-y-3">
         <h2 className="font-bold text-slate-950">Customer details</h2>
         {customers.length ? <label className="block text-xs font-semibold text-slate-600">Registered customer (optional)
           <select disabled={pending} value={customerId} onChange={(e) => chooseCustomer(e.target.value)} className="cc-form-control mt-1 w-full">
@@ -113,7 +113,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
         {customerId ? <p className="text-xs text-emerald-700">This quotation will appear in the customer's account for online approval.</p> : <p className="text-xs text-slate-500">For guest customers, staff will record approval received by phone or in person.</p>}
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <section className="cc-form-section space-y-4">
         <div><h2 className="font-bold text-slate-950">Items and selling prices</h2><p className="mt-1 text-xs text-slate-500">{sourceType === "order" ? "Choose products from the published catalogue or enter a custom line." : "Choose a rental product and rate period, or enter a custom rental line."}</p></div>
         {lines.map((line, index) => (
           <div key={index} className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
@@ -149,7 +149,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
           <div className="flex justify-between border-t border-slate-300 pt-2 text-base font-bold"><span>Grand total</span><span>{formatMoney(totals.grandTotal)}</span></div>
         </div> : <p className="mt-4 text-sm text-rose-700">Add valid item descriptions, quantities and prices.</p>}
         {error ? <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p> : null}
-        <div className="mt-4 flex justify-end"><Button type="button" disabled={pending || !totals || customerName.trim().length < 2 || (discountAmount > 0 && discountReason.trim().length < 3)} isLoading={pending} onClick={issue}>Issue quotation</Button></div>
+        <div className="cc-form-submit-bar mt-4 flex justify-end"><Button type="button" disabled={pending || !totals || customerName.trim().length < 2 || (discountAmount > 0 && discountReason.trim().length < 3)} isLoading={pending} onClick={issue}>Issue quotation</Button></div>
       </section>
     </div>
   );
