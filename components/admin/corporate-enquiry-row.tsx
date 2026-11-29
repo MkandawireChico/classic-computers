@@ -74,7 +74,7 @@ export function CorporateEnquiryRow({ enquiry }: { enquiry: AdminCorporateEnquir
       </div>
       {actionError ? <p role="alert" className="mt-2 text-xs font-medium text-rose-700">{actionError}</p> : null}
       {notesSaved ? <p role="status" className="mt-2 text-xs font-medium text-emerald-700">Internal notes saved.</p> : null}
-      {enquiry.products_required ? <p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{enquiry.products_required}</p> : null}
+      {enquiry.equipment_items?.length ? <div className="mt-2 space-y-1 rounded-xl bg-slate-50 p-3">{enquiry.equipment_items.map((item, index) => <div key={index} className="text-xs text-slate-700"><span className="font-semibold">{item.quantity} × {item.item}</span>{item.specifications ? <span className="text-slate-500"> · {item.specifications}</span> : null}</div>)}</div> : enquiry.products_required ? <p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{enquiry.products_required}</p> : null}
       {enquiry.supporting_document_name ? (
         <div className="mt-2">
           {enquiry.supporting_document_url
