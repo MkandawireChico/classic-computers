@@ -29,7 +29,7 @@ function ProfileFields({
     <fieldset disabled={pending} aria-busy={pending} className="cc-form-section space-y-5 disabled:opacity-70">
       <legend className="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-navy-700">Personal information</legend>
       <div className="space-y-1">
-        <label htmlFor="fullName" className="text-sm font-semibold text-navy-700">Full name</label>
+        <label htmlFor="fullName" className="cc-form-label">Full name</label>
         <input id="fullName" name="fullName" defaultValue={initialFullName} required autoComplete="name" maxLength={120} className="cc-form-control" />
       </div>
       <div className="space-y-1">
@@ -50,11 +50,11 @@ export function ProfileForm({
   const [state, formAction] = useFormState(updateProfile, initialState);
 
   return (
-    <form action={formAction} className="mt-5 max-w-2xl space-y-5">
+    <form action={formAction} className="mt-5 max-w-3xl space-y-5">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account settings</p><h2 className="mt-1 text-lg font-bold text-navy-950">Personal profile</h2><p className="mt-1 text-sm text-slate-600">Keep your contact details current so order and service updates reach you.</p></header>
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Profile updated successfully.</Alert></div> : null}
       <ProfileFields initialFullName={initialFullName} initialPhone={initialPhone} />
-      <div className="cc-form-submit-bar"><SubmitButton /></div>
+      <div className="cc-form-submit-bar rounded-xl border border-slate-200 bg-white p-4"><SubmitButton /></div>
     </form>
   );
 }
