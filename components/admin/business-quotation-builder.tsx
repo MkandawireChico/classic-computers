@@ -86,29 +86,29 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
   }
 
   return (
-    <div className="space-y-5">
+    <div className="max-w-6xl space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Business documents</p><h1 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Prepare a formal quotation</h1><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Build a customer-ready quotation from catalogue items or rental rates. Formal quotation totals include the applicable VAT and PPDA breakdown.</p><div className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600 sm:grid-cols-4"><span className="rounded-lg bg-slate-50 px-3 py-2">01 Type</span><span className="rounded-lg bg-slate-50 px-3 py-2">02 Customer</span><span className="rounded-lg bg-slate-50 px-3 py-2">03 Items</span><span className="rounded-lg bg-slate-50 px-3 py-2">04 Terms and total</span></div></header>
       <section className="cc-form-section">
         <h2 className="font-bold text-slate-950">Quotation type</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button type="button" size="sm" disabled={!allowSales || pending} variant={sourceType === "order" ? "primary" : "outline"} onClick={() => { setSourceType("order"); setLines([{ description: "", quantity: 1, unitPrice: 0, optionId: "" }]); }}>Product sales</Button>
           <Button type="button" size="sm" disabled={!allowRentals || pending} variant={sourceType === "rental" ? "primary" : "outline"} onClick={() => { setSourceType("rental"); setLines([{ description: "", quantity: 1, unitPrice: 0, optionId: "" }]); }}>Equipment rental</Button>
         </div>
-        <p className="mt-2 text-xs text-slate-500">Catalogue prices and rental rates are VAT-exclusive. Tax is added below.</p>
+        <p className="mt-2 text-sm text-slate-600">Catalogue prices and rental rates are entered before tax. VAT and PPDA are calculated in the formal quotation.</p>
       </section>
 
       <section className="cc-form-section space-y-3">
         <h2 className="font-bold text-slate-950">Customer details</h2>
-        {customers.length ? <label className="block text-xs font-semibold text-slate-600">Registered customer (optional)
+        {customers.length ? <label className="block space-y-1.5 text-sm font-semibold text-slate-700">Registered customer (optional)
           <select disabled={pending} value={customerId} onChange={(e) => chooseCustomer(e.target.value)} className="cc-form-control mt-1 w-full">
             <option value="">Guest / enter customer manually</option>
             {customers.map((customer) => <option key={customer.id} value={customer.id}>{customer.name}{customer.phone ? ` · ${customer.phone}` : ""}</option>)}
           </select>
         </label> : null}
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="text-xs font-semibold text-slate-600">Customer / organisation<input disabled={pending} value={customerName} onChange={(e) => setCustomerName(e.target.value)} maxLength={160} className="cc-form-control mt-1 w-full" /></label>
-          <label className="text-xs font-semibold text-slate-600">Phone<input disabled={pending} value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} maxLength={40} className="cc-form-control mt-1 w-full" /></label>
-          <label className="text-xs font-semibold text-slate-600">Email<input disabled={pending} type="email" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} maxLength={254} className="cc-form-control mt-1 w-full" /></label>
-          <label className="text-xs font-semibold text-slate-600">Billing address<input disabled={pending} value={billingAddress} onChange={(e) => setBillingAddress(e.target.value)} maxLength={500} className="cc-form-control mt-1 w-full" /></label>
+          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Customer / organisation<input disabled={pending} value={customerName} onChange={(e) => setCustomerName(e.target.value)} maxLength={160} className="cc-form-control mt-1 w-full" /></label>
+          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Phone<input disabled={pending} value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} maxLength={40} className="cc-form-control mt-1 w-full" /></label>
+          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Email<input disabled={pending} type="email" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} maxLength={254} className="cc-form-control mt-1 w-full" /></label>
+          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Billing address<input disabled={pending} value={billingAddress} onChange={(e) => setBillingAddress(e.target.value)} maxLength={500} className="cc-form-control mt-1 w-full" /></label>
         </div>
         {customerId ? <p className="text-xs text-emerald-700">This quotation will appear in the customer's account for online approval.</p> : <p className="text-xs text-slate-500">For guest customers, staff will record approval received by phone or in person.</p>}
       </section>
@@ -124,8 +124,8 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
             </select>
             <input disabled={pending} value={line.description} onChange={(e) => updateLine(index, { description: e.target.value })} maxLength={240} placeholder="Item description" className="cc-form-control w-full" />
             <div className="grid gap-2 sm:grid-cols-2">
-              <label className="text-xs font-semibold text-slate-600">{sourceType === "rental" ? "Number of rate periods" : "Quantity"}<input disabled={pending} type="number" min={line.optionId ? 1 : 0.01} step={line.optionId ? 1 : 0.01} value={line.quantity} onChange={(e) => updateLine(index, { quantity: Number(e.target.value) })} className="cc-form-control mt-1 w-full" /></label>
-              <label className="text-xs font-semibold text-slate-600">Unit selling price (MWK, excl. VAT)<input disabled={pending} type="number" min="0" step="0.01" readOnly={Boolean(line.optionId)} value={line.unitPrice} onChange={(e) => updateLine(index, { unitPrice: Number(e.target.value) })} className={`cc-form-control mt-1 ${line.optionId ? "bg-slate-50 text-slate-500" : ""}`} /></label>
+              <label className="space-y-1.5 text-sm font-semibold text-slate-700">{sourceType === "rental" ? "Number of rate periods" : "Quantity"}<input disabled={pending} type="number" min={line.optionId ? 1 : 0.01} step={line.optionId ? 1 : 0.01} value={line.quantity} onChange={(e) => updateLine(index, { quantity: Number(e.target.value) })} className="cc-form-control mt-1 w-full" /></label>
+              <label className="space-y-1.5 text-sm font-semibold text-slate-700">Unit selling price (MWK, excl. VAT)<input disabled={pending} type="number" min="0" step="0.01" readOnly={Boolean(line.optionId)} value={line.unitPrice} onChange={(e) => updateLine(index, { unitPrice: Number(e.target.value) })} className={`cc-form-control mt-1 ${line.optionId ? "bg-slate-50 text-slate-500" : ""}`} /></label>
             </div>
           </div>
         ))}
@@ -135,21 +135,21 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
       <section className="cc-form-section space-y-3">
         <h2 className="font-bold text-slate-950">Discount and terms</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <label className="text-xs font-semibold text-slate-600">Authorised discount (MWK)<input disabled={pending} type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="cc-form-control mt-1 w-full" /></label>
-          <label className="text-xs font-semibold text-slate-600">Discount reason<input disabled={pending} value={discountReason} onChange={(e) => setDiscountReason(e.target.value)} maxLength={300} placeholder="Required when discount is applied" className="cc-form-control mt-1 w-full" /></label>
-          <label className="text-xs font-semibold text-slate-600">Valid until<input disabled={pending} type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} className="cc-form-control mt-1 w-full" /></label>
-          <label className="text-xs font-semibold text-slate-600">Notes / terms<input disabled={pending} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={2000} className="cc-form-control mt-1 w-full" /></label>
+          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Authorised discount (MWK)<input disabled={pending} type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="cc-form-control mt-1 w-full" /></label>
+          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Discount reason<input disabled={pending} value={discountReason} onChange={(e) => setDiscountReason(e.target.value)} maxLength={300} placeholder="Required when discount is applied" className="cc-form-control mt-1 w-full" /></label>
+          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Valid until<input disabled={pending} type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} className="cc-form-control mt-1 w-full" /></label>
+          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Notes / terms<input disabled={pending} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={2000} className="cc-form-control mt-1 w-full" /></label>
         </div>
-        {totals ? <div className="ml-auto mt-5 max-w-sm space-y-2 border-t border-slate-200 pt-3 text-sm">
+        {totals ? <div className="ml-auto mt-5 max-w-md space-y-2 rounded-xl bg-slate-50 p-4 text-sm">
           <div className="flex justify-between"><span>Selling subtotal</span><span>{formatMoney(totals.subtotal)}</span></div>
           <div className="flex justify-between"><span>Discount</span><span>-{formatMoney(totals.discountAmount)}</span></div>
           <div className="flex justify-between"><span>Taxable selling price</span><span>{formatMoney(totals.taxableAmount)}</span></div>
           <div className="flex justify-between"><span>VAT (17.5%)</span><span>{formatMoney(totals.vatAmount)}</span></div>
           <div className="flex justify-between"><span>PPDA (1%)</span><span>{formatMoney(totals.ppdaAmount)}</span></div>
-          <div className="flex justify-between border-t border-slate-300 pt-2 text-base font-bold"><span>Grand total</span><span>{formatMoney(totals.grandTotal)}</span></div>
+          <div className="flex justify-between border-t border-slate-300 pt-3 text-lg font-bold text-navy-950"><span>Grand total</span><span>{formatMoney(totals.grandTotal)}</span></div>
         </div> : <p className="mt-4 text-sm text-rose-700">Add valid item descriptions, quantities and prices.</p>}
         {error ? <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p> : null}
-        <div className="cc-form-submit-bar mt-4 flex justify-end"><Button type="button" disabled={pending || !totals || customerName.trim().length < 2 || (discountAmount > 0 && discountReason.trim().length < 3)} isLoading={pending} onClick={issue}>Issue quotation</Button></div>
+        <div className="cc-form-submit-bar mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs text-slate-500">Issuing creates a formal quotation. Check customer details, line items, discount authority and tax totals first.</p><Button type="button" disabled={pending || !totals || customerName.trim().length < 2 || (discountAmount > 0 && discountReason.trim().length < 3)} isLoading={pending} onClick={issue}>Issue quotation</Button></div>
       </section>
     </div>
   );
