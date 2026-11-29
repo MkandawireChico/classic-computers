@@ -81,10 +81,8 @@ export interface OrderDetail extends OrderListItem {
 }
 
 /**
- * Lists the CURRENT user's own orders only. RLS (0017: "customer can read
- * own orders", customer_id = auth.uid()) is the real boundary — this
- * function doesn't add an extra .eq() because there is no unauthenticated
- * path into it: getOrders() always runs under the caller's own session.
+ * Lists only the signed-in customer's orders. The explicit ownership
+ * filter complements the customer-select RLS policy in migration 0017.
  */
 export async function getMyOrders(): Promise<OrderListItem[]> {
   const supabase = createClient();
@@ -149,11 +147,8 @@ export async function getMyOrders(): Promise<OrderListItem[]> {
 }
 
 /**
- * Fetches one order by id, scoped to the current user via RLS. Returns
- * null both when the order doesn't exist AND when it belongs to someone
- * else — RLS makes those two cases indistinguishable at the query level,
- * which is exactly the point (no way to probe for another customer's
- * order id).
+ * Fetches one order by id and customer id. Returns null when the order
+ * does not exist or belongs to another customer.
  */
 export async function getMyOrderById(orderId: string): Promise<OrderDetail | null> {
   const supabase = createClient();
