@@ -51,7 +51,6 @@ export function ProfileForm({
 
   return (
     <form action={formAction} className="mt-5 max-w-3xl space-y-5">
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account settings</p><h2 className="mt-1 text-lg font-bold text-navy-950">Personal profile</h2><p className="mt-1 text-sm text-slate-600">Keep your contact details current so order and service updates reach you.</p></header>
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Profile updated successfully.</Alert></div> : null}
       <ProfileFields initialFullName={initialFullName} initialPhone={initialPhone} />
