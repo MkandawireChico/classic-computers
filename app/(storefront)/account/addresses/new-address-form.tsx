@@ -41,15 +41,15 @@ export function NewAddressForm() {
   }
 
   return (
-    <form id="new-address-form" action={handleSubmit} aria-busy={isPending} className="mt-4 max-w-2xl space-y-5 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_20px_55px_-35px_rgba(9,20,38,0.3)] sm:p-7">
+    <form id="new-address-form" action={handleSubmit} aria-busy={isPending} className="mt-4 max-w-3xl space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">\n      <header><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account addresses</p><h3 className="mt-1 text-lg font-bold text-navy-950">Add a delivery address</h3><p className="mt-1 text-sm leading-6 text-slate-600">Choose your district or city, then enter the street, area or delivery point. Malawi is the default location.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <fieldset disabled={isPending} className="cc-form-section space-y-6 disabled:opacity-70">
       {/* Address Details */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="sm:col-span-2"><h3 className="text-lg font-bold tracking-tight text-navy-950">Delivery address</h3><p className="mt-1 text-sm text-slate-500">Select your district or city, then provide your specific area and street details.</p></div>
+        <div className="sm:col-span-2"><h3 className="text-base font-bold tracking-tight text-navy-950">Address details</h3><p className="mt-1 text-sm text-slate-500">Select your district or city, then provide your specific area and street details.</p></div>
         <div className="space-y-1">
-          <label htmlFor="label" className="text-sm font-medium text-navy-700">
+          <label htmlFor="label" className="cc-form-label">
             Label (optional)
           </label>
           <input
