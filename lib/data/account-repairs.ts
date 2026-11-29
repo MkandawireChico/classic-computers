@@ -37,11 +37,9 @@ export interface MyRepairDetail extends MyRepairListItem {
 }
 
 /**
- * RLS ("customer can read own ticket") already scopes this to the
- * caller's own tickets. repair_updates similarly only exposes
- * is_internal = false rows to the owning customer (0023) — internal
- * technician notes never reach this query at all, not just hidden in the
- * UI.
+ * The ticket lookup is filtered by both ticket id and customer id.
+ * RLS on repair_updates exposes only non-internal notes to the owner
+ * (migration 0023), so technician-only notes never reach this query.
  */
 export async function getMyRepairById(id: string): Promise<MyRepairDetail | null> {
   const supabase = createClient();
