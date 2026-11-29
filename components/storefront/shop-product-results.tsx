@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { ProductGrid } from "@/components/product/product-grid";
 import { loadMoreShopProducts } from "@/app/(storefront)/shop/actions";
 import type { ProductListItem, ShopFilters } from "@/types/catalog";
@@ -17,13 +17,14 @@ export function ShopProductResults({
   const [products, setProducts] = useState(initialProducts);
   const [page, setPage] = useState(1);
   const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  const [isPending, setIsPending] = useState(false);
   const hasMore = products.length < total;
 
   function loadMore() {
     if (isPending || !hasMore) return;
     setError(null);
-    startTransition(async () => {
+    setIsPending(true);
+    void (async () => {
       try {
         const result = await loadMoreShopProducts(filters, page + 1);
         setProducts((current) => {
@@ -33,8 +34,10 @@ export function ShopProductResults({
         setPage(result.page);
       } catch {
         setError("We could not load more products. Please try again.");
+      } finally {
+        setIsPending(false);
       }
-    });
+    })();
   }
 
   return (
