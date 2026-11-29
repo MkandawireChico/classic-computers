@@ -37,7 +37,7 @@ export function ProductCard({
         ariaLabel={`View ${product.name}`}
         className="flex h-full flex-col overflow-hidden rounded-2xl border border-surface-border bg-white transition-all duration-200 hover:border-brand-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
       >
-        <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-surface-border bg-surface-muted">
+        <div className="relative aspect-[5/4] w-full overflow-hidden border-b border-surface-border bg-surface-muted">
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -46,7 +46,7 @@ export function ProductCard({
               sizes={isCatalog
                 ? "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 38vw, 25vw"
                 : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"}
-              className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.025] sm:p-6"
+              className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.025] sm:p-5"
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-2 bg-surface-muted text-slate-300">
@@ -63,7 +63,7 @@ export function ProductCard({
           </div>
         </div>
 
-        <div className={"flex flex-1 flex-col gap-3 " + (isCatalog ? "p-4 sm:p-4" : "p-4 sm:p-5 lg:p-4 2xl:p-5")}>
+        <div className={"flex flex-1 flex-col gap-2.5 " + (isCatalog ? "p-4 sm:p-4" : "p-4 sm:p-4")}>
           <div className="flex min-h-4 min-w-0 items-center gap-2">
             {product.brand
               ? <span className="min-w-0 flex-1 truncate text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 sm:text-[11px]">{product.brand.name}</span>
@@ -73,17 +73,17 @@ export function ProductCard({
               : null}
           </div>
 
-          <h3 className={"min-h-10 line-clamp-2 font-semibold leading-snug text-navy-950 " + (isCatalog ? "text-[15px] sm:text-base" : "text-base")}>
+          <h3 className={"min-h-9 line-clamp-2 font-semibold leading-snug text-navy-950 " + (isCatalog ? "text-[15px] sm:text-base" : "text-base")}>
             {product.name}
           </h3>
 
-          <div className="mt-auto flex min-w-0 items-end justify-between gap-2 border-t border-surface-border pt-3">
+          <div className="mt-auto flex min-w-0 items-end justify-between gap-2 border-t border-surface-border pt-2.5">
             <div className="flex min-w-0 flex-col">
               {hasListedPrice ? (
                 <>
                   {onSale ? (
                     <>
-                      <span className={"break-words font-extrabold text-brand-700 " + (isCatalog ? "text-lg sm:text-xl" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
+                      <span className={"break-words font-extrabold text-brand-700 " + (isCatalog ? "text-lg sm:text-lg" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
                       <span className="text-xs font-medium text-slate-400 line-through">{formatMoney(product.regular_price)}</span>
                     </>
                   ) : (
