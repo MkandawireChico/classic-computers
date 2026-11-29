@@ -40,7 +40,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
     : null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <AccountPageHeader
         eyebrow="Purchases · Order details"
         title={order.order_number}
@@ -53,7 +53,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       </div>
 
       {paymentProvider && paymentCopyDetails && shouldShowPaymentInstructions ? (
-        <section className="rounded-2xl border border-brand-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="order-payment-heading">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_14px_42px_rgba(15,23,42,0.04)] sm:p-6" aria-labelledby="order-payment-heading">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">Payment still required</p>
           <h2 id="order-payment-heading" className="mt-1 text-lg font-bold text-navy-950">
             Pay using {paymentProvider.name}
