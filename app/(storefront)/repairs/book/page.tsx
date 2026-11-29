@@ -15,7 +15,7 @@ export default async function BookRepairPage() {
   } = await supabase.auth.getUser();
 
   return (
-    <main className="min-h-screen bg-surface-muted">
+    <main className="min-h-screen bg-[#f4f7fb]">
       <div className="section-shell max-w-6xl py-8 sm:py-12">
         <Link href="/repairs" className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-brand-800 transition-colors hover:text-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <span aria-hidden="true">←</span> Back to repair services
@@ -30,7 +30,7 @@ export default async function BookRepairPage() {
         </header>
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8">
-          <section aria-label="Repair request form" className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-7">
+          <section aria-label="Repair request form" className="min-w-0 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_24px_70px_-42px_rgba(9,20,38,0.32)] sm:p-8">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
               <div>
                 <h2 className="text-lg font-bold text-slate-950">Repair details</h2>
@@ -44,7 +44,7 @@ export default async function BookRepairPage() {
           </section>
 
           <aside className="space-y-5 lg:sticky lg:top-24">
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="cc-form-aside-card">
               <h2 className="text-base font-bold text-slate-950">Before you submit</h2>
               <ul className="mt-4 space-y-4">
                 <li className="flex gap-3">
@@ -71,7 +71,7 @@ export default async function BookRepairPage() {
               </ul>
             </section>
 
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="cc-form-aside-card">
               <h2 className="text-base font-bold text-slate-950">What happens after submission?</h2>
               <ol className="mt-4 space-y-3">
                 <li className="flex gap-3">
