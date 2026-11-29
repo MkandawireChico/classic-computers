@@ -6,7 +6,6 @@ import { CategorySection } from "@/components/storefront/category-section";
 import { CorporateSupplySection } from "@/components/storefront/corporate-supply-section";
 import { ServicesSection } from "@/components/storefront/services-section";
 import { ReviewsSection } from "@/components/storefront/reviews-section";
-import { LocationSection } from "@/components/storefront/location-section";
 import { getCategories } from "@/lib/data/categories";
 import { getFeaturedProducts } from "@/lib/data/products";
 
@@ -34,14 +33,13 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero fallbackProduct={featuredProducts[0]} />
       <PromotionsSection />
       <CategorySection categories={categories} featuredProducts={featuredProducts} />
       <FeaturedProductsSection products={featuredProducts.slice(0, 4)} />
       <ServicesSection />
       <CorporateSupplySection />
       <ReviewsSection />
-      <LocationSection />
     </>
   );
 }
