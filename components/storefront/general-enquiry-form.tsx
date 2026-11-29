@@ -145,8 +145,8 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
       </div>
 
       {/* Enquiry Details Section */}
-      <div className="space-y-5">
-        <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Enquiry details</h3>
+      <div className="cc-form-section space-y-5">
+        <h3 className="text-lg font-bold tracking-tight text-navy-950">Enquiry details</h3>
         <div className="space-y-2">
           <label htmlFor="enquiry-topic" className="cc-form-label">
             Enquiry topic
