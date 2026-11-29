@@ -48,12 +48,7 @@ export function RepairTrackingForm() {
 
   return (
     <div className="space-y-7">
-      <div>
-        <h2 className="text-xl font-bold text-navy-950">Find your repair update</h2>
-        <p className="mt-2 text-sm leading-6 text-navy-600">
-          Enter the repair reference and private tracking code supplied after your request was submitted.
-        </p>
-      </div>
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Repair support</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Track your repair</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Enter the repair reference and private tracking code supplied after your request was submitted. Keep the tracking code private.</p></header>
 
       <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-5 rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-[0_20px_55px_-35px_rgba(9,20,38,0.3)] sm:p-7">
         <div className="space-y-1.5">
