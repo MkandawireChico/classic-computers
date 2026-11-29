@@ -509,14 +509,15 @@ export function RentalBookingForm({
                 </p>
                 <p className="text-slate-600">Quantity: {quantity}</p>
               </div>
-              {selected?.dailyRate && (
+              {(selected?.dailyRate || selected?.weeklyRate || selected?.monthlyRate || selected?.depositAmount) ? (
                 <div>
-                  <p className="font-medium text-slate-900">Rates</p>
-                  <p className="text-slate-600">{formatMoney(selected.dailyRate)}/day </p>
-                  {selected?.weeklyRate && <p className="text-slate-600">{formatMoney(selected.weeklyRate)}/week</p>}
-                  {selected?.monthlyRate && <p className="text-slate-600">{formatMoney(selected.monthlyRate)}/month</p>}
+                  <p className="font-medium text-slate-900">Rates and deposit</p>
+                  {selected?.dailyRate ? <p className="text-slate-600">{formatMoney(selected.dailyRate)}/day</p> : null}
+                  {selected?.weeklyRate ? <p className="text-slate-600">{formatMoney(selected.weeklyRate)}/week</p> : null}
+                  {selected?.monthlyRate ? <p className="text-slate-600">{formatMoney(selected.monthlyRate)}/month</p> : null}
+                  {selected?.depositAmount ? <p className="text-slate-600">Deposit: {formatMoney(selected.depositAmount)}</p> : null}
                 </div>
-              )}
+              ) : <p className="text-slate-600">Pricing will be confirmed by our team.</p>}
               {!isAuthenticated && (
                 <div>
                   <p className="font-medium text-slate-900">Contact</p>
