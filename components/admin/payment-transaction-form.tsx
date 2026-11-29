@@ -187,7 +187,7 @@ export function PaymentTransactionForm({
         </span>
       </label>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="cc-form-submit-bar flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-slate-500" aria-live="polite">
           {transactionType === "payment"
             ? "The order balance updates after the payment is recorded."
