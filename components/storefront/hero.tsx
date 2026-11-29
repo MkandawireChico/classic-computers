@@ -17,22 +17,22 @@ export async function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-brand-100/60 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[30rem] w-[30rem] rounded-full bg-cyan-100/50 blur-3xl" />
 
-      <div className="section-shell grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:py-[5.5rem] 2xl:gap-20 2xl:py-24">
+      <div className="section-shell grid items-center gap-8 py-9 sm:py-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:py-16 2xl:gap-16 2xl:py-20">
         <div className="relative z-10 max-w-2xl">
           <p className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800 sm:text-xs">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-600 ring-4 ring-brand-100" />
             Classic Computers <span className="text-slate-300">/</span> Blantyre, Malawi
           </p>
 
-          <h1 id="hero-heading" className="mt-7 max-w-[13ch] text-balance text-[clamp(3.1rem,5.7vw,5.35rem)] font-bold leading-[0.96] tracking-[-0.075em] text-navy-950">
+          <h1 id="hero-heading" className="mt-5 max-w-[13ch] text-balance text-[clamp(3.1rem,5.7vw,5.35rem)] font-bold leading-[0.96] tracking-[-0.075em] text-navy-950">
             Good technology. <span className="text-brand-700">Real support.</span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg sm:leading-8">
+          <p className="mt-5 max-w-xl text-base leading-8 text-slate-600 sm:text-lg sm:leading-8">
             Find computers and ICT equipment for work, study and business. Get help with rentals, repairs and the technology decisions that come after the sale.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/shop"
               className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-navy-950 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-navy-950/15 transition-all hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
@@ -47,7 +47,7 @@ export async function Hero() {
             </Link>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-200 pt-6 text-sm font-semibold text-slate-600">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-200 pt-6 text-sm font-semibold text-slate-600">
             <Link href="/rentals" className="inline-flex items-center gap-2 transition-colors hover:text-brand-800">
               Equipment rentals <span aria-hidden="true" className="text-brand-700">↗</span>
             </Link>
