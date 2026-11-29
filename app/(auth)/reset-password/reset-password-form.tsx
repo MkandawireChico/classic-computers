@@ -43,7 +43,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
 
   if (successMessage && submittedEmail) {
     return (
-      <div className="space-y-4" role="status" aria-live="polite">
+      <div className="space-y-5" role="status" aria-live="polite">
         <Alert variant="success" className="space-y-2">
           <p className="font-medium">Check your email</p>
           <p className="text-sm">
@@ -67,7 +67,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       <div className="space-y-1">
         <label htmlFor="email" className="text-sm font-medium text-navy-800">
