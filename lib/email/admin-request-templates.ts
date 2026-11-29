@@ -87,6 +87,7 @@ export function buildAdminRequestEmail(
         formatField("Contact person", value(payload, "contact_person")),
         formatField("Email", value(payload, "email")),
         formatField("Phone", value(payload, "phone")),
+        formatField("Preferred response method", value(payload, "preferred_contact_method")),
         formatField("Products or equipment", value(payload, "products_required")),
         formatField("Quantity", value(payload, "quantity")),
         formatField("Budget", value(payload, "budget")),
