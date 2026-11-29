@@ -38,7 +38,7 @@ export function ChangePasswordForm() {
   const [state, formAction] = useFormState(changePassword, initialState);
 
   return (
-    <form action={formAction} className="mt-5 max-w-xl space-y-5">
+    <form action={formAction} className="mt-5 max-w-2xl space-y-6">
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Password updated.</Alert></div> : null}
       <PasswordFields />
