@@ -58,7 +58,7 @@ const eventSchema = z.object({
   searchTerm: z.string().trim().min(1).max(100).optional(),
   metadata: z.object({
     result_count: z.number().int().min(0).max(100000).optional(),
-    payment_method: z.enum(["pay_at_shop", "bank_transfer", "mobile_money", "cash_on_delivery"]).optional(),
+    payment_method: z.enum(["pay_at_shop", "bank_transfer", "mobile_money"]).optional(),
   }).strict().default({}),
 }).strict();
 
