@@ -129,11 +129,14 @@ export async function getMyOrders(): Promise<OrderListItem[]> {
     const paid = ledger?.paid ?? 0;
     const refunded = ledger?.refunded ?? 0;
     const verifiedReceived = paid - refunded;
+    // Refunds reduce the net amount retained, but do not erase an unpaid
+    // portion of the original order. Calculate the balance from verified
+    // payments; keep refunds as a separate ledger figure.
     const outstandingBalance = !hasVerifiedTransactions && order.payment_status !== "unpaid"
       ? null
-      : refunded > 0
+      : order.payment_status === "refunded"
         ? 0
-        : Math.max(Number(order.total) - verifiedReceived, 0);
+        : Math.max(Number(order.total) - paid, 0);
 
     return {
       ...order,
