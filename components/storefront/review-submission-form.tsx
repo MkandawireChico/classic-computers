@@ -114,6 +114,7 @@ export function ReviewSubmissionForm({
             <button
               key={star}
               type="button"
+              disabled={isPending}
               onClick={() => setRating(star)}
               onMouseEnter={() => setHoverRating(star)}
               onMouseLeave={() => setHoverRating(0)}
@@ -164,6 +165,7 @@ export function ReviewSubmissionForm({
           type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple
+          disabled={isPending}
           onChange={(event) => {
             const selected = Array.from(event.target.files ?? []);
             if (selected.length > 5 || selected.some((file) => file.size > 5 * 1024 * 1024)) {
