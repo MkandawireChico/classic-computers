@@ -59,6 +59,11 @@ export async function recordRentalConditionAction(input: unknown) {
 
 export async function issueRentalInvoiceAction(input: unknown) {
   const result = await issueRentalInvoice(input);
+  if (result.success && result.documentId) {
+    const delivery = await emailBusinessDocument(result.documentId);
+    if (!delivery.success) console.info("Rental invoice email not sent automatically", { documentId: result.documentId });
+    revalidatePath(`/admin/documents/${result.documentId}`);
+  }
   if (result.success && typeof input === "object" && input && "bookingId" in input) {
     const bookingId = (input as any).bookingId;
     revalidatePath(`/admin/rentals/${bookingId}`);
