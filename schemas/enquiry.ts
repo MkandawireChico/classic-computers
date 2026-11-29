@@ -30,6 +30,11 @@ export const corporateEnquirySchema = z.object({
   email: z.string().trim().email("Enter a valid email").max(254, "Email address is too long").optional().or(z.literal("")),
   preferredContactMethod: z.enum(["email", "whatsapp"]).default("email"),
   productsRequired: z.string().trim().min(5, "Describe the equipment or products you need").max(4000, "Equipment schedule must be 4,000 characters or fewer"),
+  equipmentItems: z.array(z.object({
+    item: z.string().trim().min(1).max(120),
+    quantity: z.coerce.number().int().positive().max(1000000),
+    specifications: z.string().trim().max(240).default(""),
+  })).min(1).max(8),
   quantity: z.coerce.number().int().positive().max(1000000, "Quantity is too large").optional(),
   budget: z.coerce.number().finite().positive().max(1000000000000, "Budget is too large").optional(),
   deliveryLocation: z.enum(MALAWI_DISTRICTS_AND_CITIES).optional(),
