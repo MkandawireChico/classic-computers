@@ -4,12 +4,12 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyPermissions } from "@/lib/auth/permissions";
 import { convertAcceptedQuotationToInvoice, createBusinessQuotation, recordBusinessDocumentTransaction } from "@/lib/services/admin/business-documents";
-import { emailBusinessDocument } from "@/lib/services/admin/business-document-delivery";
+import { emailBusinessDocumentSafely } from "@/lib/services/admin/business-document-delivery";
 
 export async function convertQuotationToInvoiceAction(quotationId: string) {
   const result = await convertAcceptedQuotationToInvoice({ quotationId });
   if (result.success && result.invoiceId) {
-    const delivery = await emailBusinessDocument(result.invoiceId);
+    const delivery = await emailBusinessDocumentSafely(result.invoiceId);
     if (!delivery.success) console.info("Invoice email not sent automatically", { invoiceId: result.invoiceId });
   }
   if (result.success) {
@@ -77,7 +77,7 @@ export async function recordStaffQuotationDecision(documentId: string, decision:
 export async function createBusinessQuotationAction(input: unknown) {
   const result = await createBusinessQuotation(input);
   if (result.success && result.documentId) {
-    const delivery = await emailBusinessDocument(result.documentId);
+    const delivery = await emailBusinessDocumentSafely(result.documentId);
     if (!delivery.success) console.info("Quotation email not sent automatically", { documentId: result.documentId });
     revalidatePath(`/admin/documents/${result.documentId}`);
   }
@@ -87,7 +87,7 @@ export async function createBusinessQuotationAction(input: unknown) {
 
 
 export async function emailBusinessDocumentAction(documentId: string) {
-  const result = await emailBusinessDocument(documentId);
+  const result = await emailBusinessDocumentSafely(documentId);
   if (result.success) {
     revalidatePath(`/admin/documents/${documentId}`);
     revalidatePath("/admin/documents");
