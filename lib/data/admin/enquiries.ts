@@ -44,8 +44,8 @@ export interface AdminCorporateEnquiry {
   id: string;
   organisation_name: string;
   contact_person: string;
-  phone: string;
-  email: string;
+  phone: string | null;
+  email: string | null;
   preferred_contact_method: "email" | "whatsapp";
   products_required: string | null;
   quantity: number | null;
