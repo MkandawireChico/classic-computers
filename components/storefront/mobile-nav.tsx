@@ -111,7 +111,7 @@ export function MobileNav({
                 role="dialog"
                 aria-modal="true"
                 aria-label="Store navigation"
-                className="fixed inset-x-0 bottom-0 top-[8.25rem] z-[60] flex flex-col overflow-hidden border-b border-surface-border bg-white shadow-2xl shadow-navy-950/20"
+                className="fixed inset-x-0 bottom-0 top-[9.5rem] z-[60] flex flex-col overflow-hidden border-b border-surface-border bg-[#f5f8fc] shadow-2xl shadow-navy-950/20"
               >
                 <div className="flex shrink-0 items-center justify-between border-b border-surface-border px-4 py-3">
                   <p className="text-sm font-bold uppercase tracking-wider text-navy-800">Menu</p>
@@ -119,7 +119,7 @@ export function MobileNav({
                     type="button"
                     aria-label="Close navigation"
                     onClick={() => setOpen(false)}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-navy-700 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                   >
                     Close
                     <CloseIcon />
@@ -127,7 +127,7 @@ export function MobileNav({
                 </div>
                 <nav
                   aria-label="Mobile"
-                  className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4"
+                  className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4"
                 >
                   <div className="rounded-2xl border border-surface-border bg-surface-muted p-3">
                     <p className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-navy-800">
