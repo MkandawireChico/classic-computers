@@ -10,11 +10,15 @@ export default async function ProfilePage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/sign-in");
 
-  const { data: profile } = await (supabase
+  const { data: profile, error: profileError } = await (supabase
     .from("profiles") as any)
     .select("full_name, phone")
     .eq("id", user.id)
     .maybeSingle();
+  if (profileError) {
+    console.error("Account profile query failed:", profileError.message);
+    throw new Error("Could not load your profile. Please refresh the page and try again.");
+  }
 
   return (
     <div className="space-y-6">
