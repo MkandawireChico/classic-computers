@@ -75,6 +75,8 @@ export default async function AccountOverviewPage() {
             ["/corporate/enquire", "Request a quote"],
             ["/account/addresses", "Saved addresses"],
             ["/account/notifications", "Notifications"],
+            ["/account/quotations", "My quotations"],
+            ["/account/invoices", "My invoices"],
           ].map(([href, label]) => (
             <Link key={href as string} href={href as string} className="flex min-h-[76px] items-center rounded-xl border border-surface-border bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-4">
               <span>{label}</span>
@@ -144,7 +146,7 @@ export default async function AccountOverviewPage() {
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
                     <Badge variant={STATUS_VARIANT[o.order_status] ?? "neutral"} className="text-xs">{o.order_status.replace(/_/g, " ")}</Badge>
-                    <Badge variant={o.payment_status === "paid" ? "success" : o.payment_status === "refunded" ? "neutral" : "warning"} className="text-xs">Payment {o.payment_status.replace(/_/g, " ")}</Badge>
+                    <Badge variant={o.payment_status === "paid" ? "success" : o.payment_status === "refunded" || o.payment_status === "partially_refunded" ? "neutral" : "warning"} className="text-xs">Payment {o.payment_status.replace(/_/g, " ")}</Badge>
                   </div>
                 </Link>
               ))}
@@ -271,7 +273,7 @@ export default async function AccountOverviewPage() {
               <div className="rounded-xl bg-brand-50 p-3">
                 <p className="text-xs font-semibold uppercase text-brand-600">Your referral code</p>
                 <p className="mt-1 font-mono text-lg font-bold text-brand-900">{summary.referralCode}</p>
-                <p className="mt-1 text-xs text-brand-600">Share with friends to earn rewards</p>
+                <p className="mt-1 text-xs text-brand-600">Share your code with friends</p>
               </div>
             ) : null}
           </div>
