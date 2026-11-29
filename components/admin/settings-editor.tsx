@@ -115,8 +115,12 @@ function HoursForm({ initial }: { initial: { enabled: boolean; schedule: string 
 }
 
 function PaymentMethodsForm({ initial }: { initial: Record<string, boolean> }) {
-  const form = useSettingForm("payment_methods", initial);
-  const methods = ["pay_at_shop", "bank_transfer", "mobile_money", "cash_on_delivery"];
+  const form = useSettingForm("payment_methods", {
+    pay_at_shop: Boolean(initial.pay_at_shop),
+    bank_transfer: Boolean(initial.bank_transfer),
+    mobile_money: Boolean(initial.mobile_money),
+  });
+  const methods = ["pay_at_shop", "bank_transfer", "mobile_money"];
   return (
     <Card>
       <CardHeader>
