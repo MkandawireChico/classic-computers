@@ -20,7 +20,7 @@ function PasswordFields() {
   const { pending } = useFormStatus();
 
   return (
-    <fieldset disabled={pending} aria-busy={pending} className="space-y-5 disabled:opacity-70">
+    <fieldset disabled={pending} aria-busy={pending} className="cc-form-section space-y-5 disabled:opacity-70">
       <div className="space-y-1">
         <label htmlFor="currentPassword" className="text-sm font-semibold text-navy-700">Current password</label>
         <input id="currentPassword" name="currentPassword" type="password" autoComplete="current-password" required className="cc-form-control" />
@@ -42,7 +42,7 @@ export function ChangePasswordForm() {
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Password updated.</Alert></div> : null}
       <PasswordFields />
-      <SubmitButton />
+      <div className="cc-form-submit-bar"><SubmitButton /></div>
     </form>
   );
 }
