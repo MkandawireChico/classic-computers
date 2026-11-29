@@ -15,6 +15,8 @@ const NAV_LINKS = [
   { href: "/student-deals", label: "Student deals" },
   { href: "/corporate", label: "Corporate" },
   { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/reviews", label: "Reviews" },
 ];
 
 export async function SiteHeader() {
@@ -78,7 +80,7 @@ export async function SiteHeader() {
 
       <div className="hidden border-t border-slate-100 bg-white lg:block">
         <nav aria-label="Primary" className="section-shell flex items-center justify-between gap-1 py-1.5 2xl:py-2">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.filter((link) => !["/about", "/reviews"].includes(link.href)).map((link) => (
             <Link key={link.href} href={link.href} className="group relative inline-flex min-h-10 items-center justify-center rounded-lg px-3 text-[12px] font-bold text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 xl:px-4 xl:text-[13px]">
               {link.label}
               <span aria-hidden="true" className="absolute inset-x-3 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-brand-600 transition-transform duration-200 group-hover:scale-x-100" />
