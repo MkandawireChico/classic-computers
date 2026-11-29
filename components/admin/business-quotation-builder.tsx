@@ -12,7 +12,7 @@ type Customer = { id: string; name: string; phone: string | null };
 type InitialCustomer = { name: string; phone: string; email: string; billingAddress?: string; notes?: string };
 type Line = { description: string; quantity: number; unitPrice: number; optionId: string; productId?: string; variantId?: string };
 
-export function BusinessQuotationBuilder({ products, rentals, customers, allowSales, allowRentals, initialCustomer, corporateEnquiryId }: { products: Option[]; rentals: Option[]; customers: Customer[]; allowSales: boolean; allowRentals: boolean; initialCustomer?: InitialCustomer; corporateEnquiryId?: string }) {
+export function BusinessQuotationBuilder({ products, rentals, customers, allowSales, allowRentals, initialCustomer, corporateEnquiryId, initialLines, matchSummary }: { products: Option[]; rentals: Option[]; customers: Customer[]; allowSales: boolean; allowRentals: boolean; initialCustomer?: InitialCustomer; corporateEnquiryId?: string; initialLines?: Line[]; matchSummary?: { matched: number; total: number; unmatched: string[] } }) {
   const router = useRouter();
   const [sourceType, setSourceType] = useState<"order" | "rental">(allowSales ? "order" : "rental");
   const [customerId, setCustomerId] = useState("");
@@ -20,7 +20,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
   const [customerEmail, setCustomerEmail] = useState(initialCustomer?.email ?? "");
   const [customerPhone, setCustomerPhone] = useState(initialCustomer?.phone ?? "");
   const [billingAddress, setBillingAddress] = useState(initialCustomer?.billingAddress ?? "");
-  const [lines, setLines] = useState<Line[]>([{ description: "", quantity: 1, unitPrice: 0, optionId: "" }]);
+  const [lines, setLines] = useState<Line[]>(initialLines?.length ? initialLines : [{ description: "", quantity: 1, unitPrice: 0, optionId: "" }]);
   const [discountAmount, setDiscountAmount] = useState(0);
   const [discountReason, setDiscountReason] = useState("");
   const [notes, setNotes] = useState(initialCustomer?.notes ?? "");
@@ -88,6 +88,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
   return (
     <div className="max-w-6xl space-y-6">
       <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Business documents</p><h1 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Prepare a formal quotation</h1><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Build a customer-ready quotation from catalogue items or rental rates. Formal quotation totals include the applicable VAT and PPDA breakdown.</p><div className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600 sm:grid-cols-4"><span className="rounded-lg bg-slate-50 px-3 py-2">01 Type</span><span className="rounded-lg bg-slate-50 px-3 py-2">02 Customer</span><span className="rounded-lg bg-slate-50 px-3 py-2">03 Items</span><span className="rounded-lg bg-slate-50 px-3 py-2">04 Terms and total</span></div></header>
+      {matchSummary ? <section className="rounded-2xl border border-slate-200 bg-white p-4"><h2 className="font-semibold text-slate-900">Corporate enquiry catalogue check</h2><p className="mt-1 text-sm text-slate-600">{matchSummary.matched} of {matchSummary.total} requested lines matched an exact catalogue item with sufficient stock. Review every line and confirm current pricing before issuing.</p>{matchSummary.unmatched.length ? <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-800">{matchSummary.unmatched.map((item) => <li key={item}>{item}</li>)}</ul> : null}</section> : null}
       <section className="cc-form-section">
         <h2 className="font-bold text-slate-950">Quotation type</h2>
         <div className="mt-3 flex flex-wrap gap-2">
