@@ -15,6 +15,7 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [newBrand, setNewBrand] = useState({ name: "", slug: "" });
   const [edits, setEdits] = useState<Record<string, { name: string; slug: string }>>({});
 
@@ -94,9 +95,17 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
                     <button type="button" disabled={isPending} onClick={() => handleSave(b)} className="text-xs font-medium text-brand-700 underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30">
                       Save
                     </button>
-                    <button type="button" disabled={isPending} onClick={() => handleDelete(b.id)} className="rounded px-1 py-1 text-xs font-medium text-status-danger underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger/40 disabled:cursor-not-allowed disabled:opacity-50">
-                      Delete
-                    </button>
+                    {deleteId === b.id ? (
+                      <span className="inline-flex items-center gap-2 rounded-lg bg-rose-50 px-2 py-1.5 text-xs text-rose-900">
+                        <span>Delete this brand?</span>
+                        <button type="button" disabled={isPending} onClick={() => handleDelete(b.id)} className="font-bold underline underline-offset-2 disabled:opacity-50">Confirm</button>
+                        <button type="button" disabled={isPending} onClick={() => setDeleteId(null)} className="font-semibold underline underline-offset-2">Cancel</button>
+                      </span>
+                    ) : (
+                      <button type="button" disabled={isPending} onClick={() => setDeleteId(b.id)} className="rounded px-1 py-1 text-xs font-medium text-status-danger underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger/40 disabled:cursor-not-allowed disabled:opacity-50">
+                        Delete
+                      </button>
+                    )}
                   </td>
                 </tr>
               );
@@ -105,31 +114,34 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
         </table>
       </div>
 
-      <form onSubmit={handleCreate} className="flex max-w-md flex-wrap items-end gap-2">
+      <form onSubmit={handleCreate} className="cc-form-section space-y-4">
+        <div><h3 className="text-base font-bold text-navy-950">Add a brand</h3><p className="mt-1 text-sm text-slate-500">Create a catalogue brand. The URL slug is generated from the name and remains editable.</p></div>
+        <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         <div className="space-y-1">
-          <label htmlFor="new-brand-name" className="text-xs font-medium text-navy-800">Name</label>
+          <label htmlFor="new-brand-name" className="cc-form-label">Brand name</label>
           <input
             id="new-brand-name"
             required
             disabled={isPending}
             value={newBrand.name}
             onChange={(e) => setNewBrand((v) => ({ ...v, name: e.target.value, slug: v.slug || slugify(e.target.value) }))}
-            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor="new-brand-slug" className="text-xs font-medium text-navy-800">Slug</label>
+          <label htmlFor="new-brand-slug" className="cc-form-label">URL slug</label>
           <input
             id="new-brand-slug"
             disabled={isPending}
             value={newBrand.slug}
             onChange={(e) => setNewBrand((v) => ({ ...v, slug: e.target.value }))}
-            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+            className="cc-form-control"
           />
         </div>
-        <Button type="submit" size="sm" isLoading={isPending}>
+        <Button type="submit" isLoading={isPending} disabled={isPending || !newBrand.name.trim()} className="min-h-12 w-full sm:w-auto">
           Add brand
         </Button>
+        </div>
       </form>
     </div>
   );
