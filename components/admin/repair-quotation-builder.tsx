@@ -72,7 +72,7 @@ export function RepairQuotationBuilder({ ticketId }: { ticketId: string }) {
         <Button type="button" size="sm" variant="outline" disabled={isPending || lines.length >= 30} onClick={() => setLines((current) => [...current, { description: "", quantity: 1, unitPrice: 0 }])}>Add line</Button>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="cc-form-section grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="repair-quotation-discount" className="mb-1 block text-xs font-medium text-slate-600">Discount authorised by Classic Computers (MWK)</label>
           <input disabled={isPending} id="repair-quotation-discount" type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="cc-form-control w-full" />
