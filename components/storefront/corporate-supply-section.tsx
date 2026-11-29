@@ -15,7 +15,7 @@ export async function CorporateSupplySection() {
   return (
     <section aria-labelledby="corporate-supply-heading" className="relative isolate overflow-hidden bg-navy-950 text-white">
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 w-full bg-[radial-gradient(ellipse_at_100%_50%,rgba(22,139,206,0.24),transparent_58%)] lg:w-3/5" />
-      <div className="section-shell grid gap-10 py-14 sm:py-18 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-24">
+      <div className="section-shell grid gap-10 py-14 sm:py-[4.5rem] lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-24">
         <div className="max-w-xl">
           <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-300">For organisations</p>
           <h2 id="corporate-supply-heading" className="mt-5 text-[clamp(2.4rem,4.3vw,4rem)] font-bold leading-[1.02] tracking-[-0.065em] text-white">
