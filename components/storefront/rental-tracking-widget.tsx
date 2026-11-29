@@ -58,7 +58,7 @@ export function RentalTrackingWidget() {
         </div>
         <div className="cc-form-submit-bar"><Button type="submit" isLoading={isPending} disabled={isPending} className="min-h-11 w-full self-end sm:w-auto">
           Track rental
-        </Button>
+        </Button></div>
       </form>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger" className="mt-2">{error}</Alert></div> : null}
       {rental ? (
