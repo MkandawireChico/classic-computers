@@ -218,11 +218,11 @@ export function CheckoutForm({
       <fieldset disabled={isPending} className="cc-form-section space-y-4 transition-opacity disabled:opacity-70">
         <legend className="px-3 text-lg font-extrabold text-navy-950">Collection and delivery</legend>
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 ${fulfillmentType === "pickup" ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+          <label className={`cc-form-choice ${fulfillmentType === "pickup" ? "border-brand-500 bg-brand-50 ring-2 ring-brand-100" : ""}`}>
             <input type="radio" name="fulfillmentTypeChoice" checked={fulfillmentType === "pickup"} onChange={() => setFulfillmentType("pickup")} className="mt-1 h-4 w-4 accent-brand-700" />
             <span><span className="block text-sm font-bold">Collect from Classic Computers</span><span className="mt-1 block text-xs text-slate-600">No courier required.</span></span>
           </label>
-          <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 ${fulfillmentType === "delivery" ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+          <label className={`cc-form-choice ${fulfillmentType === "delivery" ? "border-brand-500 bg-brand-50 ring-2 ring-brand-100" : ""}`}>
             <input type="radio" name="fulfillmentTypeChoice" checked={fulfillmentType === "delivery"} onChange={() => setFulfillmentType("delivery")} className="mt-1 h-4 w-4 accent-brand-700" />
             <span><span className="block text-sm font-bold">Send by courier</span><span className="mt-1 block text-xs text-slate-600">Choose a courier and collection method.</span></span>
           </label>
@@ -258,11 +258,11 @@ export function CheckoutForm({
             <div className="space-y-2">
               <p className="text-sm font-bold text-slate-700">How will you collect your laptop?</p>
               <div className="grid gap-3 sm:grid-cols-2">
-                <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 ${courierDeliveryMode === "office_pickup" ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+                <label className={`cc-form-choice ${courierDeliveryMode === "office_pickup" ? "border-brand-500 bg-brand-50 ring-2 ring-brand-100" : ""}`}>
                   <input type="radio" name="courierDeliveryMode" checked={courierDeliveryMode === "office_pickup"} onChange={() => setCourierDeliveryMode("office_pickup")} className="mt-1 h-4 w-4 accent-brand-700" />
                   <span><span className="block text-sm font-bold">Courier office collection</span><span className="mt-1 block text-xs text-slate-600">Collect the parcel from the courier's office.</span></span>
                 </label>
-                <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 ${courierDeliveryMode === "home_delivery" ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+                <label className={`cc-form-choice ${courierDeliveryMode === "home_delivery" ? "border-brand-500 bg-brand-50 ring-2 ring-brand-100" : ""}`}>
                   <input type="radio" name="courierDeliveryMode" checked={courierDeliveryMode === "home_delivery"} onChange={() => setCourierDeliveryMode("home_delivery")} className="mt-1 h-4 w-4 accent-brand-700" />
                   <span><span className="block text-sm font-bold">Home / business delivery</span><span className="mt-1 block text-xs text-slate-600">Have the courier deliver to your address.</span></span>
                 </label>
@@ -277,18 +277,18 @@ export function CheckoutForm({
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-2">
                   <label htmlFor="courierCity" className="text-sm font-bold text-slate-700">Town / city for courier collection</label>
-                  <input id="courierCity" value={courierCity} onChange={(event) => setCourierCity(event.target.value)} required maxLength={100} placeholder="e.g. Lilongwe" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                  <input id="courierCity" value={courierCity} onChange={(event) => setCourierCity(event.target.value)} required maxLength={100} placeholder="e.g. Lilongwe" className="cc-form-control" />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="courierDistrict" className="text-sm font-bold text-slate-700">District (optional)</label>
-                  <input id="courierDistrict" value={courierDistrict} onChange={(event) => setCourierDistrict(event.target.value)} maxLength={100} className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                  <input id="courierDistrict" value={courierDistrict} onChange={(event) => setCourierDistrict(event.target.value)} maxLength={100} className="cc-form-control" />
                 </div>
               </div>
             ) : isAuthenticated ? (
               addresses.length > 0 ? (
                 <div className="space-y-2">
                   <label htmlFor="deliveryAddressId" className="text-sm font-bold text-slate-700">Home / business address</label>
-                  <select id="deliveryAddressId" name="deliveryAddressId" defaultValue={defaultAddressId} required className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
+                  <select id="deliveryAddressId" name="deliveryAddressId" defaultValue={defaultAddressId} required className="cc-form-control">
                     {addresses.map((address) => <option key={address.id} value={address.id}>{address.label ? `${address.label} · ` : ""}{address.line1}, {address.city}</option>)}
                   </select>
                 </div>
@@ -299,16 +299,16 @@ export function CheckoutForm({
               <div className="space-y-3">
                 <div className="space-y-2">
                   <label htmlFor="guestDeliveryLine1" className="text-sm font-bold text-slate-700">Home / business address</label>
-                  <input id="guestDeliveryLine1" name="guestDeliveryLine1" autoComplete="address-line1" maxLength={200} required className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                  <input id="guestDeliveryLine1" name="guestDeliveryLine1" autoComplete="address-line1" maxLength={200} required className="cc-form-control" />
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-2">
                     <label htmlFor="guestDeliveryCity" className="text-sm font-bold text-slate-700">City</label>
-                    <input id="guestDeliveryCity" name="guestDeliveryCity" autoComplete="address-level2" maxLength={100} required className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                    <input id="guestDeliveryCity" name="guestDeliveryCity" autoComplete="address-level2" maxLength={100} required className="cc-form-control" />
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="guestDeliveryDistrict" className="text-sm font-bold text-slate-700">District (optional)</label>
-                    <input id="guestDeliveryDistrict" name="guestDeliveryDistrict" maxLength={100} className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                    <input id="guestDeliveryDistrict" name="guestDeliveryDistrict" maxLength={100} className="cc-form-control" />
                   </div>
                 </div>
                 <input type="hidden" name="guestDeliveryLine2" value="" />
@@ -318,7 +318,7 @@ export function CheckoutForm({
         ) : null}
       </fieldset>
 
-      <fieldset disabled={isPending} className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 transition-opacity disabled:opacity-70 sm:p-6">
+      <fieldset disabled={isPending} className="cc-form-section space-y-5 transition-opacity disabled:opacity-70">
         <legend className="px-3 text-lg font-extrabold text-navy-950">Payment method</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           {enabledMethods.map((method) => (
