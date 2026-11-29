@@ -26,7 +26,7 @@ export function AdminOrderPaymentCard({
 }) {
   const provider = getManualPaymentProviderFromNotes(paymentMethod, notes);
   const reference = notes?.match(/^Payment transaction reference supplied by customer:\s*(.+)$/im)?.[1]?.trim();
-  const paymentMethodLabel = paymentMethod === "cash_on_delivery" ? "Contact team" : paymentMethod.replace(/_/g, " ");
+  const paymentMethodLabel = ["pay_at_shop", "bank_transfer", "mobile_money"].includes(paymentMethod) ? paymentMethod.replace(/_/g, " ") : "Contact team";
 
   return (
     <Card>
