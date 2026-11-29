@@ -39,7 +39,7 @@ export function QuotationDecisionControls({ documentId }: { documentId: string }
       </div>
       <label className="block text-sm font-medium text-navy-700">
         Comment (optional)
-        <textarea value={comment} maxLength={1000} rows={3} onChange={(e) => setComment(e.target.value)} className="mt-1 w-full rounded-xl border border-surface-border px-3 py-2 text-sm" />
+        <textarea value={comment} maxLength={1000} rows={3} onChange={(e) => setComment(e.target.value)} className="cc-form-control mt-1 min-h-[112px] resize-y" />
       </label>
       {error ? <p role="alert" className="text-sm text-rose-700">{error}</p> : null}
       <div className="flex flex-wrap gap-2">
