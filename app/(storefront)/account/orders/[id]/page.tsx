@@ -21,7 +21,11 @@ export default async function OrderDetailPage({ params }: { params: { id: string
   const totalPaid = order.paymentTransactions.reduce((sum, transaction) => sum + (transaction.transaction_type === "payment" ? Number(transaction.amount) : 0), 0);
   const totalRefunded = order.paymentTransactions.reduce((sum, transaction) => sum + (transaction.transaction_type === "refund" ? Number(transaction.amount) : 0), 0);
   const totalReceived = totalPaid - totalRefunded;
-  const outstandingBalance = totalRefunded > 0 ? 0 : Math.max(order.total - totalReceived, 0);
+  // A refund is reported separately. It must not hide an unpaid part of the
+  // original order, so calculate the balance from verified payments.
+  const outstandingBalance = order.payment_status === "refunded"
+    ? 0
+    : Math.max(order.total - totalPaid, 0);
   const hasVerifiedTransactions = order.paymentTransactions.length > 0;
   const shouldShowPaymentInstructions = Boolean(paymentProvider)
     && (order.payment_status === "unpaid" || (order.payment_status === "partial" && hasVerifiedTransactions && totalRefunded === 0 && outstandingBalance > 0));
@@ -103,7 +107,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
           <p className="text-sm font-bold text-navy-950">Partial refund recorded</p>
           <p className="mt-1 text-sm leading-6 text-navy-700">
             {hasVerifiedTransactions
-              ? `We have recorded a refund of ${formatMoney(totalRefunded)}. No further payment is due for this order.`
+              ? `We have recorded a refund of ${formatMoney(totalRefunded)}. Any remaining balance is shown in the payment summary above.`
               : "The order has a partial-refund status, but detailed transaction records are unavailable. Contact our team to confirm the refund amount."} Contact our team if you need further transaction details.
           </p>
         </section>
