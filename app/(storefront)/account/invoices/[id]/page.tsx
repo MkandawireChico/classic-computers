@@ -6,9 +6,10 @@ import { AccountPageHeader } from "@/components/storefront/account-page-header";
 
 export default async function AccountInvoiceDetailPage({ params }: { params: { id: string } }) {
   const [supabase, user] = [createClient(), await getCurrentUser()];
+  if (!user) notFound();
   const { data: invoice } = await ((supabase as any).from("business_documents") as any)
     .select("id,document_number,source_type,status,subtotal,discount_amount,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,created_at,issued_at")
-    .eq("id", params.id).eq("document_type", "invoice").eq("customer_id", user?.id ?? "00000000-0000-0000-0000-000000000000").maybeSingle();
+    .eq("id", params.id).eq("document_type", "invoice").eq("customer_id", user.id).maybeSingle();
   if (!invoice) notFound();
 
   const [
