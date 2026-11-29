@@ -36,20 +36,16 @@ export function calculateDocumentPricing(input: DocumentPricingInput): DocumentP
     (sum, line) => sum + line.quantity * line.unitPrice, 0,
   ));
   const discountAmount = roundMoney(input.discountAmount ?? 0);
-  const vatRate = input.vatRate ?? 17.5;
-  const ppdaRate = input.ppdaRate ?? 1;
 
   if (!Number.isFinite(discountAmount) || discountAmount < 0 || discountAmount > subtotal) {
     throw new Error("Discount must be between zero and the selling subtotal.");
   }
-  if (![vatRate, ppdaRate].every((rate) => Number.isFinite(rate) && rate >= 0 && rate <= 100)) {
-    throw new Error("Tax rates must be between zero and 100 percent.");
-  }
-
   const taxableAmount = roundMoney(subtotal - discountAmount);
-  const vatAmount = roundMoney(taxableAmount * vatRate / 100);
-  const ppdaAmount = roundMoney(taxableAmount * ppdaRate / 100);
-  const grandTotal = roundMoney(taxableAmount + vatAmount + ppdaAmount);
+  const vatRate = 0;
+  const vatAmount = 0;
+  const ppdaRate = 0;
+  const ppdaAmount = 0;
+  const grandTotal = taxableAmount;
 
   return { subtotal, discountAmount, taxableAmount, vatRate, vatAmount, ppdaRate, ppdaAmount, grandTotal };
 }
