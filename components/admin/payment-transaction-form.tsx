@@ -104,7 +104,7 @@ export function PaymentTransactionForm({
             disabled={pending}
             value={transactionType}
             onChange={(event) => { setTransactionType(event.target.value as "payment" | "refund"); setVerified(false); setSuccess(null); setError(null); }}
-            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-60"
+            className="cc-form-control mt-1"
           >
             <option value="payment">Payment received</option>
             <option value="refund">Refund processed</option>
@@ -120,7 +120,7 @@ export function PaymentTransactionForm({
             value={provider}
             onChange={(event) => setProvider(event.target.value)}
             placeholder="e.g. Standard Bank, TNM Mpamba"
-            className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm font-medium text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control mt-1"
           />
         </label>
         <label className="block text-xs font-semibold text-slate-700">
@@ -136,7 +136,7 @@ export function PaymentTransactionForm({
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
             aria-describedby="order-transaction-amount-limit"
-            className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm font-medium text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control mt-1"
           />
           <span id="order-transaction-amount-limit" className="mt-1 block font-normal text-slate-500">
             Maximum: {limit.toLocaleString()} {currency}
@@ -151,7 +151,7 @@ export function PaymentTransactionForm({
             value={reference}
             onChange={(event) => setReference(event.target.value)}
             placeholder="Optional"
-            className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm font-medium text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control mt-1"
           />
         </label>
       </div>
