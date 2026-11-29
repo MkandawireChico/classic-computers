@@ -318,12 +318,12 @@ export default async function AccountOverviewPage() {
           ) : (
             <div className="space-y-2">
               {summary.recentEnquiries.map((e) => (
-                <div key={e.id} className="flex flex-col gap-2 rounded-xl border border-surface-border bg-surface-muted p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+                <Link href="/account/enquiries" key={e.id} className="flex flex-col gap-2 rounded-xl border border-surface-border bg-surface-muted p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
                   <span className="min-w-0"><span className="block font-semibold capitalize text-navy-950">{e.topic}</span><span className="mt-1 block text-xs text-slate-500">{new Date(e.created_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", day: "numeric", month: "short", year: "numeric" })}</span></span>
                   <Badge variant="neutral" className="text-xs">
                     {e.status}
                   </Badge>
-                </div>
+                </Link>
               ))}
             </div>
           )}
