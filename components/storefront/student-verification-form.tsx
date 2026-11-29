@@ -78,12 +78,12 @@ export function StudentVerificationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Student programme</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Verify your student status</h2><p className="mt-1 text-sm leading-6 text-slate-600">Submit your institution and student details. A supporting document is optional, but helps our team review your application.</p></header>
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Personal Information */}
       <div className="cc-form-section space-y-4">
-        <h3 className="text-lg font-bold tracking-tight text-navy-950">Personal information</h3>
+        <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">01 · Contact</p><h3 className="mt-1 text-base font-bold tracking-tight text-navy-950">Personal information</h3></div>
         <div className="space-y-3">
           <div className="space-y-1.5">
             <label htmlFor="student-full-name" className="cc-form-label">
@@ -117,7 +117,7 @@ export function StudentVerificationForm() {
 
       {/* Institution Information */}
       <div className="cc-form-section space-y-4">
-        <h3 className="text-lg font-bold tracking-tight text-navy-950">Institution details</h3>
+        <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">02 · Institution</p><h3 className="mt-1 text-base font-bold tracking-tight text-navy-950">Institution details</h3></div>
         <div className="space-y-3">
           <div className="space-y-1.5">
             <label htmlFor="student-institution" className="cc-form-label">
@@ -165,7 +165,7 @@ export function StudentVerificationForm() {
 
       {/* Supporting Document */}
       <div className="cc-form-section space-y-4">
-        <h3 className="text-lg font-bold tracking-tight text-navy-950">Supporting document (optional)</h3>
+        <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">03 · Evidence</p><h3 className="mt-1 text-base font-bold tracking-tight text-navy-950">Supporting document (optional)</h3><p className="mt-1 text-sm text-slate-600">Upload a current student ID, registration letter or other document showing active student status.</p></div>
         <div className="space-y-1.5">
           <label htmlFor="student-document" className="cc-form-label">
             Upload document
