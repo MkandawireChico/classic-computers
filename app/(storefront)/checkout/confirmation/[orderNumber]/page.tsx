@@ -38,7 +38,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
     partial: "Partially paid",
     partially_refunded: "Partially refunded",
   };
-  const paymentMethodLabel = order.payment_method === "cash_on_delivery" ? "Contact team" : order.payment_method.replace(/_/g, " ");
+  const paymentMethodLabel = ["pay_at_shop", "bank_transfer", "mobile_money"].includes(order.payment_method) ? order.payment_method.replace(/_/g, " ") : "Contact team";
   const paymentStatusMessage: Record<typeof paymentStatus, string> = {
     unpaid: order.payment_method === "bank_transfer" || order.payment_method === "mobile_money"
       ? "Payment has not yet been verified. Follow the transfer instructions above and include your order number as the reference."
