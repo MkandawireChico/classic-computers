@@ -65,13 +65,13 @@ body {
   input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
   select,
   textarea {
-    @apply rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-slate-900 shadow-sm transition-colors placeholder:text-slate-400;
+    @apply min-h-12 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-150 placeholder:font-normal placeholder:text-slate-400 hover:border-slate-400;
   }
 
   input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    @apply border-brand-500 outline-none ring-4 ring-brand-100;
+    @apply border-brand-600 outline-none ring-4 ring-brand-100;
   }
 
   button,
