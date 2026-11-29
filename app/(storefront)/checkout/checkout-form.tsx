@@ -146,7 +146,7 @@ export function CheckoutForm({
   }
 
   return (
-    <form action={handleSubmit} aria-busy={isPending} className="space-y-6 sm:space-y-8">
+    <form action={handleSubmit} aria-busy={isPending} className="space-y-5 sm:space-y-6">
       {hasUnavailableItems ? (
         <Alert variant="warning">
           Some products in your cart are unavailable. Remove them before placing your order. <Link href="/cart" className="font-bold underline underline-offset-2">Review your cart</Link>.
@@ -163,7 +163,7 @@ export function CheckoutForm({
       ) : null}
 
       {!isAuthenticated ? (
-        <fieldset disabled={isPending} className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 transition-opacity disabled:opacity-70 sm:p-6">
+        <fieldset disabled={isPending} className="cc-form-section space-y-5 transition-opacity disabled:opacity-70">
           <legend className="px-3 text-lg font-extrabold text-navy-950">Your details</legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
@@ -176,7 +176,7 @@ export function CheckoutForm({
                 autoComplete="name"
                 maxLength={120}
                 required
-                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                className="cc-form-control"
               />
             </div>
             <div className="space-y-2">
@@ -191,7 +191,7 @@ export function CheckoutForm({
                 autoComplete="tel"
                 maxLength={30}
                 required
-                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                className="cc-form-control"
               />
             </div>
             <div className="space-y-2 sm:col-span-2">
@@ -215,7 +215,7 @@ export function CheckoutForm({
         </p>
       )}
 
-      <fieldset disabled={isPending} className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 transition-opacity disabled:opacity-70 sm:p-6">
+      <fieldset disabled={isPending} className="cc-form-section space-y-4 transition-opacity disabled:opacity-70">
         <legend className="px-3 text-lg font-extrabold text-navy-950">Collection and delivery</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 ${fulfillmentType === "pickup" ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
@@ -232,7 +232,7 @@ export function CheckoutForm({
           <div className="space-y-4 border-t border-slate-100 pt-4">
             <div className="space-y-2">
               <label htmlFor="courierProvider" className="text-sm font-bold text-slate-700">Courier company</label>
-              <select id="courierProvider" value={courierProvider} onChange={(event) => setCourierProvider(event.target.value)} required className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
+              <select id="courierProvider" value={courierProvider} onChange={(event) => setCourierProvider(event.target.value)} required className="cc-form-control">
                 <option value="">Choose a courier</option>
                 <option value="cts">CTS Courier</option>
                 <option value="speed">Speed Courier</option>
@@ -250,7 +250,7 @@ export function CheckoutForm({
             {courierProvider === "other" ? (
               <div className="space-y-2">
                 <label htmlFor="courierOtherName" className="text-sm font-bold text-slate-700">Courier name</label>
-                <input id="courierOtherName" value={courierOtherName} onChange={(event) => setCourierOtherName(event.target.value)} maxLength={120} required placeholder="Enter the courier company" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                <input id="courierOtherName" value={courierOtherName} onChange={(event) => setCourierOtherName(event.target.value)} maxLength={120} required placeholder="Enter the courier company" className="cc-form-control" />
                 <p className="text-xs text-slate-500">Other courier selections are subject to confirmation by our team.</p>
               </div>
             ) : null}
@@ -437,7 +437,7 @@ export function CheckoutForm({
         </Alert>
       ) : null}
 
-      <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+      <div className="cc-form-section space-y-3">
         <label htmlFor="notes" className="text-sm font-bold text-navy-950">
           Order notes (optional)
         </label>
@@ -460,7 +460,7 @@ export function CheckoutForm({
             !selectedProvider) ||
           (fulfillmentType === "delivery" && courierDeliveryMode === "home_delivery" && isAuthenticated && addresses.length === 0)
         }
-        className="min-h-14 w-full rounded-2xl bg-brand-700 px-8 py-4 text-base font-extrabold text-white shadow-sm transition-colors hover:bg-brand-800"
+        className="min-h-14 w-full rounded-2xl bg-navy-900 px-8 py-4 text-base font-extrabold text-white shadow-[0_16px_30px_-16px_rgba(9,20,38,0.65)] transition hover:bg-navy-800"
       >
         Place order
       </Button>
