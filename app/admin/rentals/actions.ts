@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import * as rentalService from "@/lib/services/admin/rentals";
-import { issueRentalInvoice } from "@/lib/services/admin/business-documents";
+import { issueRentalInvoice } from "@/lib/services/admin/business-documents";\nimport { emailBusinessDocument } from "@/lib/services/admin/business-document-delivery";
 
 export async function updateRentalStatusAction(input: unknown) {
   const result = await rentalService.updateRentalStatus(input);
