@@ -15,6 +15,7 @@ export function CorporateEnquiryForm() {
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [preferredContactMethod, setPreferredContactMethod] = useState<"email" | "whatsapp">("email");
   const [equipmentLines, setEquipmentLines] = useState<EquipmentLine[]>([{ id: 1, item: "", quantity: "1", specifications: "" }]);
   const nextEquipmentLineId = useRef(2);
   const submissionKey = useRef<string | null>(null);
@@ -98,6 +99,7 @@ export function CorporateEnquiryForm() {
           submissionKey.current = renewSubmissionKey("corporate-enquiry");
           nextEquipmentLineId.current = 2;
           setEquipmentLines([{ id: 1, item: "", quantity: "1", specifications: "" }]);
+          setPreferredContactMethod("email");
           setSubmitted(false);
         }}>
           Submit another request
@@ -120,9 +122,7 @@ export function CorporateEnquiryForm() {
           <div className="cc-form-field">
             <label htmlFor="corporate-organisation" className="cc-form-label">
               Organisation name{" "}
-              <span aria-hidden="true" className="text-rose-600">
-                *
-              </span>
+              {preferredContactMethod === "whatsapp" ? <span aria-hidden="true" className="text-rose-600">*</span> : <span className="text-slate-400">(optional)</span>}
             </label>
             <input
               id="corporate-organisation"
@@ -136,9 +136,7 @@ export function CorporateEnquiryForm() {
           <div className="cc-form-field">
             <label htmlFor="corporate-contact" className="cc-form-label">
               Contact person{" "}
-              <span aria-hidden="true" className="text-rose-600">
-                *
-              </span>
+              {preferredContactMethod === "email" ? <span aria-hidden="true" className="text-rose-600">*</span> : <span className="text-slate-400">(optional)</span>}
             </label>
             <input
               id="corporate-contact"
@@ -159,7 +157,7 @@ export function CorporateEnquiryForm() {
             <input
               id="corporate-phone"
               name="phone"
-              required
+              required={preferredContactMethod === "whatsapp"}
               type="tel"
               maxLength={30}
               autoComplete="tel"
@@ -178,7 +176,7 @@ export function CorporateEnquiryForm() {
               name="email"
               type="email"
               maxLength={254}
-              required
+              required={preferredContactMethod === "email"}
               autoComplete="email"
               className="cc-form-control"
             />
@@ -187,10 +185,10 @@ export function CorporateEnquiryForm() {
         <div className="cc-form-field sm:col-span-2">
           <p className="cc-form-label">Preferred response method</p>
           <div className="flex flex-wrap gap-5">
-            <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="radio" name="preferredContactMethod" value="email" defaultChecked className="accent-brand-700" /> Email</label>
-            <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="radio" name="preferredContactMethod" value="whatsapp" className="accent-brand-700" /> WhatsApp</label>
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700"><input type="radio" name="preferredContactMethod" value="email" checked={preferredContactMethod === "email"} onChange={() => setPreferredContactMethod("email")} className="h-4 w-4 accent-brand-700" /> Email</label>
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700"><input type="radio" name="preferredContactMethod" value="whatsapp" checked={preferredContactMethod === "whatsapp"} onChange={() => setPreferredContactMethod("whatsapp")} className="h-4 w-4 accent-brand-700" /> WhatsApp</label>
           </div>
-          <p className="text-xs text-slate-500">Both contact details are requested for quotation records. We will use your selected channel first.</p>
+          <p className="text-xs leading-5 text-slate-500">We require the contact detail for your selected method. Add the other detail if you want an alternative way for our team to reach you.</p>
         </div>
       </section>
 
