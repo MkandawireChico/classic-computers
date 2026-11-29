@@ -44,10 +44,20 @@ jobs:
 
       - name: Create complete staging deployment archive
         run: |
-          zip -r classic-computers-staging-deploy.zip . \
-            -x ".git/*" "node_modules/*" ".next/cache/*" \
-               ".env" ".env.*" "*/.env" "*/.env.*" \
-               "classic-computers-staging-deploy.zip"
+          PACKAGE_DIR="$(mktemp -d)/classic-computers-staging"
+          mkdir -p "$PACKAGE_DIR"
+          rsync -a ./ "$PACKAGE_DIR/" \
+            --exclude='.git/' \
+            --exclude='node_modules/' \
+            --exclude='.next/cache/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='**/.env' \
+            --exclude='**/.env.*'
+          test -f "$PACKAGE_DIR/.next/BUILD_ID"
+          cd "$PACKAGE_DIR"
+          zip -qr "$GITHUB_WORKSPACE/classic-computers-staging-deploy.zip" .
+          unzip -l "$GITHUB_WORKSPACE/classic-computers-staging-deploy.zip" | grep -m 1 '.next/BUILD_ID'
 
       - name: Upload staging deployment
         uses: actions/upload-artifact@v4
