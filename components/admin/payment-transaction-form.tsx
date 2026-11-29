@@ -92,7 +92,7 @@ export function PaymentTransactionForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+    <form onSubmit={handleSubmit} aria-busy={pending} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div>
         <h3 className="text-sm font-bold text-slate-950">Record verified transaction</h3>
         <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -113,7 +113,7 @@ export function PaymentTransactionForm({
         </div>
       ) : null}
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <section className="cc-form-section grid gap-4 sm:grid-cols-2">
         <label className="block text-xs font-semibold text-slate-700">
           Transaction type
           <select
@@ -187,13 +187,13 @@ export function PaymentTransactionForm({
         </span>
       </label>
 
-      <div className="cc-form-submit-bar flex flex-wrap items-center justify-between gap-3">
+      <div className="cc-form-submit-bar flex flex-col gap-3 rounded-xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-slate-500" aria-live="polite">
           {transactionType === "payment"
             ? "The order balance updates after the payment is recorded."
             : "Refunds reduce the verified amount received."}
         </p>
-        <Button type="submit" size="sm" isLoading={pending} disabled={limit <= 0 || !provider.trim() || !verified}>
+        <Button type="submit" size="sm" isLoading={pending} disabled={limit <= 0 || !provider.trim() || !verified || confirmTransaction}>
           {transactionType === "payment" ? "Record payment" : "Record refund"}
         </Button>
       </div>
