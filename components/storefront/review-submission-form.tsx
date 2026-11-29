@@ -92,10 +92,10 @@ export function ReviewSubmissionForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-7">
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
-      <div className="flex items-center gap-4 rounded-xl border border-surface-border bg-surface-muted p-4">
+      <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
         {transaction.imageUrl ? (
           <Image src={transaction.imageUrl} alt="" width={80} height={80} className="h-20 w-20 shrink-0 rounded-lg border border-surface-border bg-white object-contain" />
         ) : null}
@@ -138,7 +138,7 @@ export function ReviewSubmissionForm({
           onChange={(event) => setTitle(event.target.value)}
           maxLength={200}
           placeholder="Summarize your experience"
-          className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20"
+          className="cc-form-control"
         />
       </div>
 
@@ -151,7 +151,7 @@ export function ReviewSubmissionForm({
           maxLength={2000}
           rows={5}
           placeholder="Add a few details if you would like to explain your rating."
-          className="w-full rounded-xl border border-surface-border bg-white px-3.5 py-3 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20"
+          className="cc-form-control min-h-[140px] resize-y"
         />
         <p className="text-xs text-slate-500">{comment.length}/2000 characters. A written comment is optional.</p>
       </div>
