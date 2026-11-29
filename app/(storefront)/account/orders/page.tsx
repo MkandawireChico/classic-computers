@@ -22,7 +22,7 @@ export default async function OrdersPage() {
   const reviewStatuses = await getMyReviewStatuses({ orderIds: orders.map((order) => order.id) });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <AccountPageHeader eyebrow="Purchases · Order history" title="My orders" description="Review purchases, payment status and order progress." />
 
       {orders.length === 0 ? (
@@ -47,11 +47,11 @@ export default async function OrdersPage() {
           </Link>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {orders.map((order) => (
             <article
               key={order.id}
-              className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition-shadow hover:shadow-panel sm:p-5"
+              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_12px_36px_rgba(15,23,42,0.035)] transition-shadow hover:shadow-[0_18px_44px_rgba(15,23,42,0.07)] sm:p-5"
             >
               <Link href={`/account/orders/${order.id}`} className="group flex min-h-11 items-start justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                 <div className="min-w-0 flex-1">
