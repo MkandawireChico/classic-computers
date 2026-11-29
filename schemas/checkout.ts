@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MALAWI_DISTRICTS_AND_CITIES } from "@/lib/locations/malawi";
 
 const bankProviderSchema = z.enum([
   "national_bank",
@@ -14,8 +15,8 @@ export const checkoutSchema = z
     courierProvider: z.enum(["cts", "speed", "malawi_posts", "ankolo", "ampex", "g4s", "kwezy", "sososo", "nala", "smart_deliveries", "other"]).optional(),
     courierOtherName: z.string().trim().max(120).optional(),
     courierDeliveryMode: z.enum(["office_pickup", "home_delivery"]).optional(),
-    courierCity: z.string().trim().max(100).optional(),
-    courierDistrict: z.string().trim().max(100).optional(),
+    courierCity: z.enum(MALAWI_DISTRICTS_AND_CITIES).optional(),
+    courierDistrict: z.enum(MALAWI_DISTRICTS_AND_CITIES).optional(),
     paymentMethod: z.enum(["pay_at_shop", "bank_transfer", "mobile_money", "cash_on_delivery"]),
     paymentProvider: z.union([bankProviderSchema, mobileMoneyProviderSchema]).optional(),
     paymentReference: z.string().trim().max(120).regex(/^[^\r\n]*$/, "Payment reference must be a single line.").optional(),
@@ -32,8 +33,8 @@ export const checkoutSchema = z
     // .delivery_snapshot (migration 0033).
     guestDeliveryLine1: z.string().trim().max(200).optional(),
     guestDeliveryLine2: z.string().trim().max(200).optional(),
-    guestDeliveryCity: z.string().trim().max(100).optional(),
-    guestDeliveryDistrict: z.string().trim().max(100).optional(),
+    guestDeliveryCity: z.enum(MALAWI_DISTRICTS_AND_CITIES).optional(),
+    guestDeliveryDistrict: z.enum(MALAWI_DISTRICTS_AND_CITIES).optional(),
   })
   .superRefine((data, context) => {
     if (data.fulfillmentType === "delivery" && !data.courierProvider) {
