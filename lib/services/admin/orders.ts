@@ -178,7 +178,7 @@ export async function recordPaymentTransaction(input: unknown): Promise<ServiceR
   const supabase = createClient();
   const { error } = await supabase.from("order_payment_transactions").insert({
     order_id: value.orderId, transaction_type: value.transactionType, provider: value.provider,
-    amount: value.amount, currency: value.currency.toUpperCase(), provider_reference: value.providerReference || null,
+    amount: value.amount, currency: value.currency.toUpperCase(), provider_reference: value.providerReference || null, provider_checked: value.providerChecked,
   });
   if (error) {
     console.error("recordPaymentTransaction failed:", { orderId: value.orderId, code: error.code, message: error.message });
