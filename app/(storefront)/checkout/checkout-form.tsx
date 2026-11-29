@@ -204,7 +204,7 @@ export function CheckoutForm({
                 autoComplete="email"
                 maxLength={254}
                 type="email"
-                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                className="cc-form-control"
               />
             </div>
           </div>
@@ -434,10 +434,11 @@ export function CheckoutForm({
           id="notes"
           name="notes"
           rows={3}
-          className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          className="cc-form-control"
         />
       </div>
 
+      <div className="cc-form-submit-bar">
       <Button
         type="submit"
         isLoading={isPending}
@@ -453,6 +454,7 @@ export function CheckoutForm({
       >
         Place order
       </Button>
+      </div>
     </form>
   );
 }
@@ -566,7 +568,7 @@ function BankDetails({
           name="paymentReference"
           maxLength={120}
           autoComplete="off"
-          className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          className="cc-form-control"
         />
       </div>
     </div>
@@ -614,7 +616,7 @@ function MobileMoneyDetails({
           name="paymentReference"
           maxLength={120}
           autoComplete="off"
-          className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          className="cc-form-control"
         />
       </div>
     </div>
