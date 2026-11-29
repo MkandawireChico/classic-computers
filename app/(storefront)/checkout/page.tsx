@@ -33,7 +33,7 @@ export default async function CheckoutPage() {
   return (
     <main className="min-h-screen bg-[#f4f7fb]">
       <div className="section-shell max-w-7xl py-8 sm:py-12">
-        <header className="mb-8 rounded-[1.75rem] border border-slate-200 bg-white px-6 py-8 shadow-sm sm:mb-9 sm:px-9 sm:py-10">
+        <header className="mb-7 rounded-[1.75rem] border border-slate-200 bg-white px-5 py-6 shadow-[0_16px_45px_rgba(15,23,42,0.04)] sm:mb-8 sm:px-8 sm:py-8">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-800">
             Checkout
           </p>
@@ -44,8 +44,8 @@ export default async function CheckoutPage() {
             Add your contact details, select pickup or delivery, then choose a payment method.
           </p>
         </header>
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-8">
-          <aside className="order-1 h-fit rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_24px_70px_-42px_rgba(9,20,38,0.32)] sm:p-7 lg:order-2 lg:sticky lg:top-28" aria-labelledby="checkout-summary-heading">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-7">
+          <aside className="order-1 h-fit rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_52px_rgba(15,23,42,0.055)] sm:p-6 lg:order-2 lg:sticky lg:top-28" aria-labelledby="checkout-summary-heading">
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <h2 id="checkout-summary-heading" className="text-lg font-extrabold text-navy-950">Your order</h2>
               <Link href="/cart" className="inline-flex min-h-11 items-center rounded-md text-xs font-bold text-brand-800 underline underline-offset-4 hover:text-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Edit cart</Link>
