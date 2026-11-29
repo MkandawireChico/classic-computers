@@ -57,6 +57,7 @@ export function RepairDetailControls({
   const [partForm, setPartForm] = useState({ partName: "", cost: 0, quantity: 1 });
   const [stockInventoryId, setStockInventoryId] = useState("");
   const [partToRemove, setPartToRemove] = useState<{ id: string; name: string } | null>(null);
+  const [statusToConfirm, setStatusToConfirm] = useState<string | null>(null);
   const [workLog, setWorkLog] = useState({ workDate: getBlantyreDate(), durationMinutes: 30, workPerformed: "" });
   const selectedStockOption = stockOptions.find((option) => option.inventory_id === stockInventoryId) ?? null;
 
@@ -188,12 +189,10 @@ export function RepairDetailControls({
               isLoading={isPending}
               disabled={isPending}
               onClick={() => {
-                const message = s === "cancelled"
-                  ? "Cancel this repair ticket? Confirm the device has not been handed back or left in an active repair."
-                  : s === "completed"
-                    ? "Mark this repair as completed? Confirm the device is ready for handover."
-                    : null;
-                if (message && !window.confirm(message)) return;
+                if (s === "cancelled" || s === "completed") {
+                  setStatusToConfirm(s);
+                  return;
+                }
                 run(() => updateRepairStatusAction({ ticketId: repair.id, newStatus: s }));
               }}
             >
@@ -202,6 +201,20 @@ export function RepairDetailControls({
           ))}
           {(NEXT_STATUS[repair.status] ?? []).length === 0 ? <span className="text-xs text-gray-500">Final status.</span> : null}
         </div>
+        {statusToConfirm ? (
+          <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4" role="group" aria-label="Confirm repair status change">
+            <h4 className="text-sm font-bold text-amber-950">Confirm {statusToConfirm.replace(/_/g, " ")}?</h4>
+            <p className="mt-1 text-sm leading-5 text-amber-900">{statusToConfirm === "cancelled" ? "Cancel this repair ticket only after confirming the device has not been handed back or left in an active repair." : "Mark this repair as completed only after confirming the device is ready for handover."}</p>
+            <div className="mt-3 flex flex-wrap justify-end gap-2">
+              <Button type="button" variant="outline" disabled={isPending} onClick={() => setStatusToConfirm(null)}>Go back</Button>
+              <Button type="button" variant="danger" disabled={isPending} isLoading={isPending} onClick={() => run(async () => {
+                const result = await updateRepairStatusAction({ ticketId: repair.id, newStatus: statusToConfirm });
+                if (result.success) setStatusToConfirm(null);
+                return result;
+              })}>Confirm status change</Button>
+            </div>
+          </div>
+        ) : null}
       </section>
 
       <div>
