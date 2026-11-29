@@ -93,11 +93,14 @@ export function PaymentTransactionForm({
 
   return (
     <form onSubmit={handleSubmit} aria-busy={pending} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-      <div>
-        <h3 className="text-sm font-bold text-slate-950">Record verified transaction</h3>
-        <p className="mt-1 text-xs leading-5 text-slate-600">
-          Record funds only after confirming the transaction in the bank or mobile-money account.
-        </p>
+      <header className="border-b border-slate-200 pb-4">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Order finance</p>
+        <h3 className="mt-1 text-lg font-bold text-navy-950">Record a verified transaction</h3>
+        <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Record funds only after confirming the transaction in the bank or mobile-money provider account. A customer-submitted reference alone is not verified payment.</p>
+      </header>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Outstanding balance</p><p className="mt-1 text-xl font-bold tabular-nums text-navy-950">{currency} {outstanding.toLocaleString()}</p></div>
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Verified refundable amount</p><p className="mt-1 text-xl font-bold tabular-nums text-navy-950">{currency} {refundable.toLocaleString()}</p></div>
       </div>
 
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
