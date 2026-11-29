@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { MalawiLocationSelect } from "@/components/forms/malawi-location-select";
 import type { AddressRecord } from "@/lib/services/addresses";
 import { updateAddressAction } from "./actions";
 
@@ -45,7 +46,7 @@ export function EditAddressForm({ address }: { address: AddressRecord }) {
         <input id={`address-label-${address.id}`} name="label" defaultValue={address.label ?? ""} maxLength={50} autoComplete="off" className="mt-1 min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm font-normal text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30" />
       </label>
       <label htmlFor={`address-city-${address.id}`} className="space-y-1 text-sm font-semibold text-navy-700">City
-        <input id={`address-city-${address.id}`} name="city" defaultValue={address.city} required maxLength={100} autoComplete="address-level2" className="mt-1 min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm font-normal text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30" />
+        <MalawiLocationSelect id={`address-city-${address.id}`} name="city" defaultValue={address.city} required autoComplete="address-level2" className="mt-1 cc-form-control" />
       </label>
       <label htmlFor={`address-line1-${address.id}`} className="space-y-1 text-sm font-semibold text-navy-700 sm:col-span-2">Address line 1
         <input id={`address-line1-${address.id}`} name="line1" defaultValue={address.line1} required maxLength={200} autoComplete="address-line1" className="mt-1 min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm font-normal text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30" />
