@@ -122,7 +122,7 @@ export function CorporateEnquiryForm() {
           <div className="cc-form-field">
             <label htmlFor="corporate-organisation" className="cc-form-label">
               Organisation name{" "}
-              {preferredContactMethod === "whatsapp" ? <span aria-hidden="true" className="text-rose-600">*</span> : <span className="text-slate-400">(optional)</span>}
+              <span aria-hidden="true" className="text-rose-600">*</span>
             </label>
             <input
               id="corporate-organisation"
@@ -150,9 +150,7 @@ export function CorporateEnquiryForm() {
           <div className="cc-form-field">
             <label htmlFor="corporate-phone" className="cc-form-label">
               Phone number{" "}
-              <span aria-hidden="true" className="text-rose-600">
-                *
-              </span>
+              {preferredContactMethod === "whatsapp" ? <span aria-hidden="true" className="text-rose-600">*</span> : <span className="text-slate-400">(optional)</span>}
             </label>
             <input
               id="corporate-phone"
@@ -167,9 +165,7 @@ export function CorporateEnquiryForm() {
           <div className="cc-form-field">
             <label htmlFor="corporate-email" className="cc-form-label">
               Email address{" "}
-              <span aria-hidden="true" className="text-rose-600">
-                *
-              </span>
+              {preferredContactMethod === "email" ? <span aria-hidden="true" className="text-rose-600">*</span> : <span className="text-slate-400">(optional)</span>}
             </label>
             <input
               id="corporate-email"
