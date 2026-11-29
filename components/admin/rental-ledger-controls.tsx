@@ -29,6 +29,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
   const [error, setError] = useState<string | null>(null);
   const [invoicePending, setInvoicePending] = useState(false);
   const [invoiceFeedback, setInvoiceFeedback] = useState<string | null>(null);
+  const [confirmAction, setConfirmAction] = useState<"payment" | "condition" | null>(null);
 
   const paid = rental.paymentTransactions.reduce((sum, row) => sum + (row.transaction_type === "payment" ? row.amount : 0), 0);
   const refunded = rental.paymentTransactions.reduce((sum, row) => sum + (row.transaction_type === "refund" ? row.amount : 0), 0);
@@ -68,7 +69,19 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
     if (!provider.trim() || !Number.isFinite(numericAmount) || numericAmount <= 0 || numericAmount > limit) {
       setError("Enter a valid amount within the current rental balance."); return;
     }
-    if (!window.confirm(`Confirm ${type} of ${formatMoney(numericAmount)} through ${provider}?`)) return;
+    setConfirmAction("payment");
+  }
+
+  async function confirmPayment() {
+    if (pending) return;
+    const numericAmount = Number(amount);
+    const currentLimit = type === "payment" ? outstanding ?? 0 : refundable;
+    if (!verified || !provider.trim() || !Number.isFinite(numericAmount) || numericAmount <= 0 || numericAmount > currentLimit) {
+      setError("Review the verified provider, amount and current rental balance before recording.");
+      setConfirmAction(null);
+      return;
+    }
+    setConfirmAction(null);
     setPending(true); setError(null);
     try {
       const result = await recordRentalPaymentAction({
@@ -79,11 +92,26 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
     } catch { setError("Could not record the rental transaction. Refresh and try again."); }
     finally { setPending(false); }
   }
+  }
 
   async function submitCondition(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
-    if (!window.confirm(`Save the ${EVENT_LABELS[selectedEvent]?.toLowerCase() ?? "equipment"} report as an append-only audit record?`)) return;
+    if (!selectedEvent || conditionNotes.trim().length < 3) {
+      setError("Choose an inspection type and enter the inspection findings.");
+      return;
+    }
+    setConfirmAction("condition");
+  }
+
+  async function confirmConditionReport() {
+    if (pending) return;
+    if (!selectedEvent || conditionNotes.trim().length < 3) {
+      setError("Review the inspection type and findings before saving.");
+      setConfirmAction(null);
+      return;
+    }
+    setConfirmAction(null);
     setPending(true); setError(null);
     try {
       const result = await recordRentalConditionAction({
@@ -98,6 +126,20 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
   return (
     <div className="space-y-5">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
+      {confirmAction ? (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4" role="group" aria-label="Confirm rental record">
+          <h2 className="text-sm font-bold text-amber-950">{confirmAction === "payment" ? "Confirm rental financial transaction" : "Confirm equipment condition report"}</h2>
+          <p className="mt-1 text-sm leading-5 text-amber-900">
+            {confirmAction === "payment"
+              ? `Record ${type} of ${formatMoney(Number(amount) || 0)} through ${provider}. Only continue after verifying the provider account and transaction reference.`
+              : `Save the ${EVENT_LABELS[selectedEvent]?.toLowerCase() ?? "equipment"} report as a permanent audit record. Check the condition and inspection notes before saving.`}
+          </p>
+          <div className="mt-3 flex flex-wrap justify-end gap-2">
+            <Button type="button" variant="outline" disabled={pending} onClick={() => setConfirmAction(null)}>Review details</Button>
+            <Button type="button" disabled={pending} isLoading={pending} onClick={confirmAction === "payment" ? confirmPayment : confirmConditionReport}>Confirm and save</Button>
+          </div>
+        </div>
+      ) : null}
       <section className="rounded-xl border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-bold text-slate-950">Rental payment ledger</h2>
         <div className="mt-3 flex flex-wrap items-center gap-3">
