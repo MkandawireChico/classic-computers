@@ -120,16 +120,16 @@ export function AccountNavigation() {
   return (
     <>
       <nav aria-label="Account navigation" className="hidden lg:block">
-        <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_4px_18px_rgba(15,23,42,0.045)]">
+        <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950 p-3 shadow-[0_18px_42px_rgba(15,23,42,0.16)]">
           {GROUPS.map((group) => (
             <section key={group.title} className="mb-5 last:mb-0">
-              <h2 className="mb-2 px-3 pt-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">{group.title}</h2>
+              <h2 className="mb-2 px-3 pt-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-500">{group.title}</h2>
               <ul className="space-y-1">
                 {group.links.map(([href, label, icon]) => {
                   const selected = isActivePath(pathname, href);
                   return (
                     <li key={href}>
-                      <Link href={href} aria-current={selected ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 ${selected ? "bg-brand-50 font-bold text-brand-800 shadow-sm" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"}`}>
+                      <Link href={href} aria-current={selected ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 ${selected ? "bg-white font-bold text-navy-950 shadow-sm" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}>
                         <Icon name={icon} /><span className="min-w-0 flex-1">{label}</span>
                         {selected ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-600" /> : null}
                       </Link>
