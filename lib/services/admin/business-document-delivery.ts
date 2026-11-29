@@ -14,6 +14,7 @@ function safeErrorCode(error: unknown): string {
   if (error && typeof error === "object" && "code" in error && typeof error.code === "string") {
     return error.code.slice(0, 80);
   }
+  if (error instanceof Error && /^[A-Z0-9_]{1,80}$/.test(error.message)) return error.message;
   return "SMTP_DELIVERY_ERROR";
 }
 
@@ -36,7 +37,7 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
 
   const { data: document, error: documentError } = await (supabase as any)
     .from("business_documents")
-    .select("id,document_type,document_number,source_type,customer_name,customer_email,customer_phone,billing_address,status,subtotal,discount_amount,discount_reason,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,valid_until,issued_at,created_at")
+    .select("id,document_type,document_number,source_type,customer_name,customer_email,customer_phone,billing_address,preferred_delivery_method,status,subtotal,discount_amount,discount_reason,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,valid_until,issued_at,created_at")
     .eq("id", parsed.data)
     .maybeSingle();
   if (documentError || !document) return { success: false, error: "Document not found or access denied." };
@@ -53,6 +54,9 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
     ? ["issued", "accepted", "rejected"].includes(document.status)
     : ["issued", "partially_paid", "paid", "partially_refunded", "refunded"].includes(document.status);
   if (!allowedStatus) return { success: false, error: "Only issued quotations and invoices can be emailed." };
+  if (document.preferred_delivery_method === "whatsapp") {
+    return { success: false, error: "This customer requested WhatsApp. WhatsApp Business delivery is not connected, so do not send email without the customer's agreement." };
+  }
   const recipient = String(document.customer_email ?? "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
     return { success: false, error: "Add a valid customer email address to the document before sending." };
@@ -92,6 +96,7 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
       : "Could not start document delivery. Refresh and try again." };
   }
 
+  let transport: ReturnType<typeof nodemailer.createTransport> | null = null;
   try {
     const host = process.env.SMTP_HOST?.trim();
     const port = Number(process.env.SMTP_PORT ?? "587");
@@ -136,7 +141,7 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
     const customerName = escapeHtml(document.customer_name);
     const html = `<!doctype html><html><body style="margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#15243b"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border:1px solid #e2e8f0"><tr><td style="padding:28px;background:#08265f;color:#fff"><strong style="font-size:20px">CLASSIC COMPUTERS LLC</strong><p style="margin:8px 0 0;color:#dbeafe;font-size:12px">Technology · Sales · Rentals · Repairs</p></td></tr><tr><td style="padding:28px"><p>Hello ${customerName},</p><p>Your ${label.toLowerCase()} <strong>#${Number(document.document_number)}</strong> is attached as a PDF.</p><p>Please review the document and contact our team if you need clarification.</p><p style="margin-top:28px">Regards,<br><strong>Classic Computers</strong><br>info@classiccomputers.mw<br>+265 (0) 995837735 / 0 880287483</p></td></tr></table></td></tr></table></body></html>`;
     const text = `Hello ${document.customer_name},\n\nYour ${label.toLowerCase()} #${document.document_number} is attached as a PDF. Please review the document and contact our team if you need clarification.\n\nClassic Computers\ninfo@classiccomputers.mw\n+265 (0) 995837735 / 0 880287483`;
-    const transport = nodemailer.createTransport({
+    transport = nodemailer.createTransport({
       host, port, secure: port === 465, requireTLS: port !== 465,
       auth: { user: smtpUser, pass: password },
       connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000,
@@ -153,18 +158,22 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
       throw new Error("SMTP_RECIPIENT_REJECTED");
     }
 
-    await (admin as any).from("business_document_delivery_attempts")
+    const { error: sentUpdateError } = await (admin as any).from("business_document_delivery_attempts")
       .update({ status: "sent", sent_at: new Date().toISOString(), provider_message_id: result.messageId ?? null })
       .eq("id", attempt.id).eq("status", "sending");
+    if (sentUpdateError) console.error("Email accepted but delivery history update failed", { deliveryId: attempt.id, code: sentUpdateError.code });
     return { success: true, deliveryId: attempt.id };
   } catch (error) {
     const code = safeErrorCode(error);
-    await (admin as any).from("business_document_delivery_attempts")
+    const { error: failedUpdateError } = await (admin as any).from("business_document_delivery_attempts")
       .update({ status: "failed", error_code: code })
       .eq("id", attempt.id).eq("status", "sending");
+    if (failedUpdateError) console.error("Failed to mark document email attempt failed", { deliveryId: attempt.id, code: failedUpdateError.code });
     console.error("Business document email failed", { documentId: document.id, deliveryId: attempt.id, code });
     return { success: false, error: code === "SMTP_CONFIGURATION_INCOMPLETE"
       ? "Customer email is not configured. Check the SMTP settings and sender address."
       : "The document email could not be delivered. The attempt is recorded and staff can retry after checking SMTP." };
+  } finally {
+    transport?.close();
   }
 }
