@@ -81,7 +81,7 @@ export default async function CheckoutPage() {
                 <span className="text-sm font-semibold text-slate-600">Items subtotal</span>
                 <span className="text-lg font-extrabold tabular-nums text-[#10243a]">{formatMoney(cart.subtotal)}</span>
               </div>
-              <p className="mt-2 text-xs leading-5 text-slate-500">Discounts, if applicable, and the final order total are confirmed when your order is placed.</p>
+              <p className="mt-2 text-xs leading-5 text-slate-500">Eligible discounts are applied automatically when you place your order. Your order confirmation shows the discount and final total before you make a bank or mobile-money transfer.</p>
               <p className="mt-2 text-xs leading-5 text-slate-500">Courier charges are paid directly to the courier and are not included in your order total.</p>
             </div>
           </aside>
