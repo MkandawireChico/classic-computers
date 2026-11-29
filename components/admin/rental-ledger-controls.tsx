@@ -164,13 +164,13 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
               </select>
             </label>
             <label className="text-xs font-semibold text-slate-700">Provider
-              <input required disabled={pending} maxLength={80} value={provider} onChange={(e) => setProvider(e.target.value)} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" placeholder="Cash, bank, TNM Mpamba..." />
+              <input required disabled={pending} maxLength={80} value={provider} onChange={(e) => setProvider(e.target.value)} className="cc-form-control mt-1" placeholder="Cash, bank, TNM Mpamba..." />
             </label>
             <label className="text-xs font-semibold text-slate-700">Amount (MWK)
-              <input required disabled={pending} type="number" min="0.01" step="0.01" max={type === "payment" ? outstanding ?? 0 : refundable} value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" />
+              <input required disabled={pending} type="number" min="0.01" step="0.01" max={type === "payment" ? outstanding ?? 0 : refundable} value={amount} onChange={(e) => setAmount(e.target.value)} className="cc-form-control mt-1" />
             </label>
             <label className="text-xs font-semibold text-slate-700">Provider reference
-              <input disabled={pending} maxLength={120} value={reference} onChange={(e) => setReference(e.target.value)} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" placeholder="Optional" />
+              <input disabled={pending} maxLength={120} value={reference} onChange={(e) => setReference(e.target.value)} className="cc-form-control mt-1" placeholder="Optional" />
             </label>
           </div>
           <label className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-950">
@@ -200,12 +200,12 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
         {availableEvents.length ? (
           <form onSubmit={submitCondition} className="cc-form-section mt-4 space-y-3">
             <label className="block text-xs font-semibold text-slate-700">Inspection type
-              <select id="rental-inspection-type" disabled={pending} value={selectedEvent} onChange={(e) => setEventType(e.target.value)} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm text-navy-950 outline-none transition-colors hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60">
+              <select id="rental-inspection-type" disabled={pending} value={selectedEvent} onChange={(e) => setEventType(e.target.value)} className="cc-form-control mt-1">
                 {availableEvents.map((event) => <option key={event} value={event}>{EVENT_LABELS[event]}</option>)}
               </select>
             </label>
             <label className="block text-xs font-semibold text-slate-700">Overall condition
-              <select id="rental-inspection-condition" disabled={pending} value={condition} onChange={(e) => setCondition(e.target.value)} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm text-navy-950 outline-none transition-colors hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60">
+              <select id="rental-inspection-condition" disabled={pending} value={condition} onChange={(e) => setCondition(e.target.value)} className="cc-form-control mt-1">
                 <option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option><option value="damaged">Damaged</option><option value="missing">Missing</option>
               </select>
             </label>
