@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { submitStudentVerificationAction } from "./actions";
@@ -11,6 +12,7 @@ export function StudentVerificationForm() {
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const submissionKey = useRef<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -49,6 +51,7 @@ export function StudentVerificationForm() {
         console.warn("Student verification submission marker could not be saved:", storageError);
       }
       submissionKey.current = renewSubmissionKey("student-verification");
+      setSubmitted(true);
       router.refresh();
     } catch {
       setError("We couldn't submit your application. Check your connection and try again.");
@@ -57,8 +60,25 @@ export function StudentVerificationForm() {
     }
   }
 
+  if (submitted) {
+    return (
+      <div className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6" role="status" aria-live="polite">
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-lg font-bold text-emerald-800" aria-hidden="true">✓</span>
+          <div>
+            <h3 className="font-bold text-emerald-950">Application submitted</h3>
+            <p className="mt-1 text-sm leading-6 text-emerald-900">Your student details have been received. Our team will review your application and update its status in your account.</p>
+          </div>
+        </div>
+        <Link href="/account/student-verification" className="inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-emerald-900 ring-1 ring-emerald-200 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2">
+          View verification status
+        </Link>
+      </div>
+    );
+  }
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       {/* Personal Information */}
