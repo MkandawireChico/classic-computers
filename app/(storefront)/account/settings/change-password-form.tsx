@@ -38,7 +38,8 @@ export function ChangePasswordForm() {
   const [state, formAction] = useFormState(changePassword, initialState);
 
   return (
-    <form action={formAction} className="mt-5 max-w-3xl space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account security</p><h2 className="mt-1 text-lg font-bold text-navy-950">Change your password</h2><p className="mt-1 text-sm leading-6 text-slate-600">Enter your current password, then choose a new password with at least eight characters.</p></header>
+    <form action={formAction} className="mt-5 max-w-3xl space-y-6">
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account security</p><h2 className="mt-1 text-lg font-bold text-navy-950">Change your password</h2><p className="mt-1 text-sm leading-6 text-slate-600">Enter your current password, then choose a new password with at least eight characters.</p></header>
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Password updated.</Alert></div> : null}
       <PasswordFields />
