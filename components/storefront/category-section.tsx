@@ -18,7 +18,7 @@ export function CategorySection({
 
   return (
     <section aria-labelledby="shop-by-category-heading" className="overflow-hidden bg-white">
-      <div className="section-shell py-14 sm:py-18 lg:py-24">
+      <div className="section-shell py-14 sm:py-[4.5rem] lg:py-24">
         <div className="grid gap-8 border-b border-slate-200 pb-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-end lg:gap-16 lg:pb-10">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">Explore the catalogue</p>
