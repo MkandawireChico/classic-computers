@@ -18,7 +18,7 @@ export function CategorySection({
 
   return (
     <section aria-labelledby="shop-by-category-heading" className="overflow-hidden bg-white">
-      <div className="section-shell py-14 sm:py-[4.5rem] lg:py-24">
+      <div className="section-shell py-10 sm:py-12 lg:py-16">
         <div className="grid gap-8 border-b border-slate-200 pb-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-end lg:gap-16 lg:pb-10">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">Explore the catalogue</p>
@@ -36,7 +36,7 @@ export function CategorySection({
           </div>
         </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
           {categories.map((category, index) => {
             const name = formatCategoryName(category.name);
             const matchingProduct = featuredProducts.find((product) => product.category?.id === category.id && product.primary_image);
@@ -49,7 +49,7 @@ export function CategorySection({
                 key={category.id}
                 href={`/shop/${category.slug}`}
                 aria-label={`Browse ${name}`}
-                className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-[#f4f7fb] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_22px_45px_-30px_rgba(9,20,38,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 sm:min-h-[245px] sm:p-6"
+                className="group relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-[#f4f7fb] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_22px_45px_-30px_rgba(9,20,38,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 sm:min-h-[220px] sm:p-6"
               >
                 <span aria-hidden="true" className="absolute -right-8 -top-8 h-36 w-36 rounded-full border border-brand-100 transition-transform duration-500 group-hover:scale-125" />
                 <span className="relative z-10 flex items-center justify-between">
