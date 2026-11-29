@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/classiccomputers/preview-classic-computers/
+    - /bin/cp -R app components docs lib public schemas scripts supabase types $DEPLOYPATH
+    - /bin/cp package.json package-lock.json next.config.mjs postcss.config.mjs tailwind.config.ts tsconfig.json middleware.ts .eslintrc.json README.md app.js $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/tmp
+    - /bin/touch $DEPLOYPATH/tmp/restart.txt
