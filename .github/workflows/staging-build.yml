@@ -22,7 +22,6 @@ jobs:
       NEXT_PUBLIC_SUPABASE_URL: https://oahgrmgpgdgpvwnmaaef.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_UWol9C1l883D_AogzmcefA_Wi0xE32c
       NEXT_PUBLIC_SITE_URL: https://preview.classiccomputers.mw
-      NODE_ENV: production
 
     steps:
       - name: Check out staging branch
