@@ -202,11 +202,11 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-8">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Progress Indicator */}
-      <nav aria-label="Repair request progress" className="space-y-2">
+      <nav aria-label="Repair request progress" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <p className="sr-only" aria-live="polite">Step {currentStepIndex + 1} of {visibleSteps.length}: {visibleSteps[currentStepIndex]?.title}</p>
         <ol className="flex items-center justify-between">
         {visibleSteps.map((step, index) => {
@@ -297,7 +297,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                   value={formData.brand}
                   onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
                   placeholder="e.g. Dell, HP, Lenovo"
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
+                  className="cc-form-control"
                 />
               </div>
 
@@ -312,7 +312,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                   value={formData.model}
                   onChange={(e) => setFormData({ ...formData, model: e.target.value })}
                   placeholder="e.g. Latitude 7420"
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                  className="cc-form-control"
                 />
               </div>
             </div>
@@ -328,7 +328,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 value={formData.serialNumber}
                 onChange={(e) => setFormData({ ...formData, serialNumber: e.target.value })}
                 placeholder="e.g. Service tag or serial number"
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                className="cc-form-control"
               />
             </div>
           </div>
@@ -393,7 +393,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 value={formData.accessoriesReceived}
                 onChange={(e) => setFormData({ ...formData, accessoriesReceived: e.target.value })}
                 placeholder="e.g. charger, bag, cables"
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                className="cc-form-control"
               />
             </div>
           </div>
@@ -489,7 +489,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 onChange={(e) => setFormData({ ...formData, guestEmail: e.target.value })}
                 autoComplete="email"
                 placeholder="your@email.com"
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                className="cc-form-control"
               />
             </div>
 
@@ -531,7 +531,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="cc-form-section">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">Device information</h3>
                 <button
@@ -568,7 +568,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
               </dl>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <div className="cc-form-section">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">Problem description</h3>
                 <button
@@ -588,7 +588,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
             </div>
 
             {!isAuthenticated && (
-              <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <div className="cc-form-section">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">Contact information</h3>
                   <button
