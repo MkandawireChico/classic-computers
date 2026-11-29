@@ -56,6 +56,7 @@ export function RepairDetailControls({
   const [quote, setQuote] = useState(String(repair.quote_amount ?? 0));
   const [partForm, setPartForm] = useState({ partName: "", cost: 0, quantity: 1 });
   const [stockInventoryId, setStockInventoryId] = useState("");
+  const [partToRemove, setPartToRemove] = useState<{ id: string; name: string } | null>(null);
   const [workLog, setWorkLog] = useState({ workDate: getBlantyreDate(), durationMinutes: 30, workPerformed: "" });
   const selectedStockOption = stockOptions.find((option) => option.inventory_id === stockInventoryId) ?? null;
 
@@ -361,10 +362,7 @@ export function RepairDetailControls({
                 <button
                   type="button"
                   disabled={isPending}
-                  onClick={() => {
-                    if (!window.confirm(`Remove ${p.part_name} from this repair? Any linked stock return will be reconciled first.`)) return;
-                    run(() => removeRepairPartAction(p.id, repair.id));
-                  }}
+                  onClick={() => setPartToRemove({ id: p.id, name: p.part_name })}
                   className="min-h-11 rounded-lg px-3 text-xs font-semibold text-status-danger transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Remove
@@ -373,6 +371,20 @@ export function RepairDetailControls({
             ))}
           </div>
         )}
+        {partToRemove ? (
+          <div className="mt-3 rounded-2xl border border-rose-200 bg-rose-50/70 p-4" role="group" aria-label="Confirm part removal">
+            <h4 className="text-sm font-bold text-rose-950">Remove {partToRemove.name}?</h4>
+            <p className="mt-1 text-sm leading-5 text-rose-900">This removes the part from the repair record. Any linked stock return will be reconciled first.</p>
+            <div className="mt-3 flex flex-wrap justify-end gap-2">
+              <Button type="button" variant="outline" disabled={isPending} onClick={() => setPartToRemove(null)}>Keep part</Button>
+              <Button type="button" disabled={isPending} isLoading={isPending} className="border border-rose-700 bg-rose-700 text-white hover:bg-rose-800" onClick={() => run(async () => {
+                const result = await removeRepairPartAction(partToRemove.id, repair.id);
+                if (result.success) setPartToRemove(null);
+                return result;
+              })}>Remove part</Button>
+            </div>
+          </div>
+        ) : null}
         <div className="mt-2 space-y-2">
           <div>
             <label className="mb-1 block text-xs font-medium text-gray-700">Link to stocked item (optional)</label>
