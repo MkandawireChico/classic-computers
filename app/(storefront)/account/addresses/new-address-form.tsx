@@ -44,7 +44,7 @@ export function NewAddressForm() {
     <form id="new-address-form" action={handleSubmit} aria-busy={isPending} className="mt-4 max-w-2xl space-y-5 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_20px_55px_-35px_rgba(9,20,38,0.3)] sm:p-7">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
-      <fieldset disabled={isPending} className="space-y-5 disabled:opacity-70">
+      <fieldset disabled={isPending} className="cc-form-section space-y-6 disabled:opacity-70">
       {/* Address Details */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2"><h3 className="text-lg font-bold tracking-tight text-navy-950">Delivery address</h3><p className="mt-1 text-sm text-slate-500">Select your district or city, then provide your specific area and street details.</p></div>
@@ -58,7 +58,7 @@ export function NewAddressForm() {
             placeholder="Home, Office…"
             autoComplete="off"
             maxLength={50}
-            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
+            className="cc-form-control"
           />
         </div>
         <div className="space-y-1 sm:col-span-2">
@@ -71,7 +71,7 @@ export function NewAddressForm() {
             required
             autoComplete="address-line1"
             maxLength={200}
-            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
+            className="cc-form-control"
           />
         </div>
         <div className="space-y-1 sm:col-span-2">
@@ -83,7 +83,7 @@ export function NewAddressForm() {
             name="line2"
             autoComplete="address-line2"
             maxLength={200}
-            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
+            className="cc-form-control"
           />
         </div>
         <div className="space-y-1">
@@ -95,7 +95,7 @@ export function NewAddressForm() {
       </div>
 
       {/* Options */}
-      <div className="space-y-4">
+      <div className="space-y-4 border-t border-slate-100 pt-5">
         <label className="flex items-center gap-3 text-sm text-navy-700 cursor-pointer">
           <input type="checkbox" name="isDefault" className="h-4 w-4 rounded border-surface-border text-brand-500 focus:ring-brand-500" />
           Set as default address
@@ -103,7 +103,7 @@ export function NewAddressForm() {
       </div>
 
       {/* Actions */}
-      <div className="flex flex-col-reverse gap-2 sm:flex-row">
+      <div className="cc-form-submit-bar flex flex-col-reverse gap-2 sm:flex-row">
         <Button type="submit" isLoading={isPending} disabled={isPending} className="min-h-11 flex-1">
           Save address
         </Button>
