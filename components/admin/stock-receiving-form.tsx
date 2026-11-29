@@ -103,7 +103,7 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
           </div>
         </div>
       ) : null}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="cc-form-section grid gap-4 sm:grid-cols-2">
         <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Supplier <span className="text-rose-600">*</span></span>
           <select required value={supplierId} onChange={(e) => setSupplierId(e.target.value)} className={fieldClass}><option value="">Select supplier</option>{suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
         </label>
@@ -119,7 +119,7 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
         </label>
       </div>
 
-      <section className="space-y-3" aria-labelledby="receipt-lines-heading">
+      <section className="cc-form-section space-y-3" aria-labelledby="receipt-lines-heading">
         <div className="flex items-center justify-between gap-3"><div><h2 id="receipt-lines-heading" className="font-bold text-navy-950">Delivered items</h2><p className="text-xs text-slate-500">Select each inventory record once. Add delivered quantity and supplier unit cost.</p></div>
           <button type="button" onClick={addLine} disabled={pending || lines.length >= 100} className="min-h-10 rounded-lg border border-surface-border px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add item +</button>
         </div>
@@ -137,7 +137,7 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
         })}
       </section>
 
-      <div className="flex flex-col gap-3 border-t border-surface-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="cc-form-submit-bar flex flex-col gap-3 border-t border-surface-border pt-4 sm:flex-row sm:items-center sm:justify-between">
         <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Estimated receipt total</p><p className="text-2xl font-bold tabular-nums text-navy-950">{currency} {total.toLocaleString("en-MW", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p></div>
         <button type="submit" disabled={pending || suppliers.length === 0 || inventory.length === 0} aria-busy={pending} className="min-h-12 rounded-xl bg-brand-700 px-6 text-sm font-bold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">{pending ? "Posting receipt…" : "Post goods received"}</button>
       </div>
