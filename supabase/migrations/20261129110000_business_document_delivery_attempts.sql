@@ -15,6 +15,9 @@ create table if not exists public.business_document_delivery_attempts (
 create index if not exists business_document_delivery_attempts_document_idx
   on public.business_document_delivery_attempts(document_id, created_at desc);
 
+create unique index if not exists business_document_delivery_attempts_number_idx
+  on public.business_document_delivery_attempts(document_id, attempt_number);
+
 create unique index if not exists business_document_delivery_attempts_single_sending_idx
   on public.business_document_delivery_attempts(document_id)
   where status = 'sending';
