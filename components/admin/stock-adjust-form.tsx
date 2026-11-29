@@ -55,8 +55,8 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
     });
   }
 
-  const valid = delta !== 0 && note.trim().length >= 3;
-  const impact = delta > 0
+  const directionValid = movementType === "opening" || movementType === "return" ? delta > 0 : movementType === "damage" || movementType === "lost" ? delta < 0 : delta !== 0;\n  const valid = directionValid && note.trim().length >= 3;
+  const directionHelp = movementType === "opening" || movementType === "return" ? "This movement reason must add stock." : movementType === "damage" || movementType === "lost" ? "This movement reason must reduce stock." : "Choose the sign based on whether stock is increasing or decreasing.";\n  const impact = delta > 0
     ? "Add " + delta + " units"
     : delta < 0
       ? "Remove " + Math.abs(delta) + " units"
@@ -78,7 +78,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
           <select disabled={isPending || confirmReduction} value={movementType} onChange={(event) => setMovementType(event.target.value)} className="cc-form-control">
             {Object.entries(MOVEMENT_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
-          <span className="block text-xs text-slate-500">Choose the reason which best describes the stock movement.</span>
+          <span className="block text-xs text-slate-500">{directionHelp}</span>
         </label>
 
         <label className="space-y-1.5">
@@ -118,7 +118,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Adjustment preview</p>
           <p className="mt-1 text-base font-bold text-navy-950">{impact}</p>
-          <p className="mt-1 text-xs text-slate-500">{MOVEMENT_LABELS[movementType]} · Audit history will be updated</p>
+          <p className="mt-1 text-xs text-slate-500">{MOVEMENT_LABELS[movementType]} · Audit history will be updated</p>{!directionValid && delta !== 0 ? <p className="mt-1 text-xs font-semibold text-rose-700">{directionHelp}</p> : null}
         </div>
         <button
           type="submit"
