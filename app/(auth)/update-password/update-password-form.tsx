@@ -29,7 +29,7 @@ export function UpdatePasswordForm() {
         </Alert>
         <Link
           href="/sign-in"
-          className="inline-flex w-full items-center justify-center inline-flex min-h-11 w-full items-center justify-center rounded-card border border-surface-border px-4 py-2.5 text-sm font-semibold text-navy-800 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-card border border-surface-border px-4 py-2.5 text-sm font-semibold text-navy-800 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
         >
           Go to sign in
         </Link>
@@ -38,7 +38,7 @@ export function UpdatePasswordForm() {
   }
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form action={formAction} className="cc-form-section space-y-5">
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       <div className="space-y-1">
         <label htmlFor="password" className="text-sm font-medium text-navy-800">
@@ -68,7 +68,7 @@ export function UpdatePasswordForm() {
           className="cc-form-control"
         />
       </div>
-      <SubmitButton />
+      <div className="cc-form-submit-bar"><SubmitButton /></div>
     </form>
   );
 }
