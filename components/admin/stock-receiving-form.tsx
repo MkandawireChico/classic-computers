@@ -19,6 +19,7 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
   const [lines, setLines] = useState<Line[]>([{ inventoryId: "", quantity: "1", unitCost: "0" }]);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [confirmReceipt, setConfirmReceipt] = useState(false);
   const [pending, startTransition] = useTransition();
 
   const total = useMemo(() => lines.reduce((sum, line) => {
@@ -52,12 +53,20 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
     if (new Set(normalized.map((line) => line.inventoryId)).size !== normalized.length) {
       setError("Each inventory item must appear once. Combine quantities on the same line."); return;
     }
-    if (!window.confirm("Post this goods-received note? Inventory quantities and the permanent movement history will be updated.")) return;
+    setConfirmReceipt(true);
+  }
 
+  function confirmReceiptSubmission() {
+    if (pending) return;
+    setConfirmReceipt(false);
     startTransition(async () => {
       const result = await receiveSupplierStockAction({
         supplierId, supplierInvoiceReference: invoiceRef, currencyCode: currency,
-        notes, lines: normalized,
+        notes, lines: lines.map((line) => ({
+          inventoryId: line.inventoryId,
+          quantity: Number(line.quantity),
+          unitCost: Number(line.unitCost),
+        })),
       });
       if (!result.success) { setError(result.error); return; }
       setSuccess("Goods received successfully. The receipt and inventory movements have been recorded.");
@@ -71,6 +80,16 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
     <form onSubmit={submit} className="space-y-6 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_20px_55px_-35px_rgba(9,20,38,0.3)] sm:p-7">
       {error ? <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</div> : null}
       {success ? <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{success}</div> : null}
+      {confirmReceipt ? (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4" role="group" aria-label="Confirm goods receipt">
+          <h3 className="text-sm font-bold text-amber-950">Post this goods-received note?</h3>
+          <p className="mt-1 text-sm leading-5 text-amber-900">This records the delivered quantities, updates inventory and writes permanent stock movement history. Check the supplier, invoice reference, quantities and unit costs before confirming.</p>
+          <div className="mt-3 flex flex-wrap justify-end gap-2">
+            <button type="button" disabled={pending} onClick={() => setConfirmReceipt(false)} className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Review receipt</button>
+            <button type="button" disabled={pending} onClick={confirmReceiptSubmission} className="min-h-10 rounded-lg bg-amber-800 px-4 text-sm font-bold text-white hover:bg-amber-900 disabled:opacity-50">Confirm and post receipt</button>
+          </div>
+        </div>
+      ) : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Supplier <span className="text-rose-600">*</span></span>
           <select required value={supplierId} onChange={(e) => setSupplierId(e.target.value)} className={fieldClass}><option value="">Select supplier</option>{suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
