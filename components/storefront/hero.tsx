@@ -13,87 +13,101 @@ export async function Hero() {
   const imageUrl = media ? getPublicStorageUrl("site-media", media.storage_path) : null;
 
   return (
-    <section aria-labelledby="hero-heading" className="relative isolate flex min-h-[520px] items-center overflow-hidden bg-navy-950 text-white sm:min-h-[580px] lg:min-h-[600px] 2xl:min-h-[640px]">
-      {imageUrl ? (
-        <Image
-          src={imageUrl}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="cc-media-drift absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-      ) : (
-        <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_78%_22%,rgba(22,139,206,0.38),transparent_34%),linear-gradient(120deg,#091426_0%,#142b49_58%,#0b5b91_100%)]" />
-      )}
-      <div aria-hidden="true" className="cc-media-overlay absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/2 -z-10 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full border border-white/10 sm:-right-12">
-        <span className="absolute inset-8 rounded-full border border-white/10" />
-        <span className="absolute inset-16 rounded-full border border-white/10" />
-      </div>
+    <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-[#f5f8fc]">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-brand-100/60 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[30rem] w-[30rem] rounded-full bg-cyan-100/50 blur-3xl" />
 
-      <div className="section-shell relative z-10 py-16 sm:py-20 lg:py-20 2xl:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.72fr)] lg:gap-16 2xl:gap-20">
-        <div className="max-w-3xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-100 shadow-sm backdrop-blur sm:text-xs">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_14px_rgba(103,232,249,0.8)]" />
-            Technology and ICT solutions · Blantyre
+      <div className="section-shell grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:py-[5.5rem] 2xl:gap-20 2xl:py-24">
+        <div className="relative z-10 max-w-2xl">
+          <p className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800 sm:text-xs">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-600 ring-4 ring-brand-100" />
+            Classic Computers <span className="text-slate-300">/</span> Blantyre, Malawi
           </p>
-          <h1 id="hero-heading" className="mt-7 max-w-3xl text-balance text-[clamp(2.7rem,5.2vw,4.75rem)] font-extrabold leading-[1.01] tracking-[-0.06em] text-white">
-            Technology for <span className="text-cyan-200">work, study</span> and business.
+
+          <h1 id="hero-heading" className="mt-7 max-w-[13ch] text-balance text-[clamp(3.1rem,5.7vw,5.35rem)] font-bold leading-[0.96] tracking-[-0.075em] text-navy-950">
+            Good technology. <span className="text-brand-700">Real support.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
-            Find laptops, computers and ICT equipment. Get help with equipment rentals, repairs and technology supply for your organisation.
+
+          <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg sm:leading-8">
+            Find computers and ICT equipment for work, study and business. Get help with rentals, repairs and the technology decisions that come after the sale.
           </p>
+
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="/shop" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-brand-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-950/25 transition-colors hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950">
+            <Link
+              href="/shop"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-navy-950 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-navy-950/15 transition-all hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+            >
               Explore the catalogue <span aria-hidden="true" className="text-lg">↗</span>
             </Link>
-            <Link href="/corporate/enquire" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-white/60 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950">
-              Request a business quote
+            <Link
+              href="/contact"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-7 py-3.5 text-sm font-bold text-navy-900 transition-colors hover:border-brand-300 hover:bg-white hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+            >
+              Talk to our team
             </Link>
           </div>
-          <div className="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-white/20 pt-5 lg:mt-9">
-            <Link href="/shop" className="group min-w-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-              <span className="block text-sm font-bold text-white transition-colors group-hover:text-cyan-200">Shop</span>
-              <span className="mt-1 block text-xs leading-5 text-slate-300">Browse equipment</span>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-200 pt-6 text-sm font-semibold text-slate-600">
+            <Link href="/rentals" className="inline-flex items-center gap-2 transition-colors hover:text-brand-800">
+              Equipment rentals <span aria-hidden="true" className="text-brand-700">↗</span>
             </Link>
-            <Link href="/rentals" className="group min-w-0 border-l border-white/20 pl-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-              <span className="block text-sm font-bold text-white transition-colors group-hover:text-cyan-200">Rent</span>
-              <span className="mt-1 block text-xs leading-5 text-slate-300">Short-term equipment</span>
+            <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-slate-300 sm:block" />
+            <Link href="/repairs" className="inline-flex items-center gap-2 transition-colors hover:text-brand-800">
+              Repairs & support <span aria-hidden="true" className="text-brand-700">↗</span>
             </Link>
-            <Link href="/repairs" className="group min-w-0 border-l border-white/20 pl-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-              <span className="block text-sm font-bold text-white transition-colors group-hover:text-cyan-200">Repair</span>
-              <span className="mt-1 block text-xs leading-5 text-slate-300">Technical support</span>
+            <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-slate-300 sm:block" />
+            <Link href="/corporate" className="inline-flex items-center gap-2 transition-colors hover:text-brand-800">
+              Business supply <span aria-hidden="true" className="text-brand-700">↗</span>
             </Link>
           </div>
         </div>
-        <aside aria-label="Classic Computers services" className="hidden lg:block">
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-navy-950/55 p-7 shadow-2xl shadow-navy-950/30 backdrop-blur-md xl:p-8">
-            <div aria-hidden="true" className="absolute -right-16 -top-20 h-56 w-56 rounded-full border border-cyan-200/15" />
-            <div aria-hidden="true" className="absolute -right-8 -top-12 h-40 w-40 rounded-full border border-cyan-200/15" />
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-200">Classic Computers</p>
-            <h2 className="mt-4 max-w-xs text-2xl font-bold leading-tight tracking-tight text-white xl:text-3xl">Technology support from purchase to after-sales.</h2>
-            <div className="mt-7 divide-y divide-white/15 border-y border-white/15">
-              <Link href="/shop" className="group flex items-center justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
-                <span><span className="block text-sm font-bold text-white group-hover:text-cyan-200">Shop equipment</span><span className="mt-1 block text-xs text-slate-300">Browse computers and accessories</span></span>
-                <span aria-hidden="true" className="text-lg text-cyan-200 transition-transform group-hover:translate-x-1">↗</span>
-              </Link>
-              <Link href="/rentals" className="group flex items-center justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
-                <span><span className="block text-sm font-bold text-white group-hover:text-cyan-200">Rent equipment</span><span className="mt-1 block text-xs text-slate-300">Ask about rental availability</span></span>
-                <span aria-hidden="true" className="text-lg text-cyan-200 transition-transform group-hover:translate-x-1">↗</span>
-              </Link>
-              <Link href="/repairs" className="group flex items-center justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
-                <span><span className="block text-sm font-bold text-white group-hover:text-cyan-200">Get technical support</span><span className="mt-1 block text-xs text-slate-300">Repairs and after-sales assistance</span></span>
-                <span aria-hidden="true" className="text-lg text-cyan-200 transition-transform group-hover:translate-x-1">↗</span>
-              </Link>
+
+        <div className="relative mx-auto w-full max-w-[620px] lg:max-w-none">
+          <div aria-hidden="true" className="absolute -right-4 -top-4 z-0 h-28 w-28 rounded-2xl border border-brand-200 sm:-right-5 sm:-top-5 sm:h-36 sm:w-36" />
+          <div className="relative z-10 aspect-[5/4] overflow-hidden rounded-[1.6rem] bg-navy-950 shadow-[0_32px_80px_-38px_rgba(9,20,38,0.55)] sm:rounded-[2rem] lg:aspect-[4/4.7]">
+            {imageUrl ? (
+              <Image
+                src={imageUrl}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 1023px) 100vw, 48vw"
+                className="object-cover"
+              />
+            ) : (
+              <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_72%_25%,rgba(59,181,242,0.5),transparent_32%),linear-gradient(145deg,#091426_0%,#123f61_58%,#168bce_100%)]">
+                <div className="absolute -right-12 top-12 h-64 w-64 rounded-full border border-white/15 sm:h-80 sm:w-80" />
+                <div className="absolute -right-2 top-24 h-48 w-48 rounded-full border border-white/15 sm:h-64 sm:w-64" />
+                <div className="absolute bottom-16 left-8 right-8 flex items-end justify-center gap-3 sm:bottom-20">
+                  <div className="h-36 w-[48%] rounded-t-xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-sm sm:h-52">
+                    <div className="m-3 h-[72%] rounded-md border border-white/20 bg-gradient-to-br from-cyan-100/30 to-white/5" />
+                  </div>
+                  <div className="h-24 w-[30%] rounded-t-xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-sm sm:h-36">
+                    <div className="m-2 h-[72%] rounded-md border border-white/20 bg-gradient-to-br from-cyan-100/30 to-white/5" />
+                  </div>
+                </div>
+              </div>
+            )}
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" />
+            <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-navy-950/35 px-3.5 py-2 text-[9px] font-extrabold uppercase tracking-[0.18em] text-white backdrop-blur-md sm:left-7 sm:top-7 sm:text-[10px]">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+              Technology, made practical
             </div>
-            <p className="mt-5 text-xs leading-5 text-slate-300">Based in Blantyre, serving individuals and organisations.</p>
+            <div className="absolute bottom-0 left-0 right-0 flex flex-col gap-3 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-7 lg:p-8">
+              <div className="max-w-sm">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-200">More than a product</p>
+                <p className="mt-2 text-xl font-bold leading-tight tracking-[-0.035em] text-white sm:text-2xl">
+                  From choosing your equipment to getting support.
+                </p>
+              </div>
+              <span className="hidden shrink-0 rounded-full border border-white/25 bg-white/10 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/90 backdrop-blur sm:inline-flex">
+                Blantyre · Malawi
+              </span>
+            </div>
           </div>
-        </aside>
+          <div aria-hidden="true" className="absolute -bottom-5 -left-5 z-0 h-24 w-24 rounded-full border border-cyan-200 sm:-bottom-7 sm:-left-7 sm:h-32 sm:w-32" />
         </div>
       </div>
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-navy-950/35 to-transparent" />
     </section>
   );
 }
