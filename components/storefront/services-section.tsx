@@ -62,8 +62,8 @@ export async function ServicesSection() {
             return (
               <Link key={service.href} href={service.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_50px_-34px_rgba(9,20,38,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
                 <div className="relative aspect-[16/9] overflow-hidden bg-navy-950">
-                  {media.length > 0 ? (
-                    <Image src={getPublicStorageUrl("site-media", media[0].storage_path)} alt={media[0].alt_text} fill sizes="(max-width: 1023px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.045]" />
+                  {firstMedia ? (
+                    <Image src={getPublicStorageUrl("site-media", firstMedia.storage_path)} alt={firstMedia.alt_text} fill sizes="(max-width: 1023px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.045]" />
                   ) : (
                     <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_70%_20%,rgba(59,181,242,0.4),transparent_38%),linear-gradient(145deg,#192b43,#091426)] text-white">
                       <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10">{service.icon}</span>
