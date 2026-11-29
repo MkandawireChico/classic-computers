@@ -85,5 +85,6 @@ export default async function CorporateEnquiryPage() {
         </aside>
       </div>
     </div>
+    </main>
   );
 }
