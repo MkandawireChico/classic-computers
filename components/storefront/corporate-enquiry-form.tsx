@@ -32,7 +32,7 @@ export function CorporateEnquiryForm() {
     if (isPending) return;
     setError(null);
     const formData = new FormData(event.currentTarget);
-    const completedLines = equipmentLines.filter((line) => line.item.trim());
+    const attachmentValue = formData.get("supportingDocument");\n    const supportingDocument = attachmentValue instanceof File && attachmentValue.size > 0 ? attachmentValue : undefined;\n    if (supportingDocument && supportingDocument.size > 10 * 1024 * 1024) {\n      setError("The supporting document must be 10 MB or smaller.");\n      return;\n    }\n    const completedLines = equipmentLines.filter((line) => line.item.trim());
     if (completedLines.length === 0) {
       setError("Add at least one equipment or product line.");
       return;
@@ -61,7 +61,7 @@ export function CorporateEnquiryForm() {
         budget: formData.get("budget")?.toString() || undefined,
         deliveryLocation: formData.get("deliveryLocation")?.toString() || undefined,
         additionalRequirements: formData.get("additionalRequirements")?.toString() || undefined,
-      }, submissionKey.current);
+      }, submissionKey.current, supportingDocument);
       if (!result.success) {
         setError(result.error);
         return;
@@ -242,6 +242,25 @@ export function CorporateEnquiryForm() {
       <section className="cc-form-section">
         <div className="cc-form-section-heading">
           <span className="cc-form-section-number">03</span>
+          <div><h3 className="cc-form-section-title">Supporting documents</h3><p className="cc-form-section-description">Attach a tender, equipment schedule or specification sheet if your organisation has one.</p></div>
+        </div>
+        <div className="cc-form-field">
+          <label htmlFor="corporate-supporting-document" className="cc-form-label">Upload a supporting file <span className="text-slate-400">(optional)</span></label>
+          <input
+            id="corporate-supporting-document"
+            name="supportingDocument"
+            type="file"
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+            disabled={isPending}
+            className="cc-form-control file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-800"
+          />
+          <p className="text-xs leading-5 text-slate-500">PDF, Word, Excel or CSV. Maximum file size: 10 MB. Upload only documents relevant to this quotation request.</p>
+        </div>
+      </section>
+
+      <section className="cc-form-section">
+        <div className="cc-form-section-heading">
+          <span className="cc-form-section-number">04</span>
           <div><h3 className="cc-form-section-title">Delivery and additional details</h3><p className="cc-form-section-description">Choose the delivery district or city. Add the specific area, delivery point and timing in the details below.</p></div>
         </div>
         <div className="cc-form-field">
