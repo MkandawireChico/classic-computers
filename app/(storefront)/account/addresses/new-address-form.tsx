@@ -88,7 +88,7 @@ export function NewAddressForm() {
         </div>
         <div className="space-y-1">
           <label htmlFor="city" className="text-sm font-medium text-navy-700">
-            City
+            District / city
           </label>
           <MalawiLocationSelect id="city" name="city" required autoComplete="address-level2" />
         </div>
