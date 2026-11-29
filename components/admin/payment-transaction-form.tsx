@@ -71,7 +71,8 @@ export function PaymentTransactionForm({
         provider,
         amount: Number(amount),
         currency,
-        providerReference: reference,\n        providerChecked: verified,
+        providerReference: reference,
+        providerChecked: verified,
       });
       if (!result.success) {
         setError(result.error);
