@@ -46,4 +46,11 @@ export const corporateEnquirySchema = z.object({
   if (data.preferredContactMethod === "whatsapp" && !data.phone) {
     context.addIssue({ code: z.ZodIssueCode.custom, message: "Enter a WhatsApp number for the selected response method.", path: ["phone"] });
   }
+  const equipmentQuantity = data.equipmentItems.reduce((total, item) => total + item.quantity, 0);
+  if (equipmentQuantity > 1000000) {
+    context.addIssue({ code: z.ZodIssueCode.custom, message: "The combined equipment quantity must not exceed 1,000,000 units.", path: ["equipmentItems"] });
+  }
+  if (data.quantity !== undefined && data.quantity !== equipmentQuantity) {
+    context.addIssue({ code: z.ZodIssueCode.custom, message: "The equipment total does not match the submitted quantity.", path: ["quantity"] });
+  }
 });
