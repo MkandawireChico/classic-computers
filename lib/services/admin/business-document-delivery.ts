@@ -74,6 +74,9 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
   if (itemError || !items?.length) return { success: false, error: "The document line items could not be loaded." };
 
   const admin = createAdminClient();
+  const { data: emailSettings } = await (admin as any).from("site_settings")
+    .select("value").eq("key", "document_email_templates").maybeSingle();
+  const templates = emailSettings?.value ?? {};
   const { data: previous, error: previousError } = await (admin as any)
     .from("business_document_delivery_attempts")
     .select("attempt_number")
