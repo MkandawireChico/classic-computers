@@ -26,7 +26,7 @@ function ProfileFields({
   const { pending } = useFormStatus();
 
   return (
-    <fieldset disabled={pending} aria-busy={pending} className="space-y-4 disabled:opacity-70">
+    <fieldset disabled={pending} aria-busy={pending} className="cc-form-section space-y-5 disabled:opacity-70">
       <legend className="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-navy-700">Personal information</legend>
       <div className="space-y-1">
         <label htmlFor="fullName" className="text-sm font-semibold text-navy-700">Full name</label>
@@ -50,11 +50,11 @@ export function ProfileForm({
   const [state, formAction] = useFormState(updateProfile, initialState);
 
   return (
-    <form action={formAction} className="mt-5 max-w-2xl space-y-6">
+    <form action={formAction} className="mt-5 max-w-2xl space-y-5">
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Profile updated successfully.</Alert></div> : null}
       <ProfileFields initialFullName={initialFullName} initialPhone={initialPhone} />
-      <SubmitButton />
+      <div className="cc-form-submit-bar"><SubmitButton /></div>
     </form>
   );
 }
