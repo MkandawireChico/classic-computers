@@ -70,8 +70,8 @@ export default async function NewBusinessQuotationPage({ searchParams }: { searc
   const enquiry = enquiryResult.data;
   const initialCustomer = enquiry ? {
     name: enquiry.organisation_name,
-    phone: enquiry.phone,
-    email: enquiry.email,
+    phone: enquiry.phone ?? "",
+    email: enquiry.email ?? "",
     billingAddress: enquiry.delivery_location ?? "",
     notes: [
       `Corporate enquiry contact: ${enquiry.contact_person}`,
