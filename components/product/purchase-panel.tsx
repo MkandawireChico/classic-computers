@@ -110,8 +110,8 @@ export function PurchasePanel({
   }, [specifications, effectiveVariantId]);
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <div aria-live="polite" aria-atomic="true" className="rounded-2xl border border-brand-100 bg-brand-50/60 px-4 py-4 sm:px-5">
+    <div className="space-y-5 sm:space-y-6">
+      <div aria-live="polite" aria-atomic="true" className="rounded-2xl border border-slate-200 bg-[#f8fafc] px-4 py-4 sm:px-5">
         <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
           {hasVariants ? selectedVariant ? "Selected configuration price" : "Configuration pricing" : "Catalogue price"}
         </p>
@@ -120,11 +120,11 @@ export function PurchasePanel({
             <div className="flex flex-wrap items-baseline gap-2">
               {onSale ? (
                 <>
-                  <span className="text-3xl font-extrabold text-brand-700">{formatMoney(salePrice as number)}</span>
+                  <span className="text-3xl font-extrabold tracking-tight text-navy-950">{formatMoney(salePrice as number)}</span>
                   <span className="text-base font-medium text-slate-500 line-through">{formatMoney(price)}</span>
                 </>
               ) : (
-                <span className="text-3xl font-extrabold text-navy-900">{formatMoney(price)}</span>
+                <span className="text-3xl font-extrabold tracking-tight text-navy-950">{formatMoney(price)}</span>
               )}
             </div>
             {hasVariants && Number.isFinite(product.display_price) && product.display_price > 0 && product.display_price < effectivePrice ? (
@@ -141,7 +141,7 @@ export function PurchasePanel({
         )}
       </div>
 
-      <div className="border-b border-slate-100 pb-4">
+      <div className="border-b border-slate-100 pb-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Availability</p>
           <StockBadge status={currentStatus} />
@@ -200,7 +200,7 @@ export function PurchasePanel({
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Purchase options</p>
             <span className="text-[11px] text-slate-500">Select how you want to proceed</span>
           </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <AddToCartButton
               productId={product.id}
               variantId={effectiveVariantId}
