@@ -538,8 +538,7 @@ function BankDetails({
     `Account holder: ${provider.accountHolder}`,
     `Account number: ${provider.accountNumber}`,
     `Branch: ${provider.branch}`,
-  ].join("
-");
+  ].join("\n");
 
   return (
     <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
@@ -588,8 +587,7 @@ function MobileMoneyDetails({
     provider.name,
     `Wallet number: ${provider.walletNumber}`,
     `Account holder: ${provider.accountHolder}`,
-  ].join("
-");
+  ].join("\n");
 
   return (
     <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
