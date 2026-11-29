@@ -82,7 +82,7 @@ export default async function CheckoutPage() {
                 <span className="text-lg font-extrabold tabular-nums text-[#10243a]">{formatMoney(cart.subtotal)}</span>
               </div>
               <p className="mt-2 text-xs leading-5 text-slate-500">Discounts, if applicable, and the final order total are confirmed when your order is placed.</p>
-              <p className="mt-2 text-xs leading-5 text-slate-500">Any delivery arrangement and applicable charge will be confirmed with your order.</p>
+              <p className="mt-2 text-xs leading-5 text-slate-500">Courier charges are paid directly to the courier and are not included in your order total.</p>
             </div>
           </aside>
           <div className="order-2 min-w-0 lg:order-1">
