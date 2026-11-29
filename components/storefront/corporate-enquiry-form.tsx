@@ -34,6 +34,7 @@ export function CorporateEnquiryForm() {
         contactPerson: formData.get("contactPerson")?.toString() ?? "",
         phone: formData.get("phone")?.toString() ?? "",
         email: formData.get("email")?.toString() ?? "",
+        preferredContactMethod: formData.get("preferredContactMethod")?.toString() ?? "email",
         productsRequired: formData.get("productsRequired")?.toString() || undefined,
         quantity: formData.get("quantity")?.toString() || undefined,
         budget: formData.get("budget")?.toString() || undefined,
@@ -162,6 +163,14 @@ export function CorporateEnquiryForm() {
               className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
             />
           </div>
+        </div>
+        <div className="space-y-2 sm:col-span-2">
+          <p className="text-sm font-medium text-gray-700">Preferred response method</p>
+          <div className="flex flex-wrap gap-5">
+            <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="radio" name="preferredContactMethod" value="email" defaultChecked className="accent-brand-700" /> Email</label>
+            <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="radio" name="preferredContactMethod" value="whatsapp" className="accent-brand-700" /> WhatsApp</label>
+          </div>
+          <p className="text-xs text-slate-500">We will use the email address or phone number provided above.</p>
         </div>
       </section>
 
