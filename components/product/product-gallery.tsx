@@ -87,8 +87,8 @@ export function ProductGallery({ images, productName, productId, variants = [] }
         }}
         className="min-w-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-4"
       >
-        <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-slate-50 via-white to-slate-100">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.95),rgba(241,245,249,0.65)_72%)]" />
+        <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#f8fafc] sm:rounded-2xl">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(255,255,255,1),rgba(248,250,252,0.35)_76%)]" />
           <button
             type="button"
             onClick={() => setIsLightboxOpen(true)}
@@ -102,7 +102,7 @@ export function ProductGallery({ images, productName, productId, variants = [] }
             fill
             priority
             sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(100vw - 3rem), (max-width: 1279px) 52vw, 600px"
-            className="pointer-events-none z-0 object-contain p-5 sm:p-8"
+            className="pointer-events-none z-0 object-contain p-6 sm:p-10 lg:p-12"
           />
           <span className="pointer-events-none absolute bottom-3 left-3 z-[2] rounded-full border border-white/80 bg-white/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600 shadow-sm opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
             Tap or click to enlarge
