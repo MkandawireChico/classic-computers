@@ -41,7 +41,8 @@ export function NewAddressForm() {
   }
 
   return (
-    <form id="new-address-form" action={handleSubmit} aria-busy={isPending} className="mt-4 max-w-3xl space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">\n      <header><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account addresses</p><h3 className="mt-1 text-lg font-bold text-navy-950">Add a delivery address</h3><p className="mt-1 text-sm leading-6 text-slate-600">Choose your district or city, then enter the street, area or delivery point. Malawi is the default location.</p></header>
+    <form id="new-address-form" action={handleSubmit} aria-busy={isPending} className="mt-4 max-w-3xl space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <header><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account addresses</p><h3 className="mt-1 text-lg font-bold text-navy-950">Add a delivery address</h3><p className="mt-1 text-sm leading-6 text-slate-600">Choose your district or city, then enter the street, area or delivery point. Malawi is the default location.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <fieldset disabled={isPending} className="cc-form-section space-y-6 disabled:opacity-70">
