@@ -34,7 +34,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
   const sourceId = selectedSourceIds.length === 1 ? selectedSourceIds[0] : undefined;
   const totals = useMemo(() => {
     try {
-      return calculateDocumentPricing({ lines, discountAmount });
+      return calculateDocumentPricing({ lines, discountAmount, vatRate: 17.5, ppdaRate: 1 });
     } catch {
       return null;
     }
@@ -91,7 +91,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
           <Button type="button" size="sm" disabled={!allowSales || pending} variant={sourceType === "order" ? "primary" : "outline"} onClick={() => { setSourceType("order"); setLines([{ description: "", quantity: 1, unitPrice: 0, optionId: "" }]); }}>Product sales</Button>
           <Button type="button" size="sm" disabled={!allowRentals || pending} variant={sourceType === "rental" ? "primary" : "outline"} onClick={() => { setSourceType("rental"); setLines([{ description: "", quantity: 1, unitPrice: 0, optionId: "" }]); }}>Equipment rental</Button>
         </div>
-        <p className="mt-2 text-xs text-slate-500">Catalogue prices and rental rates are the final selling prices. Only an authorised discount changes the total.</p>
+        <p className="mt-2 text-xs text-slate-500">Catalogue prices and rental rates are VAT-exclusive. Tax is added below.</p>
       </section>
 
       <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
@@ -123,7 +123,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
             <input disabled={pending} value={line.description} onChange={(e) => updateLine(index, { description: e.target.value })} maxLength={240} placeholder="Item description" className="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
             <div className="grid gap-2 sm:grid-cols-2">
               <label className="text-xs font-semibold text-slate-600">{sourceType === "rental" ? "Number of rate periods" : "Quantity"}<input disabled={pending} type="number" min="0.01" step="0.01" value={line.quantity} onChange={(e) => updateLine(index, { quantity: Number(e.target.value) })} className="mt-1 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" /></label>
-              <label className="text-xs font-semibold text-slate-600">Unit selling price (MWK)<input disabled={pending} type="number" min="0" step="0.01" readOnly={Boolean(line.optionId)} value={line.unitPrice} onChange={(e) => updateLine(index, { unitPrice: Number(e.target.value) })} className={`mt-1 min-h-11 w-full rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${line.optionId ? "border-slate-200 bg-slate-50 text-slate-500" : "border-slate-200 bg-white text-navy-950 hover:border-slate-300"}`} /></label>
+              <label className="text-xs font-semibold text-slate-600">Unit selling price (MWK, excl. VAT)<input disabled={pending} type="number" min="0" step="0.01" readOnly={Boolean(line.optionId)} value={line.unitPrice} onChange={(e) => updateLine(index, { unitPrice: Number(e.target.value) })} className={`mt-1 min-h-11 w-full rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${line.optionId ? "border-slate-200 bg-slate-50 text-slate-500" : "border-slate-200 bg-white text-navy-950 hover:border-slate-300"}`} /></label>
             </div>
           </div>
         ))}
@@ -141,7 +141,9 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
         {totals ? <div className="ml-auto mt-5 max-w-sm space-y-2 border-t border-slate-200 pt-3 text-sm">
           <div className="flex justify-between"><span>Selling subtotal</span><span>{formatMoney(totals.subtotal)}</span></div>
           <div className="flex justify-between"><span>Discount</span><span>-{formatMoney(totals.discountAmount)}</span></div>
-          <div className="flex justify-between"><span>Subtotal after discount</span><span>{formatMoney(totals.grandTotal)}</span></div>
+          <div className="flex justify-between"><span>Taxable selling price</span><span>{formatMoney(totals.taxableAmount)}</span></div>
+          <div className="flex justify-between"><span>VAT (17.5%)</span><span>{formatMoney(totals.vatAmount)}</span></div>
+          <div className="flex justify-between"><span>PPDA (1%)</span><span>{formatMoney(totals.ppdaAmount)}</span></div>
           <div className="flex justify-between border-t border-slate-300 pt-2 text-base font-bold"><span>Grand total</span><span>{formatMoney(totals.grandTotal)}</span></div>
         </div> : <p className="mt-4 text-sm text-rose-700">Add valid item descriptions, quantities and prices.</p>}
         {error ? <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p> : null}
