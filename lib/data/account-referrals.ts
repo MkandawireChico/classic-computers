@@ -21,12 +21,20 @@ export async function getMyReferralInfo(): Promise<MyReferralInfo> {
   } = await supabase.auth.getUser();
   if (!user) return { referralCode: null, referrals: [] };
 
-  const { data: customer } = await (supabase.from("customers") as any).select("referral_code").eq("id", user.id).maybeSingle();
-
-  const { data: referrals } = await (supabase.from("referrals") as any)
-    .select("id, status, reward_status, reward_amount, created_at")
-    .eq("referrer_customer_id", user.id)
-    .order("created_at", { ascending: false });
+  const [{ data: customer, error: customerError }, { data: referrals, error: referralsError }] = await Promise.all([
+    (supabase.from("customers") as any).select("referral_code").eq("id", user.id).maybeSingle(),
+    (supabase.from("referrals") as any)
+      .select("id, status, reward_status, reward_amount, created_at")
+      .eq("referrer_customer_id", user.id)
+      .order("created_at", { ascending: false }),
+  ]);
+  if (customerError || referralsError) {
+    console.error("getMyReferralInfo failed:", {
+      customer: customerError?.message,
+      referrals: referralsError?.message,
+    });
+    throw new Error("Could not load your referral information. Please refresh the page and try again.");
+  }
 
   return {
     referralCode: customer?.referral_code ?? null,
