@@ -9,7 +9,7 @@ import { QuotationDecisionControls } from "@/components/storefront/quotation-dec
 export default async function AccountQuotationDetailPage({ params }: { params: { id: string } }) {
   const [supabase, user] = [createClient(), await getCurrentUser()];
   const { data: document } = await ((supabase as any).from("business_documents") as any)
-    .select("id,document_type,document_number,source_type,status,customer_name,subtotal,discount_amount,discount_reason,grand_total,notes,valid_until,issued_at,created_at")
+    .select("id,document_type,document_number,source_type,status,customer_name,subtotal,discount_amount,discount_reason,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,valid_until,issued_at,created_at")
     .eq("id", params.id)
     .eq("document_type", "quotation")
     .eq("customer_id", user?.id ?? "00000000-0000-0000-0000-000000000000")
@@ -48,7 +48,9 @@ export default async function AccountQuotationDetailPage({ params }: { params: {
         <div className="ml-auto mt-5 max-w-sm space-y-2 text-sm">
           <div className="flex justify-between"><span>Selling subtotal</span><span>{formatMoney(Number(document.subtotal))}</span></div>
           {Number(document.discount_amount) > 0 ? <div className="flex justify-between"><span>Discount</span><span>-{formatMoney(Number(document.discount_amount))}</span></div> : null}
-          <div className="flex justify-between"><span>Subtotal after discount</span><span>{formatMoney(Number(document.grand_total))}</span></div>
+          <div className="flex justify-between"><span>Taxable selling price</span><span>{formatMoney(Number(document.taxable_amount))}</span></div>
+          <div className="flex justify-between"><span>VAT ({document.vat_rate}%)</span><span>{formatMoney(Number(document.vat_amount))}</span></div>
+          <div className="flex justify-between"><span>PPDA ({document.ppda_rate}%)</span><span>{formatMoney(Number(document.ppda_amount))}</span></div>
           <div className="flex justify-between border-t border-surface-border pt-3 text-base font-bold"><span>Total payable</span><span>{formatMoney(Number(document.grand_total))}</span></div>
         </div>
         {document.notes ? <div className="mt-5 border-t border-surface-border pt-4 text-sm"><p className="font-semibold">Terms and notes</p><p className="mt-1 whitespace-pre-line text-navy-700">{document.notes}</p></div> : null}
