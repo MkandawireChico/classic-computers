@@ -77,15 +77,19 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
     setConfirmReceipt(false);
     setError(null);
     startTransition(async () => {
-      const result = await receiveSupplierStockAction({
-        supplierId, supplierInvoiceReference: invoiceRef, currencyCode: currency,
-        notes, lines: normalized,
-      });
-      if (!result.success) { setError(result.error); return; }
-      setSuccess("Goods received successfully. The receipt and inventory movements have been recorded.");
-      setSupplierId(""); setInvoiceRef(""); setNotes("");
-      setLines([{ inventoryId: "", quantity: "1", unitCost: "0" }]);
-      router.refresh();
+      try {
+        const result = await receiveSupplierStockAction({
+          supplierId, supplierInvoiceReference: invoiceRef, currencyCode: currency,
+          notes, lines: normalized,
+        });
+        if (!result.success) { setError(result.error); return; }
+        setSuccess("Goods received successfully. The receipt and inventory movements have been recorded.");
+        setSupplierId(""); setInvoiceRef(""); setNotes("");
+        setLines([{ inventoryId: "", quantity: "1", unitCost: "0" }]);
+        router.refresh();
+      } catch {
+        setError("The stock receipt could not be posted. Refresh and check the inventory movement history before trying again.");
+      }
     });
   }
 
