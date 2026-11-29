@@ -256,6 +256,12 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
         return { success: false, error: "Stock availability could not be confirmed. Refresh and try again." };
       }
 
+      const requiredQuantities = new Map<string, number>();
+      for (const line of catalogueLines) {
+        const stockKey = `${line.productId}:${line.variantId ?? "base"}`;
+        requiredQuantities.set(stockKey, (requiredQuantities.get(stockKey) ?? 0) + line.quantity);
+      }
+
       try {
         quotationLines = d.lines.map((line) => {
         if (!line.productId) return line;
@@ -285,8 +291,9 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
           row.product_id === line.productId && (row.variant_id ?? null) === (line.variantId ?? null)
         );
         const available = stock ? Number(stock.quantity_on_hand) - Number(stock.quantity_reserved) : 0;
-        if (!stock || !["in_stock", "low_stock"].includes(stock.status) || available < line.quantity) {
-          throw new Error(`Insufficient available stock for ${line.description}. Available: ${Math.max(0, available)}.`);
+        const requiredQuantity = requiredQuantities.get(`${line.productId}:${line.variantId ?? "base"}`) ?? line.quantity;
+        if (!stock || !["in_stock", "low_stock"].includes(stock.status) || available < requiredQuantity) {
+          throw new Error(`Insufficient available stock for ${line.description}. Required across matching lines: ${requiredQuantity}. Available: ${Math.max(0, available)}.`);
         }
         return { ...line, unitPrice: currentPrice };
         });
