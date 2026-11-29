@@ -36,6 +36,7 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [placement, setPlacement] = useState<SiteMediaPlacement>("homepage_hero");
   const [altText, setAltText] = useState("");
   const [title, setTitle] = useState("");
@@ -119,11 +120,14 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
   }
 
   function handleDelete(id: string) {
-    if (!window.confirm("Delete this media file? Any promotion using this file will also be removed.")) return;
+    setError(null);
     startTransition(async () => {
       const result = await deleteSiteMediaAction(id);
       if (!result.success) setError(result.error);
-      else setSuccess("Media deleted.");
+      else {
+        setSuccess("Media deleted. Any promotion using this file was also removed.");
+        setConfirmDeleteId(null);
+      }
       router.refresh();
     });
   }
@@ -135,21 +139,21 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
       {error ? <Alert variant="danger">{error}</Alert> : null}
       {success ? <Alert variant="success">{success}</Alert> : null}
 
-      <form onSubmit={handleUpload} className="max-w-2xl space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <form onSubmit={handleUpload} className="cc-form-section max-w-3xl space-y-5">
         <div>
           <h2 className="text-base font-bold text-navy-950">Upload website media</h2>
           <p className="mt-1 text-sm leading-6 text-slate-500">Images: JPEG, PNG or WebP up to 8MB. Promotion videos: MP4 or WebM up to 100MB.</p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           <label className="block text-sm font-medium text-slate-700">
             Website placement
-            <select value={placement} onChange={(e) => setPlacement(e.target.value as SiteMediaPlacement)} className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+            <select value={placement} onChange={(e) => setPlacement(e.target.value as SiteMediaPlacement)} className="cc-form-control mt-1.5">
               {PLACEMENTS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
             </select>
           </label>
           <label className="block text-sm font-medium text-slate-700">
             Media file
-            <input ref={fileRef} type="file" accept={placement === "promotions" ? "image/jpeg,image/png,image/webp,video/mp4,video/webm" : "image/jpeg,image/png,image/webp"} required className="mt-1.5 block min-h-11 w-full rounded-xl border border-surface-border bg-white p-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-800" />
+            <input ref={fileRef} type="file" accept={placement === "promotions" ? "image/jpeg,image/png,image/webp,video/mp4,video/webm" : "image/jpeg,image/png,image/webp"} required className="cc-form-control mt-1.5 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-800" />
           </label>
         </div>
         <label className="block text-sm font-medium text-slate-700">
@@ -199,7 +203,17 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
                           </button>
                         </div>
                         <p className="line-clamp-2 text-xs leading-5 text-slate-500">{item.alt_text}</p>
-                        <button type="button" disabled={isPending} onClick={() => handleDelete(item.id)} className="inline-flex min-h-11 items-center rounded-md px-3 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:opacity-50">Delete media</button>
+                        {confirmDeleteId === item.id ? (
+                          <div className="space-y-2 rounded-xl bg-rose-50 p-3 text-xs text-rose-900" role="group" aria-label="Confirm media deletion">
+                            <p>Delete this file? Any promotion using the file will also be removed.</p>
+                            <div className="flex gap-2">
+                              <button type="button" disabled={isPending} onClick={() => handleDelete(item.id)} className="min-h-9 rounded-lg bg-rose-700 px-3 font-bold text-white disabled:opacity-50">Confirm delete</button>
+                              <button type="button" disabled={isPending} onClick={() => setConfirmDeleteId(null)} className="min-h-9 rounded-lg border border-rose-200 bg-white px-3 font-semibold">Cancel</button>
+                            </div>
+                          </div>
+                        ) : (
+                          <button type="button" disabled={isPending} onClick={() => setConfirmDeleteId(item.id)} className="inline-flex min-h-11 items-center rounded-md px-3 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:opacity-50">Delete media</button>
+                        )}
                       </div>
                     </article>
                   );
