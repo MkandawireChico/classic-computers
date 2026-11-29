@@ -51,7 +51,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-2">
+    <form onSubmit={handleSubmit} className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-6 lg:grid-cols-[1fr_140px_minmax(220px,1.5fr)_auto] lg:items-end">
       {error ? <p role="alert" aria-live="assertive" className="w-full text-xs text-status-danger">{error}</p> : null}
       <div className="space-y-1">
         <label htmlFor="stock-movement-reason" className="text-xs font-medium text-gray-700">Reason</label>
@@ -60,7 +60,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
           disabled={isPending}
           value={movementType}
           onChange={(e) => setMovementType(e.target.value)}
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none transition-colors hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+          className="cc-form-control"
         >
           {Object.entries(MOVEMENT_LABELS).map(([key, label]) => (
             <option key={key} value={key}>
@@ -81,7 +81,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
           max="2147483647"
           value={delta}
           onChange={(e) => setDelta(Number(e.target.value))}
-          className="min-h-10 w-28 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+          className="cc-form-control w-full"
         />
       </div>
       <div className="space-y-1">
@@ -94,7 +94,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
           placeholder="Reason for this stock change"
           maxLength={500}
           onChange={(e) => setNote(e.target.value)}
-          className="min-h-10 min-w-[220px] rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+          className="cc-form-control"
         />
       </div>
       <button
