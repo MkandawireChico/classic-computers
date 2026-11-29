@@ -163,7 +163,7 @@ export function StudentVerificationForm() {
         </div>
       </div>
 
-      <Button type="submit" isLoading={isPending} disabled={isPending} className="w-full rounded-xl">
+      <div className="cc-form-submit-bar">\n      <Button type="submit" isLoading={isPending} disabled={isPending} className="w-full rounded-xl">
         Submit for verification
       </Button>
     </form>
