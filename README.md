@@ -389,7 +389,6 @@ payment methods enabled in Supabase site settings:
 - Pay at the shop.
 - Bank transfer.
 - Mobile money (Airtel Money or TNM Mpamba).
-- Cash on delivery.
 
 For bank transfer and mobile money, the checkout displays configured manual
 provider/account details and instructions. Customers can enter a transaction
