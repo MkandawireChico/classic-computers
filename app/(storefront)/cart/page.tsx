@@ -17,7 +17,7 @@ export default async function CartPage() {
 
   if (cart.items.length === 0) {
     return (
-      <main className="min-h-screen bg-surface-muted">
+      <main className="min-h-screen bg-[#f7f9fc]">
         <div className="section-shell max-w-5xl py-12 sm:py-16">
           <div className="rounded-3xl border border-slate-200 bg-white px-6 py-14 text-center shadow-sm sm:px-12">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-800">Classic Computers</p>
@@ -36,11 +36,11 @@ export default async function CartPage() {
 
   return (
     <main className="min-h-screen bg-surface-muted">
-      <div className="section-shell max-w-6xl py-8 sm:py-12">
-        <header className="mb-7 flex flex-col gap-4 border-b border-surface-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="section-shell max-w-6xl py-7 sm:py-10">
+        <header className="mb-7 flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white px-5 py-6 shadow-[0_16px_45px_rgba(15,23,42,0.04)] sm:flex-row sm:items-end sm:justify-between sm:px-7">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-800">Your selection</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">Shopping cart</h1>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">Your shopping cart</h1>
             <p className="mt-2 text-sm text-slate-600">
               {itemCount} available item{itemCount === 1 ? "" : "s"} ready for checkout
             </p>
@@ -50,9 +50,9 @@ export default async function CartPage() {
           </Link>
         </header>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-7">
           <section aria-label="Cart items" className="space-y-4">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_14px_42px_rgba(15,23,42,0.04)]">
               {availableItems.map((item, index) => (
                 <article key={item.cartItemId} className={`flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5 ${index > 0 ? "border-t border-slate-100" : ""}`}>
                   <Link href={`/product/${item.productSlug}`} className="relative h-24 w-full shrink-0 overflow-hidden rounded-xl bg-slate-50 sm:h-24 sm:w-28" aria-label={`View ${item.productName}`}>
@@ -117,7 +117,7 @@ export default async function CartPage() {
             ) : null}
           </section>
 
-          <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
+          <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.055)] lg:sticky lg:top-24">
             <h2 className="text-lg font-bold text-[#102033]">Order summary</h2>
             <div className="mt-5 flex items-center justify-between text-sm text-slate-600">
               <span>Available items</span>
