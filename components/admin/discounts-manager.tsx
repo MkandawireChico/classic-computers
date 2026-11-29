@@ -26,6 +26,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [showNew, setShowNew] = useState(false);
   const [form, setForm] = useState(emptyForm);
 
@@ -57,8 +58,12 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
   }
 
   function handleToggle(id: string, next: boolean) {
+    setError(null);
+    setNotice(null);
     startTransition(async () => {
-      await toggleDiscountActiveAction(id, next);
+      const result = await toggleDiscountActiveAction(id, next);
+      if (!result.success) setError(result.error);
+      else setNotice(next ? "Discount activated." : "Discount deactivated.");
       router.refresh();
     });
   }
@@ -66,6 +71,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
   return (
     <div className="space-y-4">
       {error ? <Alert variant="danger">{error}</Alert> : null}
+      {notice ? <Alert variant="success">{notice}</Alert> : null}
 
       <div className="overflow-x-auto rounded-card border border-surface-border">
         <table aria-label="Discount rules" className="w-full min-w-[700px] text-sm">
@@ -128,25 +134,25 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
       </div>
 
       {showNew ? (
-        <form onSubmit={handleCreate} className="max-w-lg space-y-3 rounded-card border border-surface-border bg-white p-4 shadow-sm">
+        <form onSubmit={handleCreate} className="cc-form-section max-w-3xl space-y-5">
           <div className="space-y-1">
-            <label className="text-xs font-medium text-navy-800">Name</label>
+            <label className="cc-form-label">Name</label>
             <input
               required
               disabled={isPending}
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="w-full h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+              className="cc-form-control"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1">
               <label className="text-xs font-medium text-navy-800">Type</label>
               <select
                 disabled={isPending}
                 value={form.type}
                 onChange={(e) => setForm((f) => ({ ...f, type: e.target.value as "percentage" | "fixed" }))}
-                className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="cc-form-control"
               >
                 <option value="percentage">Percentage</option>
                 <option value="fixed">Fixed amount</option>
@@ -207,7 +213,7 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
               )}
             </fieldset>
           ) : null}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-1">
               <label className="text-xs font-medium text-navy-800">Min quantity</label>
               <input
@@ -261,8 +267,8 @@ export function DiscountsManager({ discounts, products }: { discounts: AdminDisc
               />
             </div>
           </div>
-          <div className="flex gap-2">
-            <Button type="submit" size="sm" isLoading={isPending}>
+          <div className="cc-form-submit-bar flex flex-col gap-2 border-t border-surface-border pt-4 sm:flex-row">
+            <Button type="submit" disabled={isPending || !form.name.trim() || form.value <= 0} isLoading={isPending} className="min-h-12">
               Create discount
             </Button>
             <Button type="button" size="sm" variant="ghost" disabled={isPending} onClick={() => setShowNew(false)}>
