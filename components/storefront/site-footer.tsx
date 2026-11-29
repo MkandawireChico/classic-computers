@@ -1,51 +1,49 @@
 import Link from "next/link";
-import { getBusinessInfo, getHours, getPaymentMethods } from "@/lib/data/site-settings";
+import { getBusinessInfo, getPaymentMethods } from "@/lib/data/site-settings";
 
-const FOOTER_COLUMNS = [
+const FOOTER_GROUPS = [
   {
-    title: "Explore",
+    title: "Shop",
     links: [
       { href: "/shop", label: "All products" },
       { href: "/shop?q=laptop", label: "Laptops" },
       { href: "/shop?q=desktop", label: "Desktop computers" },
-      { href: "/shop?q=printer", label: "Printers" },
-      { href: "/shop?q=accessories", label: "Accessories" },
-      { href: "/reviews", label: "Customer reviews" },
-      { href: "/about", label: "About us" },
-    ],
-  },
-  {
-    title: "Our services",
-    links: [
-      { href: "/repairs", label: "Repairs and support" },
-      { href: "/repairs/track", label: "Track a repair" },
-      { href: "/rentals", label: "Equipment rentals" },
-      { href: "/corporate", label: "Corporate supply" },
+      { href: "/shop?q=printer", label: "Printers & accessories" },
       { href: "/student-deals", label: "Student deals" },
     ],
   },
   {
-    title: "Customer support",
+    title: "Services",
     links: [
-      { href: "/faq", label: "Frequently asked questions" },
-      { href: "/delivery", label: "Delivery and collection" },
-      { href: "/warranty", label: "Warranty information" },
-      { href: "/returns", label: "Returns and refunds" },
-      { href: "/account", label: "My account" },
-      { href: "/contact", label: "Contact our team" },
+      { href: "/repairs", label: "Repairs & support" },
+      { href: "/repairs/track", label: "Track a repair" },
+      { href: "/rentals", label: "Equipment rentals" },
+      { href: "/corporate", label: "Business & institutional supply" },
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      { href: "/contact", label: "Contact us" },
+      { href: "/faq", label: "FAQs" },
+      { href: "/delivery", label: "Delivery & collection" },
+      { href: "/warranty", label: "Warranty" },
+      { href: "/returns", label: "Returns & refunds" },
+      { href: "/account", label: "My account & orders" },
     ],
   },
 ];
 
 export async function SiteFooter() {
-  const [businessInfo, hours, paymentMethods] = await Promise.all([
+  const [businessInfo, paymentMethods] = await Promise.all([
     getBusinessInfo(),
-    getHours(),
     getPaymentMethods(),
   ]);
-  const directionsUrl = businessInfo?.address
-    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${businessInfo.name}, ${businessInfo.address}`)}`
-    : null;
+  const acceptedPaymentMethods = [
+    paymentMethods.pay_at_shop ? "Pay at our shop" : null,
+    paymentMethods.bank_transfer ? "Bank transfer" : null,
+    paymentMethods.mobile_money ? "Mobile money" : null,
+  ].filter((value): value is string => Boolean(value));
   const contactPhones = [
     ...new Set(
       [businessInfo?.phone, businessInfo?.phone_alt].filter(
@@ -53,88 +51,46 @@ export async function SiteFooter() {
       ),
     ),
   ];
-  const acceptedPaymentMethods = [
-    paymentMethods.pay_at_shop ? "Pay at our shop" : null,
-    paymentMethods.bank_transfer ? "Bank transfer" : null,
-    paymentMethods.mobile_money ? "Mobile money" : null,
-    paymentMethods.cash_on_delivery ? "Cash on delivery" : null,
-  ].filter((value): value is string => Boolean(value));
+  const directionsUrl = businessInfo?.address
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${businessInfo.name}, ${businessInfo.address}`)}`
+    : null;
 
   return (
     <footer className="bg-[#10243a] text-slate-300">
-      <div className="border-b border-white/10">
-        <div className="section-shell flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:py-9">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-cyan-300">Classic Computers · Blantyre</p>
-            <h2 className="mt-2 text-xl font-bold tracking-tight text-white sm:text-2xl">Need help with your next technology purchase?</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-300">Talk to our team about products, repairs, rentals or business supply.</p>
-          </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-600 px-5 text-sm font-bold text-white transition hover:bg-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10243a]">
-              Contact our team
-            </Link>
-            <Link href="/shop" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/25 px-5 text-sm font-bold text-white transition hover:border-cyan-300 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10243a]">
-              Browse products
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="section-shell grid grid-cols-1 gap-x-10 gap-y-9 py-9 sm:grid-cols-2 sm:py-11 lg:grid-cols-[1.25fr_repeat(3,minmax(0,1fr))] lg:gap-x-8 xl:py-12">
+      <div className="section-shell grid gap-8 py-9 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.35fr_repeat(3,minmax(0,1fr))] lg:gap-8 lg:py-11">
         <section className="min-w-0 sm:col-span-2 lg:col-span-1">
-          <Link href="/" aria-label="Classic Computers home" className="inline-flex items-center text-xl font-extrabold tracking-tight text-white">
+          <Link href="/" aria-label="Classic Computers home" className="inline-flex items-center text-lg font-extrabold tracking-tight text-white">
             Classic <span className="ml-1.5 text-cyan-300">Computers</span>
           </Link>
-          <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
-            Computers, ICT equipment and practical technology support for individuals, students and organisations.
+          <p className="mt-3 max-w-xs text-sm leading-6 text-slate-300">
+            Computers, ICT equipment and practical technology support in Blantyre.
           </p>
-
-          <div className="mt-5 space-y-4 border-t border-white/10 pt-4 text-sm">
+          <div className="mt-4 space-y-2 text-sm">
             {businessInfo?.address ? (
-              <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-cyan-300">Visit our shop</p>
-                <p className="mt-1.5 max-w-xs leading-6 text-white">{businessInfo.address}</p>
-                {directionsUrl ? (
-                  <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-8 items-center font-bold text-cyan-300 underline underline-offset-4 transition hover:text-white">
-                    Get directions <span aria-hidden="true" className="ml-1">↗</span>
-                  </a>
-                ) : null}
-              </div>
+              <p className="max-w-xs leading-5 text-slate-300">
+                {businessInfo.address}
+                {directionsUrl ? <> · <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-300 hover:text-white">Directions</a></> : null}
+              </p>
             ) : null}
-
-            {contactPhones.length > 0 || businessInfo?.email || businessInfo?.whatsapp ? (
-              <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-cyan-300">Contact details</p>
-                <div className="mt-2 flex flex-col items-start gap-2">
-                  {contactPhones.map((phone) => (
-                    <a key={phone} href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="break-words font-semibold text-white transition hover:text-cyan-300">{phone}</a>
-                  ))}
-                  {businessInfo?.email ? (
-                    <a href={`mailto:${businessInfo.email}`} className="break-all font-semibold text-white transition hover:text-cyan-300">{businessInfo.email}</a>
-                  ) : null}
-                  {businessInfo?.whatsapp ? (
-                    <a href={`https://wa.me/${businessInfo.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Classic Computers, I would like to make an enquiry.")}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-white transition hover:text-cyan-300">Chat on WhatsApp ↗</a>
-                  ) : null}
-                </div>
-              </div>
+            {contactPhones.map((phone) => (
+              <a key={phone} href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="block font-semibold text-white hover:text-cyan-300">{phone}</a>
+            ))}
+            {businessInfo?.email ? (
+              <a href={`mailto:${businessInfo.email}`} className="block break-all font-semibold text-white hover:text-cyan-300">{businessInfo.email}</a>
             ) : null}
-
-            {hours?.enabled && hours.schedule ? (
-              <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-cyan-300">Business hours</p>
-                <p className="mt-1.5 leading-6 text-white">{hours.schedule}</p>
-              </div>
+            {businessInfo?.whatsapp ? (
+              <a href={`https://wa.me/${businessInfo.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Classic Computers, I would like to make an enquiry.")}`} target="_blank" rel="noopener noreferrer" className="inline-block font-semibold text-cyan-300 hover:text-white">WhatsApp ↗</a>
             ) : null}
           </div>
         </section>
 
-        {FOOTER_COLUMNS.map((column) => (
-          <nav key={column.title} aria-label={column.title} className="min-w-0">
-            <h2 className="text-xs font-extrabold uppercase tracking-[0.16em] text-white">{column.title}</h2>
-            <ul className="mt-3 space-y-1.5">
-              {column.links.map((link) => (
+        {FOOTER_GROUPS.map((group) => (
+          <nav key={group.title} aria-label={group.title} className="min-w-0">
+            <h2 className="text-xs font-extrabold uppercase tracking-[0.14em] text-white">{group.title}</h2>
+            <ul className="mt-3 space-y-1">
+              {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="inline-flex min-h-8 items-center text-sm leading-5 text-slate-300 transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10243a]">
+                  <Link href={link.href} className="inline-flex min-h-8 items-center text-sm leading-5 text-slate-300 transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
                     {link.label}
                   </Link>
                 </li>
@@ -145,21 +101,14 @@ export async function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10 bg-[#0b1b2d]">
-        <div className="section-shell flex flex-col gap-4 py-5 text-xs text-slate-400">
-          {acceptedPaymentMethods.length > 0 ? (
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-bold uppercase tracking-[0.12em] text-slate-300">Payment options</p>
-              <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Available payment options">
-                {acceptedPaymentMethods.map((method) => <li key={method}>{method}</li>)}
-              </ul>
-            </div>
-          ) : null}
-          <div className="flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Classic Computers LLC. Blantyre, Malawi.</p>
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
-              <Link href="/privacy" className="transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">Privacy policy</Link>
-              <Link href="/terms" className="transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">Terms and conditions</Link>
-            </div>
+        <div className="section-shell flex flex-col gap-3 py-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Classic Computers LLC · Blantyre, Malawi</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {acceptedPaymentMethods.length > 0 ? (
+              <span>Payments: {acceptedPaymentMethods.join(" · ")}</span>
+            ) : null}
+            <Link href="/privacy" className="hover:text-cyan-300">Privacy</Link>
+            <Link href="/terms" className="hover:text-cyan-300">Terms</Link>
           </div>
         </div>
       </div>
