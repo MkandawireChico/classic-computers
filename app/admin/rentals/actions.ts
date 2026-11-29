@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import * as rentalService from "@/lib/services/admin/rentals";
 import { issueRentalInvoice } from "@/lib/services/admin/business-documents";
-import { emailBusinessDocument } from "@/lib/services/admin/business-document-delivery";
+import { emailBusinessDocumentSafely } from "@/lib/services/admin/business-document-delivery";
 
 export async function updateRentalStatusAction(input: unknown) {
   const result = await rentalService.updateRentalStatus(input);
@@ -60,7 +60,7 @@ export async function recordRentalConditionAction(input: unknown) {
 export async function issueRentalInvoiceAction(input: unknown) {
   const result = await issueRentalInvoice(input);
   if (result.success && result.documentId) {
-    const delivery = await emailBusinessDocument(result.documentId);
+    const delivery = await emailBusinessDocumentSafely(result.documentId);
     if (!delivery.success) console.info("Rental invoice email not sent automatically", { documentId: result.documentId });
     revalidatePath(`/admin/documents/${result.documentId}`);
   }
