@@ -128,6 +128,7 @@ export async function submitCorporateEnquiry(
     email: d.email || null,
     preferred_contact_method: d.preferredContactMethod,
     products_required: d.productsRequired || null,
+    equipment_items: d.equipmentItems,
     quantity: d.quantity || null,
     budget: d.budget || null,
     delivery_location: d.deliveryLocation || null,
