@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { getPublicStorageUrl } from "@/lib/storage";
 
 export interface MyRentalListItem {
@@ -49,8 +50,11 @@ function paymentSummary(totalCharge: number | null, paid: number, refunded: numb
 
 export async function getMyRentals(): Promise<MyRentalListItem[]> {
   const supabase = createClient();
+  const user = await getCurrentUser();
+  if (!user) return [];
   const { data, error } = await (supabase.from("rental_bookings") as any)
     .select("id, status, start_date, end_date, quantity, total_charge, created_at, rental_products ( products ( name ) )")
+    .eq("customer_id", user.id)
     .order("created_at", { ascending: false });
   if (error) {
     console.error("getMyRentals failed:", error.message);
@@ -83,12 +87,15 @@ export interface MyRentalDetail extends MyRentalListItem {
 
 export async function getMyRentalById(id: string): Promise<MyRentalDetail | null> {
   const supabase = createClient();
+  const user = await getCurrentUser();
+  if (!user) return null;
   const { data: booking, error } = await (supabase.from("rental_bookings") as any)
     .select(`
       id, status, start_date, end_date, quantity, total_charge, notes, created_at,
       rental_products ( daily_rate, deposit_amount, products ( name, product_images(storage_path, alt_text, is_primary, display_order, variant_id) ) )
     `)
     .eq("id", id)
+    .eq("customer_id", user.id)
     .maybeSingle();
   if (error) {
     console.error("getMyRentalById failed:", error.message);
