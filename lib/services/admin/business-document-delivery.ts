@@ -99,7 +99,7 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
     .single();
   if (attemptError || !attempt) {
     return { success: false, error: attemptError?.code === "23505"
-      ? "A document email is already being sent. Refresh the page before trying again."
+      ? "A document email attempt was already started. Refresh the delivery history before trying again."
       : "Could not start document delivery. Refresh and try again." };
   }
 
