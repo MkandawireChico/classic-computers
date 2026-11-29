@@ -46,3 +46,6 @@ using (
 );
 
 grant select on public.business_document_delivery_attempts to authenticated;
+
+revoke all on public.business_document_delivery_attempts from public, anon;
+grant select, insert, update on public.business_document_delivery_attempts to service_role;
