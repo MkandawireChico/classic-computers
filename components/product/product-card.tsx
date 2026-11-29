@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatCategoryName } from "@/lib/format/category";
 import type { ProductListItem } from "@/types/catalog";
 import { TrackedProductLink } from "./tracked-product-link";
+import { CompareToggle } from "./compare-toggle";
 
 export function ProductCard({
   product,
@@ -113,6 +114,9 @@ export function ProductCard({
           </div>
         </div>
       </TrackedProductLink>
+      <div className="absolute right-3 top-3 z-20">
+        <CompareToggle productId={product.id} />
+      </div>
     </article>
   );
 }
