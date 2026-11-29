@@ -142,7 +142,7 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
 
       <form onSubmit={handleCreate} className="cc-form-section space-y-4">
         <div><h3 className="text-base font-bold text-navy-950">Add a category</h3><p className="mt-1 text-sm text-slate-500">Organise products into clear catalogue groups. Choose a parent category when creating a subcategory.</p></div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="min-w-0 space-y-1">
           <label htmlFor="new-category-name" className="cc-form-label">Category name</label>
           <input
@@ -163,6 +163,21 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
             onChange={(e) => setNewCat((v) => ({ ...v, slug: e.target.value }))}
             className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
+        </div>
+        <div className="min-w-0 space-y-2">
+          <label htmlFor="new-category-parent" className="cc-form-label">Parent category</label>
+          <select
+            id="new-category-parent"
+            disabled={isPending}
+            value={newCat.parentId}
+            onChange={(e) => setNewCat((v) => ({ ...v, parentId: e.target.value }))}
+            className="cc-form-control"
+          >
+            <option value="">Top-level category</option>
+            {categories.map((category) => (
+              <option key={category.id} value={category.id}>{category.name}</option>
+            ))}
+          </select>
         </div>
         <Button type="submit" isLoading={isPending} disabled={isPending || !newCat.name.trim()} className="min-h-12 w-full">
           Add category
