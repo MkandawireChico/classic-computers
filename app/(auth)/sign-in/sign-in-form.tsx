@@ -122,7 +122,7 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
             type="email"
             autoComplete="email"
             required
-            className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+            className="cc-form-control"
           />
         </div>
 
@@ -141,7 +141,7 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
             type="password"
             autoComplete="current-password"
             required
-            className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+            className="cc-form-control"
           />
         </div>
 
