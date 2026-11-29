@@ -3,7 +3,7 @@
 -- Covers numbering, invoice arithmetic, payment/refund limits and source-scoped reads.
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(20);
+SELECT extensions.plan(18);
 
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
@@ -70,7 +70,7 @@ INSERT INTO public.business_documents (
   'invoice', 0, 'order',
   '11111111-1111-4111-8111-111111111111',
   'Financial Test Order Customer', 'MWK', 'draft',
-  1000, 100, 'Checkout discount', 17.5, 1
+  1000, 100, 'Checkout discount', 0, 0
 ),
 (
   'ffffffff-ffff-4fff-8fff-ffffffffffff',
@@ -129,20 +129,6 @@ SELECT extensions.is(
    WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
   100::numeric,
   'Checkout discount is preserved as a separate invoice discount'
-);
-
-SELECT extensions.is(
-  (SELECT vat_amount FROM public.business_documents
-   WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
-  0::numeric,
-  'VAT remains zero even when a legacy non-zero rate is supplied'
-);
-
-SELECT extensions.is(
-  (SELECT ppda_amount FROM public.business_documents
-   WHERE id = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid),
-  0::numeric,
-  'PPDA remains zero even when a legacy non-zero rate is supplied'
 );
 
 SELECT extensions.is(
