@@ -8,11 +8,12 @@ import { QuotationDecisionControls } from "@/components/storefront/quotation-dec
 
 export default async function AccountQuotationDetailPage({ params }: { params: { id: string } }) {
   const [supabase, user] = [createClient(), await getCurrentUser()];
+  if (!user) notFound();
   const { data: document } = await ((supabase as any).from("business_documents") as any)
     .select("id,document_type,document_number,source_type,status,customer_name,subtotal,discount_amount,discount_reason,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,valid_until,issued_at,created_at")
     .eq("id", params.id)
     .eq("document_type", "quotation")
-    .eq("customer_id", user?.id ?? "00000000-0000-0000-0000-000000000000")
+    .eq("customer_id", user.id)
     .maybeSingle();
   if (!document) notFound();
 
