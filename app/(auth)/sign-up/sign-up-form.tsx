@@ -15,7 +15,7 @@ const initialState: AuthActionState = { error: null };
 function SignUpSubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" isLoading={pending} disabled={pending} className="min-h-12 w-full rounded-2xl bg-brand-700 px-6 py-4 text-base font-bold text-white shadow-lg shadow-brand-900/15 transition-all duration-300 hover:bg-brand-800 hover:shadow-xl hover:-translate-y-0.5">
+    <Button type="submit" isLoading={pending} disabled={pending} className="min-h-12 w-full rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800">
       {pending ? "Creating account..." : "Create account"}
     </Button>
   );
@@ -132,12 +132,12 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
         </div>
       </div>
 
-      <form action={formAction} className="space-y-5">
+      <form action={formAction} className="cc-form-section space-y-5">
         {redirectTo ? <input type="hidden" name="redirectTo" value={redirectTo} /> : null}
         {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
 
       <div className="space-y-2">
-        <label htmlFor="fullName" className="text-sm font-bold text-navy-800">
+        <label htmlFor="fullName" className="cc-form-label">
           Full name
         </label>
         <input
