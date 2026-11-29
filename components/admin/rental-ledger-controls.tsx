@@ -156,10 +156,10 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
           <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">{outstanding !== null && outstanding < 0 ? "Credit / review" : "Outstanding"}</p><p className={`mt-1 font-bold ${outstanding !== null && outstanding < 0 ? "text-amber-800" : "text-slate-950"}`}>{outstanding === null ? "Set charge first" : formatMoney(Math.abs(outstanding))}</p></div>
           <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Refunded</p><p className="mt-1 font-bold text-slate-950">{formatMoney(refunded)}</p></div>
         </div>
-        <form onSubmit={submitPayment} className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+        <form onSubmit={submitPayment} className="cc-form-section mt-4 space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="text-xs font-semibold text-slate-700">Transaction
-              <select id="rental-transaction-type" disabled={pending} value={type} onChange={(e) => { setType(e.target.value as "payment" | "refund"); setVerified(false); }} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm text-navy-950 outline-none transition-colors hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60">
+              <select id="rental-transaction-type" disabled={pending} value={type} onChange={(e) => { setType(e.target.value as "payment" | "refund"); setVerified(false); }} className="cc-form-control mt-1">
                 <option value="payment">Payment received</option><option value="refund">Refund processed</option>
               </select>
             </label>
@@ -198,7 +198,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
         <h2 className="text-sm font-bold text-slate-950">Equipment condition</h2>
         <p className="mt-1 text-xs leading-5 text-slate-500">Record a condition report before handover, return, damage or loss status changes. Reports are retained as an audit record.</p>
         {availableEvents.length ? (
-          <form onSubmit={submitCondition} className="mt-4 space-y-3">
+          <form onSubmit={submitCondition} className="cc-form-section mt-4 space-y-3">
             <label className="block text-xs font-semibold text-slate-700">Inspection type
               <select id="rental-inspection-type" disabled={pending} value={selectedEvent} onChange={(e) => setEventType(e.target.value)} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm text-navy-950 outline-none transition-colors hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60">
                 {availableEvents.map((event) => <option key={event} value={event}>{EVENT_LABELS[event]}</option>)}
@@ -210,7 +210,7 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
               </select>
             </label>
             <label className="block text-xs font-semibold text-slate-700">Inspection notes
-              <textarea id="rental-inspection-notes" required minLength={3} maxLength={1500} rows={3} disabled={pending} value={conditionNotes} onChange={(e) => setConditionNotes(e.target.value)} className="mt-1 min-h-24 w-full rounded-lg border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" placeholder="Record visible condition, accessories, faults or missing items." />
+              <textarea id="rental-inspection-notes" required minLength={3} maxLength={1500} rows={3} disabled={pending} value={conditionNotes} onChange={(e) => setConditionNotes(e.target.value)} className="cc-form-control mt-1 min-h-24 resize-y" placeholder="Record visible condition, accessories, faults or missing items." />
             </label>
             <Button type="submit" size="sm" isLoading={pending} disabled={pending || conditionNotes.trim().length < 3}>Save condition report</Button>
           </form>
