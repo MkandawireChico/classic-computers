@@ -17,24 +17,26 @@ export function CategorySection({
   if (categories.length === 0) return null;
 
   return (
-    <section aria-labelledby="shop-by-category-heading" className="bg-white">
-      <div className="section-shell py-12 sm:py-16 lg:py-20">
-        <div className="mb-7 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:pb-7">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-brand-700">Shop the catalogue</p>
-            <h2 id="shop-by-category-heading" className="mt-3 text-3xl font-bold leading-tight tracking-[-0.045em] text-navy-900 sm:text-4xl">
-              Find the equipment you need.
+    <section aria-labelledby="shop-by-category-heading" className="overflow-hidden bg-white">
+      <div className="section-shell py-14 sm:py-18 lg:py-24">
+        <div className="grid gap-8 border-b border-slate-200 pb-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-end lg:gap-16 lg:pb-10">
+          <div>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">Explore the catalogue</p>
+            <h2 id="shop-by-category-heading" className="mt-4 max-w-lg text-[clamp(2.25rem,4vw,3.65rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
+              Start with what you need.
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
-              Start with a product category, then compare models, specifications and availability.
-            </p>
           </div>
-          <Link href="/shop" className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-extrabold text-brand-800 transition-colors hover:text-brand-950 sm:self-auto">
-            View full catalogue <span aria-hidden="true">↗</span>
-          </Link>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <p className="max-w-md text-sm leading-7 text-slate-600 sm:text-base">
+              Browse by equipment type, then compare specifications, prices and availability across the catalogue.
+            </p>
+            <Link href="/shop" className="inline-flex min-h-10 shrink-0 items-center gap-2 text-sm font-bold text-brand-800 transition-colors hover:text-navy-950">
+              All products <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
           {categories.map((category, index) => {
             const name = formatCategoryName(category.name);
             const matchingProduct = featuredProducts.find((product) => product.category?.id === category.id && product.primary_image);
@@ -46,28 +48,26 @@ export function CategorySection({
               <Link
                 key={category.id}
                 href={`/shop/${category.slug}`}
-                className="group grid min-h-[124px] grid-cols-[minmax(0,1fr)_88px] items-center gap-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:min-h-[142px] sm:grid-cols-[minmax(0,1fr)_104px] sm:p-4 lg:min-h-[156px] lg:grid-cols-[minmax(0,1fr)_88px] xl:grid-cols-[minmax(0,1fr)_104px] xl:p-5"
                 aria-label={`Browse ${name}`}
+                className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-[#f4f7fb] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_22px_45px_-30px_rgba(9,20,38,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 sm:min-h-[245px] sm:p-6"
               >
-                <span className="min-w-0">
-                  <span className="block text-lg font-bold tracking-tight text-navy-900 transition-colors group-hover:text-brand-800 sm:text-xl">{name}</span>
-                  <span className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition-colors group-hover:text-brand-700">
-                    View products <span aria-hidden="true">↗</span>
-                  </span>
+                <span aria-hidden="true" className="absolute -right-8 -top-8 h-36 w-36 rounded-full border border-brand-100 transition-transform duration-500 group-hover:scale-125" />
+                <span className="relative z-10 flex items-center justify-between">
+                  <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-brand-800">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white/80 text-sm text-navy-800 transition-all group-hover:border-brand-700 group-hover:bg-brand-700 group-hover:text-white">↗</span>
                 </span>
-                <span aria-hidden="true" className="relative flex h-[76px] w-[76px] items-center justify-center justify-self-end overflow-hidden rounded-lg bg-surface-muted sm:h-24 sm:w-24 lg:h-[76px] lg:w-[76px] xl:h-24 xl:w-24">
-                  {imageUrl ? (
-                    <Image
-                      src={imageUrl}
-                      alt=""
-                      fill
-                      sizes="112px"
-                      className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <CategoryIllustration name={name} />
-                  )}
-                  <span className="absolute bottom-1.5 right-2 font-mono text-[9px] font-bold text-slate-400">{String(index + 1).padStart(2, "0")}</span>
+                <span className="relative z-10 mt-8 flex items-end justify-between gap-3">
+                  <span className="min-w-0">
+                    <span className="block text-xl font-bold tracking-[-0.035em] text-navy-950 sm:text-2xl">{name}</span>
+                    <span className="mt-2 block text-xs font-semibold text-slate-500 transition-colors group-hover:text-brand-800">Explore category</span>
+                  </span>
+                  <span aria-hidden="true" className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-white/75 sm:h-28 sm:w-28">
+                    {imageUrl ? (
+                      <Image src={imageUrl} alt="" fill sizes="112px" className="object-contain p-2 transition-transform duration-500 group-hover:scale-110" />
+                    ) : (
+                      <CategoryIllustration name={name} />
+                    )}
+                  </span>
                 </span>
               </Link>
             );
