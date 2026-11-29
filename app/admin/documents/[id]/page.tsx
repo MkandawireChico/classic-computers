@@ -5,7 +5,7 @@ import { InvoiceTransactionControls } from "@/components/admin/invoice-transacti
 import { StaffQuotationDecisionControls } from "@/components/admin/staff-quotation-decision-controls";
 import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/format/money";
-import { PrintDocumentButton } from "@/components/admin/print-document-button";
+import { PrintDocumentButton } from "@/components/admin/print-document-button";\nimport { SendBusinessDocumentEmailButton } from "@/components/admin/send-business-document-email-button";
 
 export default async function AdminBusinessDocumentPage({ params }: { params: { id: string } }) {
   const permissions = await getMyPermissions();
@@ -62,6 +62,18 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
     : document.source_type === "rental" ? permissions.has("rentals.write")
     : document.source_type === "repair" ? permissions.has("repairs.write") : ["orders.write", "repairs.write", "rentals.write"].some((key) => permissions.has(key))
   );
+  const { data: deliveryAttempts, error: deliveryError } = await ((supabase as any).from("business_document_delivery_attempts") as any)
+    .select("id,channel,recipient,status,attempt_number,provider_message_id,error_code,created_at,sent_at")
+    .eq("document_id", document.id)
+    .order("created_at", { ascending: false })
+    .limit(10);
+  if (deliveryError) {
+    console.error("Business document delivery history query failed:", deliveryError.message);
+  }
+  const canSendDocument = document.source_type === "order" ? permissions.has("orders.write")
+    : document.source_type === "repair" ? permissions.has("repairs.write")
+    : document.source_type === "rental" ? permissions.has("rentals.write")
+    : ["orders.write", "repairs.write", "rentals.write"].some((key) => permissions.has(key));
   const isQuotation = document.document_type === "quotation";
   const date = new Date(document.issued_at ?? document.created_at).toLocaleDateString("en-GB", { timeZone: "Africa/Blantyre" });
 
@@ -160,6 +172,22 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
           </footer>
         </div>
       </article>
+      <section aria-labelledby="document-delivery-heading" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm print:hidden sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">Customer communication</p><h2 id="document-delivery-heading" className="mt-1 text-base font-bold text-navy-950">Email delivery</h2><p className="mt-1 text-sm text-slate-600">Send the formal document as a PDF attachment to the customer email saved above.</p></div>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{deliveryAttempts?.length ?? 0} recent attempts</span>
+        </div>
+        {canSendDocument && ["issued", "accepted", "rejected", "partially_paid", "paid", "partially_refunded", "refunded"].includes(document.status)
+          ? <SendBusinessDocumentEmailButton documentId={document.id} recipient={document.customer_email} />
+          : <p className="text-xs text-slate-500">Your permission or document status does not allow email delivery.</p>}
+        {deliveryError ? <p role="alert" className="text-xs text-amber-700">Delivery history is temporarily unavailable.</p> : null}
+        {deliveryAttempts?.length ? <div className="divide-y divide-slate-100 border-t border-slate-100">
+          {deliveryAttempts.map((attempt: any) => <div key={attempt.id} className="flex flex-wrap items-start justify-between gap-3 py-3 text-sm">
+            <div className="min-w-0"><p className="font-semibold text-slate-800">Attempt {attempt.attempt_number} · {attempt.recipient}</p><p className="mt-1 text-xs text-slate-500">{new Date(attempt.created_at).toLocaleString("en-GB", { timeZone: "Africa/Blantyre" })}{attempt.sent_at ? ` · Sent ${new Date(attempt.sent_at).toLocaleString("en-GB", { timeZone: "Africa/Blantyre" })}` : ""}</p>{attempt.error_code ? <p className="mt-1 text-xs text-rose-700">Delivery error: {attempt.error_code}</p> : null}</div>
+            <span className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${attempt.status === "sent" ? "bg-emerald-50 text-emerald-700" : attempt.status === "failed" ? "bg-rose-50 text-rose-700" : "bg-amber-50 text-amber-700"}`}>{attempt.status}</span>
+          </div>)}
+        </div> : <p className="text-sm text-slate-500">No email delivery attempts have been recorded.</p>}
+      </section>
       {decision ? <section className="rounded-2xl border border-slate-200 bg-white p-4 print:hidden"><p className="font-bold capitalize text-slate-950">Customer {decision.decision}</p><p className="mt-1 text-xs text-slate-500">{decision.decision_channel === "staff_recorded" ? "Recorded by staff" : "Customer account response"} · {new Date(decision.created_at).toLocaleString("en-GB", { timeZone: "Africa/Blantyre" })}</p>{decision.comment ? <p className="mt-2 whitespace-pre-wrap break-words text-sm text-slate-700">{decision.comment}</p> : null}</section> : null}
       {canRecordDecision ? <div className="print:hidden"><StaffQuotationDecisionControls documentId={document.id} /></div> : null}
       {document.document_type === "invoice" ? (
