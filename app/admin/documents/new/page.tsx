@@ -77,6 +77,7 @@ export default async function NewBusinessQuotationPage({ searchParams }: { searc
       `Corporate enquiry contact: ${enquiry.contact_person}`,
       enquiry.products_required ? `Requested equipment: ${enquiry.products_required}` : "",
       enquiry.additional_requirements ? `Additional requirements: ${enquiry.additional_requirements}` : "",
+      "Stock is checked when this quotation is prepared. Items are not reserved until an order is confirmed.",
     ].filter(Boolean).join("\n\n"),
   } : undefined;
 
