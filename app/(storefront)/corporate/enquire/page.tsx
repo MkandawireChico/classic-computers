@@ -58,7 +58,7 @@ export default async function CorporateEnquiryPage() {
             <ul className="mt-5 space-y-4">
               {[
                 ["Equipment", "Product types, preferred models, or specifications."],
-                ["Quantity", "Approximate quantities for each item, where known."],
+                ["Quantity", "List each product separately with its quantity and specifications."],
                 ["Delivery", "The location relevant to your request."],
                 ["Budget", "An optional budget indication, if available."],
               ].map(([title, detail], index) => (
