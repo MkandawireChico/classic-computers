@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getMyPermissions } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/server-admin";
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 import { BusinessQuotationBuilder } from "@/components/admin/business-quotation-builder";
 
@@ -29,6 +30,17 @@ export default async function NewBusinessQuotationPage({ searchParams }: { searc
       : Promise.resolve({ data: null }),
   ]);
 
+  const productIds = (products ?? []).map((product: any) => product.id);
+  const { data: inventoryRows } = productIds.length
+    ? await (createAdminClient().from("inventory") as any).select("product_id,variant_id,quantity_on_hand,quantity_reserved,status").in("product_id", productIds)
+    : { data: [] };
+  const availableStock = (productId: string, variantId?: string) => {
+    const row = (inventoryRows ?? []).find((item: any) => item.product_id === productId && (item.variant_id ?? null) === (variantId ?? null));
+    return row && ["in_stock", "low_stock"].includes(row.status)
+      ? Math.max(0, Number(row.quantity_on_hand) - Number(row.quantity_reserved))
+      : 0;
+  };
+
   const productOptions = (products ?? []).flatMap((product: any) => {
     const variants = (product.product_variants ?? []).filter((variant: any) => variant.status === "active");
     if (variants.length) return variants.map((variant: any) => ({
@@ -36,10 +48,11 @@ export default async function NewBusinessQuotationPage({ searchParams }: { searc
       label: `${product.name} · ${variant.name || variant.sku || product.sku}`,
       description: `${product.name}${variant.name ? ` · ${variant.name}` : ""}`,
       unitPrice: Number(variant.sale_price ?? variant.price),
+      availableQuantity: availableStock(product.id, variant.id),
       productId: product.id,
       variantId: variant.id,
     }));
-    return [{ id: product.id, label: `${product.name} · ${product.sku}`, description: product.name, unitPrice: Number(product.sale_price ?? product.base_price), productId: product.id }];
+    return [{ id: product.id, label: `${product.name} · ${product.sku}`, description: product.name, unitPrice: Number(product.sale_price ?? product.base_price), availableQuantity: availableStock(product.id), productId: product.id }];
   });
 
   const rentalOptions = (rentalRows ?? []).flatMap((rental: any) => {
