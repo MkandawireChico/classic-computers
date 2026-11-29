@@ -90,7 +90,7 @@ export async function submitCorporateEnquiry(
     };
     const expectedType = allowedTypes[extension];
     const receivedType = supportingDocument.type || expectedType;
-    if (!expectedType || receivedType !== expectedType) {
+    const mimeAccepted = receivedType === expectedType || receivedType === "application/octet-stream" || (extension === "csv" && receivedType === "application/vnd.ms-excel");\n    if (!expectedType || !mimeAccepted) {
       return { success: false, error: "Upload a PDF, Word document, Excel workbook or CSV equipment schedule." };
     }
     if (supportingDocument.size > 10 * 1024 * 1024) {
