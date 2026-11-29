@@ -225,7 +225,7 @@ export function RepairDetailControls({
           aria-label="Assigned technician"
           disabled={isPending}
           onChange={(e) => run(() => assignTechnicianAction({ ticketId: repair.id, technicianId: e.target.value || null }))}
-          className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+          className="cc-form-control "
         >
           <option value="">Unassigned</option>
           {technicians.map((t) => (
@@ -247,7 +247,7 @@ export function RepairDetailControls({
             value={quote}
             disabled={isPending}
             onChange={(e) => setQuote(e.target.value)}
-            className="min-h-10 w-36 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control "
           />
           <Button size="sm" variant="outline" disabled={isPending || quote.trim() === "" || !Number.isFinite(Number(quote)) || Number(quote) < 0} isLoading={isPending} onClick={() => run(() => setRepairQuoteAction({ ticketId: repair.id, quoteAmount: Number(quote) }))}>
             Set quote
@@ -265,7 +265,7 @@ export function RepairDetailControls({
           rows={3}
           maxLength={1000}
           placeholder="Diagnosis, progress note, etc."
-          className="min-h-24 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+          className="cc-form-control min-h-24 resize-y"
         />
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-slate-500">{note.length}/1,000</span>
@@ -337,10 +337,10 @@ export function RepairDetailControls({
         <p className="mb-2 text-xs font-medium uppercase text-gray-500">Technician work log</p>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <label className="text-xs font-medium text-slate-600">Work date
-            <input type="date" disabled={isPending} value={workLog.workDate} onChange={(e) => setWorkLog((v) => ({ ...v, workDate: e.target.value }))} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none transition-colors hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" />
+            <input type="date" disabled={isPending} value={workLog.workDate} onChange={(e) => setWorkLog((v) => ({ ...v, workDate: e.target.value }))} className="cc-form-control mt-1" />
           </label>
           <label className="text-xs font-medium text-slate-600">Time spent (minutes)
-            <input type="number" min="1" max="1440" step="1" disabled={isPending} value={workLog.durationMinutes} onChange={(e) => setWorkLog((v) => ({ ...v, durationMinutes: Number(e.target.value) }))} className="mt-1 min-h-10 w-full rounded-lg border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none transition-colors hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" />
+            <input type="number" min="1" max="1440" step="1" disabled={isPending} value={workLog.durationMinutes} onChange={(e) => setWorkLog((v) => ({ ...v, durationMinutes: Number(e.target.value) }))} className="cc-form-control mt-1" />
           </label>
           <label className="text-xs font-medium text-slate-600 sm:col-span-3">Work performed
             <textarea aria-label="Work performed" rows={3} maxLength={2000} disabled={isPending} value={workLog.workPerformed} onChange={(e) => setWorkLog((v) => ({ ...v, workPerformed: e.target.value }))} placeholder="Record diagnosis, tests, repairs and results" className="mt-1 min-h-24 w-full rounded-lg border border-surface-border px-3 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60" />
@@ -417,7 +417,7 @@ export function RepairDetailControls({
                   }));
                 }
               }}
-              className="min-h-11 w-full rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+              className="cc-form-control "
             >
               <option value="">Non-stocked / manually recorded part</option>
               {stockOptions.map((option) => (
@@ -439,7 +439,7 @@ export function RepairDetailControls({
             disabled={isPending}
             value={partForm.partName}
             onChange={(e) => setPartForm((f) => ({ ...f, partName: e.target.value }))}
-            className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control "
           />
           <input
             type="number"
@@ -450,7 +450,7 @@ export function RepairDetailControls({
             disabled={isPending}
             value={partForm.cost}
             onChange={(e) => setPartForm((f) => ({ ...f, cost: Number(e.target.value) }))}
-            className="min-h-10 w-28 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control "
           />
           <input
             type="number"
@@ -461,7 +461,7 @@ export function RepairDetailControls({
             disabled={isPending}
             value={partForm.quantity}
             onChange={(e) => setPartForm((f) => ({ ...f, quantity: Number(e.target.value) }))}
-            className="min-h-10 w-24 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control "
           />
           <Button
             size="sm"
