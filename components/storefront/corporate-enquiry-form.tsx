@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
+import { MalawiLocationSelect } from "@/components/forms/malawi-location-select";
 import { submitCorporateEnquiryAction } from "./actions";
 import { getOrCreateSubmissionKey, markSubmissionComplete, renewSubmissionKey } from "@/lib/client/submission-key";
 import { trackInterestEvent } from "@/lib/client/customer-interest-analytics";
@@ -242,7 +243,7 @@ export function CorporateEnquiryForm() {
       <section className="cc-form-section">
         <div className="cc-form-section-heading">
           <span className="cc-form-section-number">03</span>
-          <div><h3 className="cc-form-section-title">Delivery and additional details</h3><p className="cc-form-section-description">Share your delivery location, timing, budget guidance or other context.</p></div>
+          <div><h3 className="cc-form-section-title">Delivery and additional details</h3><p className="cc-form-section-description">Choose the delivery district or city. Add the specific area, delivery point and timing in the details below.</p></div>
         </div>
         <div className="cc-form-field">
           <label htmlFor="corporate-additional" className="cc-form-label">
@@ -253,7 +254,7 @@ export function CorporateEnquiryForm() {
             name="additionalRequirements"
             rows={3}
             maxLength={1000}
-            placeholder="Any other requirements or specifications"
+            placeholder="Add the specific area, street, delivery point, installation needs or other requirements."
             className="cc-form-control min-h-[112px] resize-y"
           />
         </div>
