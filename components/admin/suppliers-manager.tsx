@@ -12,7 +12,7 @@ const emptyDraft: Draft = {
   address: "", notes: "", is_active: true,
 };
 
-const fieldClass = "min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:bg-slate-50 disabled:opacity-60";
+const fieldClass = "cc-form-control";
 
 export function SuppliersManager({ suppliers, canWrite }: { suppliers: SupplierRecord[]; canWrite: boolean }) {
   const router = useRouter();
@@ -103,14 +103,14 @@ export function SuppliersManager({ suppliers, canWrite }: { suppliers: SupplierR
       </div>
 
       {isOpen && canWrite ? (
-        <form onSubmit={submit} className="rounded-2xl border border-brand-200 bg-white p-4 shadow-sm sm:p-6">
+        <form onSubmit={submit} className="cc-form-section space-y-5">
           <div className="mb-4 flex items-start justify-between gap-3">
             <div><h2 className="text-lg font-bold text-navy-950">{selected ? "Edit supplier" : "Add supplier"}</h2><p className="mt-1 text-sm text-slate-500">Record the supplier details used on goods-received notes.</p></div>
             <button type="button" onClick={() => setIsOpen(false)} className="min-h-10 rounded-lg px-3 text-sm font-semibold text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Close</button>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="space-y-1.5 sm:col-span-2"><span className="text-sm font-semibold text-navy-900">Supplier name <span className="text-rose-600">*</span></span><input required maxLength={160} value={draft.name} onChange={(e) => update("name", e.target.value)} className={fieldClass} /></label>
-            <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Contact person</span><input maxLength={160} value={draft.contact_name ?? ""} onChange={(e) => update("contact_name", e.target.value)} className={fieldClass} /></label>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="space-y-2 sm:col-span-2"><span className="cc-form-label">Supplier name <span className="text-rose-600">*</span></span><input required maxLength={160} value={draft.name} onChange={(e) => update("name", e.target.value)} className={fieldClass} /></label>
+            <label className="space-y-2"><span className="text-sm font-semibold text-navy-900">Contact person</span><input maxLength={160} value={draft.contact_name ?? ""} onChange={(e) => update("contact_name", e.target.value)} className={fieldClass} /></label>
             <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Email</span><input type="email" maxLength={254} value={draft.email ?? ""} onChange={(e) => update("email", e.target.value)} className={fieldClass} /></label>
             <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Phone</span><input maxLength={40} value={draft.phone ?? ""} onChange={(e) => update("phone", e.target.value)} className={fieldClass} /></label>
             <label className="space-y-1.5"><span className="text-sm font-semibold text-navy-900">Tax reference</span><input maxLength={80} value={draft.tax_reference ?? ""} onChange={(e) => update("tax_reference", e.target.value)} className={fieldClass} /></label>
@@ -118,7 +118,7 @@ export function SuppliersManager({ suppliers, canWrite }: { suppliers: SupplierR
             <label className="space-y-1.5 sm:col-span-2"><span className="text-sm font-semibold text-navy-900">Internal notes</span><textarea rows={3} maxLength={1000} value={draft.notes ?? ""} onChange={(e) => update("notes", e.target.value)} className={fieldClass} /></label>
           </div>
           {error ? <p role="alert" className="mt-4 text-sm text-rose-700">{error}</p> : null}
-          <div className="mt-5 flex flex-wrap justify-end gap-2">
+          <div className="cc-form-submit-bar mt-5 flex flex-wrap justify-end gap-2">
             <button type="button" disabled={isPending} onClick={() => setIsOpen(false)} className="min-h-11 rounded-xl border border-surface-border px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
             <button type="submit" disabled={isPending} className="min-h-11 rounded-xl bg-brand-700 px-5 text-sm font-bold text-white hover:bg-brand-800 disabled:opacity-60">{isPending ? "Saving…" : selected ? "Save changes" : "Create supplier"}</button>
           </div>
