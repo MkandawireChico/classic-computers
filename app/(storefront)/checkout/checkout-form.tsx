@@ -33,7 +33,6 @@ const PAYMENT_LABELS = {
   pay_at_shop: "Pay at shop",
   bank_transfer: "Bank transfer",
   mobile_money: "Mobile money",
-  cash_on_delivery: "Cash on delivery",
 } as const;
 type PaymentMethod = keyof typeof PAYMENT_LABELS;
 
@@ -41,14 +40,12 @@ const PAYMENT_DESCRIPTIONS: Record<PaymentMethod, string> = {
   pay_at_shop: "Pay in person at our shop.",
   bank_transfer: "Choose a bank and transfer to our account.",
   mobile_money: "Manual wallet transfer to Airtel Money or TNM Mpamba. Our team verifies the transaction before marking your order paid.",
-  cash_on_delivery: "Pay when your order is delivered.",
 };
 
 const PAYMENT_ACCENTS: Record<PaymentMethod, string> = {
   pay_at_shop: "border-brand-300 bg-brand-50 text-brand-950",
   bank_transfer: "border-brand-300 bg-brand-50 text-brand-950",
   mobile_money: "border-brand-300 bg-brand-50 text-brand-950",
-  cash_on_delivery: "border-brand-300 bg-brand-50 text-brand-950",
 };
 
 export function CheckoutForm({
