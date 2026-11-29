@@ -58,7 +58,6 @@ export interface PaymentMethodsSetting {
   pay_at_shop?: boolean;
   bank_transfer?: boolean;
   mobile_money?: boolean;
-  cash_on_delivery?: boolean;
 }
 
 export async function getPaymentMethods(): Promise<PaymentMethodsSetting> {
