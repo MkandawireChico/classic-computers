@@ -175,7 +175,7 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
       </article>
       <section aria-labelledby="document-delivery-heading" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm print:hidden sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">Customer communication</p><h2 id="document-delivery-heading" className="mt-1 text-base font-bold text-navy-950">Email delivery</h2><p className="mt-1 text-sm text-slate-600">Send the formal document as a PDF attachment to the customer email saved above.</p></div>
+          <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">Customer communication</p><h2 id="document-delivery-heading" className="mt-1 text-base font-bold text-navy-950">Email delivery</h2><p className="mt-1 text-sm text-slate-600">Send the formal document as a PDF attachment to the customer email saved above.</p><p className="mt-2 text-xs font-semibold text-slate-500">Customer preferred response: {document.preferred_delivery_method === "whatsapp" ? "WhatsApp" : "Email"}</p></div>
           <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{deliveryAttempts?.length ?? 0} recent attempts</span>
         </div>
         {canSendDocument && ["issued", "accepted", "rejected", "partially_paid", "paid", "partially_refunded", "refunded"].includes(document.status)
