@@ -93,6 +93,7 @@ export function buildAdminRequestEmail(
         formatField("Budget", value(payload, "budget")),
         formatField("Delivery location", value(payload, "delivery_location")),
         formatField("Additional requirements", value(payload, "additional_requirements")),
+        formatField("Supporting document", value(payload, "supporting_document_name")),
         formatField("Submitted", submittedAt),
       ];
       break;
