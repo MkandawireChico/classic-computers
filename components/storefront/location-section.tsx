@@ -23,7 +23,7 @@ export async function LocationSection() {
 
   return (
     <section aria-labelledby="location-heading" className="border-t border-slate-200 bg-white">
-      <div className="section-shell grid gap-8 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:py-[4.5rem]">
+      <div className="section-shell grid gap-7 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10 lg:py-14">
         {storePhotoUrl ? (
           <div className="grid grid-cols-2 gap-3">
             {gallery.slice(0, 4).map((photo, index) => (
@@ -57,7 +57,7 @@ export async function LocationSection() {
             Visit the shop or contact the team for help with products, rentals, repairs and business supply.
           </p>
 
-          <div className="mt-7 divide-y divide-slate-200 border-y border-slate-200">
+          <div className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
             {businessInfo.address.trim() !== "" ? (
               <div className="py-4">
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Address</p>
@@ -77,7 +77,7 @@ export async function LocationSection() {
             ) : null}
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-2.5 xl:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-2.5 xl:grid-cols-3">
             {businessInfo.phone ? (
               <a
                 href={`tel:${businessInfo.phone.replace(/[^\d+]/g, "")}`}
