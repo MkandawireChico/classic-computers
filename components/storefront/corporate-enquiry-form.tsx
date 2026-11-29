@@ -88,7 +88,7 @@ export function CorporateEnquiryForm() {
     <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
-      <fieldset disabled={isPending} className="space-y-6 disabled:opacity-70">\n      <section className="space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+      <fieldset disabled={isPending} className="space-y-6 disabled:opacity-70">\n      <section className="cc-form-section">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">01</p>
           <h3 className="mt-1 text-lg font-bold text-slate-950">Organisation information</h3>
@@ -97,8 +97,8 @@ export function CorporateEnquiryForm() {
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-1">
-            <label htmlFor="corporate-organisation" className="text-sm font-medium text-gray-700">
+          <div className="cc-form-field">
+            <label htmlFor="corporate-organisation" className="cc-form-label">
               Organisation name{" "}
               <span aria-hidden="true" className="text-rose-600">
                 *
@@ -110,7 +110,7 @@ export function CorporateEnquiryForm() {
               required
               maxLength={160}
               autoComplete="organization"
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="cc-form-control"
             />
           </div>
           <div className="space-y-1">
@@ -164,8 +164,8 @@ export function CorporateEnquiryForm() {
             />
           </div>
         </div>
-        <div className="space-y-2 sm:col-span-2">
-          <p className="text-sm font-medium text-gray-700">Preferred response method</p>
+        <div className="cc-form-field sm:col-span-2">
+          <p className="cc-form-label">Preferred response method</p>
           <div className="flex flex-wrap gap-5">
             <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="radio" name="preferredContactMethod" value="email" defaultChecked className="accent-brand-700" /> Email</label>
             <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="radio" name="preferredContactMethod" value="whatsapp" className="accent-brand-700" /> WhatsApp</label>
@@ -183,7 +183,7 @@ export function CorporateEnquiryForm() {
           </p>
         </div>
         <div className="space-y-1">
-          <label htmlFor="corporate-products" className="text-sm font-bold text-slate-700">
+          <label htmlFor="corporate-products" className="cc-form-label">
             Equipment or products required <span aria-hidden="true" className="text-rose-600">*</span>
           </label>
           <textarea
@@ -194,7 +194,7 @@ export function CorporateEnquiryForm() {
             rows={3}
             maxLength={1000}
             placeholder="e.g. 10 business laptops with 16GB RAM, 5 network printers, or a small office network setup"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+            className="cc-form-control min-h-[132px] resize-y"
           />
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -209,7 +209,7 @@ export function CorporateEnquiryForm() {
               min={1}
               max={1000000}
               placeholder="e.g. 10"
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="cc-form-control"
             />
           </div>
           <div className="space-y-1">
@@ -259,7 +259,7 @@ export function CorporateEnquiryForm() {
             rows={3}
             maxLength={1000}
             placeholder="Any other requirements or specifications"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+            className="cc-form-control min-h-[112px] resize-y"
           />
         </div>
       </section>
@@ -271,7 +271,7 @@ export function CorporateEnquiryForm() {
           className="min-h-12 w-full rounded-xl bg-[#123653] text-sm font-extrabold shadow-sm transition-colors hover:bg-brand-800"
           disabled={isPending}
         >
-          Submit Enquiry
+          Send corporate enquiry
         </Button>
         <Link
           href="/corporate"
