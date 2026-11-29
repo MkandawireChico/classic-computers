@@ -5,7 +5,7 @@ import { getCategoryBySlug, normalizeShopCategorySlug } from "@/lib/data/categor
 import { searchShop } from "@/lib/data/products";
 import { getBrands } from "@/lib/data/brands";
 import { getCategories } from "@/lib/data/categories";
-import { ProductGrid } from "@/components/product/product-grid";
+import { ShopProductResults } from "@/components/storefront/shop-product-results";
 import { ShopFilters } from "@/components/storefront/shop-filters";
 import { SortSelect } from "@/components/storefront/sort-select";
 import { ShopSearch } from "@/components/storefront/shop-search";
@@ -15,18 +15,6 @@ import { CategoryInterestTracker } from "@/components/storefront/analytics-page-
 
 interface Params {
   category: string;
-}
-
-function categoryPageHref(categorySlug: string, searchParams: Record<string, string | string[] | undefined>, page: number): string {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(searchParams)) {
-    if (Array.isArray(value)) value.forEach((item) => params.append(key, item));
-    else if (typeof value === "string") params.set(key, value);
-  }
-  if (page <= 1) params.delete("page");
-  else params.set("page", String(page));
-  const query = params.toString();
-  return query ? `/shop/${categorySlug}?${query}` : `/shop/${categorySlug}`;
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -62,11 +50,24 @@ export default async function CategoryShopPage({
   if (!category) notFound();
   const categoryName = formatCategoryName(category.name);
 
+  if (searchParams.page !== undefined) {
+    const queryParams = new URLSearchParams();
+    for (const [key, value] of Object.entries(searchParams)) {
+      if (key === "page") continue;
+      if (Array.isArray(value)) value.forEach((item) => queryParams.append(key, item));
+      else if (typeof value === "string") queryParams.set(key, value);
+    }
+    const query = queryParams.toString();
+    redirect(query ? `/shop/${category.slug}?${query}` : `/shop/${category.slug}`);
+  }
+
   const filters = parseShopSearchParams(searchParams, { categorySlug: category.slug });
-  const [result, brands, categories] = await Promise.all([searchShop({ ...filters, page: filters.page ?? 1, pageSize: filters.pageSize ?? 24 }), getBrands(), getCategories()]);
+  const [result, brands, categories] = await Promise.all([
+    searchShop({ ...filters, page: 1, pageSize: 24 }),
+    getBrands(),
+    getCategories(),
+  ]);
   const hasActiveFilters = Boolean(filters.query || filters.brandSlugs?.length || filters.minPrice !== undefined || filters.maxPrice !== undefined || filters.availableOnly);
-  const requestedPage = typeof searchParams.page === "string" ? Number(searchParams.page) : undefined;
-  if (searchParams.page !== undefined && requestedPage !== result.page) redirect(categoryPageHref(category.slug, searchParams, result.page));
 
   return (
     <main className="min-h-screen bg-surface-muted">
@@ -99,7 +100,7 @@ export default async function CategoryShopPage({
               </p>
               <p className="mt-1 text-xs leading-5 text-slate-500">
                 {result.total > 0
-                  ? `Showing ${((result.page - 1) * result.pageSize) + 1}–${Math.min(result.page * result.pageSize, result.total)} · Prices in MWK, excluding VAT and PPDA`
+                  ? "Browse this category and load more products without leaving the page."
                   : "Prices in MWK, excluding VAT and PPDA"}
               </p>
             </div>
@@ -107,7 +108,7 @@ export default async function CategoryShopPage({
           </div>
 
           {result.items.length > 0 ? (
-            <ProductGrid products={result.items} mode="catalog" searchResults={Boolean(filters.query)} />
+            <ShopProductResults initialProducts={result.items} total={result.total} filters={filters} />
           ) : (
             <div className="rounded-3xl border border-dashed border-surface-border bg-white px-6 py-14 text-center sm:px-10">
               <h2 className="text-lg font-bold text-navy-950">
@@ -123,16 +124,7 @@ export default async function CategoryShopPage({
             </div>
           )}
 
-          {result.total > result.pageSize ? (
-            <nav aria-label="Category catalogue pages" className="mt-8 flex flex-col gap-3 rounded-2xl border border-surface-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs font-medium text-slate-500">Showing {((result.page - 1) * result.pageSize) + 1}–{Math.min(result.page * result.pageSize, result.total)} of {result.total} products</p>
-              <div className="flex items-center justify-between gap-2 sm:justify-end">
-                {result.page > 1 ? <Link href={categoryPageHref(category.slug, searchParams, result.page - 1)} rel="prev" className="inline-flex min-h-10 items-center rounded-lg border border-surface-border px-3 text-sm font-semibold text-navy-800 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Previous</Link> : <span aria-disabled="true" className="inline-flex min-h-10 items-center rounded-lg border border-surface-border px-3 text-sm font-semibold text-slate-300">Previous</span>}
-                <span aria-current="page" className="px-2 text-xs font-semibold tabular-nums text-slate-600">Page {result.page} of {Math.ceil(result.total / result.pageSize)}</span>
-                {result.page < Math.ceil(result.total / result.pageSize) ? <Link href={categoryPageHref(category.slug, searchParams, result.page + 1)} rel="next" className="inline-flex min-h-10 items-center rounded-lg bg-navy-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Next</Link> : <span aria-disabled="true" className="inline-flex min-h-10 items-center rounded-lg border border-surface-border px-4 text-sm font-semibold text-slate-300">Next</span>}
-              </div>
-            </nav>
-          ) : null}
+
 
         </section>
       </div>
