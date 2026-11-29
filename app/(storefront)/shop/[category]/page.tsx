@@ -78,12 +78,16 @@ export default async function CategoryShopPage({
         <span aria-hidden="true" className="mx-2 text-slate-300">/</span>
         <span aria-current="page" className="text-navy-800">{categoryName}</span>
       </nav>
-      <header className="rounded-2xl bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 px-5 py-7 text-white shadow-elevated sm:rounded-3xl sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300">Browse by category</p>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{categoryName}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Explore available {categoryName.toLowerCase()} from Classic Computers, Blantyre.</p>
-        <div className="mt-5 max-w-xl border border-white/20 bg-white p-2 text-navy-950 shadow-sm">
+      <header className="grid gap-7 border-b border-slate-200 pb-8 sm:pb-10 lg:grid-cols-[1fr_0.82fr] lg:items-end lg:gap-12">
+        <div>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-brand-800">Classic Computers · Product category</p>
+          <h1 className="mt-4 text-[clamp(2.65rem,5vw,4.6rem)] font-bold leading-[0.98] tracking-[-0.065em] text-navy-950">{categoryName}</h1>
+          <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">Explore available {categoryName.toLowerCase()} from Classic Computers. Compare options, review product details and check availability.</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_14px_40px_-30px_rgba(9,20,38,0.35)] sm:p-4">
+          <p className="mb-3 px-1 text-sm font-bold text-navy-950">Search this catalogue</p>
           <ShopSearch initialQuery={filters.query ?? ""} />
+          <p className="mt-3 px-1 text-xs leading-5 text-slate-500">Search by product name, brand or SKU.</p>
         </div>
       </header>
 
@@ -101,7 +105,7 @@ export default async function CategoryShopPage({
               <p className="mt-1 text-xs leading-5 text-slate-500">
                 {result.total > 0
                   ? "Browse this category and load more products without leaving the page."
-                  : "Prices in MWK, excluding VAT and PPDA"}
+                  : "Try a different search or adjust your filters."}
               </p>
             </div>
             <div className="w-full border-t border-slate-100 pt-3 sm:w-auto sm:border-0 sm:pt-0"><SortSelect /></div>
