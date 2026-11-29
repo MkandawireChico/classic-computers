@@ -72,7 +72,7 @@ export function RepairTrackingForm() {
             disabled={isPending}
             onChange={(event) => setTicketNumber(event.target.value)}
             placeholder="REP-2026-000001"
-            className="min-h-12 w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="cc-form-control"
           />
         </div>
         <div className="space-y-1.5">
@@ -91,7 +91,7 @@ export function RepairTrackingForm() {
             disabled={isPending}
             onChange={(event) => setTrackingToken(event.target.value)}
             placeholder="Enter the tracking code from your confirmation"
-            className="min-h-12 w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="cc-form-control"
           />
         </div>
         <p className="text-xs leading-5 text-navy-500">
