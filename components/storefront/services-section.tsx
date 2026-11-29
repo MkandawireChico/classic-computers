@@ -41,44 +41,42 @@ export async function ServicesSection() {
   const mediaByPlacement = { rental: rentalMedia, repair: repairMedia };
 
   return (
-    <section aria-labelledby="services-heading" className="bg-surface-muted">
-      <div className="section-shell py-14 sm:py-20 lg:py-24">
-        <div className="mb-8 grid gap-4 border-b border-slate-300 pb-7 sm:mb-12 sm:pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
+    <section aria-labelledby="services-heading" className="overflow-hidden bg-[#f5f8fc]">
+      <div className="section-shell py-14 sm:py-18 lg:py-24">
+        <div className="mb-9 grid gap-5 border-b border-slate-200 pb-8 sm:mb-12 sm:pb-10 lg:grid-cols-[1fr_0.7fr] lg:items-end">
           <div>
-            <p className="section-kicker">More services</p>
-            <h2 id="services-heading" className="section-heading mt-4 max-w-2xl">
-              Rentals, repairs and <span className="block text-brand-700">student deals.</span>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">Support beyond the sale</p>
+            <h2 id="services-heading" className="mt-4 max-w-2xl text-[clamp(2.3rem,4vw,3.7rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
+              More ways we help you work.
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-7 text-slate-600 sm:text-base">Need equipment temporarily, a repair, or a student offer? Start here.</p>
+          <p className="max-w-md text-sm leading-7 text-slate-600 sm:text-base">
+            Equipment is only part of the job. Get in touch about rentals, technical support and student offers.
+          </p>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
           {SERVICES.map((service) => {
             const media = service.placement ? mediaByPlacement[service.placement] : [];
             return (
-              <Link key={service.href} href={service.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
-                {media.length > 0 ? (
-                  <div className="grid aspect-[16/7] grid-cols-2 gap-1 overflow-hidden bg-slate-100">
-                    {media.slice(0, 2).map((item, index) => (
-                      <div key={item.id} className={"relative min-w-0 overflow-hidden " + (index === 0 && media.length === 1 ? "col-span-2" : "")}>
-                        <Image src={getPublicStorageUrl("site-media", item.storage_path)} alt={item.alt_text} fill sizes="(max-width: 1023px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex aspect-[16/7] items-center justify-center bg-gradient-to-br from-navy-950 to-brand-800 text-white">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10">{service.icon}</span>
-                  </div>
-                )}
+              <Link key={service.href} href={service.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_50px_-34px_rgba(9,20,38,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+                <div className="relative aspect-[16/9] overflow-hidden bg-navy-950">
+                  {media.length > 0 ? (
+                    <Image src={getPublicStorageUrl("site-media", media[0].storage_path)} alt={media[0].alt_text} fill sizes="(max-width: 1023px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.045]" />
+                  ) : (
+                    <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_70%_20%,rgba(59,181,242,0.4),transparent_38%),linear-gradient(145deg,#192b43,#091426)] text-white">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10">{service.icon}</span>
+                    </div>
+                  )}
+                  <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-navy-950/55 px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] text-white backdrop-blur">{service.number}</span>
+                </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-slate-400">{service.number}</span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-800 transition-colors group-hover:bg-brand-700 group-hover:text-white">{service.icon}</span>
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-xl font-bold tracking-[-0.035em] text-navy-950">{service.title}</h3>
+                    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-sm text-brand-800 transition-all group-hover:border-brand-700 group-hover:bg-brand-700 group-hover:text-white">↗</span>
                   </div>
-                  <h3 className="mt-5 text-xl font-bold text-navy-950">{service.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{service.description}</p>
-                  <span className="cc-text-link mt-5 inline-flex w-fit items-center gap-2 text-sm">{service.action} <span aria-hidden="true">↗</span></span>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{service.description}</p>
+                  <span className="mt-6 inline-flex w-fit items-center gap-2 border-b border-brand-300 pb-1 text-sm font-bold text-brand-800 transition-colors group-hover:border-brand-800 group-hover:text-navy-950">{service.action}</span>
                 </div>
               </Link>
             );
