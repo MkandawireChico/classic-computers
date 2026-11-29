@@ -73,6 +73,7 @@ export async function submitCorporateEnquiry(
     contact_person: d.contactPerson,
     phone: d.phone,
     email: d.email,
+    preferred_contact_method: d.preferredContactMethod,
     products_required: d.productsRequired || null,
     quantity: d.quantity || null,
     budget: d.budget || null,
