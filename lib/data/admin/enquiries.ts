@@ -85,7 +85,7 @@ export async function getCorporateEnquiryById(id: string): Promise<AdminCorporat
   const supabase = createClient();
   const { data, error } = await (supabase.from("corporate_enquiries") as any)
     .select(
-      "id, organisation_name, contact_person, phone, email, products_required, quantity, budget, delivery_location, additional_requirements, status, internal_notes, created_at",
+      "id, organisation_name, contact_person, phone, email, preferred_contact_method, products_required, quantity, budget, delivery_location, additional_requirements, status, internal_notes, created_at",
     )
     .eq("id", id)
     .maybeSingle();
