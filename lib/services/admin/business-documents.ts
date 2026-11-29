@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/server-admin";
 import { requirePermission, AuthorizationError, getMyPermissions } from "@/lib/auth/permissions";
 import { calculateDocumentPricing } from "@/lib/documents/pricing";
 import type { ServiceResult } from "@/lib/services/admin/repairs";
@@ -228,9 +229,65 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
   if (d.discountAmount > 0 && d.discountReason.length < 3) {
     return { success: false, error: "A reason is required for every discount." };
   }
+
+  let quotationLines = d.lines;
+  if (d.sourceType === "order") {
+    const catalogueLines = d.lines.filter((line) => line.productId);
+    if (catalogueLines.length) {
+      const admin = createAdminClient();
+      const productIds = [...new Set(catalogueLines.map((line) => line.productId as string))];
+      const variantIds = [...new Set(catalogueLines.map((line) => line.variantId).filter((id): id is string => Boolean(id)))];
+      const [{ data: products, error: productError }, { data: variants, error: variantError }, { data: stockRows, error: stockError }] = await Promise.all([
+        (admin.from("products") as any).select("id,status,base_price,sale_price").in("id", productIds),
+        variantIds.length
+          ? (admin.from("product_variants") as any).select("id,product_id,status,price,sale_price").in("id", variantIds)
+          : Promise.resolve({ data: [], error: null }),
+        (admin.from("inventory") as any).select("product_id,variant_id,quantity_on_hand,quantity_reserved,status").in("product_id", productIds),
+      ]);
+      if (productError || variantError || stockError) {
+        console.error("Corporate quotation stock validation failed:", productError?.message, variantError?.message, stockError?.message);
+        return { success: false, error: "Stock availability could not be confirmed. Refresh and try again." };
+      }
+
+      quotationLines = d.lines.map((line) => {
+        if (!line.productId) return line;
+        const product = (products ?? []).find((row: any) => row.id === line.productId);
+        if (!product || product.status !== "published") {
+          throw new Error("A selected catalogue product is no longer available. Refresh the quotation.");
+        }
+        const variant = line.variantId
+          ? (variants ?? []).find((row: any) => row.id === line.variantId && row.product_id === line.productId)
+          : null;
+        if (line.variantId && (!variant || variant.status !== "active")) {
+          throw new Error("A selected product configuration is no longer available. Refresh the quotation.");
+        }
+        if (!line.variantId && (variants ?? []).some((row: any) => row.product_id === line.productId && row.status === "active")) {
+          throw new Error("Select an active configuration for each product with options.");
+        }
+        const currentPrice = Number(variant
+          ? (variant.sale_price ?? variant.price)
+          : (product.sale_price ?? product.base_price));
+        if (Math.abs(currentPrice - line.unitPrice) > 0.01) {
+          throw new Error("A catalogue price has changed. Refresh the quotation before issuing it.");
+        }
+        if (!Number.isInteger(line.quantity)) {
+          throw new Error("Catalogue product quantities must be whole numbers.");
+        }
+        const stock = (stockRows ?? []).find((row: any) =>
+          row.product_id === line.productId && (row.variant_id ?? null) === (line.variantId ?? null)
+        );
+        const available = stock ? Number(stock.quantity_on_hand) - Number(stock.quantity_reserved) : 0;
+        if (!stock || ["discontinued", "coming_soon"].includes(stock.status) || available < line.quantity) {
+          throw new Error(`Insufficient available stock for ${line.description}. Available: ${Math.max(0, available)}.`);
+        }
+        return { ...line, unitPrice: currentPrice };
+      });
+    }
+  }
+
   let pricing;
   try {
-    pricing = calculateDocumentPricing({ lines: d.lines, discountAmount: d.discountAmount, vatRate: 17.5, ppdaRate: 1 });
+    pricing = calculateDocumentPricing({ lines: quotationLines, discountAmount: d.discountAmount, vatRate: 17.5, ppdaRate: 1 });
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : "Invalid quotation values." };
   }
@@ -264,7 +321,7 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
     return { success: false, error: "Could not create the quotation. Check the document migration and customer details." };
   }
 
-  const rows = d.lines.map((line, index) => ({
+  const rows = quotationLines.map((line, index) => {
     document_id: document.id,
     description: line.description,
     quantity: line.quantity,
@@ -273,7 +330,7 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
     sort_order: index,
     product_id: line.productId || null,
     variant_id: line.variantId || null,
-  }));
+  }; });
   const { error: lineError } = await ((supabase as any).from("business_document_items") as any).insert(rows);
   if (lineError) {
     console.error("createBusinessQuotation line insert failed:", lineError.message);
