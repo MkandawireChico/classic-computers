@@ -31,7 +31,7 @@ export function ProductGrid({
 
   return (
     <div className={mode === "catalog"
-      ? "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 xl:gap-6"
+      ? "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 xl:gap-5 2xl:grid-cols-4 2xl:gap-5"
       : "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-4 2xl:gap-6"} aria-label="Product results">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} variant={mode} searchResult={searchResults} />
