@@ -19,6 +19,7 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [newCat, setNewCat] = useState({ name: "", slug: "", parentId: "" });
   const [edits, setEdits] = useState<Record<string, { name: string; slug: string; displayOrder: number }>>({});
 
@@ -120,9 +121,17 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
                     <button type="button" disabled={isPending} onClick={() => handleSave(cat)} className="rounded px-1 py-1 text-xs font-medium text-brand-700 underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50">
                       Save
                     </button>
-                    <button type="button" disabled={isPending} onClick={() => handleDelete(cat.id)} className="rounded px-1 py-1 text-xs font-medium text-status-danger underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger/40 disabled:cursor-not-allowed disabled:opacity-50">
-                      Delete
-                    </button>
+                    {deleteId === cat.id ? (
+                      <span className="inline-flex items-center gap-2 rounded-lg bg-rose-50 px-2 py-1.5 text-xs text-rose-900">
+                        <span>Delete this category?</span>
+                        <button type="button" disabled={isPending} onClick={() => handleDelete(cat.id)} className="font-bold underline underline-offset-2 disabled:opacity-50">Confirm</button>
+                        <button type="button" disabled={isPending} onClick={() => setDeleteId(null)} className="font-semibold underline underline-offset-2">Cancel</button>
+                      </span>
+                    ) : (
+                      <button type="button" disabled={isPending} onClick={() => setDeleteId(cat.id)} className="rounded px-1 py-1 text-xs font-medium text-status-danger underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger/40 disabled:cursor-not-allowed disabled:opacity-50">
+                        Delete
+                      </button>
+                    )}
                   </td>
                 </tr>
               );
@@ -131,20 +140,22 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
         </table>
       </div>
 
-      <form onSubmit={handleCreate} className="flex max-w-lg flex-wrap items-end gap-2">
+      <form onSubmit={handleCreate} className="cc-form-section space-y-4">
+        <div><h3 className="text-base font-bold text-navy-950">Add a category</h3><p className="mt-1 text-sm text-slate-500">Organise products into clear catalogue groups. Choose a parent category when creating a subcategory.</p></div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="min-w-0 space-y-1">
-          <label htmlFor="new-category-name" className="text-xs font-medium text-gray-700">Name</label>
+          <label htmlFor="new-category-name" className="cc-form-label">Category name</label>
           <input
             id="new-category-name"
             required
             disabled={isPending}
             value={newCat.name}
             onChange={(e) => setNewCat((v) => ({ ...v, name: e.target.value, slug: v.slug || slugify(e.target.value) }))}
-            className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
         <div className="min-w-0 space-y-1">
-          <label htmlFor="new-category-slug" className="text-xs font-medium text-gray-700">Slug</label>
+          <label htmlFor="new-category-slug" className="cc-form-label">URL slug</label>
           <input
             id="new-category-slug"
             disabled={isPending}
@@ -153,9 +164,10 @@ export function CategoriesManager({ categories }: { categories: CategorySummary[
             className="h-10 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
           />
         </div>
-        <Button type="submit" size="sm" isLoading={isPending}>
+        <Button type="submit" isLoading={isPending} disabled={isPending || !newCat.name.trim()} className="min-h-12 w-full">
           Add category
         </Button>
+        </div>
       </form>
     </div>
   );
