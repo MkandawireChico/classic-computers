@@ -50,7 +50,7 @@ export function ProfileForm({
   const [state, formAction] = useFormState(updateProfile, initialState);
 
   return (
-    <form action={formAction} className="mt-5 max-w-xl space-y-5">
+    <form action={formAction} className="mt-5 max-w-2xl space-y-6">
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       {state.success ? <div role="status" aria-live="polite"><Alert variant="success">Profile updated successfully.</Alert></div> : null}
       <ProfileFields initialFullName={initialFullName} initialPhone={initialPhone} />
