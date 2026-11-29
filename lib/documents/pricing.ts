@@ -33,8 +33,8 @@ export function calculateDocumentPricing(input: DocumentPricingInput): DocumentP
   if (!Number.isFinite(discountAmount) || discountAmount < 0 || discountAmount > subtotal) {
     throw new Error("Discount must be between zero and the selling subtotal.");
   }
-  const taxableAmount = roundMoney(subtotal - discountAmount);
-  const grandTotal = taxableAmount;
+  const subtotalAfterDiscount = roundMoney(subtotal - discountAmount);
+  const grandTotal = subtotalAfterDiscount;
 
   return { subtotal, discountAmount, grandTotal };
 }
