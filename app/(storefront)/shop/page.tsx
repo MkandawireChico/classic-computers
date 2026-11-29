@@ -13,7 +13,7 @@ import { formatCategoryName } from "@/lib/format/category";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description: "Browse the products currently listed by Classic Computers LLC in Blantyre.",
+  description: "Browse computers and ICT equipment from Classic Computers in Malawi.",
 };
 
 export default async function ShopPage({
@@ -41,79 +41,90 @@ export default async function ShopPage({
   const hasActiveFilters = Boolean(
     filters.query || filters.brandSlugs?.length || filters.minPrice !== undefined || filters.maxPrice !== undefined || filters.availableOnly,
   );
+  const topCategories = categories.filter((category) => category.parent_id === null);
 
   return (
-    <main className="min-h-screen bg-surface-muted">
-      <div className="section-shell py-6 sm:py-9 lg:py-11">
-        <nav aria-label="Breadcrumb" className="mb-5 text-xs font-medium text-slate-500">
+    <main className="min-h-screen bg-[#f6f8fb]">
+      <div className="section-shell pb-16 pt-6 sm:pb-20 sm:pt-8 lg:pb-24">
+        <nav aria-label="Breadcrumb" className="mb-8 text-xs font-medium text-slate-500">
           <Link href="/" className="rounded-sm hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Home</Link>
           <span aria-hidden="true" className="mx-2 text-slate-300">/</span>
-          <span aria-current="page" className="text-navy-800">Shop</span>
+          <span aria-current="page" className="text-navy-900">Shop</span>
         </nav>
 
-        <header className="rounded-2xl border border-surface-border bg-white px-5 py-7 shadow-sm sm:px-8 sm:py-9">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-brand-700">Classic Computers catalogue</p>
-          <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <h1 className="text-3xl font-extrabold tracking-[-0.045em] text-navy-950 sm:text-4xl">Shop computers and ICT equipment.</h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
-                Compare products, check availability and find equipment for home, study or work.
-              </p>
-            </div>
-            <div className="w-full max-w-xl border border-surface-border bg-surface-muted p-2">
-              <ShopSearch initialQuery={filters.query ?? ""} />
-            </div>
+        <header className="grid gap-7 border-b border-slate-200 pb-8 sm:pb-10 lg:grid-cols-[1fr_0.82fr] lg:items-end lg:gap-12">
+          <div>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-brand-800">Classic Computers · Product catalogue</p>
+            <h1 className="mt-4 max-w-3xl text-[clamp(2.65rem,5vw,4.6rem)] font-bold leading-[0.98] tracking-[-0.065em] text-navy-950">
+              Find the right technology for the work ahead.
+            </h1>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
+              Browse computers, accessories and ICT equipment. Compare available options, check product details and choose what suits your needs.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_14px_40px_-30px_rgba(9,20,38,0.35)] sm:p-4">
+            <p className="mb-3 px-1 text-sm font-bold text-navy-950">What are you looking for?</p>
+            <ShopSearch initialQuery={filters.query ?? ""} />
+            <p className="mt-3 px-1 text-xs leading-5 text-slate-500">Search by product name, brand or SKU.</p>
           </div>
         </header>
 
-        {categories.length > 0 ? (
-          <section aria-labelledby="shop-category-heading" className="mt-6 rounded-2xl border border-surface-border bg-white px-4 py-4 shadow-sm sm:px-5">
-            <div className="mb-3 flex items-center justify-between gap-3">
+        {topCategories.length > 0 ? (
+          <section aria-labelledby="shop-category-heading" className="border-b border-slate-200 py-6 sm:py-7">
+            <div className="mb-4 flex items-end justify-between gap-3">
               <div>
-                <h2 id="shop-category-heading" className="text-sm font-bold text-navy-950">Browse by category</h2>
-                <p className="mt-1 text-xs leading-5 text-slate-500">Find equipment by the type of product you need.</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Browse the range</p>
+                <h2 id="shop-category-heading" className="mt-1 text-lg font-bold tracking-tight text-navy-950">Shop by category</h2>
               </div>
-              <span className="hidden text-xs font-medium text-slate-400 sm:inline">{categories.length} categories</span>
+              <span className="text-xs font-medium text-slate-400">{topCategories.length} categories</span>
             </div>
             <nav aria-label="Product categories" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-              {categories.map((category) => (
+              {topCategories.map((category) => (
                 <Link
                   key={category.id}
                   href={`/shop/${category.slug}`}
-                  className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-surface-border bg-surface-muted px-4 text-sm font-semibold text-navy-800 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                  className="group inline-flex min-h-11 shrink-0 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-navy-800 transition-all hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                 >
                   {formatCategoryName(category.name)}
+                  <span aria-hidden="true" className="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-700">↗</span>
                 </Link>
               ))}
             </nav>
           </section>
         ) : null}
 
-        <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-7 xl:gap-9">
-          <aside aria-label="Shop filters" className="h-fit rounded-2xl border border-surface-border bg-white p-4 shadow-sm lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:p-5">
+        <div className="flex flex-col gap-3 border-b border-slate-200 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-slate-600">
+            Buying for a business, school or organisation?{" "}
+            <Link href="/corporate" className="font-bold text-brand-800 underline decoration-brand-300 underline-offset-4 hover:text-navy-950">Explore corporate supply</Link>
+          </p>
+          <span className="text-xs text-slate-500">Local product support from Classic Computers</span>
+        </div>
+
+        <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-8 xl:gap-10">
+          <aside aria-label="Shop filters" className="h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_28px_-24px_rgba(9,20,38,0.35)] lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:p-5">
             <ShopFilters brands={brands} categories={categories} />
           </aside>
 
           <section aria-label="Products" className="min-w-0">
-            <div className="mb-5 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-surface-border bg-white px-4 py-3.5 shadow-sm sm:flex-row sm:items-center lg:px-5">
+            <div className="mb-5 flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-sm font-semibold text-navy-950" aria-live="polite" aria-atomic="true">
-                  {result.total === 0 ? "No matching products" : `${result.total} product${result.total === 1 ? "" : "s"} found`}
-                </p>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  {result.total > 0
-                    ? "Browse the catalogue and load more products without leaving this page."
-                    : "Prices in MWK, excluding VAT and PPDA"}
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">The catalogue</p>
+                <h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950" aria-live="polite" aria-atomic="true">
+                  {result.total === 0 ? "No matching products" : `${result.total} product${result.total === 1 ? "" : "s"}`}
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  {result.total > 0 ? "Select a product to view specifications, pricing and availability." : "Try a different search or adjust your filters."}
                 </p>
               </div>
-              <div className="w-full border-t border-slate-100 pt-3 sm:w-auto sm:border-0 sm:pt-0"><SortSelect /></div>
+              <div className="w-full sm:w-auto"><SortSelect /></div>
             </div>
 
             {result.items.length > 0 ? (
               <ShopProductResults initialProducts={result.items} total={result.total} filters={filters} />
             ) : (
-              <div className="rounded-3xl border border-dashed border-surface-border bg-white px-6 py-14 text-center sm:px-10">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-muted text-slate-500">
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center sm:px-10">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-slate-400">
                   <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="13" rx="2" />
                     <path d="M8 21h8M12 17v4" strokeLinecap="round" />
@@ -134,15 +145,12 @@ export default async function ShopPage({
                       Clear search and filters
                     </Link>
                   ) : null}
-                  <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-surface-border bg-white px-5 text-sm font-semibold text-navy-950 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+                  <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-navy-950 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                     Contact the team
                   </Link>
                 </div>
               </div>
             )}
-
-
-
           </section>
         </div>
       </div>
