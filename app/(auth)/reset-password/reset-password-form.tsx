@@ -70,7 +70,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
     <form onSubmit={handleSubmit} className="cc-form-section space-y-5">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       <div className="space-y-1">
-        <label htmlFor="email" className="text-sm font-medium text-navy-800">
+        <label htmlFor="email" className="cc-form-label">
           Email
         </label>
         <input
