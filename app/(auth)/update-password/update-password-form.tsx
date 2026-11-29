@@ -51,7 +51,7 @@ export function UpdatePasswordForm() {
           autoComplete="new-password"
           required
           minLength={8}
-          className="w-full h-11 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+          className="cc-form-control"
         />
       </div>
       <div className="space-y-1">
@@ -65,7 +65,7 @@ export function UpdatePasswordForm() {
           autoComplete="new-password"
           required
           minLength={8}
-          className="w-full h-11 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+          className="cc-form-control"
         />
       </div>
       <SubmitButton />
