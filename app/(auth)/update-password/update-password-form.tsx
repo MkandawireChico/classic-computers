@@ -41,7 +41,7 @@ export function UpdatePasswordForm() {
     <form action={formAction} className="cc-form-section space-y-5">
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       <div className="space-y-1">
-        <label htmlFor="password" className="text-sm font-medium text-navy-800">
+        <label htmlFor="password" className="cc-form-label">
           New password
         </label>
         <input
