@@ -249,7 +249,8 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
         return { success: false, error: "Stock availability could not be confirmed. Refresh and try again." };
       }
 
-      quotationLines = d.lines.map((line) => {
+      try {
+        quotationLines = d.lines.map((line) => {
         if (!line.productId) return line;
         const product = (products ?? []).find((row: any) => row.id === line.productId);
         if (!product || product.status !== "published") {
@@ -281,7 +282,10 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
           throw new Error(`Insufficient available stock for ${line.description}. Available: ${Math.max(0, available)}.`);
         }
         return { ...line, unitPrice: currentPrice };
-      });
+        });
+      } catch (error) {
+        return { success: false, error: error instanceof Error ? error.message : "Could not validate catalogue stock." };
+      }
     }
   }
 
@@ -321,7 +325,7 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
     return { success: false, error: "Could not create the quotation. Check the document migration and customer details." };
   }
 
-  const rows = quotationLines.map((line, index) => {
+  const rows = quotationLines.map((line, index) => ({
     document_id: document.id,
     description: line.description,
     quantity: line.quantity,
@@ -330,7 +334,7 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
     sort_order: index,
     product_id: line.productId || null,
     variant_id: line.variantId || null,
-  }; });
+  }));
   const { error: lineError } = await ((supabase as any).from("business_document_items") as any).insert(rows);
   if (lineError) {
     console.error("createBusinessQuotation line insert failed:", lineError.message);
