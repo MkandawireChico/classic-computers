@@ -110,8 +110,8 @@ export function PurchasePanel({
   }, [specifications, effectiveVariantId]);
 
   return (
-    <div className="space-y-5 sm:space-y-6">
-      <div aria-live="polite" aria-atomic="true" className="rounded-2xl border border-slate-200 bg-[#f8fafc] px-4 py-4 sm:px-5">
+    <div className="space-y-4 sm:space-y-5">
+      <div aria-live="polite" aria-atomic="true" className="rounded-2xl border border-slate-200 bg-[#f8fafc] px-4 py-3.5 sm:px-5">
         <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
           {hasVariants ? selectedVariant ? "Selected configuration price" : "Configuration pricing" : "Catalogue price"}
         </p>
@@ -141,7 +141,7 @@ export function PurchasePanel({
         )}
       </div>
 
-      <div className="border-b border-slate-100 pb-5">
+      <div className="border-b border-slate-100 pb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Availability</p>
           <StockBadge status={currentStatus} />
