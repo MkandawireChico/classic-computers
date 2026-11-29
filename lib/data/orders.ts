@@ -119,7 +119,7 @@ export async function getMyOrders(): Promise<OrderListItem[]> {
   for (const transaction of transactionResult.data ?? []) {
     const current = totals.get(transaction.order_id) ?? { paid: 0, refunded: 0 };
     if (transaction.transaction_type === "refund") current.refunded += Number(transaction.amount);
-    else current.paid += Number(transaction.amount);
+    if (transaction.transaction_type === "payment") current.paid += Number(transaction.amount);
     totals.set(transaction.order_id, current);
   }
 
