@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MALAWI_DISTRICTS_AND_CITIES } from "@/lib/locations/malawi";
 
 export const generalEnquirySchema = z
   .object({
@@ -31,6 +32,6 @@ export const corporateEnquirySchema = z.object({
   productsRequired: z.string().trim().min(5, "Describe the equipment or products you need").max(1000, "Product requirements must be 1,000 characters or fewer"),
   quantity: z.coerce.number().int().positive().max(1000000, "Quantity is too large").optional(),
   budget: z.coerce.number().finite().positive().max(1000000000000, "Budget is too large").optional(),
-  deliveryLocation: z.string().trim().max(200, "Delivery location must be 200 characters or fewer").optional(),
+  deliveryLocation: z.enum(MALAWI_DISTRICTS_AND_CITIES).optional(),
   additionalRequirements: z.string().trim().max(1000, "Additional requirements must be 1,000 characters or fewer").optional(),
 });
