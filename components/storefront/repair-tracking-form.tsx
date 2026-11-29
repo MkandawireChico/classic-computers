@@ -55,7 +55,7 @@ export function RepairTrackingForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-4 rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6">
+      <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-5 rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-[0_20px_55px_-35px_rgba(9,20,38,0.3)] sm:p-7">
         <div className="space-y-1.5">
           <label htmlFor="repair-ticket-number" className="text-sm font-semibold text-navy-800">
             Repair reference
