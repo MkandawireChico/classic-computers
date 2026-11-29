@@ -53,15 +53,15 @@ export function InventoryReconciliationForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-4 space-y-5 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 sm:p-6">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="mt-4 space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div>
-        <h3 className="text-sm font-semibold text-navy-950">Record a verified ledger correction</h3>
-        <p className="mt-1 text-xs leading-5 text-slate-600">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-800">Inventory audit</p>\n        <h3 className="mt-1 text-base font-bold text-navy-950">Record a verified ledger correction</h3>
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">
           This appends a correction to the immutable ledger so its net total matches the verified physical count. It does not change the physical stock quantity. Use only after a physical count and review of available records.
         </p>
       </div>
-      {error ? <p role="alert" className="text-sm text-status-danger">{error}</p> : null}
-      {success ? <p role="status" className="text-sm text-status-success">{success}</p> : null}
+      {error ? <p role="alert" aria-live="assertive" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</p> : null}
+      {success ? <p role="status" aria-live="polite" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{success}</p> : null}
       {confirmCorrection ? (
         <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4" role="group" aria-label="Confirm inventory ledger correction">
           <h4 className="text-sm font-bold text-amber-950">Confirm ledger correction of {difference > 0 ? "+" : ""}{difference} units?</h4>
@@ -88,7 +88,7 @@ export function InventoryReconciliationForm({
           placeholder="Describe the physical count, date, and records checked..."
           className="cc-form-control min-h-[112px] resize-y"
         />
-        <p className="text-xs text-slate-500">{note.trim().length}/500 characters. Minimum 10.</p>
+        <p className="text-xs text-slate-500">{note.trim().length}/500 characters. Minimum 10. Include the count date and records reviewed.</p>
       </div>
       <button
         type="submit"
