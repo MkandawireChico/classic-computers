@@ -26,12 +26,19 @@ export const generalEnquirySchema = z
 export const corporateEnquirySchema = z.object({
   organisationName: z.string().trim().min(2, "Organisation name is required").max(160, "Organisation name must be 160 characters or fewer"),
   contactPerson: z.string().trim().min(2, "Contact person is required").max(120, "Contact name must be 120 characters or fewer"),
-  phone: z.string().trim().min(6, "Phone is required").max(30, "Phone number must be 30 characters or fewer"),
-  email: z.string().trim().email("Enter a valid email").max(254, "Email address is too long"),
+  phone: z.string().trim().min(6, "Enter a valid phone number").max(30, "Phone number must be 30 characters or fewer").optional().or(z.literal("")),
+  email: z.string().trim().email("Enter a valid email").max(254, "Email address is too long").optional().or(z.literal("")),
   preferredContactMethod: z.enum(["email", "whatsapp"]).default("email"),
   productsRequired: z.string().trim().min(5, "Describe the equipment or products you need").max(4000, "Equipment schedule must be 4,000 characters or fewer"),
   quantity: z.coerce.number().int().positive().max(1000000, "Quantity is too large").optional(),
   budget: z.coerce.number().finite().positive().max(1000000000000, "Budget is too large").optional(),
   deliveryLocation: z.enum(MALAWI_DISTRICTS_AND_CITIES).optional(),
   additionalRequirements: z.string().trim().max(1000, "Additional requirements must be 1,000 characters or fewer").optional(),
+}).superRefine((data, context) => {
+  if (data.preferredContactMethod === "email" && !data.email) {
+    context.addIssue({ code: z.ZodIssueCode.custom, message: "Enter an email address for the selected response method.", path: ["email"] });
+  }
+  if (data.preferredContactMethod === "whatsapp" && !data.phone) {
+    context.addIssue({ code: z.ZodIssueCode.custom, message: "Enter a WhatsApp number for the selected response method.", path: ["phone"] });
+  }
 });
