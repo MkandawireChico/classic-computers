@@ -72,7 +72,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
         <label htmlFor="stock-movement-reason" className="text-xs font-medium text-gray-700">Reason</label>
         <select
           id="stock-movement-reason"
-          disabled={isPending}
+          disabled={isPending || confirmReduction}
           value={movementType}
           onChange={(e) => setMovementType(e.target.value)}
           className="cc-form-control"
@@ -88,7 +88,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
         <label htmlFor="stock-movement-quantity" className="text-xs font-medium text-gray-700">Change (+/-)</label>
         <input
           id="stock-movement-quantity"
-          disabled={isPending}
+          disabled={isPending || confirmReduction}
           type="number"
           inputMode="numeric"
           step="1"
@@ -103,7 +103,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
         <label htmlFor="stock-movement-note" className="text-xs font-medium text-gray-700">Note</label>
         <input
           id="stock-movement-note"
-          disabled={isPending}
+          disabled={isPending || confirmReduction}
           value={note}
           required
           placeholder="Reason for this stock change"
