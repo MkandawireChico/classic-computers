@@ -155,7 +155,7 @@ export function StudentVerificationForm() {
             name="document"
             type="file"
             accept="image/jpeg,image/png,application/pdf"
-            className="cc-form-control file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-800 hover:file:bg-brand-100""
+            className="cc-form-control file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-800 hover:file:bg-brand-100"
           />
           <p className="mt-2 text-xs text-slate-500">
             JPEG, PNG, or PDF. Max 5MB. Kept private — only reviewed by authorized staff.
