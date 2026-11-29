@@ -92,8 +92,8 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Your Information Section */}
-      <div className="space-y-5">
-        <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Your information</h3>
+      <div className="cc-form-section space-y-5">
+        <h3 className="text-lg font-bold tracking-tight text-navy-950">Your information</h3>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <label htmlFor="enquiry-name" className="cc-form-label">
