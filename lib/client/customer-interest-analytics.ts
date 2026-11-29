@@ -41,7 +41,7 @@ export interface InterestEventInput {
   categoryId?: string;
   searchTerm?: string;
   resultCount?: number;
-  paymentMethod?: "pay_at_shop" | "bank_transfer" | "mobile_money" | "cash_on_delivery";
+  paymentMethod?: "pay_at_shop" | "bank_transfer" | "mobile_money";
 }
 
 function hasAnalyticsConsent(): boolean {
