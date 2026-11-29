@@ -288,7 +288,7 @@ export function RentalBookingForm({
       <div className="cc-form-panel space-y-6">
         {currentStep === "equipment" && (
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Select equipment</h3>
+            <h3 className="text-xl font-bold tracking-tight text-navy-950">Select equipment</h3>
             <div className="space-y-1">
               <label htmlFor="rental-product" className="text-sm font-medium text-slate-700">
                 Product
@@ -550,7 +550,7 @@ export function RentalBookingForm({
         )}
 
         {/* Navigation */}
-        <div className="flex gap-3 pt-4">
+        <div className="cc-form-submit-bar flex gap-3">
           {adjustedStepIndex > 0 && (
             <Button
               type="button"
