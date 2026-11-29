@@ -26,7 +26,7 @@ export default async function NewBusinessQuotationPage({ searchParams }: { searc
       ? (supabase.from("customers") as any).select("id,profiles(full_name,phone)").order("created_at", { ascending: false }).limit(250)
       : Promise.resolve({ data: [] }),
     searchParams.enquiryId && /^[0-9a-f-]{36}$/i.test(searchParams.enquiryId)
-      ? (supabase.from("corporate_enquiries") as any).select("organisation_name,contact_person,phone,email,delivery_location,products_required,additional_requirements").eq("id", searchParams.enquiryId).maybeSingle()
+      ? (supabase.from("corporate_enquiries") as any).select("organisation_name,contact_person,phone,email,delivery_location,products_required,equipment_items,additional_requirements").eq("id", searchParams.enquiryId).maybeSingle()
       : Promise.resolve({ data: null }),
   ]);
 
@@ -77,9 +77,25 @@ export default async function NewBusinessQuotationPage({ searchParams }: { searc
       `Corporate enquiry contact: ${enquiry.contact_person}`,
       enquiry.products_required ? `Requested equipment: ${enquiry.products_required}` : "",
       enquiry.additional_requirements ? `Additional requirements: ${enquiry.additional_requirements}` : "",
-      "Stock is checked when this quotation is prepared. Items are not reserved until an order is confirmed.",
+      "Stock is checked again when the quotation is issued. Items are not reserved until an order is confirmed.",
     ].filter(Boolean).join("\n\n"),
   } : undefined;
+
+  const requestedItems = Array.isArray(enquiry?.equipment_items) ? enquiry.equipment_items : [];
+  const initialLines = requestedItems.map((requested: any) => {
+    const name = String(requested.item ?? "").trim().toLocaleLowerCase();
+    const candidates = productOptions.filter((option: any) => {
+      const product = (products ?? []).find((row: any) => row.id === option.productId);
+      const variant = (product?.product_variants ?? []).find((row: any) => row.id === option.variantId);
+      return [product?.name, product?.sku, variant?.name, variant?.sku].some((value) => String(value ?? "").trim().toLocaleLowerCase() === name);
+    });
+    const exact = candidates.length === 1 ? candidates[0] : null;
+    if (!exact || (exact.availableQuantity ?? 0) < Number(requested.quantity)) return null;
+    return { description: exact.description, quantity: Number(requested.quantity), unitPrice: exact.unitPrice, optionId: exact.id, productId: exact.productId, variantId: exact.variantId };
+  });
+  const matchedLines = initialLines.filter(Boolean);
+  const unmatchedItems = requestedItems.filter((_: any, index: number) => !initialLines[index]).map((item: any) => String(item.item));
+  const matchSummary = requestedItems.length ? { matched: matchedLines.length, total: requestedItems.length, unmatched: unmatchedItems } : undefined;
 
   const customers = (customerResult.data ?? []).map((customer: any) => ({
     id: customer.id,
@@ -90,7 +106,7 @@ export default async function NewBusinessQuotationPage({ searchParams }: { searc
   return (
     <div className="space-y-6">
       <AdminDetailHeader eyebrow="Commerce · Customer documents" title="New quotation" description="Prepare a product sales or equipment rental quotation. Catalogue prices remain VAT-exclusive." backHref="/admin/documents" backLabel="Back to documents" />
-      <BusinessQuotationBuilder products={productOptions} rentals={rentalOptions as any} customers={customers} allowSales={permissions.has("orders.write")} allowRentals={permissions.has("rentals.write")} initialCustomer={initialCustomer} corporateEnquiryId={enquiry ? searchParams.enquiryId : undefined} />
+      <BusinessQuotationBuilder products={productOptions} rentals={rentalOptions as any} customers={customers} allowSales={permissions.has("orders.write")} allowRentals={permissions.has("rentals.write")} initialCustomer={initialCustomer} corporateEnquiryId={enquiry ? searchParams.enquiryId : undefined} initialLines={matchedLines as any} matchSummary={matchSummary} />
     </div>
   );
 }
