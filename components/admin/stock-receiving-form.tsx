@@ -8,7 +8,7 @@ type InventoryOption = { id: string; label: string; sku: string; onHand: number;
 type SupplierOption = { id: string; name: string };
 type Line = { inventoryId: string; quantity: string; unitCost: string };
 
-const fieldClass = "min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60";
+const fieldClass = "cc-form-control";
 
 export function StockReceivingForm({ inventory, suppliers }: { inventory: InventoryOption[]; suppliers: SupplierOption[] }) {
   const router = useRouter();
