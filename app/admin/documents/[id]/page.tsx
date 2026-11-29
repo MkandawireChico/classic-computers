@@ -5,7 +5,8 @@ import { InvoiceTransactionControls } from "@/components/admin/invoice-transacti
 import { StaffQuotationDecisionControls } from "@/components/admin/staff-quotation-decision-controls";
 import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/format/money";
-import { PrintDocumentButton } from "@/components/admin/print-document-button";\nimport { SendBusinessDocumentEmailButton } from "@/components/admin/send-business-document-email-button";
+import { PrintDocumentButton } from "@/components/admin/print-document-button";
+import { SendBusinessDocumentEmailButton } from "@/components/admin/send-business-document-email-button";
 
 export default async function AdminBusinessDocumentPage({ params }: { params: { id: string } }) {
   const permissions = await getMyPermissions();
