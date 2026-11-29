@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
+import { MalawiLocationSelect } from "@/components/forms/malawi-location-select";
 import { createAddressAction } from "./actions";
 
 export function NewAddressForm() {
@@ -46,7 +47,7 @@ export function NewAddressForm() {
       <fieldset disabled={isPending} className="space-y-5 disabled:opacity-70">
       {/* Address Details */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <h3 className="text-sm font-semibold text-navy-950 sm:col-span-2">Address details</h3>
+        <div className="sm:col-span-2"><h3 className="text-lg font-bold tracking-tight text-navy-950">Delivery address</h3><p className="mt-1 text-sm text-slate-500">Select your district or city, then provide your specific area and street details.</p></div>
         <div className="space-y-1">
           <label htmlFor="label" className="text-sm font-medium text-navy-700">
             Label (optional)
@@ -89,14 +90,7 @@ export function NewAddressForm() {
           <label htmlFor="city" className="text-sm font-medium text-navy-700">
             City
           </label>
-          <input
-            id="city"
-            name="city"
-            required
-            autoComplete="address-level2"
-            maxLength={100}
-            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30"
-          />
+          <MalawiLocationSelect id="city" name="city" required autoComplete="address-level2" />
         </div>
       </div>
 
