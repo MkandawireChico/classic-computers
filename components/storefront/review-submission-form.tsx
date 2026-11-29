@@ -92,7 +92,7 @@ export function ReviewSubmissionForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-7">
+    <form onSubmit={handleSubmit} className="space-y-5">
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
@@ -106,7 +106,7 @@ export function ReviewSubmissionForm({
         </div>
       </div>
 
-      <fieldset className="space-y-2">
+      <fieldset className="cc-form-section space-y-3">
         <legend className="text-sm font-semibold text-navy-800">Rating <span className="text-rose-600">*</span></legend>
         <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((star) => (
@@ -129,7 +129,7 @@ export function ReviewSubmissionForm({
         <p className="text-xs text-slate-500">{rating ? `${rating} out of 5 stars` : "Choose a rating"}</p>
       </fieldset>
 
-      <div className="space-y-2">
+      <div className="cc-form-section space-y-3">
         <label htmlFor="review-title" className="text-sm font-semibold text-navy-800">Review title (optional)</label>
         <input
           id="review-title"
