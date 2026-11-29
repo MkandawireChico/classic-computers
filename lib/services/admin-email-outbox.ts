@@ -116,8 +116,15 @@ export async function findNotificationRequestId(
 }
 
 async function enrichOrderPayload(notification: OutboxRow): Promise<AdminEmailPayload> {
-  if (notification.request_type !== "order_placed") return notification.payload;
   const supabase = createAdminClient();
+  if (notification.request_type === "corporate_enquiry") {
+    const { data: enquiry } = await (supabase.from("corporate_enquiries") as any)
+      .select("supporting_document_name")
+      .eq("id", notification.request_id)
+      .maybeSingle();
+    return { ...notification.payload, supporting_document_name: enquiry?.supporting_document_name ?? "" };
+  }
+  if (notification.request_type !== "order_placed") return notification.payload;
   const [{ data: order }, { data: items }] = await Promise.all([
     (supabase.from("orders") as any)
       .select("id, order_number, total, currency, payment_method, payment_status, fulfillment_type, created_at")
