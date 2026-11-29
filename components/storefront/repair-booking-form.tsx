@@ -331,7 +331,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
             </div>
           </div>
 
-          <div className="flex justify-end">
+          <div className="cc-form-submit-bar flex justify-end">
             <Button
               type="button"
               onClick={nextStep}
@@ -395,7 +395,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
             </div>
           </div>
 
-          <div className="flex justify-between">
+          <div className="cc-form-submit-bar flex justify-between">
             <Button
               type="button"
               variant="outline"
