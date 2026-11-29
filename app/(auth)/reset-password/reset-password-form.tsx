@@ -67,7 +67,8 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="cc-form-section space-y-5">\n      <header><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account recovery</p><h2 className="mt-1 text-lg font-bold text-navy-950">Reset your password</h2><p className="mt-1 text-sm leading-6 text-slate-600">Enter the email address linked to your account. If an account exists, we will send a reset link.</p></header>
+    <form onSubmit={handleSubmit} className="cc-form-section space-y-5">
+      <header><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account recovery</p><h2 className="mt-1 text-lg font-bold text-navy-950">Reset your password</h2><p className="mt-1 text-sm leading-6 text-slate-600">Enter the email address linked to your account. If an account exists, we will send a reset link.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       <div className="space-y-1">
         <label htmlFor="email" className="cc-form-label">
