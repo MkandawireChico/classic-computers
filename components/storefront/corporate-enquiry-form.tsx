@@ -88,7 +88,8 @@ export function CorporateEnquiryForm() {
     <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-7">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
-      <fieldset disabled={isPending} className="space-y-6 disabled:opacity-70">\n      <section className="cc-form-section">
+      <fieldset disabled={isPending} className="space-y-6 disabled:opacity-70">
+      <section className="cc-form-section">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">01</p>
           <h3 className="mt-1 text-lg font-bold text-slate-950">Organisation information</h3>
@@ -264,7 +265,9 @@ export function CorporateEnquiryForm() {
         </div>
       </section>
 
-      </fieldset>\n\n      <div className="cc-form-submit-bar space-y-3">
+      </fieldset>
+
+      <div className="cc-form-submit-bar space-y-3">
         <Button
           type="submit"
           isLoading={isPending}
