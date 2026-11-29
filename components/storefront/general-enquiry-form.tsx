@@ -88,12 +88,12 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Customer support</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Send us an enquiry</h2><p className="mt-1 text-sm leading-6 text-slate-600">Choose the topic and tell us what you need. Provide a phone number or email address so our team has a way to respond.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Your Information Section */}
       <div className="cc-form-section space-y-5">
-        <h3 className="text-lg font-bold tracking-tight text-navy-950">Your information</h3>
+        <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">01 · Contact</p><h3 className="mt-1 text-base font-bold tracking-tight text-navy-950">Your information</h3></div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <label htmlFor="enquiry-name" className="cc-form-label">
@@ -146,7 +146,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
 
       {/* Enquiry Details Section */}
       <div className="cc-form-section space-y-5">
-        <h3 className="text-lg font-bold tracking-tight text-navy-950">Enquiry details</h3>
+        <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">02 · Message</p><h3 className="mt-1 text-base font-bold tracking-tight text-navy-950">Enquiry details</h3><p className="mt-1 text-sm text-slate-600">Select the closest topic and include enough detail for our team to assist.</p></div>
         <div className="space-y-2">
           <label htmlFor="enquiry-topic" className="cc-form-label">
             Enquiry topic
@@ -190,7 +190,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
         <Button
           type="submit"
           isLoading={isPending}
-          className="min-h-12 w-full rounded-2xl bg-brand-700 px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-brand-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-xl"
+          className="min-h-12 w-full rounded-xl bg-brand-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800"
           disabled={isPending}
         >
           Send Message
