@@ -68,7 +68,7 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5 rounded-2xl border border-surface-border bg-white p-4 shadow-sm sm:p-6">
+    <form onSubmit={submit} className="space-y-6 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_20px_55px_-35px_rgba(9,20,38,0.3)] sm:p-7">
       {error ? <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</div> : null}
       {success ? <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{success}</div> : null}
       <div className="grid gap-4 sm:grid-cols-2">
@@ -93,7 +93,7 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
         </div>
         {lines.map((line, index) => {
           const selected = inventory.find((item) => item.id === line.inventoryId);
-          return <div key={index} className="grid gap-3 rounded-xl border border-surface-border bg-surface-muted/40 p-3 sm:grid-cols-[minmax(0,2fr)_minmax(90px,0.7fr)_minmax(120px,1fr)_auto] sm:items-end">
+          return <div key={index} className="grid gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 sm:grid-cols-[minmax(0,2fr)_minmax(90px,0.7fr)_minmax(120px,1fr)_auto] sm:items-end">
             <label className="space-y-1"><span className="text-xs font-semibold text-slate-700">Product / variant</span>
               <select required value={line.inventoryId} onChange={(e) => updateLine(index, { inventoryId: e.target.value })} className={fieldClass}><option value="">Select inventory item</option>{inventory.map((item) => <option key={item.id} value={item.id}>{item.label} (on hand: {item.onHand})</option>)}</select>
               {selected ? <span className="block text-xs text-slate-500">SKU: {selected.sku || "Not recorded"} · Reserved: {selected.reserved}</span> : null}
