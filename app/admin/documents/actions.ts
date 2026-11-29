@@ -8,6 +8,10 @@ import { emailBusinessDocument } from "@/lib/services/admin/business-document-de
 
 export async function convertQuotationToInvoiceAction(quotationId: string) {
   const result = await convertAcceptedQuotationToInvoice({ quotationId });
+  if (result.success && result.invoiceId) {
+    const delivery = await emailBusinessDocument(result.invoiceId);
+    if (!delivery.success) console.info("Invoice email not sent automatically", { invoiceId: result.invoiceId });
+  }
   if (result.success) {
     revalidatePath(`/admin/documents/${quotationId}`);
     revalidatePath("/admin/documents");
@@ -72,9 +76,12 @@ export async function recordStaffQuotationDecision(documentId: string, decision:
 
 export async function createBusinessQuotationAction(input: unknown) {
   const result = await createBusinessQuotation(input);
-  if (result.success) {
-    revalidatePath("/admin/documents");
+  if (result.success && result.documentId) {
+    const delivery = await emailBusinessDocument(result.documentId);
+    if (!delivery.success) console.info("Quotation email not sent automatically", { documentId: result.documentId });
+    revalidatePath(`/admin/documents/${result.documentId}`);
   }
+  if (result.success) revalidatePath("/admin/documents");
   return result;
 }
 
