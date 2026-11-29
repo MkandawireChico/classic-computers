@@ -43,9 +43,7 @@ export function ProductCard({
               src={imageUrl}
               alt={product.primary_image?.alt_text?.trim() || product.name}
               fill
-              sizes={isCatalog
-                ? "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 38vw, 25vw"
-                : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"}
+              sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
               className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.025] sm:p-5"
             />
           ) : (
@@ -73,7 +71,7 @@ export function ProductCard({
               : null}
           </div>
 
-          <h3 className={"mt-2 min-h-[2.75rem] line-clamp-2 font-semibold leading-[1.4] text-navy-950 " + (isCatalog ? "text-[15px] sm:text-base" : "text-base")}>
+          <h3 className="mt-2 min-h-[2.75rem] line-clamp-2 text-base font-semibold leading-[1.4] text-navy-950">
             {product.name}
           </h3>
 
@@ -88,11 +86,11 @@ export function ProductCard({
                   <>
                     {onSale ? (
                       <>
-                        <span className={"break-words font-extrabold leading-tight text-brand-700 " + (isCatalog ? "text-lg sm:text-xl" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
+                        <span className="break-words text-xl font-extrabold leading-tight text-brand-700">{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
                         <span className="mt-1 text-xs font-medium text-slate-400 line-through">{formatMoney(product.regular_price)}</span>
                       </>
                     ) : (
-                      <span className={"break-words font-extrabold leading-tight text-navy-950 " + (isCatalog ? "text-lg sm:text-xl" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
+                      <span className="break-words text-xl font-extrabold leading-tight text-navy-950">{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
                     )}
                     {product.has_active_variants ? <span className="mt-1 text-[10px] font-medium text-slate-500">Price varies by option</span> : null}
                   </>
