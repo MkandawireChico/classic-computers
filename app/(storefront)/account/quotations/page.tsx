@@ -39,7 +39,7 @@ export default async function AccountQuotationsPage() {
             </Link>
           ))}
         </div>
-      )}
+      ) : null}
     </div>
   );
 }
