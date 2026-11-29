@@ -86,7 +86,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
       </div>
       <div className="cc-form-submit-bar"><Button type="submit" isLoading={loading} disabled={loading} className="w-full">
         {loading ? "Sending reset link..." : "Send reset link"}
-      </Button>
+      </Button></div>
     </form>
   );
 }
