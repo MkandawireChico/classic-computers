@@ -11,6 +11,7 @@ import { SortSelect } from "@/components/storefront/sort-select";
 import { ShopSearch } from "@/components/storefront/shop-search";
 import { parseShopSearchParams } from "@/lib/shop-params";
 import { formatCategoryName } from "@/lib/format/category";
+import { getCompareIdsReadOnly } from "@/lib/services/compare";
 import { CategoryInterestTracker } from "@/components/storefront/analytics-page-tracker";
 
 interface Params {
@@ -68,6 +69,7 @@ export default async function CategoryShopPage({
     getCategories(),
   ]);
   const hasActiveFilters = Boolean(filters.query || filters.brandSlugs?.length || filters.minPrice !== undefined || filters.maxPrice !== undefined || filters.availableOnly);
+  const compareCount = getCompareIdsReadOnly().length;
 
   return (
     <main className="min-h-screen bg-surface-muted">
@@ -108,7 +110,14 @@ export default async function CategoryShopPage({
                   : "Try a different search or adjust your filters."}
               </p>
             </div>
-            <div className="w-full border-t border-slate-100 pt-3 sm:w-auto sm:border-0 sm:pt-0"><SortSelect /></div>
+            <div className="flex w-full flex-col gap-3 border-t border-slate-100 pt-3 sm:w-auto sm:flex-row sm:items-center sm:border-0 sm:pt-0">
+              {compareCount > 0 ? (
+                <Link href="/compare" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-bold text-brand-800 transition-colors hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  Compare selected ({compareCount})
+                </Link>
+              ) : null}
+              <SortSelect />
+            </div>
           </div>
 
           {result.items.length > 0 ? (
