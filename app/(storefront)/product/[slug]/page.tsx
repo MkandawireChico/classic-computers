@@ -151,8 +151,8 @@ export default async function ProductPage({ params }: { params: Params }) {
       {/* eslint-disable-next-line react/no-danger */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
-      <div className="section-shell py-4 sm:py-7 lg:py-9">
-        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium sm:mb-7 sm:text-sm">
+      <div className="section-shell py-4 sm:py-6 lg:py-8">
+        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium sm:mb-5 sm:text-sm">
           <Link href="/shop" className="rounded px-1 font-semibold text-brand-700 transition-colors hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
             Shop
           </Link>
@@ -169,10 +169,10 @@ export default async function ProductPage({ params }: { params: Params }) {
         </nav>
 
         <ProductVariantProvider initialVariantId={schemaVariant?.id ?? null} availableVariantIds={activeSchemaVariants.map((variant) => variant.id)}>
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(360px,0.88fr)] lg:gap-8 xl:gap-10">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.12fr)_minmax(360px,0.88fr)] lg:gap-6 xl:gap-8">
           <div className="min-w-0">
-            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 shadow-[0_16px_48px_rgba(15,23,42,0.045)] sm:rounded-3xl sm:p-5">
-              <div className="mb-4 flex items-center justify-between gap-3 px-1">
+            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 shadow-[0_12px_36px_rgba(15,23,42,0.04)] sm:rounded-3xl sm:p-4">
+              <div className="mb-3 flex items-center justify-between gap-3 px-1">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Product images</p>
                 {product.condition !== "new" ? (
                   <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-600">
@@ -194,8 +194,8 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
 
           <div className="min-w-0 lg:self-start">
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_18px_55px_rgba(15,23,42,0.055)] sm:rounded-3xl sm:p-6 lg:sticky lg:top-28 lg:p-7">
-              <div className="mb-6">
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_14px_42px_rgba(15,23,42,0.05)] sm:rounded-3xl sm:p-5 lg:sticky lg:top-28 lg:p-6">
+              <div className="mb-5">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   {product.brand ? (
                     <span className="inline-flex rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-800">
@@ -208,7 +208,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                     </span>
                   ) : null}
                 </div>
-                <h1 className="break-words text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.035em] text-navy-950 sm:text-[2.35rem]">{product.name}</h1>
+                <h1 className="break-words text-[1.65rem] font-extrabold leading-[1.12] tracking-[-0.035em] text-navy-950 sm:text-[2.15rem]">{product.name}</h1>
                 {ratingSummary.count > 0 ? (
                   <a
                     href="#customer-reviews"
@@ -252,7 +252,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
         </div>
 
-        <nav aria-label="On this page" className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white px-4 py-3 shadow-sm">
+        <nav aria-label="On this page" className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white px-4 py-3 shadow-sm">
             <span className="mr-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">On this page</span>
             {product.description ? <a href="#product-description" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Overview</a> : null}
             {product.specifications.length > 0 ? <a href="#product-specifications" className="rounded-full bg-surface-muted px-3 py-1.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Specifications</a> : null}
@@ -261,7 +261,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         </nav>
 
         {product.description ? (
-          <section id="product-description" className="mt-7 scroll-mt-28 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_12px_38px_rgba(15,23,42,0.035)] sm:mt-9 sm:rounded-3xl sm:p-7 lg:p-8">
+          <section id="product-description" className="mt-6 scroll-mt-28 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_30px_rgba(15,23,42,0.03)] sm:mt-7 sm:rounded-3xl sm:p-6 lg:p-7">
             <div className="mb-4 flex items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-brand-600" />
               <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">Description</h2>
@@ -271,7 +271,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         ) : null}
 
         {product.specifications.length > 0 ? (
-          <section id="product-specifications" className="mt-7 scroll-mt-28 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_12px_38px_rgba(15,23,42,0.035)] sm:mt-9 sm:rounded-3xl sm:p-7 lg:p-8">
+          <section id="product-specifications" className="mt-6 scroll-mt-28 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_30px_rgba(15,23,42,0.03)] sm:mt-7 sm:rounded-3xl sm:p-6 lg:p-7">
             <div className="mb-4 flex items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-brand-500" />
               <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">Specifications</h2>
@@ -281,7 +281,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         ) : null}
 
         {ratingSummary.count > 0 ? (
-        <section id="customer-reviews" aria-labelledby="customer-reviews-heading" className="mt-8 scroll-mt-28 sm:mt-9 lg:mt-10">
+        <section id="customer-reviews" aria-labelledby="customer-reviews-heading" className="mt-7 scroll-mt-28 sm:mt-8 lg:mt-9">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 shrink-0 rounded-full bg-amber-500" />
