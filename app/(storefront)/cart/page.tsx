@@ -134,7 +134,7 @@ export default async function CartPage() {
               <span className="text-xl font-extrabold tabular-nums text-[#102033]">{formatMoney(cart.subtotal)}</span>
             </div>
             <p className="mt-3 text-xs leading-5 text-slate-500">
-              Delivery charges and any applicable discounts are confirmed during checkout.
+              Any eligible discount is confirmed when your order is placed. Courier charges are paid separately to the courier and are not included in your order total.
             </p>
             {availableItems.length > 0 ? (
               <Link
