@@ -2,12 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { createRepairQuotation } from "@/lib/services/admin/business-documents";
-import { emailBusinessDocument } from "@/lib/services/admin/business-document-delivery";
+import { emailBusinessDocumentSafely } from "@/lib/services/admin/business-document-delivery";
 
 export async function createRepairQuotationAction(input: unknown) {
   const result = await createRepairQuotation(input);
   if (result.success && result.documentId) {
-    const delivery = await emailBusinessDocument(result.documentId);
+    const delivery = await emailBusinessDocumentSafely(result.documentId);
     if (!delivery.success) console.info("Repair quotation email not sent automatically", { documentId: result.documentId });
   }
   if (result.success && typeof input === "object" && input && "ticketId" in input) {
