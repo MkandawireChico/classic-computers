@@ -12,8 +12,8 @@ export default async function CorporateEnquiryPage() {
   const corporateMedia = await getSiteMedia("corporate_promo", 4);
 
   return (
-    <div className="section-shell pb-16 pt-5 sm:pt-8">
-      <header className={"relative isolate overflow-hidden rounded-2xl border border-slate-200 bg-white px-6 py-9 text-slate-950 shadow-sm sm:px-10 sm:py-12 " + (corporateMedia.length > 0 ? "grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10" : "")}>
+    <main className="cc-form-page"><div className="section-shell pb-12 pt-3 sm:pb-16 sm:pt-4">
+      <header className={"relative isolate overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white px-6 py-10 text-slate-950 shadow-[0_24px_70px_-42px_rgba(9,20,38,0.3)] sm:px-10 sm:py-14 " + (corporateMedia.length > 0 ? "grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10" : "")}>
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">
           Corporate ICT supply
         </p>
@@ -30,7 +30,7 @@ export default async function CorporateEnquiryPage() {
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.7fr)] lg:gap-8">
         <section
           aria-labelledby="corporate-enquiry-form-title"
-          className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+          className="cc-form-panel"
         >
           <div className="mb-7 border-b border-slate-200 pb-5">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">
@@ -49,8 +49,8 @@ export default async function CorporateEnquiryPage() {
           <CorporateEnquiryForm />
         </section>
 
-        <aside className="space-y-5 lg:sticky lg:top-6">
-          <section className="rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+        <aside className="space-y-4 lg:sticky lg:top-6">
+          <section className="cc-form-aside-card">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-800">
               Helpful to include
             </p>
@@ -75,7 +75,7 @@ export default async function CorporateEnquiryPage() {
             </ul>
           </section>
 
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <div className="rounded-2xl border border-brand-100 bg-brand-50 p-5 sm:p-6">
             <p className="text-sm font-bold text-amber-950">What happens next?</p>
             <p className="mt-2 text-sm leading-relaxed text-amber-900">
               Your details are recorded as a corporate enquiry. Our team will follow up about
