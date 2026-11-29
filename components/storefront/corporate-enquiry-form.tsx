@@ -136,7 +136,7 @@ export function CorporateEnquiryForm() {
           <div className="cc-form-field">
             <label htmlFor="corporate-contact" className="cc-form-label">
               Contact person{" "}
-              {preferredContactMethod === "email" ? <span aria-hidden="true" className="text-rose-600">*</span> : <span className="text-slate-400">(optional)</span>}
+              <span aria-hidden="true" className="text-rose-600">*</span>
             </label>
             <input
               id="corporate-contact"
