@@ -94,7 +94,7 @@ export function InventoryReconciliationForm({
         type="submit"
         disabled={isPending || note.trim().length < 10 || difference === 0}
         aria-busy={isPending}
-        className="min-h-11 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        className="min-h-11 w-full rounded-xl bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
         {isPending ? "Recording correction…" : "Record ledger correction"}
       </button>
