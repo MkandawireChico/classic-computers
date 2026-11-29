@@ -42,11 +42,17 @@ jobs:
       - name: Build Next.js application
         run: npm run build
 
-      - name: Package Linux build
+      - name: Create complete staging deployment archive
+        run: |
+          zip -r classic-computers-staging-deploy.zip . \
+            -x ".git/*" "node_modules/*" ".next/cache/*" \
+               ".env" ".env.*" "*/.env" "*/.env.*" \
+               "classic-computers-staging-deploy.zip"
+
+      - name: Upload staging deployment
         uses: actions/upload-artifact@v4
         with:
-          name: classic-computers-next-build
-          path: .next/
-          include-hidden-files: true
+          name: classic-computers-staging-deploy
+          path: classic-computers-staging-deploy.zip
           if-no-files-found: error
           retention-days: 7
