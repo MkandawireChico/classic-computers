@@ -7,8 +7,8 @@ export function FeaturedProductsSection({ products }: { products: import("@/type
   return (
     <section aria-labelledby="featured-products-heading" className="relative overflow-hidden bg-[#f1f5fa]">
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[30rem] w-[30rem] rounded-full bg-brand-100/50 blur-3xl" />
-      <div className="section-shell relative py-14 sm:py-[4.5rem] lg:py-24">
-        <div className="mb-8 grid gap-6 border-b border-slate-300 pb-8 lg:mb-10 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div className="section-shell relative py-10 sm:py-12 lg:py-16">
+        <div className="mb-6 grid gap-5 border-b border-slate-300 pb-8 lg:mb-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-3xl">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">From the catalogue</p>
             <h2 id="featured-products-heading" className="mt-4 max-w-2xl text-[clamp(2.25rem,4vw,3.65rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
