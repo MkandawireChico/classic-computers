@@ -16,16 +16,18 @@ export function InventoryReconciliationForm({
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [confirmCorrection, setConfirmCorrection] = useState(false);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isPending || difference === 0 || note.trim().length < 10) return;
 
-    const confirmed = window.confirm(
-      `Record a ledger-only correction of ${difference > 0 ? "+" : ""}${difference} units? This will not change physical stock. Confirm the count and supporting evidence first.`,
-    );
-    if (!confirmed) return;
+    setConfirmCorrection(true);
+  }
 
+  function confirmCorrectionSubmission() {
+    if (isPending || note.trim().length < 10 || difference === 0) return;
+    setConfirmCorrection(false);
     setError(null);
     setSuccess(null);
     startTransition(async () => {
@@ -60,6 +62,16 @@ export function InventoryReconciliationForm({
       </div>
       {error ? <p role="alert" className="text-sm text-status-danger">{error}</p> : null}
       {success ? <p role="status" className="text-sm text-status-success">{success}</p> : null}
+      {confirmCorrection ? (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4" role="group" aria-label="Confirm inventory ledger correction">
+          <h4 className="text-sm font-bold text-amber-950">Confirm ledger correction of {difference > 0 ? "+" : ""}{difference} units?</h4>
+          <p className="mt-1 text-sm leading-5 text-amber-900">This adds an audit entry only. Physical stock quantity will not change. Confirm the physical count and supporting evidence before posting.</p>
+          <div className="mt-3 flex flex-wrap justify-end gap-2">
+            <button type="button" disabled={isPending} onClick={() => setConfirmCorrection(false)} className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Review evidence</button>
+            <button type="button" disabled={isPending || note.trim().length < 10} onClick={confirmCorrectionSubmission} className="min-h-10 rounded-lg bg-amber-800 px-4 text-sm font-bold text-white hover:bg-amber-900 disabled:opacity-50">Confirm correction</button>
+          </div>
+        </div>
+      ) : null}
       <div className="space-y-1">
         <label htmlFor="inventory-reconciliation-note" className="block text-xs font-medium text-navy-900">
           Physical count and evidence
