@@ -145,13 +145,13 @@ export default async function ProductPage({ params }: { params: Params }) {
   };
 
   return (
-    <div className="min-h-screen bg-surface-muted">
+    <div className="min-h-screen bg-[#f7f9fc]">
       {/* eslint-disable-next-line react/no-danger */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       {/* eslint-disable-next-line react/no-danger */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
-      <div className="section-shell py-5 sm:py-8 lg:py-10">
+      <div className="section-shell py-4 sm:py-7 lg:py-9">
         <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium sm:mb-7 sm:text-sm">
           <Link href="/shop" className="rounded px-1 font-semibold text-brand-700 transition-colors hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
             Shop
@@ -169,9 +169,9 @@ export default async function ProductPage({ params }: { params: Params }) {
         </nav>
 
         <ProductVariantProvider initialVariantId={schemaVariant?.id ?? null} availableVariantIds={activeSchemaVariants.map((variant) => variant.id)}>
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:gap-8 xl:gap-10">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(360px,0.88fr)] lg:gap-8 xl:gap-10">
           <div className="min-w-0">
-            <div className="overflow-hidden rounded-2xl border border-surface-border bg-white p-2.5 shadow-sm sm:rounded-3xl sm:p-5">
+            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 shadow-[0_16px_48px_rgba(15,23,42,0.045)] sm:rounded-3xl sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-3 px-1">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Product images</p>
                 {product.condition !== "new" ? (
@@ -184,7 +184,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               </div>
               <ProductGallery images={product.images} productName={product.name} productId={product.id} variants={product.variants} />
             </div>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-surface-border bg-white px-4 py-3 sm:mt-4 sm:rounded-2xl">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white px-4 py-3 sm:mt-4 sm:rounded-2xl">
               <SelectedProductReference productSku={product.sku} variants={product.variants} />
               <div className="text-right">
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Local support</p>
@@ -194,7 +194,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
 
           <div className="min-w-0 lg:self-start">
-            <div className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7 lg:sticky lg:top-28 lg:p-8">
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_18px_55px_rgba(15,23,42,0.055)] sm:rounded-3xl sm:p-6 lg:sticky lg:top-28 lg:p-7">
               <div className="mb-6">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   {product.brand ? (
@@ -208,7 +208,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                     </span>
                   ) : null}
                 </div>
-                <h1 className="break-words text-[1.8rem] font-extrabold leading-[1.12] tracking-tight text-navy-950 sm:text-4xl">{product.name}</h1>
+                <h1 className="break-words text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.035em] text-navy-950 sm:text-[2.35rem]">{product.name}</h1>
                 {ratingSummary.count > 0 ? (
                   <a
                     href="#customer-reviews"
@@ -261,7 +261,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         </nav>
 
         {product.description ? (
-          <section id="product-description" className="mt-7 scroll-mt-28 rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:mt-9 sm:rounded-3xl sm:p-7 lg:p-8">
+          <section id="product-description" className="mt-7 scroll-mt-28 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_12px_38px_rgba(15,23,42,0.035)] sm:mt-9 sm:rounded-3xl sm:p-7 lg:p-8">
             <div className="mb-4 flex items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-brand-600" />
               <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">Description</h2>
@@ -271,7 +271,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         ) : null}
 
         {product.specifications.length > 0 ? (
-          <section id="product-specifications" className="mt-7 scroll-mt-28 rounded-2xl border border-surface-border bg-white p-5 sm:mt-9 sm:rounded-3xl sm:p-7 lg:p-8">
+          <section id="product-specifications" className="mt-7 scroll-mt-28 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_12px_38px_rgba(15,23,42,0.035)] sm:mt-9 sm:rounded-3xl sm:p-7 lg:p-8">
             <div className="mb-4 flex items-center gap-3">
               <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-brand-500" />
               <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">Specifications</h2>
