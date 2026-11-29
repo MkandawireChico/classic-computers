@@ -97,7 +97,7 @@ export function RepairTrackingForm() {
         <p className="text-xs leading-5 text-navy-500">
           Keep your tracking code private. You need both details to view a guest repair request.
         </p>
-        <Button type="submit" isLoading={isPending} disabled={isPending || !ticketNumber.trim() || !trackingToken.trim()} className="min-h-12 w-full rounded-xl sm:w-auto">
+        <div className="cc-form-submit-bar"><Button type="submit" isLoading={isPending} disabled={isPending || !ticketNumber.trim() || !trackingToken.trim()} className="min-h-12 w-full rounded-xl sm:w-auto">
           Check repair status
         </Button>
       </form>
