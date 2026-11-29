@@ -118,7 +118,7 @@ export function PaymentTransactionForm({
           Transaction type
           <select
             id="order-transaction-type"
-            disabled={pending}
+            disabled={pending || confirmTransaction}
             value={transactionType}
             onChange={(event) => { setTransactionType(event.target.value as "payment" | "refund"); setVerified(false); setSuccess(null); setError(null); }}
             className="cc-form-control mt-1"
@@ -131,7 +131,7 @@ export function PaymentTransactionForm({
           Provider
           <input
             id="order-transaction-provider"
-            disabled={pending}
+            disabled={pending || confirmTransaction}
             required
             maxLength={80}
             value={provider}
@@ -144,7 +144,7 @@ export function PaymentTransactionForm({
           Amount ({currency})
           <input
             id="order-transaction-amount"
-            disabled={pending}
+            disabled={pending || confirmTransaction}
             required
             type="number"
             min="0.01"
@@ -163,7 +163,7 @@ export function PaymentTransactionForm({
           Provider transaction reference
           <input
             id="order-transaction-reference"
-            disabled={pending}
+            disabled={pending || confirmTransaction}
             maxLength={120}
             value={reference}
             onChange={(event) => setReference(event.target.value)}
@@ -176,7 +176,7 @@ export function PaymentTransactionForm({
       <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-950">
         <input
           id="order-transaction-verified"
-          disabled={pending}
+          disabled={pending || confirmTransaction}
           type="checkbox"
           checked={verified}
           onChange={(event) => setVerified(event.target.checked)}
