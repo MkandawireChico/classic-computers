@@ -111,7 +111,7 @@ export function MobileNav({
                 role="dialog"
                 aria-modal="true"
                 aria-label="Store navigation"
-                className="fixed inset-x-0 bottom-0 top-[9.5rem] z-[60] flex flex-col overflow-hidden border-b border-surface-border bg-[#f5f8fc] shadow-2xl shadow-navy-950/20"
+                className="fixed inset-x-0 bottom-0 top-[10.5rem] z-[60] flex flex-col overflow-hidden border-b border-surface-border bg-[#f5f8fc] shadow-2xl shadow-navy-950/20"
               >
                 <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-navy-950 px-4 py-4">
                   <div>
