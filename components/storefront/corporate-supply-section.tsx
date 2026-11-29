@@ -15,17 +15,17 @@ export async function CorporateSupplySection() {
   return (
     <section aria-labelledby="corporate-supply-heading" className="relative isolate overflow-hidden bg-navy-950 text-white">
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 w-full bg-[radial-gradient(ellipse_at_100%_50%,rgba(22,139,206,0.24),transparent_58%)] lg:w-3/5" />
-      <div className="section-shell grid gap-10 py-14 sm:py-[4.5rem] lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-24">
+      <div className="section-shell grid gap-8 py-10 sm:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12 lg:py-16">
         <div className="max-w-xl">
           <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-300">For organisations</p>
-          <h2 id="corporate-supply-heading" className="mt-5 text-[clamp(2.4rem,4.3vw,4rem)] font-bold leading-[1.02] tracking-[-0.065em] text-white">
+          <h2 id="corporate-supply-heading" className="mt-3 text-[clamp(2.4rem,4.3vw,4rem)] font-bold leading-[1.02] tracking-[-0.065em] text-white">
             Technology supply for work at scale.
           </h2>
-          <p className="mt-5 max-w-lg text-sm leading-7 text-slate-300 sm:text-base">
+          <p className="mt-4 max-w-lg text-sm leading-7 text-slate-300 sm:text-base">
             Planning an office setup, equipment refresh or institutional purchase? Tell us what your organisation needs and request a quotation from our team.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link href="/corporate/enquire" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-cyan-300 px-6 py-3 text-sm font-extrabold text-navy-950 transition-all hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950">
               Request a quotation <span aria-hidden="true">↗</span>
             </Link>
@@ -34,7 +34,7 @@ export async function CorporateSupplySection() {
             </Link>
           </div>
 
-          <div className="mt-10 border-t border-white/15 pt-6">
+          <div className="mt-7 border-t border-white/15 pt-6">
             {OFFERINGS.map((item) => (
               <div key={item.number} className="grid grid-cols-[36px_1fr] gap-3 border-b border-white/10 py-4 last:border-0">
                 <span className="pt-1 font-mono text-[10px] font-bold tracking-[0.15em] text-cyan-300">{item.number}</span>
