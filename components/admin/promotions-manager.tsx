@@ -21,6 +21,7 @@ export function PromotionsManager({ media, promotions }: { media: AdminSiteMedia
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const availableMedia = media.filter((item) => item.placement === "promotions" && item.is_active);
 
   function submit(formData: FormData) {
@@ -51,11 +52,14 @@ export function PromotionsManager({ media, promotions }: { media: AdminSiteMedia
   }
 
   function remove(id: string) {
-    if (!window.confirm("Delete this promotion? The uploaded media file will remain in Site Media.")) return;
+    setError(null);
     startTransition(async () => {
       const result = await deletePromotionAction(id);
       if (!result.success) setError(result.error);
-      else setSuccess("Promotion deleted.");
+      else {
+        setSuccess("Promotion deleted. The uploaded media remains in Site Media.");
+        setConfirmDeleteId(null);
+      }
       router.refresh();
     });
   }
@@ -76,17 +80,17 @@ export function PromotionsManager({ media, promotions }: { media: AdminSiteMedia
             No active promotion media is available. <a href="/admin/site-media" className="cc-text-link">Upload campaign media in Site Media</a>.
           </div>
         ) : (
-          <form onSubmit={(event) => { event.preventDefault(); submit(new FormData(event.currentTarget)); }} className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={(event) => { event.preventDefault(); submit(new FormData(event.currentTarget)); }} className="cc-form-section grid gap-5 sm:grid-cols-2">
             <label className="text-sm font-medium text-slate-700 sm:col-span-2">
               Promotion media
-              <select name="mediaId" required defaultValue="" className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 bg-white px-3 py-2.5 text-sm">
+              <select name="mediaId" required defaultValue="" className="cc-form-control mt-1.5">
                 <option value="" disabled>Select an uploaded promotion asset</option>
                 {availableMedia.map((item) => <option key={item.id} value={item.id}>{item.title || item.alt_text} · {item.media_type}</option>)}
               </select>
             </label>
             <label className="text-sm font-medium text-slate-700 sm:col-span-2">
               Campaign title
-              <input name="title" required minLength={2} maxLength={120} placeholder="e.g. Back to School Technology Offers" className="mt-1.5 min-h-11 w-full rounded-xl border border-surface-border bg-white text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-3 py-2.5 text-sm" />
+              <input name="title" required minLength={2} maxLength={120} placeholder="e.g. Back to School Technology Offers" className="cc-form-control mt-1.5" />
             </label>
             <label className="text-sm font-medium text-slate-700 sm:col-span-2">
               Short description
@@ -158,7 +162,15 @@ export function PromotionsManager({ media, promotions }: { media: AdminSiteMedia
                     </div>
                     <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3">
                       <button type="button" disabled={pending} onClick={() => toggle(promotion.id, !promotion.is_active)} className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-50">{promotion.is_active ? "Pause campaign" : "Activate campaign"}</button>
-                      <button type="button" disabled={pending} onClick={() => remove(promotion.id)} className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:opacity-50">Delete campaign</button>
+                      {confirmDeleteId === promotion.id ? (
+                        <div className="flex flex-wrap items-center gap-2 rounded-xl bg-rose-50 p-2 text-xs text-rose-900" role="group" aria-label="Confirm promotion deletion">
+                          <span>Delete this campaign? Its media file will remain.</span>
+                          <button type="button" disabled={pending} onClick={() => remove(promotion.id)} className="min-h-9 rounded-lg bg-rose-700 px-3 font-bold text-white disabled:opacity-50">Confirm delete</button>
+                          <button type="button" disabled={pending} onClick={() => setConfirmDeleteId(null)} className="min-h-9 rounded-lg border border-rose-200 bg-white px-3 font-semibold">Cancel</button>
+                        </div>
+                      ) : (
+                        <button type="button" disabled={pending} onClick={() => setConfirmDeleteId(promotion.id)} className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:opacity-50">Delete campaign</button>
+                      )}
                     </div>
                   </div>
                 </article>
