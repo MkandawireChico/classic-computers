@@ -264,7 +264,7 @@ function DocumentEmailTemplatesForm({ initial }: { initial: Record<string, strin
       {form.saved ? <Alert variant="success">Email templates saved.</Alert> : null}
       <p className="mb-4 max-w-3xl text-sm text-slate-600">
         Set the subject, message and signature used when staff email a formal document. The PDF attachment contains the approved document totals, including VAT and PPDA.
-        Use <code>{'{customer_name}'}</code> and <code>{'{document_number}'}</code> as message placeholders.
+        Use <code>{'{customer_name}'}</code>, <code>{'{document_number}'}</code> and <code>{'{document_type}'}</code> as message placeholders.
       </p>
       <div className="grid gap-4">
         {fields.map((field) => (
