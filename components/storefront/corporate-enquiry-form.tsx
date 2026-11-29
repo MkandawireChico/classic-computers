@@ -38,6 +38,14 @@ export function CorporateEnquiryForm() {
     }
     const productsRequired = completedLines.map((line, index) => `${index + 1}. ${line.item.trim()} | Quantity: ${line.quantity}${line.specifications.trim() ? ` | Specifications: ${line.specifications.trim()}` : ""}`).join("\n");
     const totalQuantity = completedLines.reduce((total, line) => total + Number(line.quantity || 0), 0);
+    if (totalQuantity > 1000000) {
+      setError("The combined quantity must not exceed 1,000,000 units.");
+      return;
+    }
+    if (productsRequired.length > 4000) {
+      setError("Your equipment schedule is too long. Shorten the specifications and try again.");
+      return;
+    }
     setIsPending(true);
     try {
       submissionKey.current ??= getOrCreateSubmissionKey("corporate-enquiry");
