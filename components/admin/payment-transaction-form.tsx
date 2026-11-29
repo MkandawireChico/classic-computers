@@ -28,6 +28,7 @@ export function PaymentTransactionForm({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [confirmTransaction, setConfirmTransaction] = useState(false);
 
   const limit = transactionType === "payment" ? outstanding : refundable;
 
@@ -48,12 +49,12 @@ export function PaymentTransactionForm({
       return;
     }
 
-    const actionLabel = transactionType === "payment" ? "payment received" : "refund processed";
-    const confirmed = window.confirm(
-      `Confirm this ${actionLabel}: ${numericAmount.toLocaleString()} ${currency} through ${provider}? Only continue after checking the provider account.`,
-    );
-    if (!confirmed) return;
+    setConfirmTransaction(true);
+  }
 
+  async function confirmTransactionSubmission() {
+    if (pending) return;
+    setConfirmTransaction(false);
     setPending(true);
     setError(null);
     setSuccess(null);
@@ -62,7 +63,7 @@ export function PaymentTransactionForm({
         orderId,
         transactionType,
         provider,
-        amount: numericAmount,
+        amount: Number(amount),
         currency,
         providerReference: reference,
       });
@@ -95,6 +96,16 @@ export function PaymentTransactionForm({
 
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       {success ? <div role="status" aria-live="polite"><Alert variant="success">{success}</Alert></div> : null}
+      {confirmTransaction ? (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4" role="group" aria-label="Confirm financial transaction">
+          <h4 className="text-sm font-bold text-amber-950">Confirm {transactionType === "payment" ? "payment received" : "refund processed"}</h4>
+          <p className="mt-1 text-sm leading-5 text-amber-900">Record {Number(amount).toLocaleString()} {currency} through {provider}. Only continue after checking the provider account and confirming the reference is correct.</p>
+          <div className="mt-3 flex flex-wrap justify-end gap-2">
+            <Button type="button" variant="outline" disabled={pending} onClick={() => setConfirmTransaction(false)}>Review details</Button>
+            <Button type="button" disabled={pending} isLoading={pending} onClick={confirmTransactionSubmission}>Confirm and record</Button>
+          </div>
+        </div>
+      ) : null}
 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-xs font-semibold text-slate-700">
