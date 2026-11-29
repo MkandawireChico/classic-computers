@@ -132,7 +132,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
         <Button type="button" size="sm" variant="outline" disabled={pending || lines.length >= 40} onClick={() => setLines((current) => [...current, { description: "", quantity: 1, unitPrice: 0, optionId: "" }])}>Add item</Button>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <section className="cc-form-section space-y-3">
         <h2 className="font-bold text-slate-950">Discount and terms</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="text-xs font-semibold text-slate-600">Authorised discount (MWK)<input disabled={pending} type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="cc-form-control mt-1 w-full" /></label>
