@@ -12,7 +12,7 @@ type Customer = { id: string; name: string; phone: string | null };
 type InitialCustomer = { name: string; phone: string; email: string; billingAddress?: string; notes?: string };
 type Line = { description: string; quantity: number; unitPrice: number; optionId: string; productId?: string; variantId?: string };
 
-export function BusinessQuotationBuilder({ products, rentals, customers, allowSales, allowRentals, initialCustomer }: { products: Option[]; rentals: Option[]; customers: Customer[]; allowSales: boolean; allowRentals: boolean; initialCustomer?: InitialCustomer }) {
+export function BusinessQuotationBuilder({ products, rentals, customers, allowSales, allowRentals, initialCustomer, corporateEnquiryId }: { products: Option[]; rentals: Option[]; customers: Customer[]; allowSales: boolean; allowRentals: boolean; initialCustomer?: InitialCustomer; corporateEnquiryId?: string }) {
   const router = useRouter();
   const [sourceType, setSourceType] = useState<"order" | "rental">(allowSales ? "order" : "rental");
   const [customerId, setCustomerId] = useState("");
@@ -66,6 +66,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
     startTransition(async () => {
       try {
         const result = await createBusinessQuotationAction({
+          ...(corporateEnquiryId ? { corporateEnquiryId } : {}),
           sourceType, ...(sourceId ? { sourceId } : {}),
           ...(customerId ? { customerId } : {}),
           customerName, customerEmail, customerPhone, billingAddress,
