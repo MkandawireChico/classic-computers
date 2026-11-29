@@ -101,7 +101,7 @@ export function RepairQuotationBuilder({ ticketId }: { ticketId: string }) {
           <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-950"><span>Grand total</span><span>{formatMoney(totals.grandTotal)}</span></div>
         </div>
       ) : <p className="text-sm text-rose-700">Enter valid line descriptions, quantities and prices to calculate the quotation.</p>}
-      <div className="flex justify-end">
+      <div className="cc-form-submit-bar flex justify-end">
         <Button type="button" disabled={isPending || !totals || (discountAmount > 0 && discountReason.trim().length < 3)} isLoading={isPending} onClick={issue}>Issue quotation</Button>
       </div>
     </section>
