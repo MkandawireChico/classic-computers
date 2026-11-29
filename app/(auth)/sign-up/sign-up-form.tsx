@@ -193,7 +193,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
         />
       </div>
 
-      <SignUpSubmitButton />
+      <div className="cc-form-submit-bar"><SignUpSubmitButton /></div>
     </form>
     </div>
   );
