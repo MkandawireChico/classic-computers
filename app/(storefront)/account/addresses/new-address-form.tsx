@@ -40,7 +40,7 @@ export function NewAddressForm() {
   }
 
   return (
-    <form id="new-address-form" action={handleSubmit} aria-busy={isPending} className="mt-4 max-w-xl space-y-5 rounded-panel border border-surface-border bg-white p-4 shadow-soft sm:p-6">
+    <form id="new-address-form" action={handleSubmit} aria-busy={isPending} className="mt-4 max-w-2xl space-y-5 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_20px_55px_-35px_rgba(9,20,38,0.3)] sm:p-7">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <fieldset disabled={isPending} className="space-y-5 disabled:opacity-70">
