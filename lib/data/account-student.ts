@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 
 export interface MyStudentVerification {
   id: string;
@@ -13,8 +14,11 @@ export interface MyStudentVerification {
 
 export async function getMyStudentVerification(): Promise<MyStudentVerification | null> {
   const supabase = createClient();
+  const user = await getCurrentUser();
+  if (!user) return null;
   const { data, error } = await (supabase.from("student_verifications") as any)
     .select("id, status, full_name, institution, created_at, reviewed_at, expires_at")
+    .eq("customer_id", user.id)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
