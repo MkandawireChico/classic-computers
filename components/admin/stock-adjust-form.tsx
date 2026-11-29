@@ -55,8 +55,10 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
     });
   }
 
-  const directionValid = movementType === "opening" || movementType === "return" ? delta > 0 : movementType === "damage" || movementType === "lost" ? delta < 0 : delta !== 0;\n  const valid = directionValid && note.trim().length >= 3;
-  const directionHelp = movementType === "opening" || movementType === "return" ? "This movement reason must add stock." : movementType === "damage" || movementType === "lost" ? "This movement reason must reduce stock." : "Choose the sign based on whether stock is increasing or decreasing.";\n  const impact = delta > 0
+  const directionValid = movementType === "opening" || movementType === "return" ? delta > 0 : movementType === "damage" || movementType === "lost" ? delta < 0 : delta !== 0;
+  const valid = directionValid && note.trim().length >= 3;
+  const directionHelp = movementType === "opening" || movementType === "return" ? "This movement reason must add stock." : movementType === "damage" || movementType === "lost" ? "This movement reason must reduce stock." : "Choose the sign based on whether stock is increasing or decreasing.";
+  const impact = delta > 0
     ? "Add " + delta + " units"
     : delta < 0
       ? "Remove " + Math.abs(delta) + " units"
