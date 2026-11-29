@@ -143,7 +143,13 @@ export function CheckoutForm({
   }
 
   return (
-    <form action={handleSubmit} aria-busy={isPending} className="space-y-6 sm:space-y-7">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">\n        <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Secure order placement</p>\n        <h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Checkout</h2>\n        <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Confirm your contact details, choose collection or courier delivery, then select how you will pay. Your final order total is confirmed before submission.</p>\n        <ol className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600 sm:grid-cols-4"><li className="rounded-lg bg-slate-50 px-3 py-2">01 Contact</li><li className="rounded-lg bg-slate-50 px-3 py-2">02 Delivery</li><li className="rounded-lg bg-slate-50 px-3 py-2">03 Payment</li><li className="rounded-lg bg-slate-50 px-3 py-2">04 Notes</li></ol>\n      </header>
+    <form action={handleSubmit} aria-busy={isPending} className="space-y-6 sm:space-y-7">
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Secure order placement</p>
+        <h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Checkout</h2>
+        <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Confirm your contact details, choose collection or courier delivery, then select how you will pay. Your final order total is confirmed before submission.</p>
+        <ol className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600 sm:grid-cols-4"><li className="rounded-lg bg-slate-50 px-3 py-2">01 Contact</li><li className="rounded-lg bg-slate-50 px-3 py-2">02 Delivery</li><li className="rounded-lg bg-slate-50 px-3 py-2">03 Payment</li><li className="rounded-lg bg-slate-50 px-3 py-2">04 Notes</li></ol>
+      </header>
       {hasUnavailableItems ? (
         <Alert variant="warning">
           Some products in your cart are unavailable. Remove them before placing your order. <Link href="/cart" className="font-bold underline underline-offset-2">Review your cart</Link>.
@@ -532,7 +538,8 @@ function BankDetails({
     `Account holder: ${provider.accountHolder}`,
     `Account number: ${provider.accountNumber}`,
     `Branch: ${provider.branch}`,
-  ].join("\n");
+  ].join("
+");
 
   return (
     <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
@@ -581,7 +588,8 @@ function MobileMoneyDetails({
     provider.name,
     `Wallet number: ${provider.walletNumber}`,
     `Account holder: ${provider.accountHolder}`,
-  ].join("\n");
+  ].join("
+");
 
   return (
     <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
