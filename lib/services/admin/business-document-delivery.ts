@@ -198,3 +198,17 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
     transport?.close();
   }
 }
+
+
+export async function emailBusinessDocumentSafely(documentId: unknown): Promise<
+  { success: true; deliveryId: string }
+  | { success: false; error: string }
+> {
+  try {
+    return await emailBusinessDocument(documentId);
+  } catch (error) {
+    const code = safeErrorCode(error);
+    console.error("Business document email could not start", { code });
+    return { success: false, error: "The document email could not be started. The document remains saved. Check the delivery settings and try again." };
+  }
+}
