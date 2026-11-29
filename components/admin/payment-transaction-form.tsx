@@ -85,7 +85,7 @@ export function PaymentTransactionForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div>
         <h3 className="text-sm font-bold text-slate-950">Record verified transaction</h3>
         <p className="mt-1 text-xs leading-5 text-slate-600">
