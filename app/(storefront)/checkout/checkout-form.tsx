@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
-import { formatMoney } from "@/lib/format/money";
 import { submitCheckoutAction } from "./actions";
 import type { AddressRecord } from "@/lib/services/addresses";
 import type { PaymentMethodsSetting } from "@/lib/data/site-settings";
