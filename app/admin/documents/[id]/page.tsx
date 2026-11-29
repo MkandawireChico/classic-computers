@@ -11,7 +11,7 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
   const permissions = await getMyPermissions();
   const supabase = createClient();
   const { data: document } = await ((supabase as any).from("business_documents") as any)
-    .select("id,document_type,document_number,source_type,source_id,customer_name,customer_email,customer_phone,billing_address,status,subtotal,discount_amount,discount_reason,discount_authorized_by,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,terms,valid_until,issued_at,created_at")
+    .select("id,document_type,document_number,source_type,source_id,corporate_enquiry_id,preferred_delivery_method,customer_name,customer_email,customer_phone,billing_address,status,subtotal,discount_amount,discount_reason,discount_authorized_by,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,terms,valid_until,issued_at,created_at")
     .eq("id", params.id)
     .maybeSingle();
   if (!document) notFound();
