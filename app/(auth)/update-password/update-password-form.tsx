@@ -38,7 +38,7 @@ export function UpdatePasswordForm() {
   }
 
   return (
-    <form action={formAction} className="cc-form-section space-y-5">
+    <form action={formAction} className="cc-form-section space-y-5">\n      <header><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account recovery</p><h2 className="mt-1 text-lg font-bold text-navy-950">Choose a new password</h2><p className="mt-1 text-sm leading-6 text-slate-600">Enter your new password twice. Use at least eight characters.</p></header>
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       <div className="space-y-1">
         <label htmlFor="password" className="cc-form-label">
