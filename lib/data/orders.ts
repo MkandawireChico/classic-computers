@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { getPublicStorageUrl } from "@/lib/storage";
 
 export interface OrderListItem {
@@ -87,12 +88,15 @@ export interface OrderDetail extends OrderListItem {
  */
 export async function getMyOrders(): Promise<OrderListItem[]> {
   const supabase = createClient();
+  const user = await getCurrentUser();
+  if (!user) return [];
   // "orders" isn't in the hand-written Database type's Tables map (see
   // types/supabase.ts header) — cast at the call site, same pattern used
   // throughout lib/data/ and lib/services/ for tables Phase 3's type file
   // didn't cover.
   const { data, error } = await (supabase.from("orders") as any)
     .select("id, order_number, created_at, order_status, payment_status, fulfillment_type, total, order_items(product_id, product_name_snapshot)")
+    .eq("customer_id", user.id)
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -153,12 +157,15 @@ export async function getMyOrders(): Promise<OrderListItem[]> {
  */
 export async function getMyOrderById(orderId: string): Promise<OrderDetail | null> {
   const supabase = createClient();
+  const user = await getCurrentUser();
+  if (!user) return null;
 
   const { data: order, error } = await (supabase.from("orders") as any)
     .select(
       "id, order_number, created_at, order_status, payment_status, total, subtotal, discount_total, currency, payment_method, fulfillment_type, notes, guest_name, guest_phone, delivery_snapshot",
     )
     .eq("id", orderId)
+    .eq("customer_id", user.id)
     .maybeSingle();
 
   if (error) {
