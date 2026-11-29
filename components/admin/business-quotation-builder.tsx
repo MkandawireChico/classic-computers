@@ -87,7 +87,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
 
   return (
     <div className="space-y-5">
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <h2 className="font-bold text-slate-950">Quotation type</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button type="button" size="sm" disabled={!allowSales || pending} variant={sourceType === "order" ? "primary" : "outline"} onClick={() => { setSourceType("order"); setLines([{ description: "", quantity: 1, unitPrice: 0, optionId: "" }]); }}>Product sales</Button>
@@ -96,7 +96,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
         <p className="mt-2 text-xs text-slate-500">Catalogue prices and rental rates are VAT-exclusive. Tax is added below.</p>
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <h2 className="font-bold text-slate-950">Customer details</h2>
         {customers.length ? <label className="block text-xs font-semibold text-slate-600">Registered customer (optional)
           <select disabled={pending} value={customerId} onChange={(e) => chooseCustomer(e.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
@@ -113,10 +113,10 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
         {customerId ? <p className="text-xs text-emerald-700">This quotation will appear in the customer's account for online approval.</p> : <p className="text-xs text-slate-500">For guest customers, staff will record approval received by phone or in person.</p>}
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <div><h2 className="font-bold text-slate-950">Items and selling prices</h2><p className="mt-1 text-xs text-slate-500">{sourceType === "order" ? "Choose products from the published catalogue or enter a custom line." : "Choose a rental product and rate period, or enter a custom rental line."}</p></div>
         {lines.map((line, index) => (
-          <div key={index} className="space-y-2 rounded-xl border border-slate-200 p-3">
+          <div key={index} className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Line {index + 1}</p><Button type="button" size="sm" variant="ghost" disabled={lines.length === 1 || pending} onClick={() => setLines((current) => current.filter((_, i) => i !== index))}>Remove</Button></div>
             <select disabled={pending} value={line.optionId} onChange={(e) => chooseOption(index, e.target.value)} className="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
               <option value="">Custom line / choose catalogue item</option>
@@ -132,7 +132,7 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
         <Button type="button" size="sm" variant="outline" disabled={pending || lines.length >= 40} onClick={() => setLines((current) => [...current, { description: "", quantity: 1, unitPrice: 0, optionId: "" }])}>Add item</Button>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <h2 className="font-bold text-slate-950">Discount and terms</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="text-xs font-semibold text-slate-600">Authorised discount (MWK)<input disabled={pending} type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="mt-1 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" /></label>
