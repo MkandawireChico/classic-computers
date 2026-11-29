@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import * as orderService from "@/lib/services/admin/orders";
-import { emailBusinessDocument } from "@/lib/services/admin/business-document-delivery";
+import { emailBusinessDocumentSafely } from "@/lib/services/admin/business-document-delivery";
 import { issueOrderInvoice } from "@/lib/services/admin/business-documents";
 
 export async function updateOrderStatusAction(input: unknown) {
@@ -45,7 +45,7 @@ export async function recordPaymentTransactionAction(input: unknown) {
 export async function issueOrderInvoiceAction(input: unknown) {
   const result = await issueOrderInvoice(input);
   if (result.success && result.documentId) {
-    const delivery = await emailBusinessDocument(result.documentId);
+    const delivery = await emailBusinessDocumentSafely(result.documentId);
     if (!delivery.success) console.info("Order invoice email not sent automatically", { documentId: result.documentId });
     revalidatePath(`/admin/documents/${result.documentId}`);
   }
