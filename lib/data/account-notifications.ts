@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 
 export interface MyNotification {
   id: string;
@@ -13,17 +14,16 @@ export interface MyNotification {
 }
 
 /**
- * Relies entirely on RLS ("user can read own notifications", 0025:
- * recipient_user_id = auth.uid()) — no additional filter is added here
- * because there is no unauthenticated or cross-user path into this
- * function. Staff-only role-targeted notifications (recipient_role_id)
- * are structurally invisible here: they have recipient_user_id = null,
- * so the RLS policy this query relies on never matches them.
+ * Explicit recipient filtering complements the RLS policy. Staff-only
+ * role-targeted notifications remain outside this customer view.
  */
 export async function getMyNotifications(): Promise<MyNotification[]> {
   const supabase = createClient();
+  const user = await getCurrentUser();
+  if (!user) return [];
   const { data, error } = await (supabase.from("notifications") as any)
     .select("id, type, title, body, is_read, related_entity_type, related_entity_id, created_at")
+    .eq("recipient_user_id", user.id)
     .order("created_at", { ascending: false })
     .limit(50);
   if (error) {
