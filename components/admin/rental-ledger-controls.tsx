@@ -92,7 +92,6 @@ export function RentalLedgerControls({ rental }: { rental: AdminRentalDetail }) 
     } catch { setError("Could not record the rental transaction. Refresh and try again."); }
     finally { setPending(false); }
   }
-  }
 
   async function submitCondition(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
