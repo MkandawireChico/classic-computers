@@ -171,9 +171,9 @@ export function PaymentTransactionForm({
             className="cc-form-control mt-1"
           />
         </label>
-      </div>
+      </div></section>
 
-      <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-950">
+      <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
         <input
           id="order-transaction-verified"
           disabled={pending || confirmTransaction}
