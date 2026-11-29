@@ -293,7 +293,7 @@ export function CheckoutForm({
             ) : (
               <div className="space-y-3">
                 <div className="space-y-2">
-                  <label htmlFor="guestDeliveryLine1" className="text-sm font-bold text-slate-700">Home / business address</label>
+                  <label htmlFor="guestDeliveryLine1" className="text-sm font-bold text-slate-700">Street, area or delivery point</label>
                   <input id="guestDeliveryLine1" name="guestDeliveryLine1" autoComplete="address-line1" maxLength={200} required className="cc-form-control" />
                 </div>
                 <div className="space-y-2">
