@@ -109,8 +109,8 @@ export function CheckoutForm({
           guestEmail: formData.get("guestEmail")?.toString() || undefined,
           guestDeliveryLine1: formData.get("guestDeliveryLine1")?.toString() || undefined,
           guestDeliveryLine2: formData.get("guestDeliveryLine2")?.toString() || undefined,
-          guestDeliveryCity: formData.get("guestDeliveryCity")?.toString() || undefined,
-          guestDeliveryDistrict: undefined,
+          guestDeliveryCity: undefined,
+          guestDeliveryDistrict: formData.get("guestDeliveryDistrict")?.toString() || undefined,
         });
 
         if (!result.success) {
@@ -297,8 +297,8 @@ export function CheckoutForm({
                   <input id="guestDeliveryLine1" name="guestDeliveryLine1" autoComplete="address-line1" maxLength={200} required className="cc-form-control" />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="guestDeliveryCity" className="text-sm font-bold text-slate-700">District / city</label>
-                  <MalawiLocationSelect id="guestDeliveryCity" name="guestDeliveryCity" required autoComplete="address-level2" />
+                  <label htmlFor="guestDeliveryDistrict" className="text-sm font-bold text-slate-700">District / city</label>
+                  <MalawiLocationSelect id="guestDeliveryDistrict" name="guestDeliveryDistrict" required />
                 </div>
                 <input type="hidden" name="guestDeliveryLine2" value="" />
               </div>
