@@ -36,7 +36,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettingRow[] }) {
   const hours = settings.find((s) => s.key === "hours");
   const paymentMethods = settings.find((s) => s.key === "payment_methods");
   const siteStatistics = settings.find((s) => s.key === "site_statistics");
-  const repairSettings = settings.find((s) => s.key === "repair_settings");
+  const repairSettings = settings.find((s) => s.key === "repair_settings");\n  const documentEmailTemplates = settings.find((s) => s.key === "document_email_templates");
 
   return (
     <div className="space-y-6">
@@ -44,7 +44,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettingRow[] }) {
       {hours ? <HoursForm initial={hours.value as any} /> : null}
       {paymentMethods ? <PaymentMethodsForm initial={paymentMethods.value as any} /> : null}
       {siteStatistics ? <StatisticsForm initial={siteStatistics.value as any} /> : null}
-      {repairSettings ? <RepairSettingsForm initial={repairSettings.value as any} /> : null}
+      {repairSettings ? <RepairSettingsForm initial={repairSettings.value as any} /> : null}\n      {documentEmailTemplates ? <DocumentEmailTemplatesForm initial={documentEmailTemplates.value as any} /> : null}
     </div>
   );
 }
@@ -228,6 +228,69 @@ function RepairSettingsForm({ initial }: { initial: Record<string, unknown> }) {
       </div>
       <Button size="sm" className="mt-3" onClick={form.save} isLoading={form.isPending} disabled={!valid}>
         Save repair settings
+      </Button>
+    </Card>
+  );
+}
+
+
+function DocumentEmailTemplatesForm({ initial }: { initial: Record<string, string> }) {
+  const form = useSettingForm("document_email_templates", {
+    quotation_subject: initial.quotation_subject ?? "Quotation {document_number} from Classic Computers",
+    quotation_body: initial.quotation_body ?? "Your quotation {document_number} is attached as a PDF. Please review the document and contact our team if you need clarification.",
+    invoice_subject: initial.invoice_subject ?? "Invoice {document_number} from Classic Computers",
+    invoice_body: initial.invoice_body ?? "Your invoice {document_number} is attached as a PDF. Please review the document and contact our team if you need clarification.",
+    signature_name: initial.signature_name ?? "Classic Computers",
+    signature_email: initial.signature_email ?? "info@classiccomputers.mw",
+    signature_phone: initial.signature_phone ?? "+265 (0) 995837735 / 0 880287483",
+  });
+  const fields = [
+    { key: "quotation_subject", label: "Quotation email subject", multiline: false },
+    { key: "quotation_body", label: "Quotation email message", multiline: true },
+    { key: "invoice_subject", label: "Invoice email subject", multiline: false },
+    { key: "invoice_body", label: "Invoice email message", multiline: true },
+    { key: "signature_name", label: "Signature name", multiline: false },
+    { key: "signature_email", label: "Signature email", multiline: false },
+    { key: "signature_phone", label: "Signature phone", multiline: false },
+  ] as const;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Quotation and invoice email templates</CardTitle>
+      </CardHeader>
+      {form.error ? <Alert variant="danger">{form.error}</Alert> : null}
+      {form.saved ? <Alert variant="success">Email templates saved.</Alert> : null}
+      <p className="mb-4 max-w-3xl text-sm text-slate-600">
+        Set the subject, message and signature used when staff email a formal document. The PDF attachment contains the approved document totals, including VAT and PPDA.
+        Use <code>{'{customer_name}'}</code> and <code>{'{document_number}'}</code> as message placeholders.
+      </p>
+      <div className="grid gap-4">
+        {fields.map((field) => (
+          <div key={field.key} className="space-y-1.5">
+            <label htmlFor={`document-email-${field.key}`} className="text-xs font-semibold text-navy-800">{field.label}</label>
+            {field.multiline ? (
+              <textarea
+                id={`document-email-${field.key}`}
+                rows={4}
+                disabled={form.isPending}
+                value={form.values[field.key]}
+                onChange={(e) => form.setValues((v) => ({ ...v, [field.key]: e.target.value }))}
+                className="min-h-28 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:opacity-60"
+              />
+            ) : (
+              <input
+                id={`document-email-${field.key}`}
+                disabled={form.isPending}
+                value={form.values[field.key]}
+                onChange={(e) => form.setValues((v) => ({ ...v, [field.key]: e.target.value }))}
+                className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:opacity-60"
+              />
+            )}
+          </div>
+        ))}
+      </div>
+      <Button size="sm" className="mt-4" onClick={form.save} isLoading={form.isPending}>
+        Save email templates
       </Button>
     </Card>
   );
