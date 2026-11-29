@@ -116,7 +116,7 @@ export function ProductForm({
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <div className="space-y-6">
-        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
           <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Product identity</h3><p className="mt-1 text-xs leading-5 text-slate-500">Set the product name, web address and internal stock reference.</p></div>
         <div className="space-y-1 sm:col-span-2">
           <label htmlFor="product-name" className="text-sm font-medium text-slate-700">Name</label>
@@ -130,7 +130,7 @@ export function ProductForm({
               update("name", e.target.value);
               if (!slugTouched) update("slug", slugify(e.target.value));
             }}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
 
@@ -146,7 +146,7 @@ export function ProductForm({
               setSlugTouched(true);
               update("slug", e.target.value);
             }}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
 
@@ -159,13 +159,13 @@ export function ProductForm({
             disabled={isPending}
             value={values.sku}
             onChange={(e) => update("sku", e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
 
         </section>
 
-        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
           <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Classification and publishing</h3><p className="mt-1 text-xs leading-5 text-slate-500">Organise the catalogue and control how customers see this listing.</p></div>
         <div className="space-y-1">
           <label htmlFor="product-brand" className="text-sm font-medium text-slate-700">Brand</label>
@@ -174,7 +174,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.brandId ?? ""}
             onChange={(e) => update("brandId", e.target.value || null)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           >
             <option value="">No brand</option>
             {brands.map((b) => (
@@ -193,7 +193,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.categoryId}
             onChange={(e) => update("categoryId", e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           >
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
@@ -210,7 +210,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.productType}
             onChange={(e) => update("productType", e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           >
             {PRODUCT_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -227,7 +227,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.condition}
             onChange={(e) => update("condition", e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           >
             <option value="new">New</option>
             <option value="refurbished">Refurbished</option>
@@ -242,7 +242,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.status}
             onChange={(e) => update("status", e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           >
             <option value="draft">Draft</option>
             <option value="published">Published</option>
@@ -252,7 +252,7 @@ export function ProductForm({
 
         </section>
 
-        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
           <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Pricing</h3><p className="mt-1 text-xs leading-5 text-slate-500">Enter the standard price and an optional promotional price in MWK.</p></div>
         <div className="space-y-1">
           <label htmlFor="product-base-price" className="text-sm font-medium text-slate-700">Base price (MWK)</label>
@@ -264,7 +264,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.basePrice}
             onChange={(e) => update("basePrice", Number(e.target.value))}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
           <p className="text-xs leading-5 text-slate-500">Used when the product has no active configurations. When active variants exist, the storefront uses the lowest active variant price as the starting price.</p>
         </div>
@@ -278,7 +278,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.salePrice ?? ""}
             onChange={(e) => update("salePrice", e.target.value ? Number(e.target.value) : null)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
 
@@ -295,7 +295,7 @@ export function ProductForm({
 
         </section>
 
-        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
           <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Product description and warranty</h3><p className="mt-1 text-xs leading-5 text-slate-500">Give customers useful information about the item, what is included and warranty coverage.</p></div>
         <div className="space-y-1 sm:col-span-2">
           <label htmlFor="product-description" className="text-sm font-medium text-slate-700">Description</label>
@@ -305,7 +305,7 @@ export function ProductForm({
             rows={4}
             value={values.description ?? ""}
             onChange={(e) => update("description", e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
 
@@ -317,13 +317,13 @@ export function ProductForm({
             disabled={isPending}
             value={values.warrantyText ?? ""}
             onChange={(e) => update("warrantyText", e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
 
         </section>
 
-        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
+        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
           <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Search engine information</h3><p className="mt-1 text-xs leading-5 text-slate-500">Optional metadata used when search engines display this product.</p></div>
         <div className="space-y-1">
           <label htmlFor="product-seo-title" className="text-sm font-medium text-slate-700">SEO title (optional)</label>
@@ -333,7 +333,7 @@ export function ProductForm({
             disabled={isPending}
             value={values.seoTitle ?? ""}
             onChange={(e) => update("seoTitle", e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
         <div className="space-y-1">
@@ -344,13 +344,13 @@ export function ProductForm({
             disabled={isPending}
             value={values.seoDescription ?? ""}
             onChange={(e) => update("seoDescription", e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+            className="cc-form-control"
           />
         </div>
         </section>
       </div>
 
-      <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-xl backdrop-blur">
+      <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-[0_18px_45px_-28px_rgba(9,20,38,0.45)] backdrop-blur">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-slate-800">{isPending ? "Saving product…" : isEdit ? "Ready to update this product?" : "Ready to create this product?"}</p>
           <p className="mt-0.5 text-xs text-slate-500">{isEdit ? "Your changes are saved when you select Save changes." : "After creation, add configurations, specifications and photos."}</p>
