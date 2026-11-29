@@ -63,10 +63,10 @@ export function StudentVerificationForm() {
 
       {/* Personal Information */}
       <div className="cc-form-section space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-navy-700">Personal information</h3>
+        <h3 className="text-lg font-bold tracking-tight text-navy-950">Personal information</h3>
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <label htmlFor="student-full-name" className="text-sm font-medium text-navy-700">
+            <label htmlFor="student-full-name" className="cc-form-label">
               Full name
             </label>
             <input
@@ -79,7 +79,7 @@ export function StudentVerificationForm() {
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="student-phone" className="text-sm font-medium text-navy-700">
+            <label htmlFor="student-phone" className="cc-form-label">
               Phone number
             </label>
             <input
@@ -97,10 +97,10 @@ export function StudentVerificationForm() {
 
       {/* Institution Information */}
       <div className="cc-form-section space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-navy-700">Institution details</h3>
+        <h3 className="text-lg font-bold tracking-tight text-navy-950">Institution details</h3>
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <label htmlFor="student-institution" className="text-sm font-medium text-navy-700">
+            <label htmlFor="student-institution" className="cc-form-label">
               Institution name
             </label>
             <input
@@ -112,7 +112,7 @@ export function StudentVerificationForm() {
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="student-id-number" className="text-sm font-medium text-navy-700">
+            <label htmlFor="student-id-number" className="cc-form-label">
               Student ID number
             </label>
             <input
@@ -124,7 +124,7 @@ export function StudentVerificationForm() {
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="student-email" className="text-sm font-medium text-navy-700">
+            <label htmlFor="student-email" className="cc-form-label">
               Contact email
             </label>
             <input
@@ -145,9 +145,9 @@ export function StudentVerificationForm() {
 
       {/* Supporting Document */}
       <div className="cc-form-section space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-navy-700">Supporting document (optional)</h3>
+        <h3 className="text-lg font-bold tracking-tight text-navy-950">Supporting document (optional)</h3>
         <div className="space-y-1.5">
-          <label htmlFor="student-document" className="text-sm font-medium text-navy-700">
+          <label htmlFor="student-document" className="cc-form-label">
             Upload document
           </label>
           <input
@@ -155,7 +155,7 @@ export function StudentVerificationForm() {
             name="document"
             type="file"
             accept="image/jpeg,image/png,application/pdf"
-            className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 file:mr-4 file:rounded-lg file:border-0 file:bg-surface-muted file:px-4 file:py-2 file:text-sm file:font-medium file:text-navy-700 hover:file:bg-surface-border focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
+            className="cc-form-control file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-800 hover:file:bg-brand-100""
           />
           <p className="mt-2 text-xs text-slate-500">
             JPEG, PNG, or PDF. Max 5MB. Kept private — only reviewed by authorized staff.
