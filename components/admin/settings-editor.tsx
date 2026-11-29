@@ -36,7 +36,8 @@ export function SettingsEditor({ settings }: { settings: SiteSettingRow[] }) {
   const hours = settings.find((s) => s.key === "hours");
   const paymentMethods = settings.find((s) => s.key === "payment_methods");
   const siteStatistics = settings.find((s) => s.key === "site_statistics");
-  const repairSettings = settings.find((s) => s.key === "repair_settings");\n  const documentEmailTemplates = settings.find((s) => s.key === "document_email_templates");
+  const repairSettings = settings.find((s) => s.key === "repair_settings");
+  const documentEmailTemplates = settings.find((s) => s.key === "document_email_templates");
 
   return (
     <div className="space-y-6">
@@ -44,7 +45,8 @@ export function SettingsEditor({ settings }: { settings: SiteSettingRow[] }) {
       {hours ? <HoursForm initial={hours.value as any} /> : null}
       {paymentMethods ? <PaymentMethodsForm initial={paymentMethods.value as any} /> : null}
       {siteStatistics ? <StatisticsForm initial={siteStatistics.value as any} /> : null}
-      {repairSettings ? <RepairSettingsForm initial={repairSettings.value as any} /> : null}\n      {documentEmailTemplates ? <DocumentEmailTemplatesForm initial={documentEmailTemplates.value as any} /> : null}
+      {repairSettings ? <RepairSettingsForm initial={repairSettings.value as any} /> : null}
+      {documentEmailTemplates ? <DocumentEmailTemplatesForm initial={documentEmailTemplates.value as any} /> : null}
     </div>
   );
 }
