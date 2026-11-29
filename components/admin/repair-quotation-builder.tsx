@@ -53,13 +53,13 @@ export function RepairQuotationBuilder({ ticketId }: { ticketId: string }) {
   }
 
   return (
-    <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+    <section className="max-w-6xl space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Customer documents</p>
         <h2 className="mt-1 text-lg font-semibold text-slate-950">Prepare repair quotation</h2>
         <p className="mt-1 text-sm text-slate-500">Enter selling prices excluding VAT. The system adds VAT and PPDA separately.</p>
       </div>
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       <div className="space-y-3">
         {lines.map((line, index) => (
           <div key={index} className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:grid-cols-[minmax(0,1fr)_100px_150px_auto] sm:items-end">
@@ -74,7 +74,7 @@ export function RepairQuotationBuilder({ ticketId }: { ticketId: string }) {
 
       <div className="cc-form-section grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label htmlFor="repair-quotation-discount" className="mb-1 block text-xs font-medium text-slate-600">Discount authorised by Classic Computers (MWK)</label>
+          <label htmlFor="repair-quotation-discount" className="cc-form-label">Discount authorised by Classic Computers (MWK)</label>
           <input disabled={isPending} id="repair-quotation-discount" type="number" min="0" step="0.01" value={discountAmount} onChange={(e) => setDiscountAmount(Number(e.target.value))} className="cc-form-control w-full" />
         </div>
         <div>
@@ -92,16 +92,16 @@ export function RepairQuotationBuilder({ ticketId }: { ticketId: string }) {
       </div>
 
       {totals ? (
-        <div className="ml-auto max-w-sm space-y-1 border-t border-slate-200 pt-3 text-sm">
+        <div className="ml-auto max-w-md space-y-2 rounded-xl bg-slate-50 p-4 text-sm">
           <div className="flex justify-between"><span>Selling subtotal</span><span>{formatMoney(totals.subtotal)}</span></div>
           <div className="flex justify-between"><span>Authorised discount</span><span>-{formatMoney(totals.discountAmount)}</span></div>
           <div className="flex justify-between"><span>Taxable selling price</span><span>{formatMoney(totals.taxableAmount)}</span></div>
           <div className="flex justify-between"><span>VAT ({totals.vatRate}%)</span><span>{formatMoney(totals.vatAmount)}</span></div>
           <div className="flex justify-between"><span>PPDA ({totals.ppdaRate}%)</span><span>{formatMoney(totals.ppdaAmount)}</span></div>
-          <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-950"><span>Grand total</span><span>{formatMoney(totals.grandTotal)}</span></div>
+          <div className="flex justify-between border-t border-slate-300 pt-3 text-lg font-bold text-navy-950"><span>Grand total</span><span>{formatMoney(totals.grandTotal)}</span></div>
         </div>
       ) : <p className="text-sm text-rose-700">Enter valid line descriptions, quantities and prices to calculate the quotation.</p>}
-      <div className="cc-form-submit-bar flex justify-end">
+      <div className="cc-form-submit-bar flex flex-col gap-3 rounded-xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs text-slate-500">Issuing creates a formal quotation for the customer. Confirm repair lines, authorised discount and tax totals first.</p>
         <Button type="button" disabled={isPending || !totals || (discountAmount > 0 && discountReason.trim().length < 3)} isLoading={isPending} onClick={issue}>Issue quotation</Button>
       </div>
     </section>
