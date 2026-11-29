@@ -67,7 +67,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="cc-form-section space-y-5">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
       <div className="space-y-1">
         <label htmlFor="email" className="text-sm font-medium text-navy-800">
@@ -84,7 +84,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
           className="cc-form-control"
         />
       </div>
-      <Button type="submit" isLoading={loading} disabled={loading} className="w-full">
+      <div className="cc-form-submit-bar"><Button type="submit" isLoading={loading} disabled={loading} className="w-full">
         {loading ? "Sending reset link..." : "Send reset link"}
       </Button>
     </form>
