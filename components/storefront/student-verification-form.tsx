@@ -62,7 +62,7 @@ export function StudentVerificationForm() {
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       {/* Personal Information */}
-      <div className="space-y-4">
+      <div className="cc-form-section space-y-4">
         <h3 className="text-sm font-semibold uppercase tracking-wider text-navy-700">Personal information</h3>
         <div className="space-y-3">
           <div className="space-y-1.5">
@@ -75,7 +75,7 @@ export function StudentVerificationForm() {
               required
               autoComplete="name"
               maxLength={120}
-              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
+              className="cc-form-control"
             />
           </div>
           <div className="space-y-1.5">
@@ -89,14 +89,14 @@ export function StudentVerificationForm() {
               required
               autoComplete="tel"
               maxLength={30}
-              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
+              className="cc-form-control"
             />
           </div>
         </div>
       </div>
 
       {/* Institution Information */}
-      <div className="space-y-4">
+      <div className="cc-form-section space-y-4">
         <h3 className="text-sm font-semibold uppercase tracking-wider text-navy-700">Institution details</h3>
         <div className="space-y-3">
           <div className="space-y-1.5">
@@ -108,7 +108,7 @@ export function StudentVerificationForm() {
               name="institution"
               required
               maxLength={160}
-              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
+              className="cc-form-control"
             />
           </div>
           <div className="space-y-1.5">
@@ -120,7 +120,7 @@ export function StudentVerificationForm() {
               name="studentIdNumber"
               required
               maxLength={80}
-              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
+              className="cc-form-control"
             />
           </div>
           <div className="space-y-1.5">
@@ -134,7 +134,7 @@ export function StudentVerificationForm() {
               required
               autoComplete="email"
               maxLength={254}
-              className="w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all"
+              className="cc-form-control"
             />
             <p className="mt-2 text-xs text-slate-500">
               Use an email address you check. A university-issued address is helpful but not required. Our team verifies your student status using your details and any supporting document.
@@ -144,7 +144,7 @@ export function StudentVerificationForm() {
       </div>
 
       {/* Supporting Document */}
-      <div className="space-y-4">
+      <div className="cc-form-section space-y-4">
         <h3 className="text-sm font-semibold uppercase tracking-wider text-navy-700">Supporting document (optional)</h3>
         <div className="space-y-1.5">
           <label htmlFor="student-document" className="text-sm font-medium text-navy-700">
