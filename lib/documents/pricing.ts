@@ -7,18 +7,11 @@ export type DocumentLineInput = {
 export type DocumentPricingInput = {
   lines: DocumentLineInput[];
   discountAmount?: number;
-  vatRate?: number;
-  ppdaRate?: number;
 };
 
 export type DocumentPricing = {
   subtotal: number;
   discountAmount: number;
-  taxableAmount: number;
-  vatRate: number;
-  vatAmount: number;
-  ppdaRate: number;
-  ppdaAmount: number;
   grandTotal: number;
 };
 
@@ -41,11 +34,7 @@ export function calculateDocumentPricing(input: DocumentPricingInput): DocumentP
     throw new Error("Discount must be between zero and the selling subtotal.");
   }
   const taxableAmount = roundMoney(subtotal - discountAmount);
-  const vatRate = 0;
-  const vatAmount = 0;
-  const ppdaRate = 0;
-  const ppdaAmount = 0;
   const grandTotal = taxableAmount;
 
-  return { subtotal, discountAmount, taxableAmount, vatRate, vatAmount, ppdaRate, ppdaAmount, grandTotal };
+  return { subtotal, discountAmount, grandTotal };
 }
