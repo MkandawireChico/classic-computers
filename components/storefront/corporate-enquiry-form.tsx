@@ -96,6 +96,8 @@ export function CorporateEnquiryForm() {
         </Alert>
         <Button type="button" variant="outline" className="min-h-11 w-full" onClick={() => {
           submissionKey.current = renewSubmissionKey("corporate-enquiry");
+          nextEquipmentLineId.current = 2;
+          setEquipmentLines([{ id: 1, item: "", quantity: "1", specifications: "" }]);
           setSubmitted(false);
         }}>
           Submit another request
