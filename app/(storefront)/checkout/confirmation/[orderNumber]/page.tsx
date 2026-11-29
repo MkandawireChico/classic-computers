@@ -68,20 +68,20 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
     : null;
 
   return (
-    <main className="min-h-screen bg-surface-muted">
-      <div className="section-shell max-w-5xl py-8 sm:py-12">
-        <header className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
+    <main className="min-h-screen bg-[#f7f9fc]">
+      <div className="section-shell max-w-5xl py-6 sm:py-9">
+        <header className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_18px_52px_rgba(15,23,42,0.05)] sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Order received</p>
           <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">Thank you for your order.</h1>
+              <h1 className="text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">Thank you for your order.</h1>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 Your order has been recorded. Keep the order number below for reference.
               </p>
             </div>
-            <div className="shrink-0 rounded-2xl bg-emerald-50 px-5 py-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Order number</p>
-              <p className="mt-1 break-all text-lg font-extrabold tracking-wide text-emerald-950">{order.order_number}</p>
+            <div className="shrink-0 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Order number</p>
+              <p className="mt-1 break-all text-lg font-extrabold tracking-wide text-navy-950">{order.order_number}</p>
             </div>
           </div>
           <div className="mt-6 grid gap-3 border-t border-slate-100 pt-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -128,7 +128,7 @@ export default async function OrderConfirmationPage({ params }: { params: { orde
           </section>
         ) : null}
 
-        <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-status-heading">
+        <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_36px_rgba(15,23,42,0.035)] sm:p-6" aria-labelledby="payment-status-heading">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="payment-status-heading" className="text-base font-bold text-navy-950">Payment status</h2>
             <span className={`rounded-full px-3 py-1 text-xs font-bold ${paymentStatus === "paid" ? "bg-emerald-50 text-emerald-800" : paymentStatus === "refunded" || paymentStatus === "partially_refunded" ? "bg-slate-100 text-slate-700" : "bg-amber-50 text-amber-800"}`}>
