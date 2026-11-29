@@ -11,7 +11,7 @@ export function CompareToggle({ productId, isComparing = false }: { productId: s
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    const cookie = document.cookie.split("; ").find((entry) => entry.startsWith("cc_compare="));
+    const cookie = document.cookie.split(";").map((entry) => entry.trim()).find((entry) => entry.startsWith("cc_compare="));
     const ids = cookie ? decodeURIComponent(cookie.slice("cc_compare=".length)).split(",") : [];
     setSelected(ids.includes(productId) || isComparing);
   }, [productId, isComparing]);
