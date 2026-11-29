@@ -7,7 +7,7 @@ import { formatMoney } from "@/lib/format/money";
 import { calculateDocumentPricing } from "@/lib/documents/pricing";
 import { createBusinessQuotationAction } from "@/app/admin/documents/actions";
 
-type Option = { id: string; label: string; description: string; unitPrice: number; sourceId?: string; productId?: string; variantId?: string };
+type Option = { id: string; label: string; description: string; unitPrice: number; availableQuantity?: number; sourceId?: string; productId?: string; variantId?: string };
 type Customer = { id: string; name: string; phone: string | null };
 type InitialCustomer = { name: string; phone: string; email: string; billingAddress?: string; notes?: string };
 type Line = { description: string; quantity: number; unitPrice: number; optionId: string; productId?: string; variantId?: string };
@@ -119,11 +119,11 @@ export function BusinessQuotationBuilder({ products, rentals, customers, allowSa
             <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Line {index + 1}</p><Button type="button" size="sm" variant="ghost" disabled={lines.length === 1 || pending} onClick={() => setLines((current) => current.filter((_, i) => i !== index))}>Remove</Button></div>
             <select disabled={pending} value={line.optionId} onChange={(e) => chooseOption(index, e.target.value)} className="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
               <option value="">Custom line / choose catalogue item</option>
-              {options.map((option) => <option key={option.id} value={option.id}>{option.label} · {formatMoney(option.unitPrice)}</option>)}
+              {options.map((option) => <option key={option.id} value={option.id} disabled={sourceType === "order" && (option.availableQuantity ?? 0) < 1}>{option.label}{sourceType === "order" ? ` · ${option.availableQuantity ?? 0} available` : ""} · ${formatMoney(option.unitPrice)}</option>)}
             </select>
             <input disabled={pending} value={line.description} onChange={(e) => updateLine(index, { description: e.target.value })} maxLength={240} placeholder="Item description" className="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" />
             <div className="grid gap-2 sm:grid-cols-2">
-              <label className="text-xs font-semibold text-slate-600">{sourceType === "rental" ? "Number of rate periods" : "Quantity"}<input disabled={pending} type="number" min="0.01" step="0.01" value={line.quantity} onChange={(e) => updateLine(index, { quantity: Number(e.target.value) })} className="mt-1 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" /></label>
+              <label className="text-xs font-semibold text-slate-600">{sourceType === "rental" ? "Number of rate periods" : "Quantity"}<input disabled={pending} type="number" min={line.optionId ? 1 : 0.01} step={line.optionId ? 1 : 0.01} value={line.quantity} onChange={(e) => updateLine(index, { quantity: Number(e.target.value) })} className="mt-1 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" /></label>
               <label className="text-xs font-semibold text-slate-600">Unit selling price (MWK, excl. VAT)<input disabled={pending} type="number" min="0" step="0.01" readOnly={Boolean(line.optionId)} value={line.unitPrice} onChange={(e) => updateLine(index, { unitPrice: Number(e.target.value) })} className={`mt-1 min-h-11 w-full rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${line.optionId ? "border-slate-200 bg-slate-50 text-slate-500" : "border-slate-200 bg-white text-navy-950 hover:border-slate-300"}`} /></label>
             </div>
           </div>
