@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/storefront/hero";
-import { StorefrontHighlights } from "@/components/storefront/storefront-highlights";
 import { PromotionsSection } from "@/components/storefront/promotions-section";
 import { FeaturedProductsSection } from "@/components/storefront/featured-products-section";
 import { CategorySection } from "@/components/storefront/category-section";
@@ -36,7 +35,6 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <StorefrontHighlights />
       <PromotionsSection />
       <CategorySection categories={categories} featuredProducts={featuredProducts} />
       <FeaturedProductsSection products={featuredProducts.slice(0, 4)} />
