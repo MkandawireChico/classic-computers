@@ -231,7 +231,8 @@ export function RentalBookingForm({
   const adjustedStepIndex = adjustedSteps.findIndex((step) => step.id === currentStep);
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending || isCheckingAvailability} className="space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Equipment rental</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Request a rental booking</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Select equipment, dates and quantity. Availability checks are provisional. Our team confirms the booking, rental terms and any deposit before approval.</p></header>
+    <form onSubmit={handleSubmit} aria-busy={isPending || isCheckingAvailability} className="space-y-6">
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Equipment rental</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Request a rental booking</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Select equipment, dates and quantity. Availability checks are provisional. Our team confirms the booking, rental terms and any deposit before approval.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Progress Indicator */}
