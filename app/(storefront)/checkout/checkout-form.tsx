@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
+import { MalawiLocationSelect } from "@/components/forms/malawi-location-select";
 import { submitCheckoutAction } from "./actions";
 import type { AddressRecord } from "@/lib/services/addresses";
 import type { PaymentMethodsSetting } from "@/lib/data/site-settings";
@@ -71,7 +72,6 @@ export function CheckoutForm({
   const [courierOtherName, setCourierOtherName] = useState("");
   const [courierDeliveryMode, setCourierDeliveryMode] = useState<"office_pickup" | "home_delivery">("office_pickup");
   const [courierCity, setCourierCity] = useState("");
-  const [courierDistrict, setCourierDistrict] = useState("");
   const defaultAddressId = addresses.find((a) => a.is_default)?.id ?? addresses[0]?.id;
   const enabledMethods = (Object.keys(PAYMENT_LABELS) as PaymentMethod[]).filter(
     (key) => paymentMethods[key as keyof PaymentMethodsSetting],
@@ -98,7 +98,7 @@ export function CheckoutForm({
           courierOtherName: fulfillmentType === "delivery" && courierProvider === "other" ? courierOtherName : undefined,
           courierDeliveryMode: fulfillmentType === "delivery" ? courierDeliveryMode : undefined,
           courierCity: fulfillmentType === "delivery" ? courierCity : undefined,
-          courierDistrict: fulfillmentType === "delivery" ? courierDistrict : undefined,
+          courierDistrict: undefined,
           paymentMethod: formData.get("paymentMethod")?.toString(),
           paymentProvider: selectedProvider ?? undefined,
           paymentReference: formData.get("paymentReference")?.toString() || undefined,
@@ -110,7 +110,7 @@ export function CheckoutForm({
           guestDeliveryLine1: formData.get("guestDeliveryLine1")?.toString() || undefined,
           guestDeliveryLine2: formData.get("guestDeliveryLine2")?.toString() || undefined,
           guestDeliveryCity: formData.get("guestDeliveryCity")?.toString() || undefined,
-          guestDeliveryDistrict: formData.get("guestDeliveryDistrict")?.toString() || undefined,
+          guestDeliveryDistrict: undefined,
         });
 
         if (!result.success) {
@@ -274,15 +274,10 @@ export function CheckoutForm({
             </div>
 
             {courierDeliveryMode === "office_pickup" ? (
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <label htmlFor="courierCity" className="text-sm font-bold text-slate-700">Town / city for courier collection</label>
-                  <input id="courierCity" value={courierCity} onChange={(event) => setCourierCity(event.target.value)} required maxLength={100} placeholder="e.g. Lilongwe" className="cc-form-control" />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="courierDistrict" className="text-sm font-bold text-slate-700">District (optional)</label>
-                  <input id="courierDistrict" value={courierDistrict} onChange={(event) => setCourierDistrict(event.target.value)} maxLength={100} className="cc-form-control" />
-                </div>
+              <div className="space-y-2">
+                <label htmlFor="courierCity" className="text-sm font-bold text-slate-700">Courier office district / city</label>
+                <MalawiLocationSelect id="courierCity" value={courierCity} onChange={(event) => setCourierCity(event.target.value)} required />
+                <p className="text-xs text-slate-500">Select the district or city where you plan to collect the parcel.</p>
               </div>
             ) : isAuthenticated ? (
               addresses.length > 0 ? (
@@ -301,15 +296,9 @@ export function CheckoutForm({
                   <label htmlFor="guestDeliveryLine1" className="text-sm font-bold text-slate-700">Home / business address</label>
                   <input id="guestDeliveryLine1" name="guestDeliveryLine1" autoComplete="address-line1" maxLength={200} required className="cc-form-control" />
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <label htmlFor="guestDeliveryCity" className="text-sm font-bold text-slate-700">City</label>
-                    <input id="guestDeliveryCity" name="guestDeliveryCity" autoComplete="address-level2" maxLength={100} required className="cc-form-control" />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="guestDeliveryDistrict" className="text-sm font-bold text-slate-700">District (optional)</label>
-                    <input id="guestDeliveryDistrict" name="guestDeliveryDistrict" maxLength={100} className="cc-form-control" />
-                  </div>
+                <div className="space-y-2">
+                  <label htmlFor="guestDeliveryCity" className="text-sm font-bold text-slate-700">District / city</label>
+                  <MalawiLocationSelect id="guestDeliveryCity" name="guestDeliveryCity" required autoComplete="address-level2" />
                 </div>
                 <input type="hidden" name="guestDeliveryLine2" value="" />
               </div>
