@@ -276,9 +276,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 value={formData.deviceType}
                 onChange={(e) => setFormData({ ...formData, deviceType: e.target.value })}
                 placeholder="e.g. Laptop, Desktop, Tablet"
-                className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 transition-all ${
-                  validationErrors.deviceType ? "border-red-300 focus:border-red-500" : "border-slate-300 focus:border-brand-500"
-                }`}
+                className={`cc-form-control ${validationErrors.deviceType ? "border-red-300 focus:border-red-500" : ""}`}
               />
               {validationErrors.deviceType && (
                 <p id="deviceType-error" className="text-xs text-red-600">{validationErrors.deviceType}</p>
@@ -370,9 +368,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 onChange={(e) => setFormData({ ...formData, problemDescription: e.target.value })}
                 rows={5}
                 placeholder="Describe what's wrong with your device. Include any symptoms, error messages, or when the problem occurs..."
-                className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all resize-none ${
-                  validationErrors.problemDescription ? "border-red-300 focus:border-red-500" : "border-slate-300 focus:border-brand-500"
-                }`}
+                className={`cc-form-control min-h-[150px] resize-y ${validationErrors.problemDescription ? "border-red-300 focus:border-red-500" : ""}`}
               />
               {validationErrors.problemDescription && (
                 <p id="problemDescription-error" className="text-xs text-red-600">{validationErrors.problemDescription}</p>
@@ -381,6 +377,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 <span id="problemDescription-help">{formData.problemDescription.length} / 2,000 characters · Enter at least 10 characters.</span>
               </p>
             </div>
+            <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950">Please do not include device passwords, PINs or other private access credentials in this request.</p>
 
             <div className="space-y-1.5">
               <label htmlFor="accessoriesReceived" className="text-sm font-semibold text-slate-700">
