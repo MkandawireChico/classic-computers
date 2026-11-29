@@ -55,7 +55,8 @@ export function InventoryReconciliationForm({
   return (
     <form onSubmit={handleSubmit} aria-busy={isPending} className="mt-4 space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-800">Inventory audit</p>\n        <h3 className="mt-1 text-base font-bold text-navy-950">Record a verified ledger correction</h3>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-800">Inventory audit</p>
+        <h3 className="mt-1 text-base font-bold text-navy-950">Record a verified ledger correction</h3>
         <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">
           This appends a correction to the immutable ledger so its net total matches the verified physical count. It does not change the physical stock quantity. Use only after a physical count and review of available records.
         </p>
