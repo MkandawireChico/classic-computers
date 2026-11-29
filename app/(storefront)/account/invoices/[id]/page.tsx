@@ -7,7 +7,7 @@ import { AccountPageHeader } from "@/components/storefront/account-page-header";
 export default async function AccountInvoiceDetailPage({ params }: { params: { id: string } }) {
   const [supabase, user] = [createClient(), await getCurrentUser()];
   const { data: invoice } = await ((supabase as any).from("business_documents") as any)
-    .select("id,document_number,source_type,status,subtotal,discount_amount,grand_total,notes,created_at,issued_at")
+    .select("id,document_number,source_type,status,subtotal,discount_amount,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,created_at,issued_at")
     .eq("id", params.id).eq("document_type", "invoice").eq("customer_id", user?.id ?? "00000000-0000-0000-0000-000000000000").maybeSingle();
   if (!invoice) notFound();
 
@@ -35,7 +35,9 @@ export default async function AccountInvoiceDetailPage({ params }: { params: { i
         <div className="ml-auto mt-5 max-w-sm space-y-2 text-sm">
           <div className="flex justify-between"><span>Selling subtotal</span><span>{formatMoney(Number(invoice.subtotal))}</span></div>
           {Number(invoice.discount_amount) > 0 ? <div className="flex justify-between"><span>Discount</span><span>-{formatMoney(Number(invoice.discount_amount))}</span></div> : null}
-          <div className="flex justify-between"><span>Subtotal after discount</span><span>{formatMoney(Number(invoice.grand_total))}</span></div>
+          <div className="flex justify-between"><span>Taxable selling price</span><span>{formatMoney(Number(invoice.taxable_amount))}</span></div>
+          <div className="flex justify-between"><span>VAT ({invoice.vat_rate}%)</span><span>{formatMoney(Number(invoice.vat_amount))}</span></div>
+          <div className="flex justify-between"><span>PPDA ({invoice.ppda_rate}%)</span><span>{formatMoney(Number(invoice.ppda_amount))}</span></div>
           <div className="flex justify-between border-t border-surface-border pt-2 font-bold"><span>Invoice total</span><span>{formatMoney(Number(invoice.grand_total))}</span></div>
         </div>
       </section>
