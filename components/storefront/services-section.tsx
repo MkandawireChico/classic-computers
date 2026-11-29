@@ -42,11 +42,11 @@ export async function ServicesSection() {
 
   return (
     <section aria-labelledby="services-heading" className="overflow-hidden bg-[#f5f8fc]">
-      <div className="section-shell py-14 sm:py-[4.5rem] lg:py-24">
-        <div className="mb-9 grid gap-5 border-b border-slate-200 pb-8 sm:mb-12 sm:pb-10 lg:grid-cols-[1fr_0.7fr] lg:items-end">
+      <div className="section-shell py-10 sm:py-12 lg:py-16">
+        <div className="mb-6 grid gap-4 border-b border-slate-200 pb-8 sm:mb-8 sm:pb-7 lg:grid-cols-[1fr_0.7fr] lg:items-end">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">Support beyond the sale</p>
-            <h2 id="services-heading" className="mt-4 max-w-2xl text-[clamp(2.3rem,4vw,3.7rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
+            <h2 id="services-heading" className="mt-3 max-w-2xl text-[clamp(2.3rem,4vw,3.7rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
               More ways we help you work.
             </h2>
           </div>
