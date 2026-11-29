@@ -15,7 +15,7 @@ export default async function NewBusinessQuotationPage({ searchParams }: { searc
       .select("id,name,sku,base_price,sale_price,product_variants(id,name,sku,price,sale_price,status,is_default)")
       .eq("status", "published")
       .order("name")
-      .limit(250),
+      .limit(1000),
     permissions.has("rentals.write")
       ? (supabase.from("rental_products") as any)
         .select("id,product_id,variant_id,daily_rate,weekly_rate,monthly_rate,products(name,sku,status),product_variants(name,sku,status)")
