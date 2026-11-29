@@ -19,7 +19,7 @@ export default function SignUpPage({
         />
 
         <section className="flex items-center justify-center px-4 py-10 sm:px-8 sm:py-14 lg:px-12 xl:px-16">
-          <div className="w-full max-w-md rounded-3xl border border-surface-border bg-white p-6 shadow-sm sm:p-9">
+          <div className="w-full max-w-md rounded-[1.75rem] border border-slate-200 bg-white p-7 shadow-[0_24px_70px_-42px_rgba(9,20,38,0.35)] sm:p-10">
             <div className="mb-7">
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-700">Customer account</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">Create your account</h2>
