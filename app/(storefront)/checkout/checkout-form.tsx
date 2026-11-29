@@ -146,7 +146,7 @@ export function CheckoutForm({
   }
 
   return (
-    <form action={handleSubmit} aria-busy={isPending} className="space-y-5 sm:space-y-6">
+    <form action={handleSubmit} aria-busy={isPending} className="space-y-6 sm:space-y-7">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">\n        <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Secure order placement</p>\n        <h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Checkout</h2>\n        <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Confirm your contact details, choose collection or courier delivery, then select how you will pay. Your final order total is confirmed before submission.</p>\n        <ol className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600 sm:grid-cols-4"><li className="rounded-lg bg-slate-50 px-3 py-2">01 Contact</li><li className="rounded-lg bg-slate-50 px-3 py-2">02 Delivery</li><li className="rounded-lg bg-slate-50 px-3 py-2">03 Payment</li><li className="rounded-lg bg-slate-50 px-3 py-2">04 Notes</li></ol>\n      </header>
       {hasUnavailableItems ? (
         <Alert variant="warning">
           Some products in your cart are unavailable. Remove them before placing your order. <Link href="/cart" className="font-bold underline underline-offset-2">Review your cart</Link>.
@@ -164,10 +164,10 @@ export function CheckoutForm({
 
       {!isAuthenticated ? (
         <fieldset disabled={isPending} className="cc-form-section space-y-5 transition-opacity disabled:opacity-70">
-          <legend className="px-3 text-lg font-extrabold text-navy-950">Your details</legend>
+          <legend className="px-3 text-lg font-extrabold text-navy-950">01 · Your contact details</legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
-              <label htmlFor="guestName" className="text-sm font-bold text-slate-700">
+              <label htmlFor="guestName" className="cc-form-label">
                 Full name
               </label>
               <input
@@ -216,7 +216,7 @@ export function CheckoutForm({
       )}
 
       <fieldset disabled={isPending} className="cc-form-section space-y-4 transition-opacity disabled:opacity-70">
-        <legend className="px-3 text-lg font-extrabold text-navy-950">Collection and delivery</legend>
+        <legend className="px-3 text-lg font-extrabold text-navy-950">02 · Collection and delivery</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className={`cc-form-choice ${fulfillmentType === "pickup" ? "border-brand-500 bg-brand-50 ring-2 ring-brand-100" : ""}`}>
             <input type="radio" name="fulfillmentTypeChoice" checked={fulfillmentType === "pickup"} onChange={() => setFulfillmentType("pickup")} className="mt-1 h-4 w-4 accent-brand-700" />
@@ -308,7 +308,7 @@ export function CheckoutForm({
       </fieldset>
 
       <fieldset disabled={isPending} className="cc-form-section space-y-5 transition-opacity disabled:opacity-70">
-        <legend className="px-3 text-lg font-extrabold text-navy-950">Payment method</legend>
+        <legend className="px-3 text-lg font-extrabold text-navy-950">03 · Payment method</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           {enabledMethods.map((method) => (
             <label
@@ -427,7 +427,7 @@ export function CheckoutForm({
       ) : null}
 
       <div className="cc-form-section space-y-3">
-        <label htmlFor="notes" className="text-sm font-bold text-navy-950">
+        <label htmlFor="notes" className="cc-form-label">
           Order notes (optional)
         </label>
         <textarea
@@ -438,7 +438,7 @@ export function CheckoutForm({
         />
       </div>
 
-      <div className="cc-form-submit-bar">
+      <div className="cc-form-submit-bar rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       <Button
         type="submit"
         isLoading={isPending}
