@@ -29,6 +29,7 @@ export function OrderStatusControls({
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [confirmCancellation, setConfirmCancellation] = useState(false);
 
   const statusOptions = (NEXT_STATUS[currentStatus] ?? []).filter((status) => {
     if (status === "ready_for_pickup") return fulfillmentType === "pickup";
@@ -36,11 +37,11 @@ export function OrderStatusControls({
     return true;
   });
 
-  async function handleStatus(newStatus: string) {
+  async function handleStatus(newStatus: string, confirmed = false) {
     if (isPending) return;
-    if (newStatus === "cancelled") {
-      const confirmed = window.confirm("Cancel this order? Check the payment and fulfilment records before continuing.");
-      if (!confirmed) return;
+    if (newStatus === "cancelled" && !confirmed) {
+      setConfirmCancellation(true);
+      return;
     }
     setError(null);
     setIsPending(true);
@@ -58,6 +59,16 @@ export function OrderStatusControls({
   return (
     <div className="space-y-3">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
+      {confirmCancellation ? (
+        <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4" role="group" aria-label="Confirm order cancellation">
+          <h3 className="text-sm font-bold text-rose-950">Cancel this order?</h3>
+          <p className="mt-1 text-sm leading-5 text-rose-900">Check the payment and fulfilment records before confirming. Cancellation does not replace any required refund or courier reconciliation.</p>
+          <div className="mt-3 flex flex-wrap justify-end gap-2">
+            <Button type="button" variant="outline" disabled={isPending} onClick={() => setConfirmCancellation(false)}>Keep order</Button>
+            <Button type="button" variant="danger" disabled={isPending} isLoading={isPending} onClick={() => { setConfirmCancellation(false); void handleStatus("cancelled", true); }}>Confirm cancellation</Button>
+          </div>
+        </div>
+      ) : null}
 
       {statusOptions.length > 0 ? (
         <div>
