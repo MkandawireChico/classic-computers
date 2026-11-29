@@ -1,15 +1,17 @@
 import { getCurrentUser } from "@/lib/auth/current-user";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AccountPageHeader } from "@/components/storefront/account-page-header";
 import { formatMoney } from "@/lib/format/money";
 
 export default async function AccountQuotationsPage() {
   const [supabase, user] = [createClient(), await getCurrentUser()];
+  if (!user) redirect("/sign-in");
   const { data: documents, error } = await ((supabase as any).from("business_documents") as any)
     .select("id,document_number,source_type,status,grand_total,created_at,valid_until")
     .eq("document_type", "quotation")
-    .eq("customer_id", user?.id ?? "00000000-0000-0000-0000-000000000000")
+    .eq("customer_id", user.id)
     .order("created_at", { ascending: false });
 
   return (
