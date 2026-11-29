@@ -9,12 +9,16 @@ import { QuotationDecisionControls } from "@/components/storefront/quotation-dec
 export default async function AccountQuotationDetailPage({ params }: { params: { id: string } }) {
   const [supabase, user] = [createClient(), await getCurrentUser()];
   if (!user) notFound();
-  const { data: document } = await ((supabase as any).from("business_documents") as any)
+  const { data: document, error: documentError } = await ((supabase as any).from("business_documents") as any)
     .select("id,document_type,document_number,source_type,status,customer_name,subtotal,discount_amount,discount_reason,taxable_amount,vat_rate,vat_amount,ppda_rate,ppda_amount,grand_total,notes,valid_until,issued_at,created_at")
     .eq("id", params.id)
     .eq("document_type", "quotation")
     .eq("customer_id", user.id)
     .maybeSingle();
+  if (documentError) {
+    console.error("Account quotation lookup failed:", documentError.message);
+    throw new Error("Could not load this quotation. Please refresh the page and try again.");
+  }
   if (!document) notFound();
 
   const [
