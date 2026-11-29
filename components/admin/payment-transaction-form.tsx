@@ -54,6 +54,12 @@ export function PaymentTransactionForm({
 
   async function confirmTransactionSubmission() {
     if (pending) return;
+    const confirmedAmount = Number(amount);
+    if (!verified || !provider.trim() || !Number.isFinite(confirmedAmount) || confirmedAmount <= 0 || confirmedAmount > limit) {
+      setError("Review the provider verification, amount and available balance before recording.");
+      setConfirmTransaction(false);
+      return;
+    }
     setConfirmTransaction(false);
     setPending(true);
     setError(null);
