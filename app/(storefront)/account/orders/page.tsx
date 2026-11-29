@@ -72,17 +72,18 @@ export default async function OrdersPage() {
                   </div>
                   <p className="mt-2 text-xs text-slate-500">{order.items.length} product line{order.items.length === 1 ? "" : "s"}</p>
                   <p className="mt-2 text-xs font-semibold text-slate-600">
-                    {order.outstanding_balance === null
-                      ? "Historical payment balance needs review"
-                      : order.outstanding_balance > 0
-                        ? `Outstanding: ${formatMoney(order.outstanding_balance)}`
-                        : order.total_refunded > 0
-                          ? `Refunded: ${formatMoney(order.total_refunded)}`
+                    {[
+                      order.outstanding_balance === null
+                        ? "Historical payment balance needs review"
+                        : order.outstanding_balance > 0
+                          ? `Outstanding: ${formatMoney(order.outstanding_balance)}`
                           : order.payment_status === "paid" && order.has_verified_transactions
                             ? "Payment verified in full"
                             : order.payment_status === "unpaid"
                               ? "Payment pending"
-                              : "No balance due"}
+                              : "No balance due",
+                      order.total_refunded > 0 ? `Refunded: ${formatMoney(order.total_refunded)}` : null,
+                    ].filter(Boolean).join(" · ")}
                   </p>
                 </div>
                 <div className="text-right">
