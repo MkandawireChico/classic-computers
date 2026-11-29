@@ -46,6 +46,7 @@ export interface AdminCorporateEnquiry {
   contact_person: string;
   phone: string;
   email: string;
+  preferred_contact_method: "email" | "whatsapp";
   products_required: string | null;
   quantity: number | null;
   budget: number | null;
@@ -62,7 +63,7 @@ export async function listCorporateEnquiries(status?: string, page = 1, pageSize
   const to = from + pageSize - 1;
   let query = (supabase.from("corporate_enquiries") as any)
     .select(
-      "id, organisation_name, contact_person, phone, email, products_required, quantity, budget, delivery_location, additional_requirements, status, internal_notes, created_at",
+      "id, organisation_name, contact_person, phone, email, preferred_contact_method, products_required, quantity, budget, delivery_location, additional_requirements, status, internal_notes, created_at",
       { count: "exact" },
     )
     .order("created_at", { ascending: false });
