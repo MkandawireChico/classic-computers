@@ -2,30 +2,32 @@ import Link from "next/link";
 import { ProductGrid } from "@/components/product/product-grid";
 
 export function FeaturedProductsSection({ products }: { products: import("@/types/catalog").ProductListItem[] }) {
-  // Keep the homepage focused. The full catalogue is one click away.
   if (products.length === 0) return null;
 
   return (
-    <section aria-labelledby="featured-products-heading" className="relative overflow-hidden bg-surface-muted">
-      <div className="section-shell relative py-12 sm:py-16 lg:py-[4.5rem]">
-        <div className="mb-7 grid gap-5 border-b border-slate-300 pb-6 lg:mb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+    <section aria-labelledby="featured-products-heading" className="relative overflow-hidden bg-[#f1f5fa]">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[30rem] w-[30rem] rounded-full bg-brand-100/50 blur-3xl" />
+      <div className="section-shell relative py-14 sm:py-18 lg:py-24">
+        <div className="mb-8 grid gap-6 border-b border-slate-300 pb-8 lg:mb-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-3xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-800">Selected by our team</p>
-            <h2 id="featured-products-heading" className="mt-3 text-3xl font-bold leading-[1.05] tracking-[-0.05em] text-navy-900 sm:text-4xl lg:text-5xl">
-              A few products to start with.
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">From the catalogue</p>
+            <h2 id="featured-products-heading" className="mt-4 max-w-2xl text-[clamp(2.25rem,4vw,3.65rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
+              Equipment worth a closer look.
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-700 sm:text-base">
-              Explore a small selection from our catalogue. Open a product to review its specifications, price and availability.
+            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
+              A selection of products available from Classic Computers. Open a listing for detailed specifications, pricing and availability.
             </p>
           </div>
-          <Link href="/shop" className="inline-flex min-h-12 items-center justify-center gap-4 self-start border border-navy-900 px-5 text-sm font-extrabold text-navy-900 transition hover:bg-navy-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 lg:self-end">
-            Browse all products <span aria-hidden="true">↗</span>
+          <Link href="/shop" className="inline-flex min-h-12 items-center justify-center gap-4 self-start rounded-xl bg-navy-950 px-5 text-sm font-bold text-white transition-all hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 lg:self-end">
+            Browse the catalogue <span aria-hidden="true">↗</span>
           </Link>
         </div>
         <ProductGrid products={products} />
-        <div className="mt-7 flex flex-col justify-between gap-3 border-t border-slate-300 pt-5 text-sm text-slate-700 sm:flex-row sm:items-center">
-          <span>Looking for a specific model or configuration?</span>
-          <Link href="/contact" className="font-extrabold text-brand-900 transition hover:text-brand-700">Talk to Classic Computers ↗</Link>
+        <div className="mt-8 flex flex-col justify-between gap-3 border-t border-slate-300 pt-6 text-sm sm:flex-row sm:items-center">
+          <span className="text-slate-600">Need a particular model, specification or quantity?</span>
+          <Link href="/contact" className="inline-flex w-fit items-center gap-2 font-bold text-brand-800 transition-colors hover:text-navy-950">
+            Speak with our team <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </div>
     </section>
