@@ -18,7 +18,7 @@ function safeErrorCode(error: unknown): string {
   return "SMTP_DELIVERY_ERROR";
 }
 
-function escapeHtml(value: string): string {
+function fillTemplate(template: string, values: Record<string, string>): string {\n  return template.replace(/\\{([a-z_]+)\\}/gi, (match, key: string) => values[key.toLowerCase()] ?? match);\n}\n\nfunction escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[character] ?? character);
@@ -137,10 +137,24 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
 
     const isQuotation = document.document_type === "quotation";
     const label = isQuotation ? "Quotation" : "Invoice";
-    const subject = `${label} ${document.document_number} from Classic Computers`;
-    const customerName = escapeHtml(document.customer_name);
-    const html = `<!doctype html><html><body style="margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#15243b"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border:1px solid #e2e8f0"><tr><td style="padding:28px;background:#08265f;color:#fff"><strong style="font-size:20px">CLASSIC COMPUTERS LLC</strong><p style="margin:8px 0 0;color:#dbeafe;font-size:12px">Technology · Sales · Rentals · Repairs</p></td></tr><tr><td style="padding:28px"><p>Hello ${customerName},</p><p>Your ${label.toLowerCase()} <strong>#${Number(document.document_number)}</strong> is attached as a PDF.</p><p>Please review the document and contact our team if you need clarification.</p><p style="margin-top:28px">Regards,<br><strong>Classic Computers</strong><br>info@classiccomputers.mw<br>+265 (0) 995837735 / 0 880287483</p></td></tr></table></td></tr></table></body></html>`;
-    const text = `Hello ${document.customer_name},\n\nYour ${label.toLowerCase()} #${document.document_number} is attached as a PDF. Please review the document and contact our team if you need clarification.\n\nClassic Computers\ninfo@classiccomputers.mw\n+265 (0) 995837735 / 0 880287483`;
+    const placeholders = {
+      customer_name: String(document.customer_name),
+      document_number: String(document.document_number),
+      document_type: label.toLowerCase(),
+    };
+    const defaultSubject = `${label} {document_number} from Classic Computers`;
+    const defaultBody = `Your {document_type} {document_number} is attached as a PDF. Please review the document and contact our team if you need clarification.`;
+    const subjectTemplate = String(isQuotation ? templates.quotation_subject ?? defaultSubject : templates.invoice_subject ?? defaultSubject);
+    const bodyTemplate = String(isQuotation ? templates.quotation_body ?? defaultBody : templates.invoice_body ?? defaultBody);
+    const subject = fillTemplate(subjectTemplate, placeholders).replace(/[\\r\\n]/g, " ").trim().slice(0, 180);
+    const body = fillTemplate(bodyTemplate, placeholders).trim();
+    if (!subject || !body) throw new Error("DOCUMENT_EMAIL_TEMPLATE_INVALID");
+    const signatureName = String(templates.signature_name ?? "Classic Computers").trim();
+    const signatureEmail = String(templates.signature_email ?? "info@classiccomputers.mw").trim();
+    const signaturePhone = String(templates.signature_phone ?? "+265 (0) 995837735 / 0 880287483").trim();
+    const bodyHtml = body.split(/\\n{2,}/).map((paragraph) => `<p style="margin:0 0 14px">${escapeHtml(paragraph).replace(/\\n/g, "<br>")}</p>`).join("");
+    const html = `<!doctype html><html><body style="margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#15243b"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border:1px solid #e2e8f0"><tr><td style="padding:28px;background:#08265f;color:#fff"><strong style="font-size:20px">CLASSIC COMPUTERS LLC</strong><p style="margin:8px 0 0;color:#dbeafe;font-size:12px">Technology · Sales · Rentals · Repairs</p></td></tr><tr><td style="padding:28px"><p>Hello ${escapeHtml(placeholders.customer_name)},</p>${bodyHtml}<p style="margin-top:28px">Regards,<br><strong>${escapeHtml(signatureName)}</strong><br>${escapeHtml(signatureEmail)}<br>${escapeHtml(signaturePhone)}</p></td></tr></table></td></tr></table></body></html>`;
+    const text = `Hello ${document.customer_name},\\n\\n${body}\\n\\nRegards,\\n${signatureName}\\n${signatureEmail}\\n${signaturePhone}`;
     transport = nodemailer.createTransport({
       host, port, secure: port === 465, requireTLS: port !== 465,
       auth: { user: smtpUser, pass: password },
