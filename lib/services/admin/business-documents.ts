@@ -199,6 +199,7 @@ export async function recordBusinessDocumentTransaction(input: unknown): Promise
 
 
 const businessQuotationSchema = z.object({
+  corporateEnquiryId: z.string().uuid().optional(),
   sourceType: z.enum(["order", "rental"]),
   sourceId: z.string().uuid().optional(),
   customerId: z.string().uuid().optional(),
@@ -230,11 +231,20 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
     return { success: false, error: "A reason is required for every discount." };
   }
 
+  let preferredDeliveryMethod: "email" | "whatsapp" = "email";
+  const adminClient = createAdminClient();
+  if (d.corporateEnquiryId) {
+    const { data: enquiry, error: enquiryError } = await (adminClient.from("corporate_enquiries") as any)
+      .select("id,preferred_contact_method").eq("id", d.corporateEnquiryId).maybeSingle();
+    if (enquiryError || !enquiry) return { success: false, error: "The originating corporate enquiry could not be found." };
+    preferredDeliveryMethod = enquiry.preferred_contact_method === "whatsapp" ? "whatsapp" : "email";
+  }
+
   let quotationLines = d.lines;
   if (d.sourceType === "order") {
     const catalogueLines = d.lines.filter((line) => line.productId);
     if (catalogueLines.length) {
-      const admin = createAdminClient();
+      const admin = adminClient;
       const productIds = [...new Set(catalogueLines.map((line) => line.productId as string))];
       const [{ data: products, error: productError }, { data: variants, error: variantError }, { data: stockRows, error: stockError }] = await Promise.all([
         (admin.from("products") as any).select("id,status,base_price,sale_price").in("id", productIds),
@@ -298,6 +308,8 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
     document_type: "quotation",
     source_type: d.sourceType,
     source_id: d.sourceId || null,
+    corporate_enquiry_id: d.corporateEnquiryId || null,
+    preferred_delivery_method: preferredDeliveryMethod,
     customer_id: d.customerId || null,
     customer_name: d.customerName,
     customer_email: d.customerEmail || null,
@@ -343,6 +355,12 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
     .eq("id", document.id)
     .eq("status", "draft");
   if (issueError) return { success: false, error: "The quotation draft exists but could not be issued." };
+
+  if (d.corporateEnquiryId) {
+    const { error: enquiryUpdateError } = await (adminClient.from("corporate_enquiries") as any)
+      .update({ status: "quoted" }).eq("id", d.corporateEnquiryId);
+    if (enquiryUpdateError) console.error("Corporate enquiry status update failed after quotation issue:", enquiryUpdateError.message);
+  }
 
   return { success: true, documentId: document.id, documentNumber: Number(document.document_number) };
 }
