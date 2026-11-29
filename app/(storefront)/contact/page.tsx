@@ -25,7 +25,7 @@ export default async function ContactPage() {
     : null;
 
   return (
-    <div className="min-h-screen bg-surface-muted">
+    <main className="min-h-screen bg-[#f4f7fb]">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-500">
           <Link
@@ -59,7 +59,7 @@ export default async function ContactPage() {
         <div className="mt-7 grid items-start gap-6 lg:mt-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
           <section
             aria-labelledby="contact-options-heading"
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+            className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-[0_20px_55px_-35px_rgba(9,20,38,0.3)] sm:p-8"
           >
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-800">
               Contact details
@@ -172,7 +172,7 @@ export default async function ContactPage() {
 
           <section
             aria-labelledby="contact-form-heading"
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+            className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-[0_20px_55px_-35px_rgba(9,20,38,0.3)] sm:p-8"
           >
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">
               Send an enquiry
@@ -189,7 +189,7 @@ export default async function ContactPage() {
           </section>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
