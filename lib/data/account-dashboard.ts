@@ -20,8 +20,8 @@ const REPAIR_ACTIVE_STATUSES = ["checked_in", "diagnosing", "quoted", "awaiting_
 const RENTAL_ACTIVE_STATUSES = ["requested", "approved", "ready", "active", "overdue"];
 
 /**
- * Every query here is RLS-scoped to the current user (no anon path, no
- * cross-user filter needed) — this function exists only to keep the
+ * Queries use explicit customer ownership filters alongside database RLS.
+ * This function exists only to keep the
  * dashboard page itself from turning into a wall of individual queries.
  * Deliberately small limits (3-5 rows) per section — this is a summary,
  * not an analytics page.
@@ -46,15 +46,16 @@ export async function getAccountDashboardSummary(): Promise<AccountDashboardSumm
   }
 
   const [orders, repairs, rentals, customer, enquiries, notifications, profile] = await Promise.all([
-    (supabase.from("orders") as any).select("id, order_number, order_status, payment_status, created_at, total", { count: "exact" }).order("created_at", { ascending: false }).limit(3),
-    (supabase.from("repair_tickets") as any).select("id, ticket_number, device_type, status, created_at", { count: "exact" }).in("status", REPAIR_ACTIVE_STATUSES).order("created_at", { ascending: false }).limit(5),
+    (supabase.from("orders") as any).select("id, order_number, order_status, payment_status, created_at, total", { count: "exact" }).eq("customer_id", user.id).order("created_at", { ascending: false }).limit(3),
+    (supabase.from("repair_tickets") as any).select("id, ticket_number, device_type, status, created_at", { count: "exact" }).eq("customer_id", user.id).in("status", REPAIR_ACTIVE_STATUSES).order("created_at", { ascending: false }).limit(5),
     (supabase.from("rental_bookings") as any)
       .select("id, status, start_date, end_date, quantity, created_at, rental_products ( products ( name ) )", { count: "exact" })
+      .eq("customer_id", user.id)
       .in("status", RENTAL_ACTIVE_STATUSES)
       .order("created_at", { ascending: false })
       .limit(5),
     (supabase.from("customers") as any).select("student_status, referral_code").eq("id", user.id).maybeSingle(),
-    (supabase.from("enquiries") as any).select("id, topic, status, created_at").order("created_at", { ascending: false }).limit(3),
+    (supabase.from("enquiries") as any).select("id, topic, status, created_at").eq("customer_id", user.id).order("created_at", { ascending: false }).limit(3),
     (supabase.from("notifications") as any).select("id", { count: "exact", head: true }).eq("recipient_user_id", user.id).eq("is_read", false),
     (supabase.from("profiles") as any).select("full_name").eq("id", user.id).maybeSingle(),
   ]);
