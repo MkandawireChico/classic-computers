@@ -58,6 +58,7 @@ export async function ServicesSection() {
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
           {SERVICES.map((service) => {
             const media = service.placement ? mediaByPlacement[service.placement] : [];
+            const firstMedia = media[0];
             return (
               <Link key={service.href} href={service.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_50px_-34px_rgba(9,20,38,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
                 <div className="relative aspect-[16/9] overflow-hidden bg-navy-950">
