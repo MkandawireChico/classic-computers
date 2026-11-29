@@ -10,6 +10,7 @@ const FOOTER_COLUMNS = [
       { href: "/shop?q=desktop", label: "Desktop computers" },
       { href: "/shop?q=printer", label: "Printers" },
       { href: "/shop?q=accessories", label: "Accessories" },
+      { href: "/reviews", label: "Customer reviews" },
       { href: "/about", label: "About us" },
     ],
   },
