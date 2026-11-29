@@ -156,9 +156,9 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
     const signatureName = String(templates.signature_name ?? "Classic Computers").trim();
     const signatureEmail = String(templates.signature_email ?? "info@classiccomputers.mw").trim();
     const signaturePhone = String(templates.signature_phone ?? "+265 (0) 995837735 / 0 880287483").trim();
-    const bodyHtml = body.split(/\\n{2,}/).map((paragraph) => `<p style="margin:0 0 14px">${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`).join("");
+    const bodyHtml = body.split(/\n{2,}/).map((paragraph) => `<p style="margin:0 0 14px">${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`).join("");
     const html = `<!doctype html><html><body style="margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#15243b"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border:1px solid #e2e8f0"><tr><td style="padding:28px;background:#08265f;color:#fff"><strong style="font-size:20px">CLASSIC COMPUTERS LLC</strong><p style="margin:8px 0 0;color:#dbeafe;font-size:12px">Technology · Sales · Rentals · Repairs</p></td></tr><tr><td style="padding:28px"><p>Hello ${escapeHtml(placeholders.customer_name)},</p>${bodyHtml}<p style="margin-top:28px">Regards,<br><strong>${escapeHtml(signatureName)}</strong><br>${escapeHtml(signatureEmail)}<br>${escapeHtml(signaturePhone)}</p></td></tr></table></td></tr></table></body></html>`;
-    const text = `Hello ${document.customer_name},\\n\\n${body}\\n\\nRegards,\\n${signatureName}\\n${signatureEmail}\\n${signaturePhone}`;
+    const text = "Hello " + document.customer_name + "\n\n" + body + "\n\nRegards,\n" + signatureName + "\n" + signatureEmail + "\n" + signaturePhone;
     transport = nodemailer.createTransport({
       host, port, secure: port === 465, requireTLS: port !== 465,
       auth: { user: smtpUser, pass: password },
