@@ -177,7 +177,7 @@ export async function recordPaymentTransaction(input: unknown): Promise<ServiceR
   if (!parsed.success) return { success: false, error: "Enter a valid transaction type, provider and amount." };
   const value = parsed.data;
   const supabase = createClient();
-  const { error } = await supabase.from("order_payment_transactions").insert({
+  const { error } = await (supabase.from("order_payment_transactions") as any).insert({
     order_id: value.orderId, transaction_type: value.transactionType, provider: value.provider,
     amount: value.amount, currency: value.currency.toUpperCase(), provider_reference: value.providerReference || null, provider_checked: value.providerChecked,
   });
