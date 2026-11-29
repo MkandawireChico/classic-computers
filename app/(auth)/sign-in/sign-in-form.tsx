@@ -145,7 +145,7 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
           />
         </div>
 
-        <SubmitButton />
+        <div className="cc-form-submit-bar"><SubmitButton /></div>
       </form>
     </div>
   );
