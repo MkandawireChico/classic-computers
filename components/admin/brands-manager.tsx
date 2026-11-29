@@ -79,7 +79,7 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
                       disabled={isPending}
                       value={v.name}
                       onChange={(e) => setEdits((s) => ({ ...s, [b.id]: { ...v, name: e.target.value } }))}
-                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
+                      className="cc-form-control min-h-10 py-2"
                     />
                   </td>
                   <td className="p-2">
@@ -88,7 +88,7 @@ export function BrandsManager({ brands }: { brands: BrandSummary[] }) {
                       disabled={isPending}
                       value={v.slug}
                       onChange={(e) => setEdits((s) => ({ ...s, [b.id]: { ...v, slug: e.target.value } }))}
-                      className="h-10 w-full rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                      className="cc-form-control min-h-10 py-2"
                     />
                   </td>
                   <td className="space-x-2 whitespace-nowrap p-2 text-right">
