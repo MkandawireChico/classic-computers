@@ -7,14 +7,14 @@ export function FeaturedProductsSection({ products }: { products: import("@/type
   return (
     <section aria-labelledby="featured-products-heading" className="relative overflow-hidden bg-[#f1f5fa]">
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[30rem] w-[30rem] rounded-full bg-brand-100/50 blur-3xl" />
-      <div className="section-shell relative py-10 sm:py-12 lg:py-16">
-        <div className="mb-6 grid gap-5 border-b border-slate-300 pb-8 lg:mb-8 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div className="section-shell relative py-8 sm:py-10 lg:py-12">
+        <div className="mb-5 grid gap-4 border-b border-slate-300 pb-6 lg:mb-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-3xl">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">From the catalogue</p>
-            <h2 id="featured-products-heading" className="mt-4 max-w-2xl text-[clamp(2.25rem,4vw,3.65rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
+            <h2 id="featured-products-heading" className="mt-2 max-w-2xl text-[clamp(1.9rem,3.2vw,2.8rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
               Equipment worth a closer look.
             </h2>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
               A selection of products available from Classic Computers. Open a listing for detailed specifications, pricing and availability.
             </p>
           </div>
@@ -23,7 +23,7 @@ export function FeaturedProductsSection({ products }: { products: import("@/type
           </Link>
         </div>
         <ProductGrid products={products} />
-        <div className="mt-8 flex flex-col justify-between gap-3 border-t border-slate-300 pt-6 text-sm sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-3 border-t border-slate-300 pt-6 text-sm sm:flex-row sm:items-center">
           <span className="text-slate-600">Need a particular model, specification or quantity?</span>
           <Link href="/contact" className="inline-flex w-fit items-center gap-2 font-bold text-brand-800 transition-colors hover:text-navy-950">
             Speak with our team <span aria-hidden="true">↗</span>
