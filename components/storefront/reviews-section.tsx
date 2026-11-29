@@ -1,6 +1,4 @@
 import { getApprovedReviews, getReviewStats } from "@/lib/data/reviews";
-import { getBusinessInfo } from "@/lib/data/site-settings";
-import { getCurrentUser } from "@/lib/auth/current-user";
 import Link from "next/link";
 import { ReviewPhotos } from "./review-photos";
 
@@ -17,10 +15,6 @@ function Stars({ rating }: { rating: number }) {
 export async function ReviewsSection() {
   const [reviews, stats] = await Promise.all([getApprovedReviews(3), getReviewStats()]);
   if (stats.totalReviews === 0) return null;
-
-  const [businessInfo, user] = await Promise.all([getBusinessInfo(), getCurrentUser()]);
-  const whatsappNumber = businessInfo?.whatsapp?.replace(/\D/g, "") ?? "";
-  const feedbackMessage = encodeURIComponent("Hello Classic Computers, I would like to share feedback about my customer experience.");
 
   return (
     <section aria-labelledby="reviews-heading" className="border-y border-surface-border bg-surface-muted">
