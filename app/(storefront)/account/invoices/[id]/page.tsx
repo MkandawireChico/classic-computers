@@ -26,7 +26,9 @@ export default async function AccountInvoiceDetailPage({ params }: { params: { i
   const paid = (transactions ?? []).filter((x: any) => x.transaction_type === "payment").reduce((sum: number, x: any) => sum + Number(x.amount), 0);
   const refunded = (transactions ?? []).filter((x: any) => x.transaction_type === "refund").reduce((sum: number, x: any) => sum + Number(x.amount), 0);
   const netReceived = Math.max(0, paid - refunded);
-  const balance = refunded > 0 ? 0 : Math.max(0, Number(invoice.grand_total) - netReceived);
+  // Refunds reduce the retained amount, not the original verified payment
+  // total used to determine whether the invoice was paid.
+  const balance = Math.max(0, Number(invoice.grand_total) - paid);
   return (
     <div className="space-y-5">
       <AccountPageHeader eyebrow="My documents" title={`Invoice #${invoice.document_number}`} description="Review your invoice and verified payment history." />
