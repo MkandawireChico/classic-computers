@@ -36,7 +36,7 @@ export default async function BookRentalPage({
   const defaultRentalProductId = selectedProduct?.rentalProductId ?? products[0]?.rentalProductId ?? "";
 
   return (
-    <main className="min-h-screen bg-surface-muted">
+    <main className="min-h-screen bg-[#f4f7fb]">
       <div className="section-shell max-w-6xl py-8 sm:py-12">
         <Link href="/rentals" className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-brand-800 transition-colors hover:text-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <span aria-hidden="true">←</span> Back to equipment rentals
@@ -51,7 +51,7 @@ export default async function BookRentalPage({
         </div>
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
-          <section aria-label="Rental request form" className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-7">
+          <section aria-label="Rental request form" className="min-w-0 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_24px_70px_-42px_rgba(9,20,38,0.32)] sm:p-8">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
               <div>
                 <h2 className="text-lg font-semibold text-slate-950">Your rental details</h2>
@@ -90,13 +90,13 @@ Availability depends on your requested dates and quantity. Our team will confirm
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="cc-form-aside-card">
                 <p className="text-sm font-semibold text-slate-900">Choose equipment first</p>
                 <p className="mt-2 text-sm leading-6 text-slate-600">Select an item in the request form. Its current rates and listing information will appear here when you start from an equipment card.</p>
               </div>
             )}
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="cc-form-aside-card">
               <h2 className="text-base font-semibold text-slate-950">What happens next?</h2>
               <ol className="mt-4 space-y-4">
                 {[
