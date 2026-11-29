@@ -49,6 +49,7 @@ export interface AdminCorporateEnquiry {
   email: string | null;
   preferred_contact_method: "email" | "whatsapp";
   products_required: string | null;
+  equipment_items: Array<{ item: string; quantity: number; specifications: string }>;
   quantity: number | null;
   budget: number | null;
   delivery_location: string | null;
@@ -66,7 +67,7 @@ export async function listCorporateEnquiries(status?: string, page = 1, pageSize
   const to = from + pageSize - 1;
   let query = (supabase.from("corporate_enquiries") as any)
     .select(
-      "id, organisation_name, contact_person, phone, email, preferred_contact_method, products_required, quantity, budget, delivery_location, additional_requirements, supporting_document_path, supporting_document_name, status, internal_notes, created_at",
+      "id, organisation_name, contact_person, phone, email, preferred_contact_method, products_required, equipment_items, quantity, budget, delivery_location, additional_requirements, supporting_document_path, supporting_document_name, status, internal_notes, created_at",
       { count: "exact" },
     )
     .order("created_at", { ascending: false });
@@ -98,7 +99,7 @@ export async function getCorporateEnquiryById(id: string): Promise<AdminCorporat
   const supabase = createClient();
   const { data, error } = await (supabase.from("corporate_enquiries") as any)
     .select(
-      "id, organisation_name, contact_person, phone, email, preferred_contact_method, products_required, quantity, budget, delivery_location, additional_requirements, status, internal_notes, created_at",
+      "id, organisation_name, contact_person, phone, email, preferred_contact_method, products_required, equipment_items, quantity, budget, delivery_location, additional_requirements, status, internal_notes, created_at",
     )
     .eq("id", id)
     .maybeSingle();
