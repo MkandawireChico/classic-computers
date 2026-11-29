@@ -84,8 +84,9 @@ export async function listCorporateEnquiries(status?: string, page = 1, pageSize
         .createSignedUrl(row.supporting_document_path, 300);
       supportingDocumentUrl = signed?.signedUrl ?? null;
     }
+    const { supporting_document_path: _privateStoragePath, ...publicFields } = row;
     return {
-      ...row,
+      ...publicFields,
       budget: row.budget ? Number(row.budget) : null,
       supporting_document_url: supportingDocumentUrl,
     };
