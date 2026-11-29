@@ -28,8 +28,11 @@ export default async function OrderDetailPage({ params }: { params: { id: string
     : Math.max(order.total - totalPaid, 0);
   const hasVerifiedTransactions = order.paymentTransactions.length > 0;
   const shouldShowPaymentInstructions = Boolean(paymentProvider)
-    && (order.payment_status === "unpaid" || (order.payment_status === "partial" && hasVerifiedTransactions && totalRefunded === 0 && outstandingBalance > 0));
-  const amountToSend = order.payment_status === "partial" ? outstandingBalance : order.total;
+    && (
+      order.payment_status === "unpaid"
+      || (["partial", "partially_refunded"].includes(order.payment_status) && hasVerifiedTransactions && outstandingBalance > 0)
+    );
+  const amountToSend = outstandingBalance > 0 ? outstandingBalance : order.total;
   const isBankProvider = paymentProvider && "accountNumber" in paymentProvider;
   const walletNumber = paymentProvider && "walletNumber" in paymentProvider ? paymentProvider.walletNumber : null;
   const paymentCopyDetails = paymentProvider
