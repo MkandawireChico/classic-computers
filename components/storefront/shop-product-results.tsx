@@ -65,7 +65,6 @@ export function ShopProductResults({
         <p className="text-xs font-medium text-slate-500" aria-live="polite" aria-atomic="true">
           Showing {products.length} of {total} products
         </p>
-        <p className="text-[11px] text-slate-500">Prices in MWK, excluding VAT and PPDA</p>
       </div>
 
       <ProductGrid products={products} mode="catalog" searchResults={Boolean(filters.query)} />
