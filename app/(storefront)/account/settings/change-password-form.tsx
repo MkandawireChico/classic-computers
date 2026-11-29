@@ -23,11 +23,11 @@ function PasswordFields() {
     <fieldset disabled={pending} aria-busy={pending} className="space-y-5 disabled:opacity-70">
       <div className="space-y-1">
         <label htmlFor="currentPassword" className="text-sm font-semibold text-navy-700">Current password</label>
-        <input id="currentPassword" name="currentPassword" type="password" autoComplete="current-password" required className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30" />
+        <input id="currentPassword" name="currentPassword" type="password" autoComplete="current-password" required className="cc-form-control" />
       </div>
       <div className="space-y-1">
         <label htmlFor="newPassword" className="text-sm font-semibold text-navy-700">New password</label>
-        <input id="newPassword" name="newPassword" type="password" autoComplete="new-password" required minLength={8} aria-describedby="account-new-password-help" className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-950 outline-none transition focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/30" />
+        <input id="newPassword" name="newPassword" type="password" autoComplete="new-password" required minLength={8} aria-describedby="account-new-password-help" className="cc-form-control" />
         <p id="account-new-password-help" className="text-sm text-slate-500">Use at least 8 characters for your new password.</p>
       </div>
     </fieldset>
