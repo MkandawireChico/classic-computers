@@ -40,7 +40,7 @@ export function EditAddressForm({ address }: { address: AddressRecord }) {
   return (
     <form id={`edit-address-${address.id}`} action={handleSubmit} aria-busy={isPending} className="mt-4 grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-6">
       {error ? <div className="sm:col-span-2" role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
-      <fieldset disabled={isPending} className="cc-form-section grid gap-5 disabled:opacity-70 sm:col-span-2 sm:grid-cols-2">
+      <fieldset disabled={isPending} aria-busy={isPending} className="cc-form-section grid gap-5 disabled:opacity-70 sm:col-span-2 sm:grid-cols-2"><div className="sm:col-span-2"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account addresses</p><h3 className="mt-1 text-base font-bold text-navy-950">Edit delivery address</h3><p className="mt-1 text-sm text-slate-600">Keep your delivery location and contact instructions accurate.</p></div>
       <input type="hidden" name="id" value={address.id} />
       <label htmlFor={`address-label-${address.id}`} className="space-y-1 text-sm font-semibold text-navy-700">Label
         <input id={`address-label-${address.id}`} name="label" defaultValue={address.label ?? ""} maxLength={50} autoComplete="off" className="mt-1 cc-form-control" />
