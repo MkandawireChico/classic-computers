@@ -61,7 +61,7 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
       {confirmReduction ? (
         <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 sm:col-span-2 lg:col-span-4" role="group" aria-label="Confirm stock reduction">
           <p className="text-sm font-bold text-amber-950">Confirm stock reduction of {Math.abs(delta)} units?</p>
-          <p className="mt-1 text-sm leading-5 text-amber-900">Check the physical count and reason before posting. The adjustment will be recorded in the permanent inventory movement history.</p>
+          <p className="mt-1 text-sm leading-5 text-amber-900">Reason: {MOVEMENT_LABELS[movementType]}. Check the physical count and note before posting. The adjustment will be recorded in the permanent inventory movement history.</p>
           <div className="mt-3 flex flex-wrap justify-end gap-2">
             <Button type="button" variant="outline" disabled={isPending} onClick={() => setConfirmReduction(false)}>Review adjustment</Button>
             <Button type="submit" disabled={isPending || delta >= 0 || note.trim().length < 3} isLoading={isPending}>Confirm reduction</Button>
