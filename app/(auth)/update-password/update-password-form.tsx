@@ -22,7 +22,7 @@ export function UpdatePasswordForm() {
 
   if (state.success) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-5">
         <Alert variant="success" className="space-y-2">
           <p className="font-medium">Password updated successfully</p>
           <p className="text-sm">Your password has been changed. You can now sign in with your new password.</p>
@@ -38,7 +38,7 @@ export function UpdatePasswordForm() {
   }
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="space-y-5">
       {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
       <div className="space-y-1">
         <label htmlFor="password" className="text-sm font-medium text-navy-800">
