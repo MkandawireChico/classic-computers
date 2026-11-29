@@ -38,7 +38,6 @@ export default async function AccountInvoicesPage() {
         <div className="space-y-3">
           {invoices.map((invoice: any) => {
             const totals = paymentTotals.get(invoice.id) ?? { paid: 0, refunded: 0 };
-            const netReceived = Math.max(0, totals.paid - totals.refunded);
             // Refunds are shown separately and do not erase an unpaid
             // portion of the invoice. Base the balance on verified payments.
             const outstanding = Math.max(0, Number(invoice.grand_total) - totals.paid);
