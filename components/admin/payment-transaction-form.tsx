@@ -114,7 +114,7 @@ export function PaymentTransactionForm({
       ) : null}
 
       <section className="cc-form-section grid gap-4 sm:grid-cols-2">
-        <label className="block text-xs font-semibold text-slate-700">
+        <label className="block space-y-1.5 text-sm font-semibold text-slate-700">
           Transaction type
           <select
             id="order-transaction-type"
