@@ -231,7 +231,7 @@ export function RentalBookingForm({
   const adjustedStepIndex = adjustedSteps.findIndex((step) => step.id === currentStep);
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending || isCheckingAvailability} className="space-y-6">
+    <form onSubmit={handleSubmit} aria-busy={isPending || isCheckingAvailability} className="space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Equipment rental</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Request a rental booking</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Select equipment, dates and quantity. Availability checks are provisional. Our team confirms the booking, rental terms and any deposit before approval.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Progress Indicator */}
@@ -288,7 +288,7 @@ export function RentalBookingForm({
       <div className="cc-form-panel space-y-6">
         {currentStep === "equipment" && (
           <div className="space-y-4">
-            <h3 className="text-xl font-bold tracking-tight text-navy-950">Select equipment</h3>
+            <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">01 · Equipment</p><h3 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Select equipment</h3><p className="mt-1 text-sm text-slate-600">Review the listed rates and deposit before choosing a rental item.</p></div>
             <div className="space-y-1">
               <label htmlFor="rental-product" className="text-sm font-medium text-slate-700">
                 Product
@@ -335,7 +335,7 @@ export function RentalBookingForm({
 
         {currentStep === "period" && (
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Rental period</h3>
+            <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">02 · Dates and quantity</p><h3 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-navy-950">Rental period</h3><p className="mt-1 text-sm text-slate-600">Choose the dates you need the equipment. We re-check availability before approval.</p></div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1">
                 <label htmlFor="rental-start-date" className="text-sm font-medium text-slate-700">
@@ -432,7 +432,7 @@ export function RentalBookingForm({
 
         {currentStep === "customer" && !isAuthenticated && (
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Your information</h3>
+            <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">03 · Contact</p><h3 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-navy-950">Your information</h3><p className="mt-1 text-sm text-slate-600">We use these details to confirm availability and rental terms.</p></div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1">
                 <label htmlFor="rental-guest-name" className="text-sm font-medium text-slate-700">
@@ -494,8 +494,8 @@ export function RentalBookingForm({
 
         {currentStep === "review" && (
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Review your request</h3>
-            <div className="space-y-3 rounded-card bg-surface-muted p-4 text-sm">
+            <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">04 · Review</p><h3 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-navy-950">Review your request</h3><p className="mt-1 text-sm text-slate-600">Check the equipment, dates and contact details before sending your request.</p></div>
+            <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
               <div>
                 <p className="font-medium text-slate-900">Equipment</p>
                 <p className="text-slate-600">{selected?.productName}</p>
@@ -550,7 +550,7 @@ export function RentalBookingForm({
         )}
 
         {/* Navigation */}
-        <div className="cc-form-submit-bar flex gap-3">
+        <div className="cc-form-submit-bar flex flex-col gap-3 sm:flex-row">
           {adjustedStepIndex > 0 && (
             <Button
               type="button"
