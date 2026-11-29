@@ -17,7 +17,7 @@ export const checkoutSchema = z
     courierDeliveryMode: z.enum(["office_pickup", "home_delivery"]).optional(),
     courierCity: z.enum(MALAWI_DISTRICTS_AND_CITIES).optional(),
     courierDistrict: z.enum(MALAWI_DISTRICTS_AND_CITIES).optional(),
-    paymentMethod: z.enum(["pay_at_shop", "bank_transfer", "mobile_money", "cash_on_delivery"]),
+    paymentMethod: z.enum(["pay_at_shop", "bank_transfer", "mobile_money"]),
     paymentProvider: z.union([bankProviderSchema, mobileMoneyProviderSchema]).optional(),
     paymentReference: z.string().trim().max(120).regex(/^[^\r\n]*$/, "Payment reference must be a single line.").optional(),
     notes: z.string().max(1000).optional(),
