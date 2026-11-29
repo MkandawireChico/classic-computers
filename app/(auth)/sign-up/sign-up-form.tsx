@@ -146,7 +146,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
           type="text"
           autoComplete="name"
           required
-          className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 transition-all"
+          className="cc-form-control"
         />
       </div>
 
@@ -160,7 +160,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
           type="email"
           autoComplete="email"
           required
-          className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 transition-all"
+          className="cc-form-control"
         />
       </div>
 
@@ -175,7 +175,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
           autoComplete="new-password"
           required
           minLength={8}
-          className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 transition-all"
+          className="cc-form-control"
         />
         <p className="text-sm text-slate-500">At least 8 characters.</p>
       </div>
@@ -189,7 +189,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
           name="referralCode"
           type="text"
           defaultValue={initialReferralCode}
-          className="w-full rounded-2xl border-2 border-surface-border bg-white px-4 py-3 text-sm font-medium focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 transition-all"
+          className="cc-form-control"
         />
       </div>
 
