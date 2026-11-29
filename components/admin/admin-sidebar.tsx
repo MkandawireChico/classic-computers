@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ADMIN_NAV_GROUPS } from "@/lib/admin-nav";
 
 export function AdminSidebar({ permissions }: { permissions: string[] }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuPanelRef = useRef<HTMLElement>(null);
   const permSet = new Set(permissions);
   const groups = ADMIN_NAV_GROUPS.map((group) => ({
     ...group,
@@ -21,14 +23,38 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
   useEffect(() => {
     if (!mobileOpen) return;
     const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const panel = mobileMenuPanelRef.current;
+    const focusableSelector = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
+    const getFocusable = () => Array.from(panel?.querySelectorAll<HTMLElement>(focusableSelector) ?? []).filter((element) => element.offsetParent !== null);
     document.body.style.overflow = "hidden";
+    getFocusable()[0]?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileOpen(false);
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = getFocusable();
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      previousFocus?.focus();
     };
   }, [mobileOpen]);
 
@@ -67,7 +93,7 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Navigation</p>
             <p className="truncate text-sm font-bold text-slate-900">{getCurrentSection(pathname)}</p>
           </div>
-          <button type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-admin-navigation"
+          <button ref={mobileMenuTriggerRef} type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-admin-navigation"
             className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl bg-slate-950 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             <span aria-hidden="true" className="flex w-4 flex-col gap-1"><span className="h-0.5 w-4 rounded bg-current" /><span className="h-0.5 w-3 rounded bg-current" /><span className="h-0.5 w-4 rounded bg-current" /></span>
             Menu
@@ -78,7 +104,7 @@ export function AdminSidebar({ permissions }: { permissions: string[] }) {
       {mobileOpen ? (
         <div className="fixed inset-0 z-[60] lg:hidden">
           <button type="button" aria-label="Close navigation menu" onClick={() => setMobileOpen(false)} className="absolute inset-0 h-full w-full bg-slate-950/60 backdrop-blur-[2px]" />
-          <aside id="mobile-admin-navigation" role="dialog" aria-modal="true" aria-labelledby="mobile-admin-navigation-title" className="absolute inset-y-0 left-0 flex w-[min(21rem,88vw)] flex-col border-r border-white/10 bg-slate-950 text-white shadow-2xl">
+          <aside ref={mobileMenuPanelRef} id="mobile-admin-navigation" role="dialog" aria-modal="true" aria-labelledby="mobile-admin-navigation-title" className="absolute inset-y-0 left-0 flex w-[min(21rem,88vw)] flex-col border-r border-white/10 bg-slate-950 text-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-400 text-sm font-black text-white">CC</span>
