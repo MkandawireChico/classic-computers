@@ -90,12 +90,9 @@ export function CorporateEnquiryForm() {
 
       <fieldset disabled={isPending} className="space-y-6 disabled:opacity-70">
       <section className="cc-form-section">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">01</p>
-          <h3 className="mt-1 text-lg font-bold text-slate-950">Organisation information</h3>
-          <p className="mt-1 text-sm text-slate-600">
-            How our team can reach you about this request.
-          </p>
+        <div className="cc-form-section-heading">
+          <span className="cc-form-section-number">01</span>
+          <div><h3 className="cc-form-section-title">Organisation and contact</h3><p className="cc-form-section-description">Who is requesting the quotation, and how should our team respond?</p></div>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="cc-form-field">
@@ -243,12 +240,9 @@ export function CorporateEnquiryForm() {
       </section>
 
       <section className="cc-form-section">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">03</p>
-          <h3 className="mt-1 text-lg font-bold text-slate-950">Additional information</h3>
-          <p className="mt-1 text-sm text-slate-600">
-            Add context that may help us understand your request.
-          </p>
+        <div className="cc-form-section-heading">
+          <span className="cc-form-section-number">03</span>
+          <div><h3 className="cc-form-section-title">Delivery and additional details</h3><p className="cc-form-section-description">Share your delivery location, timing, budget guidance or other context.</p></div>
         </div>
         <div className="cc-form-field">
           <label htmlFor="corporate-additional" className="cc-form-label">
