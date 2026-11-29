@@ -112,14 +112,14 @@ export function ProductForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="max-w-5xl space-y-6">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="max-w-6xl space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Catalogue management</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">{isEdit ? "Edit product" : "Create product"}</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Manage the catalogue listing, classification, pricing and customer-facing information. Add product configurations, images and stock records from their dedicated management sections after saving.</p><div className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600 sm:grid-cols-5"><span className="rounded-lg bg-slate-50 px-3 py-2">01 Identity</span><span className="rounded-lg bg-slate-50 px-3 py-2">02 Classification</span><span className="rounded-lg bg-slate-50 px-3 py-2">03 Pricing</span><span className="rounded-lg bg-slate-50 px-3 py-2">04 Details</span><span className="rounded-lg bg-slate-50 px-3 py-2">05 Search</span></div></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <div className="space-y-6">
-        <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
-          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Product identity</h3><p className="mt-1 text-xs leading-5 text-slate-500">Set the product name, web address and internal stock reference.</p></div>
+        <section className="cc-form-section grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><p className="text-xs font-bold uppercase tracking-wide text-brand-700">01 · Identity</p><h3 className="mt-1 text-base font-bold tracking-wide text-navy-950">Product identity</h3><p className="mt-1 text-xs leading-5 text-slate-500">Set the product name, web address and internal stock reference.</p></div>
         <div className="space-y-1 sm:col-span-2">
-          <label htmlFor="product-name" className="text-sm font-medium text-slate-700">Name</label>
+          <label htmlFor="product-name" className="cc-form-label">Product name <span className="text-rose-600">*</span></label>
           <input
             id="product-name"
             required
@@ -166,7 +166,7 @@ export function ProductForm({
         </section>
 
         <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
-          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Classification and publishing</h3><p className="mt-1 text-xs leading-5 text-slate-500">Organise the catalogue and control how customers see this listing.</p></div>
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><p className="text-xs font-bold uppercase tracking-wide text-brand-700">02 · Catalogue placement</p><h3 className="mt-1 text-base font-bold tracking-wide text-navy-950">Classification and publishing</h3><p className="mt-1 text-xs leading-5 text-slate-500">Organise the catalogue and control how customers see this listing.</p></div>
         <div className="space-y-1">
           <label htmlFor="product-brand" className="text-sm font-medium text-slate-700">Brand</label>
           <select
@@ -253,7 +253,7 @@ export function ProductForm({
         </section>
 
         <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
-          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Pricing</h3><p className="mt-1 text-xs leading-5 text-slate-500">Enter the standard price and an optional promotional price in MWK.</p></div>
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><p className="text-xs font-bold uppercase tracking-wide text-brand-700">03 · Commercial</p><h3 className="mt-1 text-base font-bold tracking-wide text-navy-950">Pricing</h3><p className="mt-1 text-xs leading-5 text-slate-500">Enter the standard price and an optional promotional price in MWK.</p></div>
         <div className="space-y-1">
           <label htmlFor="product-base-price" className="text-sm font-medium text-slate-700">Base price (MWK)</label>
           <input
@@ -296,7 +296,7 @@ export function ProductForm({
         </section>
 
         <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Product description and warranty</h3><p className="mt-1 text-xs leading-5 text-slate-500">Give customers useful information about the item, what is included and warranty coverage.</p></div>
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><p className="text-xs font-bold uppercase tracking-wide text-brand-700">04 · Customer information</p><h3 className="mt-1 text-base font-bold tracking-wide text-navy-950">Product description and warranty</h3><p className="mt-1 text-xs leading-5 text-slate-500">Give customers useful information about the item, what is included and warranty coverage.</p></div>
         <div className="space-y-1 sm:col-span-2">
           <label htmlFor="product-description" className="text-sm font-medium text-slate-700">Description</label>
           <textarea
@@ -324,7 +324,7 @@ export function ProductForm({
         </section>
 
         <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
-          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><h3 className="text-sm font-bold tracking-wide text-navy-950">Search engine information</h3><p className="mt-1 text-xs leading-5 text-slate-500">Optional metadata used when search engines display this product.</p></div>
+          <div className="border-b border-slate-200 pb-3 sm:col-span-2"><p className="text-xs font-bold uppercase tracking-wide text-brand-700">05 · Search visibility</p><h3 className="mt-1 text-base font-bold tracking-wide text-navy-950">Search engine information</h3><p className="mt-1 text-xs leading-5 text-slate-500">Optional metadata used when search engines display this product.</p></div>
         <div className="space-y-1">
           <label htmlFor="product-seo-title" className="text-sm font-medium text-slate-700">SEO title (optional)</label>
           <input
@@ -350,7 +350,7 @@ export function ProductForm({
         </section>
       </div>
 
-      <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-[0_18px_45px_-28px_rgba(9,20,38,0.45)] backdrop-blur">
+      <div className="sticky bottom-3 z-20 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/95 p-4 sm:flex-row sm:items-center sm:justify-between shadow-[0_18px_45px_-28px_rgba(9,20,38,0.45)] backdrop-blur">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-slate-800">{isPending ? "Saving product…" : isEdit ? "Ready to update this product?" : "Ready to create this product?"}</p>
           <p className="mt-0.5 text-xs text-slate-500">{isEdit ? "Your changes are saved when you select Save changes." : "After creation, add configurations, specifications and photos."}</p>
