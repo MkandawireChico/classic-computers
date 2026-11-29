@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getMyReviews } from "@/lib/data/customer-reviews";
+import { AccountPageHeader } from "@/components/storefront/account-page-header";
 
 const STATUS_LABEL = {
   pending: "Pending moderation",
@@ -35,16 +36,12 @@ export default async function MyReviewsPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-surface-border pb-5">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">My activity</p>
-          <h1 className="mt-1 text-2xl font-extrabold text-navy-950 sm:text-3xl">My reviews</h1>
-          <p className="mt-2 text-sm text-navy-700">Track moderation and read responses to your feedback.</p>
-        </div>
-        <Link href="/account/reviews/write" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
-          Find an eligible transaction
-        </Link>
-      </header>
+      <AccountPageHeader
+        eyebrow="My activity · Customer feedback"
+        title="My reviews"
+        description="Track moderation, read responses and review eligible purchases or services."
+        action={<Link href="/account/reviews/write" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Find an eligible transaction</Link>}
+      />
 
       {reviews.length === 0 ? (
         <div role="status" className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm">
