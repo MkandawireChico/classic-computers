@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ProductGrid } from "@/components/product/product-grid";
 import { loadMoreShopProducts } from "@/app/(storefront)/shop/actions";
 import type { ProductListItem, ShopFilters } from "@/types/catalog";
@@ -18,24 +18,43 @@ export function ShopProductResults({
   const [page, setPage] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+  const requestVersion = useRef(0);
+
+  // A new search, filter, sort or category navigation supplies a new result
+  // set. Reset the accumulated list so products from the previous query do
+  // not remain visible or get mixed into the new result set.
+  useEffect(() => {
+    requestVersion.current += 1;
+    setProducts(initialProducts);
+    setPage(1);
+    setError(null);
+    setIsPending(false);
+  }, [initialProducts, total, filters]);
+
   const hasMore = products.length < total;
 
   function loadMore() {
     if (isPending || !hasMore) return;
     setError(null);
     setIsPending(true);
+    const requestVersionAtStart = requestVersion.current;
     void (async () => {
       try {
         const result = await loadMoreShopProducts(filters, page + 1);
+        if (requestVersionAtStart !== requestVersion.current) return;
         setProducts((current) => {
           const existingIds = new Set(current.map((product) => product.id));
           return [...current, ...result.items.filter((product) => !existingIds.has(product.id))];
         });
         setPage(result.page);
       } catch {
-        setError("We could not load more products. Please try again.");
+        if (requestVersionAtStart === requestVersion.current) {
+          setError("We could not load more products. Please try again.");
+        }
       } finally {
-        setIsPending(false);
+        if (requestVersionAtStart === requestVersion.current) {
+          setIsPending(false);
+        }
       }
     })();
   }
