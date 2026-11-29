@@ -236,12 +236,9 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
     if (catalogueLines.length) {
       const admin = createAdminClient();
       const productIds = [...new Set(catalogueLines.map((line) => line.productId as string))];
-      const variantIds = [...new Set(catalogueLines.map((line) => line.variantId).filter((id): id is string => Boolean(id)))];
       const [{ data: products, error: productError }, { data: variants, error: variantError }, { data: stockRows, error: stockError }] = await Promise.all([
         (admin.from("products") as any).select("id,status,base_price,sale_price").in("id", productIds),
-        variantIds.length
-          ? (admin.from("product_variants") as any).select("id,product_id,status,price,sale_price").in("id", variantIds)
-          : Promise.resolve({ data: [], error: null }),
+        (admin.from("product_variants") as any).select("id,product_id,status,price,sale_price").in("product_id", productIds),
         (admin.from("inventory") as any).select("product_id,variant_id,quantity_on_hand,quantity_reserved,status").in("product_id", productIds),
       ]);
       if (productError || variantError || stockError) {
@@ -278,7 +275,7 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
           row.product_id === line.productId && (row.variant_id ?? null) === (line.variantId ?? null)
         );
         const available = stock ? Number(stock.quantity_on_hand) - Number(stock.quantity_reserved) : 0;
-        if (!stock || ["discontinued", "coming_soon"].includes(stock.status) || available < line.quantity) {
+        if (!stock || !["in_stock", "low_stock"].includes(stock.status) || available < line.quantity) {
           throw new Error(`Insufficient available stock for ${line.description}. Available: ${Math.max(0, available)}.`);
         }
         return { ...line, unitPrice: currentPrice };
