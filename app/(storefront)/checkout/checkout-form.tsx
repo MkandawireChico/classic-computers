@@ -594,7 +594,6 @@ function MobileMoneyDetails({
     provider.name,
     `Wallet number: ${provider.walletNumber}`,
     `Account holder: ${provider.accountHolder}`,
-    `Current cart subtotal: ${formatMoney(subtotal)}`,
   ].join("\n");
 
   return (
