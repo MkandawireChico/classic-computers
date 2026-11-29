@@ -21,11 +21,16 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
   const [movementType, setMovementType] = useState("adjustment");
   const [delta, setDelta] = useState(0);
   const [note, setNote] = useState("");
+  const [confirmReduction, setConfirmReduction] = useState(false);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (isPending || delta === 0) return;
-    if (delta < 0 && !window.confirm(`Reduce stock by ${Math.abs(delta)} units? Check the physical stock count before confirming.`)) return;
+    if (delta < 0 && !confirmReduction) {
+      setConfirmReduction(true);
+      return;
+    }
+    setConfirmReduction(false);
     setError(null);
     startTransition(async () => {
       try {
@@ -53,6 +58,16 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
   return (
     <form onSubmit={handleSubmit} className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-6 lg:grid-cols-[1fr_140px_minmax(220px,1.5fr)_auto] lg:items-end">
       {error ? <p role="alert" aria-live="assertive" className="w-full text-xs text-status-danger">{error}</p> : null}
+      {confirmReduction ? (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 sm:col-span-2 lg:col-span-4" role="group" aria-label="Confirm stock reduction">
+          <p className="text-sm font-bold text-amber-950">Confirm stock reduction of {Math.abs(delta)} units?</p>
+          <p className="mt-1 text-sm leading-5 text-amber-900">Check the physical count and reason before posting. The adjustment will be recorded in the permanent inventory movement history.</p>
+          <div className="mt-3 flex flex-wrap justify-end gap-2">
+            <Button type="button" variant="outline" disabled={isPending} onClick={() => setConfirmReduction(false)}>Review adjustment</Button>
+            <Button type="submit" disabled={isPending || delta >= 0 || note.trim().length < 3} isLoading={isPending}>Confirm reduction</Button>
+          </div>
+        </div>
+      ) : null}
       <div className="space-y-1">
         <label htmlFor="stock-movement-reason" className="text-xs font-medium text-gray-700">Reason</label>
         <select
@@ -99,9 +114,9 @@ export function StockAdjustForm({ inventoryId, onDone }: { inventoryId: string; 
       </div>
       <button
         type="submit"
-        aria-disabled={isPending || delta === 0 || note.trim().length < 3}
+        aria-disabled={isPending || delta === 0 || note.trim().length < 3 || confirmReduction}
         aria-busy={isPending}
-        disabled={isPending || delta === 0 || note.trim().length < 3}
+        disabled={isPending || delta === 0 || note.trim().length < 3 || confirmReduction}
         className="min-h-10 rounded-card bg-brand-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
       >
         Apply
