@@ -4,24 +4,12 @@ import { redirect } from "next/navigation";
 import { searchShop } from "@/lib/data/products";
 import { getBrands } from "@/lib/data/brands";
 import { getCategories } from "@/lib/data/categories";
-import { ProductGrid } from "@/components/product/product-grid";
+import { ShopProductResults } from "@/components/storefront/shop-product-results";
 import { ShopFilters } from "@/components/storefront/shop-filters";
 import { ShopSearch } from "@/components/storefront/shop-search";
 import { SortSelect } from "@/components/storefront/sort-select";
 import { parseShopSearchParams } from "@/lib/shop-params";
 import { formatCategoryName } from "@/lib/format/category";
-
-function pageHref(searchParams: Record<string, string | string[] | undefined>, page: number): string {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(searchParams)) {
-    if (Array.isArray(value)) value.forEach((item) => params.append(key, item));
-    else if (typeof value === "string") params.set(key, value);
-  }
-  if (page <= 1) params.delete("page");
-  else params.set("page", String(page));
-  const query = params.toString();
-  return query ? `/shop?${query}` : "/shop";
-}
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -33,10 +21,23 @@ export default async function ShopPage({
 }: {
   searchParams: Record<string, string | string[] | undefined>;
 }) {
+  if (searchParams.page !== undefined) {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(searchParams)) {
+      if (key === "page") continue;
+      if (Array.isArray(value)) value.forEach((item) => params.append(key, item));
+      else if (typeof value === "string") params.set(key, value);
+    }
+    const query = params.toString();
+    redirect(query ? `/shop?${query}` : "/shop");
+  }
+
   const filters = parseShopSearchParams(searchParams);
-  const [result, brands, categories] = await Promise.all([searchShop({ ...filters, page: filters.page ?? 1, pageSize: filters.pageSize ?? 24 }), getBrands(), getCategories()]);
-  const requestedPage = typeof searchParams.page === "string" ? Number(searchParams.page) : undefined;
-  if (searchParams.page !== undefined && requestedPage !== result.page) redirect(pageHref(searchParams, result.page));
+  const [result, brands, categories] = await Promise.all([
+    searchShop({ ...filters, page: 1, pageSize: 24 }),
+    getBrands(),
+    getCategories(),
+  ]);
   const hasActiveFilters = Boolean(
     filters.query || filters.brandSlugs?.length || filters.minPrice !== undefined || filters.maxPrice !== undefined || filters.availableOnly,
   );
@@ -101,7 +102,7 @@ export default async function ShopPage({
                 </p>
                 <p className="mt-0.5 text-xs text-slate-500">
                   {result.total > 0
-                    ? `Showing ${((result.page - 1) * result.pageSize) + 1}–${Math.min(result.page * result.pageSize, result.total)} · Prices in MWK, excluding VAT and PPDA`
+                    ? "Browse the catalogue and load more products without leaving this page."
                     : "Prices in MWK, excluding VAT and PPDA"}
                 </p>
               </div>
@@ -109,7 +110,7 @@ export default async function ShopPage({
             </div>
 
             {result.items.length > 0 ? (
-              <ProductGrid products={result.items} mode="catalog" searchResults={Boolean(filters.query)} />
+              <ShopProductResults initialProducts={result.items} total={result.total} filters={filters} />
             ) : (
               <div className="rounded-3xl border border-dashed border-surface-border bg-white px-6 py-14 text-center sm:px-10">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-muted text-slate-500">
@@ -140,38 +141,7 @@ export default async function ShopPage({
               </div>
             )}
 
-        {result.total > result.pageSize ? (
-          <nav aria-label="Catalogue pages" className="mt-8 flex flex-col gap-3 rounded-2xl border border-surface-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs font-medium text-slate-500">
-              Showing {((result.page - 1) * result.pageSize) + 1}–{Math.min(result.page * result.pageSize, result.total)} of {result.total} products
-            </p>
-            <div className="flex items-center justify-between gap-2 sm:justify-end">
-              {result.page > 1 ? (
-                <Link
-                  href={pageHref(searchParams, result.page - 1)}
-                  rel="prev"
-                  className="inline-flex min-h-10 items-center rounded-lg border border-surface-border px-3 text-sm font-semibold text-navy-800 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                >
-                  Previous
-                </Link>
-              ) : (
-                <span className="inline-flex min-h-10 items-center rounded-lg border border-slate-100 px-3 text-sm font-semibold text-slate-300" aria-disabled="true">Previous</span>
-              )}
-              <span aria-current="page" className="px-2 text-xs font-semibold tabular-nums text-slate-600">Page {result.page} of {Math.ceil(result.total / result.pageSize)}</span>
-              {result.page < Math.ceil(result.total / result.pageSize) ? (
-                <Link
-                  href={pageHref(searchParams, result.page + 1)}
-                  rel="next"
-                  className="inline-flex min-h-10 items-center rounded-lg bg-navy-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                >
-                  Next
-                </Link>
-              ) : (
-                <span className="inline-flex min-h-10 items-center rounded-lg border border-slate-100 px-4 text-sm font-semibold text-slate-300" aria-disabled="true">Next</span>
-              )}
-            </div>
-          </nav>
-        ) : null}
+
 
           </section>
         </div>
