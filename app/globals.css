@@ -140,6 +140,67 @@ body {
     @apply relative overflow-hidden rounded-2xl border border-slate-200 bg-white px-4 py-4 text-navy-950 shadow-soft sm:px-6 sm:py-5;
   }
 
+  .cc-form-page {
+    @apply min-h-screen bg-[#f4f7fb] py-8 sm:py-12;
+  }
+
+  .cc-form-panel {
+    @apply rounded-[1.5rem] border border-slate-200/90 bg-white p-5 shadow-[0_24px_70px_-42px_rgba(9,20,38,0.32)] sm:p-8 lg:p-9;
+  }
+
+  .cc-form-section {
+    @apply rounded-2xl border border-slate-200 bg-white p-5 sm:p-6;
+  }
+
+  .cc-form-section-heading {
+    @apply mb-6 flex items-start gap-4 border-b border-slate-100 pb-5;
+  }
+
+  .cc-form-section-number {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-sm font-extrabold text-brand-800 ring-1 ring-brand-100;
+  }
+
+  .cc-form-section-title {
+    @apply text-lg font-bold tracking-tight text-navy-950 sm:text-xl;
+  }
+
+  .cc-form-section-description {
+    @apply mt-1 max-w-2xl text-sm leading-6 text-slate-500;
+  }
+
+  .cc-form-field {
+    @apply space-y-2;
+  }
+
+  .cc-form-label {
+    @apply block text-sm font-semibold text-slate-800;
+  }
+
+  .cc-form-help {
+    @apply text-xs leading-5 text-slate-500;
+  }
+
+  .cc-form-control {
+    @apply min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] outline-none transition duration-150 placeholder:font-normal placeholder:text-slate-400 hover:border-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+  }
+
+  .cc-form-choice {
+    @apply flex min-h-[76px] cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-left transition hover:border-brand-300 hover:bg-brand-50/40;
+  }
+
+  .cc-form-choice[aria-checked="true"],
+  .cc-form-choice:has(input:checked) {
+    @apply border-brand-500 bg-brand-50 ring-2 ring-brand-100;
+  }
+
+  .cc-form-aside-card {
+    @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6;
+  }
+
+  .cc-form-submit-bar {
+    @apply sticky bottom-0 z-20 -mx-5 border-t border-slate-200 bg-white/95 px-5 py-4 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:pt-2 sm:backdrop-blur-0;
+  }
+
   .admin-content table {
     @apply min-w-full border-separate border-spacing-0 overflow-hidden rounded-2xl border border-slate-200 bg-white;
   }
