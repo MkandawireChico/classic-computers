@@ -99,7 +99,7 @@ export function RepairTrackingForm() {
         </p>
         <div className="cc-form-submit-bar"><Button type="submit" isLoading={isPending} disabled={isPending || !ticketNumber.trim() || !trackingToken.trim()} className="min-h-12 w-full rounded-xl sm:w-auto">
           Check repair status
-        </Button>
+        </Button></div>
       </form>
 
       {error ? (
