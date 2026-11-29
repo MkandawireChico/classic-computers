@@ -226,16 +226,8 @@ export function CorporateEnquiryForm() {
             />
           </div>
           <div className="cc-form-field">
-            <label htmlFor="corporate-location" className="cc-form-label">
-              Delivery location
-            </label>
-            <input
-              id="corporate-location"
-              name="deliveryLocation"
-              maxLength={200}
-              placeholder="e.g. Blantyre"
-              className="cc-form-control"
-            />
+            <label htmlFor="corporate-location" className="cc-form-label">\n              Delivery district / city\n            </label>
+            <MalawiLocationSelect id="corporate-location" name="deliveryLocation" className="cc-form-control" placeholder="Select delivery district or city" />
           </div>
         </div>
       </section>
