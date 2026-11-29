@@ -3,63 +3,45 @@ import Link from "next/link";
 const HIGHLIGHTS = [
   {
     href: "/shop",
-    eyebrow: "Browse the catalogue",
-    title: "Shop in MWK",
-    description: "Compare listed products and current prices.",
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-        <path d="M4 7h16l-1.2 13H5.2L4 7Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-        <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      </svg>
-    ),
+    number: "01",
+    label: "Retail & wholesale",
+    title: "Computers and ICT equipment",
+    description: "Browse equipment for work, study and business.",
   },
   {
     href: "/rentals",
-    eyebrow: "Flexible equipment options",
+    number: "02",
+    label: "Flexible equipment",
     title: "Rental enquiries",
-    description: "Ask about equipment and rental periods.",
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="13" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
-        <path d="M2 21h20l-2-4H4l-2 4Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-      </svg>
-    ),
+    description: "Ask about equipment, rental periods and availability.",
   },
   {
-    href: "/corporate/enquire",
-    eyebrow: "For organisations",
-    title: "Request a quotation",
-    description: "Send your ICT equipment requirements.",
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-        <path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-        <path d="M14 3v5h5M9 13h6M9 17h6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      </svg>
-    ),
+    href: "/repairs",
+    number: "03",
+    label: "Technical assistance",
+    title: "Repairs and after-sales",
+    description: "Get support from the team beyond the point of sale.",
   },
 ];
 
 export function StorefrontHighlights() {
   return (
-    <section aria-label="Shop and service shortcuts" className="relative z-10 border-y border-slate-200 bg-white">
-      <div className="section-shell grid divide-y divide-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:py-1">
+    <section aria-label="Classic Computers retail and support services" className="relative z-10 overflow-hidden bg-navy-950 text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-[radial-gradient(ellipse_at_100%_50%,rgba(22,139,206,0.22),transparent_68%)]" />
+      <div className="section-shell relative grid divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {HIGHLIGHTS.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className="group flex min-w-0 items-center gap-4 px-1 py-5 transition-colors first:sm:pl-0 last:sm:pr-0 sm:px-5 lg:py-5 xl:px-6"
+            className="group flex min-w-0 items-start gap-4 py-6 transition-colors first:sm:pl-0 last:sm:pr-0 sm:px-5 lg:py-7 xl:px-7"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-800 transition-colors group-hover:bg-brand-700 group-hover:text-white">
-              {item.icon}
-            </span>
+            <span className="pt-1 font-mono text-xs font-semibold tracking-[0.12em] text-cyan-300">{item.number}</span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">{item.eyebrow}</span>
-              <span className="mt-1 block text-sm font-extrabold text-navy-900 transition-colors group-hover:text-brand-800">{item.title}</span>
-              <span className="mt-1 block text-xs leading-5 text-slate-600">{item.description}</span>
+              <span className="block text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:text-[10px]">{item.label}</span>
+              <span className="mt-2 block text-base font-bold tracking-[-0.02em] text-white transition-colors group-hover:text-cyan-200 sm:text-lg">{item.title}</span>
+              <span className="mt-1.5 block max-w-xs text-xs leading-5 text-slate-300 sm:text-[13px]">{item.description}</span>
             </span>
-            <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-brand-700" fill="none" aria-hidden="true">
-              <path d="M3.5 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <span aria-hidden="true" className="mt-1 text-lg text-cyan-300 transition-transform group-hover:translate-x-1">↗</span>
           </Link>
         ))}
       </div>
