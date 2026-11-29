@@ -75,6 +75,13 @@ export function CorporateEnquiryRow({ enquiry }: { enquiry: AdminCorporateEnquir
       {actionError ? <p role="alert" className="mt-2 text-xs font-medium text-rose-700">{actionError}</p> : null}
       {notesSaved ? <p role="status" className="mt-2 text-xs font-medium text-emerald-700">Internal notes saved.</p> : null}
       {enquiry.products_required ? <p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{enquiry.products_required}</p> : null}
+      {enquiry.supporting_document_name ? (
+        <div className="mt-2">
+          {enquiry.supporting_document_url
+            ? <a href={enquiry.supporting_document_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-brand-800 hover:bg-brand-50">Download supporting file · {enquiry.supporting_document_name}</a>
+            : <p className="text-xs text-amber-700">Supporting file link unavailable. Refresh the enquiry list.</p>}
+        </div>
+      ) : null}
       <p className="mt-1 break-words text-xs text-slate-400">
         {enquiry.phone ?? "No phone supplied"} · {enquiry.email ?? "No email supplied"} · Reply by {enquiry.preferred_contact_method === "whatsapp" ? "WhatsApp" : "email"}
         {enquiry.quantity ? ` · Qty ${enquiry.quantity}` : ""}
