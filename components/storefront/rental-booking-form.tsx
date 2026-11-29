@@ -235,7 +235,7 @@ export function RentalBookingForm({
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Progress Indicator */}
-      <nav aria-label="Rental request progress" className="space-y-2 rounded-card bg-surface-muted p-4">
+      <nav aria-label="Rental request progress" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <p className="sr-only" aria-live="polite">Step {adjustedStepIndex + 1} of {adjustedSteps.length}: {adjustedSteps[adjustedStepIndex]?.title}</p>
         <ol className="flex items-center justify-between">
         {adjustedSteps.map((step, index) => {
@@ -285,7 +285,7 @@ export function RentalBookingForm({
       </nav>
 
       {/* Step Content */}
-      <div className="rounded-panel border border-surface-border bg-white p-6 shadow-soft">
+      <div className="cc-form-panel space-y-6">
         {currentStep === "equipment" && (
           <div className="space-y-4">
             <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Select equipment</h3>
@@ -304,7 +304,7 @@ export function RentalBookingForm({
                   setAvailability(null);
                   void checkAvailability(startDate, endDate, e.target.value);
                 }}
-                className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="cc-form-control"
               >
                 {products.map((p) => (
                   <option key={p.rentalProductId} value={p.rentalProductId}>
@@ -356,7 +356,7 @@ export function RentalBookingForm({
                     if (nextEndDate !== endDate) setEndDate(nextEndDate);
                     void checkAvailability(nextStartDate, nextEndDate);
                   }}
-                  className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                  className="cc-form-control"
                 />
                 {validationErrors.startDate && (
                   <p id="rental-start-error" className="text-sm text-rose-600">{validationErrors.startDate}</p>
@@ -378,7 +378,7 @@ export function RentalBookingForm({
                     setEndDate(e.target.value);
                     void checkAvailability(startDate, e.target.value);
                   }}
-                  className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                  className="cc-form-control"
                 />
                 {validationErrors.endDate && (
                   <p id="rental-end-error" className="text-sm text-rose-600">{validationErrors.endDate}</p>
@@ -400,7 +400,7 @@ export function RentalBookingForm({
                 value={quantity}
                 onChange={(e) => setQuantity(Math.min(10, Math.max(1, Number(e.target.value) || 1)))}
                 placeholder="e.g. 1"
-                className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="cc-form-control"
               />
               {validationErrors.quantity && (
                 <p id="rental-quantity-error" className="text-sm text-rose-600">{validationErrors.quantity}</p>
@@ -447,7 +447,7 @@ export function RentalBookingForm({
                   value={formData.guestName}
                   onChange={(e) => setFormData({ ...formData, guestName: e.target.value })}
                   autoComplete="name"
-                  className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                  className="cc-form-control"
                 />
                 {validationErrors.guestName && (
                   <p id="rental-guest-name-error" className="text-sm text-rose-600">{validationErrors.guestName}</p>
@@ -467,7 +467,7 @@ export function RentalBookingForm({
                   onChange={(e) => setFormData({ ...formData, guestPhone: e.target.value })}
                   autoComplete="tel"
                   placeholder="+265..."
-                  className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                  className="cc-form-control"
                 />
                 {validationErrors.guestPhone && (
                   <p id="rental-guest-phone-error" className="text-sm text-rose-600">{validationErrors.guestPhone}</p>
@@ -486,7 +486,7 @@ export function RentalBookingForm({
                 onChange={(e) => setFormData({ ...formData, guestEmail: e.target.value })}
                 autoComplete="email"
                 placeholder="your@email.com"
-                className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="cc-form-control"
               />
             </div>
           </div>
@@ -542,7 +542,7 @@ export function RentalBookingForm({
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 rows={3}
                 placeholder="Any special requirements or notes"
-                className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+                className="cc-form-control"
               />
               <p className="text-right text-xs text-slate-400">{formData.notes.length}/500 characters</p>
             </div>
