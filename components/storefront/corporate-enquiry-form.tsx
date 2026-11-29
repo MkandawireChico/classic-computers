@@ -63,6 +63,7 @@ export function CorporateEnquiryForm() {
         email: formData.get("email")?.toString() ?? "",
         preferredContactMethod: formData.get("preferredContactMethod")?.toString() ?? "email",
         productsRequired,
+        equipmentItems: completedLines.map((line) => ({ item: line.item.trim(), quantity: Number(line.quantity), specifications: line.specifications.trim() })),
         quantity: String(totalQuantity),
         budget: formData.get("budget")?.toString() || undefined,
         deliveryLocation: formData.get("deliveryLocation")?.toString() || undefined,
