@@ -33,9 +33,9 @@ export function RentalTrackingWidget() {
   }
 
   return (
-    <div className="rounded-card border border-surface-border p-4">
+    <div className="cc-form-section space-y-4">
       <h3 className="mb-2 text-sm font-semibold text-gray-900">Track a rental request</h3>
-      <form action={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+      <form action={handleSubmit} className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <label htmlFor="rental-tracking-code" className="mb-1.5 block text-sm font-medium text-gray-700">
             Private tracking code
@@ -50,13 +50,13 @@ export function RentalTrackingWidget() {
             spellCheck={false}
             placeholder="Enter the code from your confirmation"
             aria-describedby="rental-tracking-help"
-            className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="cc-form-control"
           />
           <p id="rental-tracking-help" className="mt-1.5 text-xs text-slate-500">
             Keep this code private. You need it to view your guest rental request.
           </p>
         </div>
-        <Button type="submit" isLoading={isPending} disabled={isPending} className="min-h-11 w-full self-end sm:w-auto">
+        <div className="cc-form-submit-bar"><Button type="submit" isLoading={isPending} disabled={isPending} className="min-h-11 w-full self-end sm:w-auto">
           Track rental
         </Button>
       </form>
