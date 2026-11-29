@@ -53,7 +53,7 @@ export function RepairQuotationBuilder({ ticketId }: { ticketId: string }) {
   }
 
   return (
-    <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Customer documents</p>
         <h2 className="mt-1 text-lg font-semibold text-slate-950">Prepare repair quotation</h2>
