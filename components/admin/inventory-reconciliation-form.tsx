@@ -51,7 +51,7 @@ export function InventoryReconciliationForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-4 space-y-3 rounded-xl border border-status-warning/40 bg-status-warning/5 p-4">
+    <form onSubmit={handleSubmit} className="mt-4 space-y-5 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 sm:p-6">
       <div>
         <h3 className="text-sm font-semibold text-navy-950">Record a verified ledger correction</h3>
         <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -74,7 +74,7 @@ export function InventoryReconciliationForm({
           maxLength={500}
           rows={3}
           placeholder="Describe the physical count, date, and records checked..."
-          className="w-full rounded-lg border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-60"
+          className="cc-form-control min-h-[112px] resize-y"
         />
         <p className="text-xs text-slate-500">{note.trim().length}/500 characters. Minimum 10.</p>
       </div>
