@@ -132,7 +132,6 @@ export function PurchasePanel({
                 Starting configurations from {formatMoney(product.display_price)}
               </p>
             ) : null}
-            <p className="mt-2 text-xs leading-5 text-slate-600">Displayed price excludes VAT and PPDA. These are calculated separately on quotations and invoices.</p>
           </>
         ) : (
           <div role="status" className="mt-2">
