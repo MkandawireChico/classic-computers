@@ -174,7 +174,7 @@ export function ReviewSubmissionForm({
             setError(null);
             setImages(selected);
           }}
-          className="block min-h-11 w-full rounded-xl border border-surface-border bg-white p-2 text-sm text-navy-700 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:font-semibold file:text-brand-800"
+          className="cc-form-control file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:font-semibold file:text-brand-800"
         />
         <p className="text-xs text-slate-500">JPEG, PNG or WebP. Maximum 5MB per image.</p>
       </div>
