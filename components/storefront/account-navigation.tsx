@@ -9,7 +9,7 @@ const GROUPS = [
     ["/account", "Overview", "home"],
     ["/account/profile", "Personal profile", "user"],
     ["/account/addresses", "Addresses", "pin"],
-    ["/account/settings", "Account settings", "settings"],
+    ["/account/settings", "Password & security", "settings"],
   ] },
   { title: "My activity", links: [
     ["/account/orders", "My orders", "bag"],
