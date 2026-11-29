@@ -171,7 +171,7 @@ export function CorporateEnquiryForm() {
             <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="radio" name="preferredContactMethod" value="email" defaultChecked className="accent-brand-700" /> Email</label>
             <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="radio" name="preferredContactMethod" value="whatsapp" className="accent-brand-700" /> WhatsApp</label>
           </div>
-          <p className="text-xs text-slate-500">We will use the email address or phone number provided above.</p>
+          <p className="text-xs text-slate-500">Both contact details are requested for quotation records. We will use your selected channel first.</p>
         </div>
       </section>
 
@@ -180,7 +180,7 @@ export function CorporateEnquiryForm() {
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">02</p>
           <h3 className="mt-1 text-lg font-bold text-slate-950">Requirements</h3>
           <p className="mt-1 text-sm text-slate-600">
-            Describe the products, quantity, and delivery details you have in mind.
+            Describe each item, including quantity, preferred brand and important specifications.
           </p>
         </div>
         <div className="cc-form-field">
