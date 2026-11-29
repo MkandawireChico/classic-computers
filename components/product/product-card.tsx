@@ -63,54 +63,62 @@ export function ProductCard({
           </div>
         </div>
 
-        <div className={"flex flex-1 flex-col gap-2.5 " + (isCatalog ? "p-4 sm:p-4" : "p-4 sm:p-4")}>
-          <div className="flex min-h-4 min-w-0 items-center gap-2">
+        <div className="flex flex-1 flex-col p-4 sm:p-4">
+          <div className="flex min-h-5 min-w-0 items-center justify-between gap-2">
             {product.brand
-              ? <span className="min-w-0 flex-1 truncate text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 sm:text-[11px]">{product.brand.name}</span>
-              : <span className="min-w-0 flex-1" />}
+              ? <span className="min-w-0 truncate text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 sm:text-[11px]">{product.brand.name}</span>
+              : <span className="text-[10px] font-medium text-slate-400">Classic Computers</span>}
             {isCatalog && product.category
-              ? <span className="min-w-0 max-w-[45%] truncate text-right text-[10px] font-medium text-slate-400">{formatCategoryName(product.category.name)}</span>
+              ? <span className="min-w-0 max-w-[46%] truncate rounded-md bg-slate-50 px-2 py-1 text-[10px] font-medium text-slate-500">{formatCategoryName(product.category.name)}</span>
               : null}
           </div>
 
-          <h3 className={"min-h-9 line-clamp-2 font-semibold leading-snug text-navy-950 " + (isCatalog ? "text-[15px] sm:text-base" : "text-base")}>
+          <h3 className={"mt-2 min-h-[2.75rem] line-clamp-2 font-semibold leading-[1.4] text-navy-950 " + (isCatalog ? "text-[15px] sm:text-base" : "text-base")}>
             {product.name}
           </h3>
 
-          <div className="mt-auto flex min-w-0 items-end justify-between gap-2 border-t border-surface-border pt-2.5">
-            <div className="flex min-w-0 flex-col">
-              {hasListedPrice ? (
-                <>
-                  {onSale ? (
-                    <>
-                      <span className={"break-words font-extrabold text-brand-700 " + (isCatalog ? "text-lg sm:text-lg" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
-                      <span className="text-xs font-medium text-slate-400 line-through">{formatMoney(product.regular_price)}</span>
-                    </>
-                  ) : (
-                    <span className={"break-words font-extrabold text-navy-950 " + (isCatalog ? "text-lg sm:text-xl" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
-                  )}
-                  {product.has_active_variants ? <span className="mt-1 text-[11px] font-medium text-slate-500">Variant pricing</span> : null}
-                </>
-              ) : (
-                <>
-                  <span className={"font-extrabold text-navy-950 " + (isCatalog ? "text-base sm:text-lg" : "text-lg")}>Pricing on request</span>
-                  <span className="mt-1 text-[11px] font-medium text-slate-500">Contact us for a quotation</span>
-                </>
-              )}
-            </div>
-            {product.condition !== "new" ? (
-              <span className="shrink-0 rounded-md bg-surface-muted px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-slate-600">{product.condition}</span>
-            ) : null}
-          </div>
+          <p className="mt-1 truncate text-[10px] font-medium tracking-wide text-slate-400">
+            SKU: {product.sku}
+          </p>
 
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-t border-surface-border pt-3">
-            <StockBadge status={product.inventory_status} />
-            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-700 transition-colors group-hover:text-brand-900">
-              View product
-              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5">
-                <path d="M3.25 8h9.5m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
+          <div className="mt-auto pt-4">
+            <div className="flex min-h-[4.75rem] items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5">
+              <div className="flex min-w-0 flex-col">
+                {hasListedPrice ? (
+                  <>
+                    {onSale ? (
+                      <>
+                        <span className={"break-words font-extrabold leading-tight text-brand-700 " + (isCatalog ? "text-lg sm:text-xl" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
+                        <span className="mt-1 text-xs font-medium text-slate-400 line-through">{formatMoney(product.regular_price)}</span>
+                      </>
+                    ) : (
+                      <span className={"break-words font-extrabold leading-tight text-navy-950 " + (isCatalog ? "text-lg sm:text-xl" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
+                    )}
+                    {product.has_active_variants ? <span className="mt-1 text-[10px] font-medium text-slate-500">Price varies by option</span> : null}
+                  </>
+                ) : (
+                  <>
+                    <span className="text-sm font-extrabold leading-tight text-navy-950 sm:text-base">Pricing on request</span>
+                    <span className="mt-1 text-[10px] font-medium text-slate-500">Ask us for a quotation</span>
+                  </>
+                )}
+              </div>
+              {product.condition !== "new" ? (
+                <span className="shrink-0 rounded-md border border-slate-200 bg-white px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-slate-600">{product.condition}</span>
+              ) : null}
+            </div>
+
+            <div className="mt-3 flex min-h-10 items-center justify-between gap-2 border-t border-surface-border pt-3">
+              <div className="min-w-0">
+                <StockBadge status={product.inventory_status} />
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-700 transition-colors group-hover:text-brand-900">
+                View product
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5">
+                  <path d="M3.25 8h9.5m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </div>
           </div>
         </div>
       </TrackedProductLink>
