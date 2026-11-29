@@ -25,6 +25,7 @@ export function RentalDetailControls({ rental }: { rental: AdminRentalDetail }) 
   const [error, setError] = useState<string | null>(null);
   const [internalNotes, setInternalNotes] = useState(rental.internal_notes ?? "");
   const [charge, setCharge] = useState(rental.total_charge ?? 0);
+  const [statusToConfirm, setStatusToConfirm] = useState<string | null>(null);
 
   async function run(fn: () => Promise<{ success: boolean; error?: string }>) {
     if (isPending) return;
@@ -61,16 +62,11 @@ export function RentalDetailControls({ rental }: { rental: AdminRentalDetail }) 
                 isLoading={isPending}
                 disabled={isPending}
                 onClick={() => {
-                  const message = s === "cancelled"
-                    ? "Cancel this rental request?"
-                    : s === "active"
-                      ? "Confirm handover? This action deducts the rental quantity from stock."
-                      : s === "returned"
-                        ? "Confirm the equipment has been returned? This action restores the rental quantity to stock."
-                        : s === "damaged" || s === "lost"
-                          ? `Mark this equipment as ${s}? Review the stock impact before continuing.`
-                          : null;
-                  if (message && !window.confirm(message)) return;
+                  const needsConfirmation = ["cancelled", "active", "returned", "damaged", "lost"].includes(s);
+                  if (needsConfirmation) {
+                    setStatusToConfirm(s);
+                    return;
+                  }
                   run(() => updateRentalStatusAction({ bookingId: rental.id, newStatus: s }));
                 }}
               >
@@ -84,6 +80,25 @@ export function RentalDetailControls({ rental }: { rental: AdminRentalDetail }) 
             Moving to &ldquo;active&rdquo; deducts stock; &ldquo;returned&rdquo; restores it —
             both through the same inventory ledger used everywhere else.
           </p>
+        ) : null}
+        {statusToConfirm ? (
+          <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4" role="group" aria-label="Confirm rental status change">
+            <h3 className="text-sm font-bold text-amber-950">Confirm {statusToConfirm}?</h3>
+            <p className="mt-1 text-sm leading-5 text-amber-900">
+              {statusToConfirm === "cancelled" ? "Cancel this rental request?" : statusToConfirm === "active" ? "Confirm equipment handover. This action deducts the rental quantity from stock." : statusToConfirm === "returned" ? "Confirm the equipment has been returned. This action restores the rental quantity to stock." : `Mark this equipment as ${statusToConfirm}. Review the stock impact before continuing.`}
+            </p>
+            <div className="mt-3 flex flex-wrap justify-end gap-2">
+              <Button type="button" variant="outline" disabled={isPending} onClick={() => setStatusToConfirm(null)}>Go back</Button>
+              <Button type="button" variant="danger" disabled={isPending} isLoading={isPending} onClick={() => {
+                const targetStatus = statusToConfirm;
+                run(async () => {
+                  const result = await updateRentalStatusAction({ bookingId: rental.id, newStatus: targetStatus });
+                  if (result.success) setStatusToConfirm(null);
+                  return result;
+                });
+              }}>Confirm change</Button>
+            </div>
+          </div>
         ) : null}
       </section>
 
