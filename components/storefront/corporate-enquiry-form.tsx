@@ -9,10 +9,14 @@ import { submitCorporateEnquiryAction } from "./actions";
 import { getOrCreateSubmissionKey, markSubmissionComplete, renewSubmissionKey } from "@/lib/client/submission-key";
 import { trackInterestEvent } from "@/lib/client/customer-interest-analytics";
 
+type EquipmentLine = { id: number; item: string; quantity: string; specifications: string };
+
 export function CorporateEnquiryForm() {
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [equipmentLines, setEquipmentLines] = useState<EquipmentLine[]>([{ id: 1, item: "", quantity: "1", specifications: "" }]);
+  const nextEquipmentLineId = useRef(2);
   const submissionKey = useRef<string | null>(null);
   const startedEventSent = useRef(false);
 
@@ -27,6 +31,13 @@ export function CorporateEnquiryForm() {
     if (isPending) return;
     setError(null);
     const formData = new FormData(event.currentTarget);
+    const completedLines = equipmentLines.filter((line) => line.item.trim());
+    if (completedLines.length === 0) {
+      setError("Add at least one equipment or product line.");
+      return;
+    }
+    const productsRequired = completedLines.map((line, index) => `${index + 1}. ${line.item.trim()} | Quantity: ${line.quantity}${line.specifications.trim() ? ` | Specifications: ${line.specifications.trim()}` : ""}`).join("\n");
+    const totalQuantity = completedLines.reduce((total, line) => total + Number(line.quantity || 0), 0);
     setIsPending(true);
     try {
       submissionKey.current ??= getOrCreateSubmissionKey("corporate-enquiry");
@@ -36,8 +47,8 @@ export function CorporateEnquiryForm() {
         phone: formData.get("phone")?.toString() ?? "",
         email: formData.get("email")?.toString() ?? "",
         preferredContactMethod: formData.get("preferredContactMethod")?.toString() ?? "email",
-        productsRequired: formData.get("productsRequired")?.toString() || undefined,
-        quantity: formData.get("quantity")?.toString() || undefined,
+        productsRequired,
+        quantity: String(totalQuantity),
         budget: formData.get("budget")?.toString() || undefined,
         deliveryLocation: formData.get("deliveryLocation")?.toString() || undefined,
         additionalRequirements: formData.get("additionalRequirements")?.toString() || undefined,
@@ -174,59 +185,51 @@ export function CorporateEnquiryForm() {
       </section>
 
       <section className="cc-form-section">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">02</p>
-          <h3 className="mt-1 text-lg font-bold text-slate-950">Requirements</h3>
-          <p className="mt-1 text-sm text-slate-600">
-            Describe each item, including quantity, preferred brand and important specifications.
-          </p>
+        <div className="cc-form-section-heading">
+          <span className="cc-form-section-number">02</span>
+          <div>
+            <h3 className="cc-form-section-title">Equipment schedule</h3>
+            <p className="cc-form-section-description">Add each requested product separately, with its quantity and specifications.</p>
+          </div>
         </div>
-        <div className="cc-form-field">
-          <label htmlFor="corporate-products" className="cc-form-label">
-            Equipment or products required <span aria-hidden="true" className="text-rose-600">*</span>
-          </label>
-          <textarea
-            id="corporate-products"
-            name="productsRequired"
-            required
-            minLength={5}
-            rows={3}
-            maxLength={1000}
-            placeholder="e.g. 10 business laptops with 16GB RAM, 5 network printers, or a small office network setup"
-            className="cc-form-control min-h-[132px] resize-y"
-          />
+        <div className="space-y-4">
+          {equipmentLines.map((line, index) => (
+            <div key={line.id} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <p className="text-sm font-bold text-slate-900">Item {index + 1}</p>
+                {equipmentLines.length > 1 ? (
+                  <button type="button" onClick={() => setEquipmentLines((current) => current.filter((entry) => entry.id !== line.id))} className="min-h-9 rounded-lg px-3 text-xs font-semibold text-rose-700 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300">Remove item</button>
+                ) : null}
+              </div>
+              <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_150px]">
+                <div className="cc-form-field">
+                  <label htmlFor={`corporate-item-${line.id}`} className="cc-form-label">Product or equipment <span className="text-rose-600">*</span></label>
+                  <input id={`corporate-item-${line.id}`} value={line.item} onChange={(event) => setEquipmentLines((current) => current.map((entry) => entry.id === line.id ? { ...entry, item: event.target.value } : entry))} required maxLength={120} placeholder="e.g. Business laptop, network switch, printer" className="cc-form-control" />
+                </div>
+                <div className="cc-form-field">
+                  <label htmlFor={`corporate-quantity-${line.id}`} className="cc-form-label">Quantity <span className="text-rose-600">*</span></label>
+                  <input id={`corporate-quantity-${line.id}`} type="number" inputMode="numeric" min={1} max={1000000} required value={line.quantity} onChange={(event) => setEquipmentLines((current) => current.map((entry) => entry.id === line.id ? { ...entry, quantity: event.target.value } : entry))} className="cc-form-control" />
+                </div>
+              </div>
+              <div className="cc-form-field mt-4">
+                <label htmlFor={`corporate-specs-${line.id}`} className="cc-form-label">Brand, model or specifications (optional)</label>
+                <textarea id={`corporate-specs-${line.id}`} value={line.specifications} onChange={(event) => setEquipmentLines((current) => current.map((entry) => entry.id === line.id ? { ...entry, specifications: event.target.value } : entry))} maxLength={240} rows={2} placeholder="Preferred brand, model number, processor, memory, storage or other requirements" className="cc-form-control min-h-[88px] resize-y" />
+              </div>
+            </div>
+          ))}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" disabled={equipmentLines.length >= 8} onClick={() => setEquipmentLines((current) => [...current, { id: nextEquipmentLineId.current++, item: "", quantity: "1", specifications: "" }])} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-brand-200 bg-white px-4 text-sm font-semibold text-brand-800 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-50">+ Add another item</button>
+            <p className="text-sm font-semibold text-slate-600">Total units: {equipmentLines.reduce((total, line) => total + (Number(line.quantity) || 0), 0)}</p>
+          </div>
+          <p className="text-xs leading-5 text-slate-500">Add up to eight items. Our team will check catalogue matches, stock and pricing when preparing your quotation.</p>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div className="cc-form-field">
-            <label htmlFor="corporate-quantity" className="cc-form-label">
-              Quantity
-            </label>
-            <input
-              id="corporate-quantity"
-              name="quantity"
-              type="number"
-              min={1}
-              max={1000000}
-              placeholder="e.g. 10"
-              className="cc-form-control"
-            />
+            <label htmlFor="corporate-budget" className="cc-form-label">Budget (MWK, optional)</label>
+            <input id="corporate-budget" name="budget" type="number" min={1} max={1000000000000} placeholder="e.g. 5000000" className="cc-form-control" />
           </div>
           <div className="cc-form-field">
-            <label htmlFor="corporate-budget" className="cc-form-label">
-              Budget (MWK, optional)
-            </label>
-            <input
-              id="corporate-budget"
-              name="budget"
-              type="number"
-              min={1}
-              max={1000000000000}
-              placeholder="e.g. 5000000"
-              className="cc-form-control"
-            />
-          </div>
-          <div className="cc-form-field">
-            <label htmlFor="corporate-location" className="cc-form-label">\n              Delivery district / city\n            </label>
+            <label htmlFor="corporate-location" className="cc-form-label">Delivery district / city</label>
             <MalawiLocationSelect id="corporate-location" name="deliveryLocation" className="cc-form-control" placeholder="Select delivery district or city" />
           </div>
         </div>
