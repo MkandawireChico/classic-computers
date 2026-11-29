@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";\nimport { createAdminClient } from "@/lib/supabase/server-admin";
 
 export interface AdminGeneralEnquiry {
   id: string;
@@ -63,7 +63,7 @@ export async function listCorporateEnquiries(status?: string, page = 1, pageSize
   const to = from + pageSize - 1;
   let query = (supabase.from("corporate_enquiries") as any)
     .select(
-      "id, organisation_name, contact_person, phone, email, preferred_contact_method, products_required, quantity, budget, delivery_location, additional_requirements, status, internal_notes, created_at",
+      "id, organisation_name, contact_person, phone, email, preferred_contact_method, products_required, quantity, budget, delivery_location, additional_requirements, supporting_document_path, supporting_document_name, status, internal_notes, created_at",
       { count: "exact" },
     )
     .order("created_at", { ascending: false });
@@ -73,12 +73,21 @@ export async function listCorporateEnquiries(status?: string, page = 1, pageSize
     console.error("listCorporateEnquiries failed:", error.message);
     throw new Error("Could not load corporate enquiries. Please refresh the page and try again.");
   }
-  return {
-    items: (data ?? []).map((row: any) => ({ ...row, budget: row.budget ? Number(row.budget) : null })) as AdminCorporateEnquiry[],
-    total: count ?? 0,
-    page,
-    pageSize,
-  };
+  const admin = createAdminClient();
+  const items = await Promise.all((data ?? []).map(async (row: any) => {
+    let supportingDocumentUrl: string | null = null;
+    if (row.supporting_document_path) {
+      const { data: signed } = await admin.storage.from("corporate-enquiry-files")
+        .createSignedUrl(row.supporting_document_path, 300);
+      supportingDocumentUrl = signed?.signedUrl ?? null;
+    }
+    return {
+      ...row,
+      budget: row.budget ? Number(row.budget) : null,
+      supporting_document_url: supportingDocumentUrl,
+    };
+  }));
+  return { items: items as AdminCorporateEnquiry[], total: count ?? 0, page, pageSize };
 }
 
 export async function getCorporateEnquiryById(id: string): Promise<AdminCorporateEnquiry | null> {
