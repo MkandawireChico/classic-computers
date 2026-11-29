@@ -113,8 +113,11 @@ export function MobileNav({
                 aria-label="Store navigation"
                 className="fixed inset-x-0 bottom-0 top-[9.5rem] z-[60] flex flex-col overflow-hidden border-b border-surface-border bg-[#f5f8fc] shadow-2xl shadow-navy-950/20"
               >
-                <div className="flex shrink-0 items-center justify-between border-b border-surface-border px-4 py-3">
-                  <p className="text-sm font-bold uppercase tracking-wider text-navy-800">Menu</p>
+                <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-navy-950 px-4 py-4">
+                  <div>
+                    <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-cyan-300">Classic Computers</p>
+                    <p className="mt-1 text-lg font-bold tracking-tight text-white">Explore our store</p>
+                  </div>
                   <button
                     type="button"
                     aria-label="Close navigation"
