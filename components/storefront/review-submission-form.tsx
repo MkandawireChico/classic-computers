@@ -92,7 +92,8 @@ export function ReviewSubmissionForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-5">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Customer feedback</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Share your experience</h2><p className="mt-1 text-sm leading-6 text-slate-600">Your rating and feedback help other customers. Reviews are checked by our team before appearing publicly.</p></header>
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-5">
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Customer feedback</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Share your experience</h2><p className="mt-1 text-sm leading-6 text-slate-600">Your rating and feedback help other customers. Reviews are checked by our team before appearing publicly.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
