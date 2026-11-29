@@ -76,7 +76,7 @@ export function CorporateEnquiryRow({ enquiry }: { enquiry: AdminCorporateEnquir
       {notesSaved ? <p role="status" className="mt-2 text-xs font-medium text-emerald-700">Internal notes saved.</p> : null}
       {enquiry.products_required ? <p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{enquiry.products_required}</p> : null}
       <p className="mt-1 break-words text-xs text-slate-400">
-        {enquiry.phone} · {enquiry.email} · Reply by {enquiry.preferred_contact_method === "whatsapp" ? "WhatsApp" : "email"}
+        {enquiry.phone ?? "No phone supplied"} · {enquiry.email ?? "No email supplied"} · Reply by {enquiry.preferred_contact_method === "whatsapp" ? "WhatsApp" : "email"}
         {enquiry.quantity ? ` · Qty ${enquiry.quantity}` : ""}
         {enquiry.budget ? ` · Budget ${formatMoney(enquiry.budget)}` : ""}
         {enquiry.delivery_location ? ` · ${enquiry.delivery_location}` : ""}
