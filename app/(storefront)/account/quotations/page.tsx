@@ -23,9 +23,9 @@ export default async function AccountQuotationsPage() {
           <h2 className="font-bold text-navy-950">No quotations yet</h2>
           <p className="mt-2 text-sm text-navy-700">Quotations prepared for your account will appear here.</p>
         </div>
-      ) : (
+      ) : !error && documents?.length ? (
         <div className="space-y-3">
-          {(documents ?? []).map((doc: any) => (
+          {documents.map((doc: any) => (
             <Link key={doc.id} href={`/account/quotations/${doc.id}`} className="flex min-h-20 flex-wrap items-center justify-between gap-4 rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
               <div>
                 <p className="font-bold text-navy-950">Quotation #{doc.document_number}</p>
