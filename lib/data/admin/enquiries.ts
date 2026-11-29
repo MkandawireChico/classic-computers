@@ -1,5 +1,6 @@
 import "server-only";
-import { createClient } from "@/lib/supabase/server";\nimport { createAdminClient } from "@/lib/supabase/server-admin";
+import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/server-admin";
 
 export interface AdminGeneralEnquiry {
   id: string;
@@ -52,6 +53,8 @@ export interface AdminCorporateEnquiry {
   budget: number | null;
   delivery_location: string | null;
   additional_requirements: string | null;
+  supporting_document_name?: string | null;
+  supporting_document_url?: string | null;
   status: string;
   internal_notes: string | null;
   created_at: string;
