@@ -88,7 +88,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-8">
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Your Information Section */}
@@ -96,7 +96,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
         <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Your information</h3>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="space-y-2">
-            <label htmlFor="enquiry-name" className="text-sm font-bold text-slate-700">
+            <label htmlFor="enquiry-name" className="cc-form-label">
               Full name
             </label>
             <input
@@ -109,7 +109,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             />
           </div>
           <div className="space-y-2">
-            <label htmlFor="enquiry-phone" className="text-sm font-bold text-slate-700">
+            <label htmlFor="enquiry-phone" className="cc-form-label">
               Phone number
             </label>
             <input
@@ -125,7 +125,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
           </div>
         </div>
         <div className="space-y-2">
-          <label htmlFor="enquiry-email" className="text-sm font-bold text-slate-700">
+          <label htmlFor="enquiry-email" className="cc-form-label">
             Email address
           </label>
           <input
@@ -148,7 +148,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
       <div className="space-y-5">
         <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy-950">Enquiry details</h3>
         <div className="space-y-2">
-          <label htmlFor="enquiry-topic" className="text-sm font-bold text-slate-700">
+          <label htmlFor="enquiry-topic" className="cc-form-label">
             Enquiry topic
           </label>
           <select
@@ -169,7 +169,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
           </select>
         </div>
         <div className="space-y-2">
-          <label htmlFor="enquiry-message" className="text-sm font-bold text-slate-700">
+          <label htmlFor="enquiry-message" className="cc-form-label">
             Message
           </label>
           <textarea
