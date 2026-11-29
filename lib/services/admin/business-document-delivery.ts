@@ -175,7 +175,7 @@ export async function emailBusinessDocument(documentId: unknown): Promise<
       subject, text, html,
       attachments: [{ filename, content: pdf, contentType: "application/pdf" }],
     });
-    if (!result.accepted?.some((address) => String(address).toLowerCase() === recipient)) {
+    if (!result.accepted?.some((address: string) => String(address).toLowerCase() === recipient)) {
       throw new Error("SMTP_RECIPIENT_REJECTED");
     }
 
