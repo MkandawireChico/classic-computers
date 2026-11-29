@@ -114,7 +114,7 @@ export default async function WriteReviewPage({ searchParams }: { searchParams: 
       </header>
 
       {selected && (existingReview?.status === "pending" || existingReview?.status === "approved" || existingReview?.status === "hidden") ? (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+        <section className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="flex items-center gap-4">
             {selected.imageUrl ? <Image src={selected.imageUrl} alt="" width={72} height={72} className="h-[72px] w-[72px] rounded-lg border border-slate-200 object-contain" /> : null}
             <div>
@@ -131,7 +131,7 @@ export default async function WriteReviewPage({ searchParams }: { searchParams: 
           <Link href={returnHref} className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Return to transaction</Link>
         </section>
       ) : selected ? (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <section className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           {existingReview?.status === "rejected" && existingReview.admin_response ? (
             <p className="mb-5 rounded-lg bg-rose-50 p-3 text-sm text-rose-900">
               Your previous review was rejected. Moderator feedback: {existingReview.admin_response}
