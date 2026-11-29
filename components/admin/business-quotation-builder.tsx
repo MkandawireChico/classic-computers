@@ -9,20 +9,21 @@ import { createBusinessQuotationAction } from "@/app/admin/documents/actions";
 
 type Option = { id: string; label: string; description: string; unitPrice: number; sourceId?: string; productId?: string; variantId?: string };
 type Customer = { id: string; name: string; phone: string | null };
+type InitialCustomer = { name: string; phone: string; email: string; billingAddress?: string; notes?: string };
 type Line = { description: string; quantity: number; unitPrice: number; optionId: string; productId?: string; variantId?: string };
 
-export function BusinessQuotationBuilder({ products, rentals, customers, allowSales, allowRentals }: { products: Option[]; rentals: Option[]; customers: Customer[]; allowSales: boolean; allowRentals: boolean }) {
+export function BusinessQuotationBuilder({ products, rentals, customers, allowSales, allowRentals, initialCustomer }: { products: Option[]; rentals: Option[]; customers: Customer[]; allowSales: boolean; allowRentals: boolean; initialCustomer?: InitialCustomer }) {
   const router = useRouter();
   const [sourceType, setSourceType] = useState<"order" | "rental">(allowSales ? "order" : "rental");
   const [customerId, setCustomerId] = useState("");
-  const [customerName, setCustomerName] = useState("");
-  const [customerEmail, setCustomerEmail] = useState("");
-  const [customerPhone, setCustomerPhone] = useState("");
-  const [billingAddress, setBillingAddress] = useState("");
+  const [customerName, setCustomerName] = useState(initialCustomer?.name ?? "");
+  const [customerEmail, setCustomerEmail] = useState(initialCustomer?.email ?? "");
+  const [customerPhone, setCustomerPhone] = useState(initialCustomer?.phone ?? "");
+  const [billingAddress, setBillingAddress] = useState(initialCustomer?.billingAddress ?? "");
   const [lines, setLines] = useState<Line[]>([{ description: "", quantity: 1, unitPrice: 0, optionId: "" }]);
   const [discountAmount, setDiscountAmount] = useState(0);
   const [discountReason, setDiscountReason] = useState("");
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState(initialCustomer?.notes ?? "");
   const [validUntil, setValidUntil] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
