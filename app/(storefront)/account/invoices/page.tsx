@@ -39,7 +39,9 @@ export default async function AccountInvoicesPage() {
           {invoices.map((invoice: any) => {
             const totals = paymentTotals.get(invoice.id) ?? { paid: 0, refunded: 0 };
             const netReceived = Math.max(0, totals.paid - totals.refunded);
-            const outstanding = totals.refunded > 0 ? 0 : Math.max(0, Number(invoice.grand_total) - netReceived);
+            // Refunds are shown separately and do not erase an unpaid
+            // portion of the invoice. Base the balance on verified payments.
+            const outstanding = Math.max(0, Number(invoice.grand_total) - totals.paid);
             return (
               <Link key={invoice.id} href={`/account/invoices/${invoice.id}`} className="flex min-h-20 flex-wrap items-center justify-between gap-4 rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                 <div className="min-w-0">
@@ -47,13 +49,10 @@ export default async function AccountInvoicesPage() {
                   <p className="mt-1 text-xs capitalize text-slate-500">{invoice.source_type} · {new Date(invoice.created_at).toLocaleDateString("en-GB", { timeZone: "Africa/Blantyre" })}</p>
                   <p className="mt-1 text-xs font-semibold capitalize text-navy-700">{invoice.status.replaceAll("_", " ")}</p>
                   <p className="mt-1 text-xs text-slate-600">
-                    {totals.refunded > 0
-                      ? `Refunded: ${formatMoney(totals.refunded)} · No further payment due`
-                      : outstanding > 0
-                        ? `Outstanding: ${formatMoney(outstanding)}`
-                        : netReceived > 0
-                          ? "Payment verified in full"
-                          : "Payment not yet recorded"}
+                    {[
+                      outstanding > 0 ? `Outstanding: ${formatMoney(outstanding)}` : totals.paid > 0 ? "Payment verified in full" : "Payment not yet recorded",
+                      totals.refunded > 0 ? `Refunded: ${formatMoney(totals.refunded)}` : null,
+                    ].filter(Boolean).join(" · ")}
                   </p>
                 </div>
                 <div className="text-right">
