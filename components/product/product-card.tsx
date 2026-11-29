@@ -88,7 +88,7 @@ export function ProductCard({
                   ) : (
                     <span className={"break-words font-extrabold text-navy-950 " + (isCatalog ? "text-lg sm:text-xl" : "text-xl")}>{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
                   )}
-                  <span className="mt-1 text-[11px] font-medium text-slate-500">{product.has_active_variants ? "Variant pricing · " : ""}VAT and PPDA excluded</span>
+                  {product.has_active_variants ? <span className="mt-1 text-[11px] font-medium text-slate-500">Variant pricing</span> : null}
                 </>
               ) : (
                 <>
