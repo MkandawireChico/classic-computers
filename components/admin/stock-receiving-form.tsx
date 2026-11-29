@@ -39,6 +39,7 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
     setError(null);
     setSuccess(null);
     const normalized = lines.map((line) => ({
@@ -58,15 +59,27 @@ export function StockReceivingForm({ inventory, suppliers }: { inventory: Invent
 
   function confirmReceiptSubmission() {
     if (pending) return;
+    const normalized = lines.map((line) => ({
+      inventoryId: line.inventoryId,
+      quantity: Number(line.quantity),
+      unitCost: Number(line.unitCost),
+    }));
+    if (!supplierId || normalized.length === 0 || normalized.some((line) => !line.inventoryId || !Number.isSafeInteger(line.quantity) || line.quantity <= 0 || !Number.isFinite(line.unitCost) || line.unitCost < 0) || new Set(normalized.map((line) => line.inventoryId)).size !== normalized.length) {
+      setError("Review the supplier and every delivered item. Use a unique inventory item, a positive whole quantity and a valid unit cost.");
+      setConfirmReceipt(false);
+      return;
+    }
+    if (!/^[A-Z]{3}$/.test(currency)) {
+      setError("Enter a valid three-letter currency code.");
+      setConfirmReceipt(false);
+      return;
+    }
     setConfirmReceipt(false);
+    setError(null);
     startTransition(async () => {
       const result = await receiveSupplierStockAction({
         supplierId, supplierInvoiceReference: invoiceRef, currencyCode: currency,
-        notes, lines: lines.map((line) => ({
-          inventoryId: line.inventoryId,
-          quantity: Number(line.quantity),
-          unitCost: Number(line.unitCost),
-        })),
+        notes, lines: normalized,
       });
       if (!result.success) { setError(result.error); return; }
       setSuccess("Goods received successfully. The receipt and inventory movements have been recorded.");
