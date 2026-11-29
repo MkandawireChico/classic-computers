@@ -107,16 +107,17 @@ export default async function AccountLayout({ children }: { children: React.Reac
     .slice(0, 2);
 
   return (
-    <div className="section-shell flex-1 pb-14 pt-5 sm:pb-20 sm:pt-8">
-      <header className="cc-account-banner mb-5 flex min-w-0 items-center justify-between gap-4 sm:mb-7">
+    <div className="section-shell flex-1 bg-slate-50/70 pb-14 pt-5 sm:pb-20 sm:pt-8">
+      <header className="relative mb-5 flex min-w-0 items-center justify-between gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-[0_5px_22px_rgba(15,23,42,0.045)] sm:mb-7 sm:px-6 sm:py-5">
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full border-[24px] border-brand-200/60" />
         <div className="relative flex min-w-0 items-center gap-3">
           <div aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-brand-100 bg-brand-50 text-sm font-bold text-brand-800 shadow-sm sm:h-12 sm:w-12">
             {initials}
           </div>
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-700">Customer account</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-700">Classic Computers · Customer portal</p>
             <p className="truncate text-base font-bold text-navy-950 sm:text-lg">{displayName}</p>
+            <p className="mt-0.5 hidden truncate text-xs text-slate-500 sm:block">Manage your purchases, services and account details</p>
           </div>
         </div>
         <div className="relative flex shrink-0 items-center gap-2 sm:gap-3">
