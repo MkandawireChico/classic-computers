@@ -105,7 +105,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
               disabled={isPending}
               required
               autoComplete="name"
-              className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+              className="cc-form-control"
             />
           </div>
           <div className="space-y-2">
@@ -120,7 +120,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
               autoComplete="tel"
               aria-describedby="enquiry-contact-requirement"
               placeholder="+265..."
-              className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+              className="cc-form-control"
             />
           </div>
         </div>
@@ -136,7 +136,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             autoComplete="email"
             aria-describedby="enquiry-contact-requirement"
             placeholder="your@email.com"
-            className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+            className="cc-form-control"
           />
           <p id="enquiry-contact-requirement" className="text-sm text-slate-500">
             Enter a phone number or email address so we can reply. At least one is required.
@@ -156,7 +156,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             name="topic"
             disabled={isPending}
             defaultValue="product"
-            className="w-full rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+            className="cc-form-control"
           >
             <option value="product">Product enquiry</option>
             <option value="stock">Product availability and stock</option>
@@ -180,7 +180,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             rows={5}
             maxLength={2000}
             placeholder="How can we help you?"
-            className="w-full resize-none rounded-card border border-surface-border bg-white px-4 py-3 text-sm font-medium text-navy-950 transition-colors focus:border-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30"
+            className="cc-form-control min-h-[150px] resize-y"
           />
         </div>
       </div>
