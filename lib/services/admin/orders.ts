@@ -167,6 +167,7 @@ const paymentTransactionSchema = z.object({
   amount: z.number().positive().finite().refine((value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-7, "Amount must have no more than two decimal places."),
   currency: z.string().trim().length(3).default("MWK"),
   providerReference: z.string().trim().max(120).optional().or(z.literal("")),
+  providerChecked: z.literal(true),
 });
 
 export async function recordPaymentTransaction(input: unknown): Promise<ServiceResult> {
