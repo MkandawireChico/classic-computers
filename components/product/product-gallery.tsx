@@ -158,7 +158,8 @@ export function ProductGallery({ images, productName, productId, variants = [] }
                   index === activeIndex ? "border-brand-500 ring-2 ring-brand-100" : "border-surface-border hover:border-brand-300"
                 }`}
               >
-                <span className="relative block h-full w-full overflow-hidden rounded-lg bg-slate-50">\n                  <span className="absolute bottom-1 left-1 z-10 max-w-[calc(100%-0.5rem)] truncate rounded bg-slate-950/75 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white">{image.variant_id ? (variants.find((variant) => variant.id === image.variant_id)?.name ?? "Configuration") : "Product"}</span>
+                <span className="relative block h-full w-full overflow-hidden rounded-lg bg-slate-50">
+                  <span className="absolute bottom-1 left-1 z-10 max-w-[calc(100%-0.5rem)] truncate rounded bg-slate-950/75 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white">{image.variant_id ? (variants.find((variant) => variant.id === image.variant_id)?.name ?? "Configuration") : "Product"}</span>
                   <Image
                     src={getPublicStorageUrl("product-images", image.storage_path)}
                     alt=""
