@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyPermissions } from "@/lib/auth/permissions";
-import { convertAcceptedQuotationToInvoice, createBusinessQuotation, recordBusinessDocumentTransaction } from "@/lib/services/admin/business-documents";
+import { convertAcceptedQuotationToInvoice, createBusinessQuotation, recordBusinessDocumentTransaction } from "@/lib/services/admin/business-documents";\nimport { emailBusinessDocument } from "@/lib/services/admin/business-document-delivery";
 
 export async function convertQuotationToInvoiceAction(quotationId: string) {
   const result = await convertAcceptedQuotationToInvoice({ quotationId });
@@ -73,6 +73,20 @@ export async function createBusinessQuotationAction(input: unknown) {
   const result = await createBusinessQuotation(input);
   if (result.success) {
     revalidatePath("/admin/documents");
+  }
+  return result;
+}
+
+
+export async function emailBusinessDocumentAction(documentId: string) {
+  const result = await emailBusinessDocument(documentId);
+  if (result.success) {
+    revalidatePath(`/admin/documents/${documentId}`);
+    revalidatePath("/admin/documents");
+    revalidatePath("/account/quotations");
+    revalidatePath("/account/invoices");
+  } else {
+    revalidatePath(`/admin/documents/${documentId}`);
   }
   return result;
 }
