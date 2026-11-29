@@ -1,0 +1,53 @@
+name: Staging Linux Build
+
+on:
+  push:
+    branches:
+      - redesign/phase-1-foundation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: classic-computers-staging-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build for cPanel Linux staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://oahgrmgpgdgpvwnmaaef.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_UWol9C1l883D_AogzmcefA_Wi0xE32c
+      NEXT_PUBLIC_SITE_URL: https://preview.classiccomputers.mw
+      NODE_ENV: production
+
+    steps:
+      - name: Check out staging branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check TypeScript
+        run: npm run typecheck
+
+      - name: Build Next.js application
+        run: npm run build
+
+      - name: Package Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: classic-computers-next-build
+          path: .next/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
