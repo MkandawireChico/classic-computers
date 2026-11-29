@@ -4,7 +4,7 @@ import {useRouter} from "next/navigation";
 import {createPurchaseOrderAction} from "@/app/admin/purchase-orders/actions";
 type Option={id:string;name:string};type Item={id:string;label:string;sku:string};
 type Line={inventoryId:string;quantity:string;unitCost:string};
-const field="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500";
+const field="cc-form-control";
 export function PurchaseOrderCreateForm({suppliers,inventory}:{suppliers:Option[];inventory:Item[]}){
  const router=useRouter();const [supplierId,setSupplierId]=useState("");const [currency,setCurrency]=useState("MWK");const [date,setDate]=useState("");const [notes,setNotes]=useState("");const [lines,setLines]=useState<Line[]>([{inventoryId:"",quantity:"1",unitCost:"0"}]);const [error,setError]=useState<string|null>(null);const [pending,start]=useTransition();
  const total=useMemo(()=>lines.reduce((s,l)=>s+(Number(l.quantity)||0)*(Number(l.unitCost)||0),0),[lines]);
