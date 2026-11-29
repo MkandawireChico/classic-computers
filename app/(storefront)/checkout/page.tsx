@@ -89,7 +89,6 @@ export default async function CheckoutPage() {
             <CheckoutForm
               isAuthenticated={Boolean(user)}
               userEmail={user?.email ?? null}
-              subtotal={cart.subtotal}
               addresses={addresses}
               paymentMethods={paymentMethods}
               hasUnavailableItems={cart.items.length > availableItems.length}
