@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 
 export interface MyRepairListItem {
   id: string;
@@ -11,8 +12,11 @@ export interface MyRepairListItem {
 
 export async function getMyRepairs(): Promise<MyRepairListItem[]> {
   const supabase = createClient();
+  const user = await getCurrentUser();
+  if (!user) return [];
   const { data, error } = await (supabase.from("repair_tickets") as any)
     .select("id, ticket_number, device_type, status, created_at")
+    .eq("customer_id", user.id)
     .order("created_at", { ascending: false });
   if (error) {
     console.error("getMyRepairs failed:", error.message);
@@ -41,12 +45,15 @@ export interface MyRepairDetail extends MyRepairListItem {
  */
 export async function getMyRepairById(id: string): Promise<MyRepairDetail | null> {
   const supabase = createClient();
+  const user = await getCurrentUser();
+  if (!user) return null;
 
   const { data: ticket, error } = await (supabase.from("repair_tickets") as any)
     .select(
       "id, ticket_number, device_type, brand, model, serial_number, status, problem_description, accessories_received, quote_amount, quote_approved_at, created_at",
     )
     .eq("id", id)
+    .eq("customer_id", user.id)
     .maybeSingle();
   if (error) {
     console.error("getMyRepairById failed:", error.message);
