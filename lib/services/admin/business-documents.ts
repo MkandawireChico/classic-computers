@@ -50,6 +50,8 @@ export async function createRepairQuotation(input: unknown): Promise<ServiceResu
     pricing = calculateDocumentPricing({
       lines: d.lines,
       discountAmount: d.discountAmount,
+      vatRate: 17.5,
+      ppdaRate: 1,
     });
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : "Invalid quotation values." };
@@ -78,6 +80,11 @@ export async function createRepairQuotation(input: unknown): Promise<ServiceResu
       subtotal: pricing.subtotal,
       discount_amount: pricing.discountAmount,
       discount_reason: d.discountAmount > 0 ? d.discountReason : null,
+      taxable_amount: pricing.taxableAmount,
+      vat_rate: pricing.vatRate,
+      vat_amount: pricing.vatAmount,
+      ppda_rate: pricing.ppdaRate,
+      ppda_amount: pricing.ppdaAmount,
       grand_total: pricing.grandTotal,
       notes: d.notes || null,
       valid_until: d.validUntil || null,
@@ -223,7 +230,7 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
   }
   let pricing;
   try {
-    pricing = calculateDocumentPricing({ lines: d.lines, discountAmount: d.discountAmount });
+    pricing = calculateDocumentPricing({ lines: d.lines, discountAmount: d.discountAmount, vatRate: 17.5, ppdaRate: 1 });
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : "Invalid quotation values." };
   }
@@ -242,6 +249,11 @@ export async function createBusinessQuotation(input: unknown): Promise<ServiceRe
     subtotal: pricing.subtotal,
     discount_amount: pricing.discountAmount,
     discount_reason: d.discountAmount > 0 ? d.discountReason : null,
+    taxable_amount: pricing.taxableAmount,
+    vat_rate: pricing.vatRate,
+    vat_amount: pricing.vatAmount,
+    ppda_rate: pricing.ppdaRate,
+    ppda_amount: pricing.ppdaAmount,
     grand_total: pricing.grandTotal,
     notes: d.notes || null,
     valid_until: d.validUntil || null,
