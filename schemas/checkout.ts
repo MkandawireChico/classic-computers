@@ -61,7 +61,7 @@ export const checkoutSchema = z
     if (data.fulfillmentType === "delivery" && data.courierDeliveryMode === "office_pickup" && !data.courierCity?.trim()) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "Enter the town or city for courier-office collection.",
+        message: "Select a Malawi district or city for courier-office collection.",
         path: ["courierCity"],
       });
     }
