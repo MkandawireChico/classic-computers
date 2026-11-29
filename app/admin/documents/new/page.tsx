@@ -64,7 +64,7 @@ export default async function NewBusinessQuotationPage({ searchParams }: { searc
       `Corporate enquiry contact: ${enquiry.contact_person}`,
       enquiry.products_required ? `Requested equipment: ${enquiry.products_required}` : "",
       enquiry.additional_requirements ? `Additional requirements: ${enquiry.additional_requirements}` : "",
-    ].filter(Boolean).join("\\n\\n"),
+    ].filter(Boolean).join("\n\n"),
   } : undefined;
 
   const customers = (customerResult.data ?? []).map((customer: any) => ({
