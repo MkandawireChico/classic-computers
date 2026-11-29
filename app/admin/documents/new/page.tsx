@@ -4,12 +4,12 @@ import { createClient } from "@/lib/supabase/server";
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
 import { BusinessQuotationBuilder } from "@/components/admin/business-quotation-builder";
 
-export default async function NewBusinessQuotationPage() {
+export default async function NewBusinessQuotationPage({ searchParams }: { searchParams: { enquiryId?: string } }) {
   const permissions = await getMyPermissions();
   if (!permissions.has("orders.write") && !permissions.has("rentals.write")) notFound();
 
   const supabase = createClient();
-  const [{ data: products }, { data: rentalRows }, customerResult] = await Promise.all([
+  const [{ data: products }, { data: rentalRows }, customerResult, enquiryResult] = await Promise.all([
     (supabase.from("products") as any)
       .select("id,name,sku,base_price,sale_price,product_variants(id,name,sku,price,sale_price,status,is_default)")
       .eq("status", "published")
@@ -24,6 +24,9 @@ export default async function NewBusinessQuotationPage() {
     permissions.has("customers.read")
       ? (supabase.from("customers") as any).select("id,profiles(full_name,phone)").order("created_at", { ascending: false }).limit(250)
       : Promise.resolve({ data: [] }),
+    searchParams.enquiryId && /^[0-9a-f-]{36}$/i.test(searchParams.enquiryId)
+      ? (supabase.from("corporate_enquiries") as any).select("organisation_name,contact_person,phone,email,delivery_location,products_required,additional_requirements").eq("id", searchParams.enquiryId).maybeSingle()
+      : Promise.resolve({ data: null }),
   ]);
 
   const productOptions = (products ?? []).flatMap((product: any) => {
@@ -51,6 +54,19 @@ export default async function NewBusinessQuotationPage() {
     ].filter(Boolean);
   });
 
+  const enquiry = enquiryResult.data;
+  const initialCustomer = enquiry ? {
+    name: enquiry.organisation_name,
+    phone: enquiry.phone,
+    email: enquiry.email,
+    billingAddress: enquiry.delivery_location ?? "",
+    notes: [
+      `Corporate enquiry contact: ${enquiry.contact_person}`,
+      enquiry.products_required ? `Requested equipment: ${enquiry.products_required}` : "",
+      enquiry.additional_requirements ? `Additional requirements: ${enquiry.additional_requirements}` : "",
+    ].filter(Boolean).join("\\n\\n"),
+  } : undefined;
+
   const customers = (customerResult.data ?? []).map((customer: any) => ({
     id: customer.id,
     name: customer.profiles?.full_name || `Customer ${customer.id.slice(0, 8)}`,
@@ -60,7 +76,7 @@ export default async function NewBusinessQuotationPage() {
   return (
     <div className="space-y-6">
       <AdminDetailHeader eyebrow="Commerce · Customer documents" title="New quotation" description="Prepare a product sales or equipment rental quotation. Catalogue prices remain VAT-exclusive." backHref="/admin/documents" backLabel="Back to documents" />
-      <BusinessQuotationBuilder products={productOptions} rentals={rentalOptions as any} customers={customers} allowSales={permissions.has("orders.write")} allowRentals={permissions.has("rentals.write")} />
+      <BusinessQuotationBuilder products={productOptions} rentals={rentalOptions as any} customers={customers} allowSales={permissions.has("orders.write")} allowRentals={permissions.has("rentals.write")} initialCustomer={initialCustomer} />
     </div>
   );
 }
