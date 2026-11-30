@@ -14,10 +14,11 @@ export function ProductCard({
   searchResult = false,
 }: {
   product: ProductListItem;
-  variant?: "default" | "catalog";
+  variant?: "default" | "catalog" | "featured";
   searchResult?: boolean;
 }) {
   const isCatalog = variant === "catalog";
+  const isFeatured = variant === "featured";
   const imageUrl = product.primary_image
     ? getPublicStorageUrl("product-images", product.primary_image.storage_path)
     : null;
@@ -35,19 +36,21 @@ export function ProductCard({
         productId={product.id}
         trackSearchResult={searchResult}
         ariaLabel={`View ${product.name}`}
-        className="flex h-full flex-col overflow-hidden rounded-2xl border border-surface-border bg-white transition-all duration-200 hover:border-brand-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-surface-border bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-[0_16px_36px_-24px_rgba(9,20,38,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
       >
-        <div className="relative aspect-[5/4] w-full overflow-hidden border-b border-surface-border bg-surface-muted">
+        <div className={`relative w-full overflow-hidden border-b border-surface-border bg-[#f5f7fa] ${isFeatured ? "aspect-[4/3]" : "aspect-[5/4]"}`}>
           {imageUrl ? (
             <Image
               src={imageUrl}
               alt={product.primary_image?.alt_text?.trim() || product.name}
               fill
-              sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
-              className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.025] sm:p-5"
+              sizes={isFeatured
+                ? "(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
+                : "(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"}
+              className={`object-contain transition-transform duration-300 group-hover:scale-[1.025] ${isFeatured ? "p-6 sm:p-7" : "p-5"}`}
             />
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-2 bg-surface-muted text-slate-300">
+            <div className="flex h-full flex-col items-center justify-center gap-2 bg-[#f5f7fa] text-slate-300">
               <svg width="48" height="42" viewBox="0 0 40 32" fill="none" aria-hidden="true">
                 <rect x="2" y="2" width="36" height="24" rx="2" stroke="currentColor" strokeWidth="2" />
                 <path d="M14 30h12M20 26v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -61,7 +64,7 @@ export function ProductCard({
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col p-4 sm:p-4">
+        <div className="flex flex-1 flex-col p-4 sm:p-[1.125rem]">
           <div className="flex min-h-5 min-w-0 items-center justify-between gap-2">
             {product.brand
               ? <span className="min-w-0 truncate text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 sm:text-[11px]">{product.brand.name}</span>
@@ -71,7 +74,7 @@ export function ProductCard({
               : null}
           </div>
 
-          <h3 className="mt-2 min-h-[2.75rem] line-clamp-2 text-base font-semibold leading-[1.4] text-navy-950">
+          <h3 className={`mt-2 line-clamp-2 text-base font-semibold leading-[1.4] text-navy-950 ${isFeatured ? "min-h-[2.8rem]" : "min-h-[2.75rem]"}`}>
             {product.name}
           </h3>
 
@@ -121,7 +124,7 @@ export function ProductCard({
         </div>
       </TrackedProductLink>
       <div className="absolute right-3 top-3 z-20">
-        <CompareToggle productId={product.id} />
+        <CompareToggle productId={product.id} compact={isFeatured} />
       </div>
     </article>
   );
