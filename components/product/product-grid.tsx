@@ -9,7 +9,7 @@ export function ProductGrid({
 }: {
   products: ProductListItem[];
   emptyMessage?: string;
-  mode?: "default" | "catalog";
+  mode?: "default" | "catalog" | "featured";
   searchResults?: boolean;
 }) {
   if (products.length === 0) {
@@ -29,10 +29,12 @@ export function ProductGrid({
     );
   }
 
+  const gridClass = mode === "featured"
+    ? "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4 xl:gap-5"
+    : "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 xl:gap-5";
+
   return (
-    <div className={mode === "catalog"
-      ? "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 xl:gap-5"
-      : "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 xl:gap-5"} aria-label="Product results">
+    <div className={gridClass} aria-label="Product results">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} variant={mode} searchResult={searchResults} />
       ))}
