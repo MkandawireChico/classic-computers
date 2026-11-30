@@ -22,7 +22,7 @@ export function FeaturedProductsSection({ products }: { products: import("@/type
             Browse the catalogue <span aria-hidden="true">↗</span>
           </Link>
         </div>
-        <ProductGrid products={products} />
+        <ProductGrid products={products} mode="featured" />
         <div className="mt-6 flex flex-col justify-between gap-3 border-t border-slate-300 pt-6 text-sm sm:flex-row sm:items-center">
           <span className="text-slate-600">Need a particular model, specification or quantity?</span>
           <Link href="/contact" className="inline-flex w-fit items-center gap-2 font-bold text-brand-800 transition-colors hover:text-navy-950">
