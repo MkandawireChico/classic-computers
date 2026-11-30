@@ -35,7 +35,7 @@ export default async function HomePage() {
     <>
       <Hero fallbackProduct={featuredProducts[0]} />
       <PromotionsSection />
-      <CategorySection categories={categories} featuredProducts={featuredProducts} />
+      <CategorySection categories={categories} />
       <FeaturedProductsSection products={featuredProducts.slice(0, 4)} />
       <ServicesSection />
       <CorporateSupplySection />
