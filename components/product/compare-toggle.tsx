@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toggleCompareAction } from "@/app/(storefront)/compare/actions";
 
-export function CompareToggle({ productId, isComparing = false }: { productId: string; isComparing?: boolean }) {
+export function CompareToggle({ productId, isComparing = false, compact = false }: { productId: string; isComparing?: boolean; compact?: boolean }) {
   const router = useRouter();
   const [selected, setSelected] = useState(isComparing);
   const [isPending, setIsPending] = useState(false);
@@ -47,7 +47,7 @@ export function CompareToggle({ productId, isComparing = false }: { productId: s
         disabled={isPending}
         aria-pressed={selected}
         aria-label={selected ? "Remove from compare" : "Add to compare"}
-        className={`inline-flex min-h-11 items-center justify-center rounded-full border px-3 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1 disabled:opacity-50 ${
+        className={`inline-flex items-center justify-center rounded-full border py-1 font-medium shadow-sm backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1 disabled:opacity-50 ${compact ? "min-h-10 px-2.5 text-[10px]" : "min-h-11 px-3 text-[11px]"} ${
           selected
             ? "border-brand-500 bg-brand-500 text-white"
             : "border-surface-border bg-surface/90 text-gray-600 hover:bg-surface"
