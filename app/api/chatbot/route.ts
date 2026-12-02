@@ -58,7 +58,7 @@ function productSearchTerm(message: string): string {
       : "accessories"
     : "";
 
-  const technicalTerms = message.toLowerCase().match(/\b(?:hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother|intel|amd|ryzen|core|i[3579]|[0-9]{1,2}gb|[0-9]{3,4}gb|ssd|hdd|nvme|touchscreen|gaming|convertible|2-in-1|oled|ips|fullhd|4k|wifi|ethernet|bluetooth|laser|inkjet)\b/g) ?? [];
+  const technicalTerms = message.toLowerCase().match(/\b(?:hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother|intel|amd|ryzen|core|i[3579]|[0-9]{1,2}gb|[0-9]{3,4}gb|[0-9]{1,2}tb|ram|memory|storage|processor|graphics|gpu|cpu|ssd|hdd|nvme|touchscreen|gaming|convertible|2-in-1|oled|ips|fullhd|4k|wifi|ethernet|bluetooth|laser|inkjet)\b/g) ?? [];
   const modelTerms = message.toLowerCase().match(/\b[a-z]{1,5}-[a-z0-9-]{3,}\b|\b[a-z]{1,5}\d{2,}[a-z0-9-]*\b/g) ?? [];
   const uniqueTerms = [...new Set([normalizedCategory, ...technicalTerms, ...modelTerms].filter(Boolean))];
   if (uniqueTerms.length) return uniqueTerms.join(" ");
@@ -146,7 +146,7 @@ export async function POST(request: NextRequest) {
   const userText = latestUserMessage.content;
   const recentUserMessages = body.messages.filter((message) => message.role === "user").slice(-4).map((message) => message.content);
   const conversationProductText = recentUserMessages.join(" ");
-  const serviceIntent = /\b(rentals?|hire|repairs?|repair|fix|technician|track my repair|order status|track my order|delivery status|payment status)\b/i.test(userText);
+  const serviceIntent = /\b(rent(?:al)?s?|hire|repairs?|repair|fix|technician|track my repair|order status|track my order|delivery status|payment status)\b/i.test(userText);
   const productIntent = !serviceIntent && /\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product|stock|price|cost|available|recommend|model)\b/i.test(userText + " " + conversationProductText);
   const productSearchContext = productIntent ? conversationProductText : userText;
   const lastMessage = body.messages[body.messages.length - 1];
@@ -160,7 +160,7 @@ export async function POST(request: NextRequest) {
   const budgetRange = productIntent
     ? extractBudgetRange(confirmedBudgetText || conversationProductText)
     : {};
-  const rentalIntent = /\b(rentals?|hire|equipment rental|rent a laptop)\b/i.test(conversationProductText);
+  const rentalIntent = /\b(rent(?:al)?s?|hire|equipment rental)\b/i.test(conversationProductText);
   const orderIntent = /\b(my order|order status|track my order|delivery status|where is my order|payment status|order number)\b/i.test(userText);
   const currentProductMatch = body.pagePath?.match(/^\/product\/([^/?#]+)/);
   const supabase = createClient();
