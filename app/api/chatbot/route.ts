@@ -60,7 +60,7 @@ function productSearchTerm(message: string): string {
       : "accessories"
     : "";
 
-  const technicalTerms = message.toLowerCase().match(/\b(?:hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother|intel|amd|ryzen|core|i[3579]|[0-9]{1,2}gb|[0-9]{3,4}gb|[0-9]{1,2}tb|ram|memory|storage|processor|graphics|gpu|cpu|ssd|hdd|nvme|touchscreen|gaming|convertible|2-in-1|oled|ips|fullhd|4k|wifi|ethernet|bluetooth|laser|inkjet)\b/g) ?? [];
+  const technicalTerms = message.toLowerCase().match(/\b(?:hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother|intel|amd|ryzen|core|i[3579]|[0-9]{1,2}gb|[0-9]{3,4}gb|[0-9]{1,2}tb|ram|memory|storage|processor|graphics|gpu|cpu|ssd|hdd|nvme|touchscreen|convertible|2-in-1|oled|ips|fullhd|4k|wifi|ethernet|bluetooth|laser|inkjet)\b/g) ?? [];
   const modelTerms = message.toLowerCase().match(/\b[a-z]{1,5}-[a-z0-9-]{3,}\b|\b[a-z]{1,5}\d{2,}[a-z0-9-]*\b/g) ?? [];
   const uniqueTerms = [...new Set([normalizedCategory, ...technicalTerms, ...modelTerms].filter(Boolean))];
   if (uniqueTerms.length) return uniqueTerms.join(" ");
@@ -72,6 +72,60 @@ function productSearchTerm(message: string): string {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 100);
+}
+
+
+function rankProductsForUseCase(products: any[], message: string, preservePriceOrder: boolean): any[] {
+  if (preservePriceOrder) return products;
+
+  const text = message.toLowerCase();
+  const programming = /\b(programming|coding|developer|software development)\b/.test(text);
+  const gaming = /\b(gaming|games|game development)\b/.test(text);
+  const creative = /\b(video editing|graphic design|photo editing|3d design|cad|engineering design)\b/.test(text);
+  const studyOrOffice = /\b(school|student|study|university|office|business|work)\b/.test(text);
+
+  if (!programming && !gaming && !creative && !studyOrOffice) return products;
+
+  const scored = products.map((product) => {
+    const specifications = product.specifications ?? [];
+    const findSpec = (pattern: RegExp) => specifications.find((specification: any) =>
+      pattern.test(String(specification.key ?? "") + " " + String(specification.label ?? "")),
+    );
+    const ramSpec = findSpec(/\b(ram|memory)\b/i);
+    const storageSpec = findSpec(/\b(storage|capacity)\b/i);
+    const storageTypeSpec = findSpec(/\b(storage type|drive type)\b/i);
+    const processorSpec = findSpec(/\b(processor|cpu)\b/i);
+    const graphicsSpec = findSpec(/\b(graphics|gpu|video card)\b/i);
+    const ram = Number.parseFloat(String(ramSpec?.value ?? ""));
+    const storage = Number.parseFloat(String(storageSpec?.value ?? ""));
+    const processor = String(processorSpec?.value ?? "");
+    const graphics = String(graphicsSpec?.value ?? "");
+    const storageType = String(storageTypeSpec?.value ?? "");
+    const dedicatedGraphics = /\b(nvidia|geforce|rtx|gtx|radeon rx|radeon pro)\b/i.test(graphics);
+
+    let score = 0;
+    if (programming || gaming || creative) {
+      if (ram >= 32) score += 5;
+      else if (ram >= 16) score += 4;
+      else if (ram >= 8) score += 2;
+      if (/\b(i7|i9|core ultra|ryzen 7|ryzen 9)\b/i.test(processor)) score += 3;
+      else if (/\b(i5|ryzen 5)\b/i.test(processor)) score += 2;
+      if (storage >= 512) score += 1;
+      if (/ssd|nvme/i.test(storageType + " " + String(storageSpec?.value ?? ""))) score += 1;
+    } else if (studyOrOffice) {
+      if (ram >= 16) score += 3;
+      else if (ram >= 8) score += 2;
+      if (/ssd|nvme/i.test(storageType + " " + String(storageSpec?.value ?? ""))) score += 1;
+      if (ram > 0 && ram < 8) score -= 2;
+    }
+    if ((gaming || creative) && dedicatedGraphics) score += 5;
+    return { product, score, dedicatedGraphics };
+  });
+
+  if (gaming && !scored.some((entry) => entry.dedicatedGraphics)) return [];
+  return scored
+    .sort((a, b) => b.score - a.score || a.product.display_price - b.product.display_price)
+    .map((entry) => entry.product);
 }
 
 function extractBudgetRange(message: string): { minPrice?: number; maxPrice?: number } {
@@ -189,8 +243,9 @@ export async function POST(request: NextRequest) {
         minPrice: budgetRange.minPrice,
         maxPrice: budgetRange.maxPrice,
         availableOnly: false,
+        includeSpecifications: true,
         page: 1,
-        pageSize: 24,
+        pageSize: 100,
         sort: budgetRange.maxPrice ? "price_asc" : "featured",
       });
 
@@ -200,12 +255,13 @@ export async function POST(request: NextRequest) {
         result = await searchShop({
           query: query || undefined,
           availableOnly: false,
+          includeSpecifications: true,
           page: 1,
-          pageSize: 24,
+          pageSize: 100,
           sort: "price_asc",
         });
       }
-      productResults = result.items.slice(0, 4);
+      productResults = rankProductsForUseCase(result.items, productSearchContext, Boolean(budgetRange.maxPrice)).slice(0, 4);
     }
   }
 
@@ -248,7 +304,7 @@ export async function POST(request: NextRequest) {
       warranty: detail?.warranty_text ?? null,
       description: detail?.description ?? null,
       category: detail?.category?.name ?? null,
-      specifications: detail?.specifications?.map((specification) => ({
+      specifications: (product.specifications?.length ? product.specifications : detail?.specifications ?? []).map((specification: any) => ({
         name: specification.label,
         value: specification.value,
         unit: specification.unit,
