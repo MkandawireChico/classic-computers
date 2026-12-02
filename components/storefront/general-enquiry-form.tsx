@@ -162,7 +162,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
               ["other", "Something else", "A question outside these topics"],
             ].map(([value, title, description]) => (
               <label key={value} className={`flex min-h-[76px] cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${topic === value ? "border-brand-700 bg-brand-50 ring-1 ring-brand-700/15" : "border-slate-200 bg-white hover:border-slate-300"}`}>
-                <input type="radio" name="topic" value={value} checked={topic === value} onChange={() => setTopic(value)} className="mt-1 h-4 w-4 shrink-0 accent-brand-700" />
+                <input type="radio" name="topic" value={value} checked={topic === value} onChange={() => setTopic(value ?? "")} className="mt-1 h-4 w-4 shrink-0 accent-brand-700" />
                 <span className="min-w-0"><span className="block text-sm font-bold text-slate-900">{title}</span><span className="mt-1 block text-xs leading-5 text-slate-500">{description}</span></span>
               </label>
             ))}
