@@ -208,7 +208,7 @@ async function handleChatbotPost(request: NextRequest) {
   const serviceIntent = /\b(rent(?:al)?s?|hire|repairs?|repair|fix|technician|track my repair|order status|track my order|delivery status|payment status)\b/i.test(userText);
   const customerServiceIntent = /\b(payment|refund|return|warranty|delivery|rent|repair|order|student deals?|corporate|quotation|contact|opening hours)\b/i.test(userText);
   const currentProductIntent = /\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product|stock|price|cost|available|recommend|model)\b/i.test(userText);
-  const productFollowUp = /^(yes|yes please|no|no thanks|that one|those|the cheaper one|show more|more options|another one|same budget|correct|that's right)$/i.test(userText.trim()) ||
+  const productFollowUp = /^(yes|yes please|no|no thanks|that one|those|the cheaper one|show more|show me more|show next|next results|next four|more laptops|more options|another one|same budget|correct|that's right)$/i.test(userText.trim()) ||
     /\b(cheaper|more expensive|under|below|between|budget|up to|around|for school|for study|for work|for office|programming|coding|gaming|16gb|32gb|i5|i7|hp|dell|lenovo|asus|acer)\b/i.test(userText) ||
     /\b\d[\d,.]*\s*(?:to|-|–)\s*\d[\d,.]*\b/.test(userText);
   const hasRecentProductContext = /\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product)\b/i.test(conversationProductText);
