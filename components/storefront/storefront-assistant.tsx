@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -38,6 +38,39 @@ function statusLabel(status: string): string {
     not_confirmed: "Stock not confirmed",
   };
   return labels[status] ?? "Stock not confirmed";
+}
+
+function renderAssistantContent(content: string): ReactNode {
+  const pattern = /\[([^\]]+)\]\((\/(?!\/)[^\s)]*|https:\/\/[^\s)]+)\)/g;
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+
+  while ((match = pattern.exec(content)) !== null) {
+    if (match.index > cursor) nodes.push(content.slice(cursor, match.index));
+    const label = match[1];
+    const href = match[2];
+    if (href.startsWith("/") && !href.startsWith("//")) {
+      nodes.push(
+        <Link key={key++} href={href} className="font-semibold text-brand-800 underline underline-offset-2 hover:text-brand-950">
+          {label}
+        </Link>,
+      );
+    } else if (href.startsWith("https://")) {
+      nodes.push(
+        <a key={key++} href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-800 underline underline-offset-2 hover:text-brand-950">
+          {label}
+        </a>,
+      );
+    } else {
+      nodes.push(match[0]);
+    }
+    cursor = pattern.lastIndex;
+  }
+
+  if (cursor < content.length) nodes.push(content.slice(cursor));
+  return nodes;
 }
 
 export function StorefrontAssistant() {
@@ -141,7 +174,7 @@ export function StorefrontAssistant() {
             {messages.map((message, index) => (
               <div key={index} className={message.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div className={message.role === "user" ? "max-w-[88%] rounded-2xl rounded-br-md bg-brand-700 px-3.5 py-3 text-sm leading-6 text-white shadow-sm" : "max-w-[92%] rounded-2xl rounded-bl-md border border-sky-100 bg-white px-3.5 py-3 text-sm leading-6 text-slate-700 shadow-[0_3px_12px_-8px_rgba(15,55,85,0.2)]"}>
-                  <p className={message.role === "user" ? "whitespace-pre-wrap text-white" : "whitespace-pre-wrap text-slate-700"}>{message.content}</p>
+                  <p className={message.role === "user" ? "whitespace-pre-wrap text-white" : "whitespace-pre-wrap text-slate-700"}>{message.role === "assistant" ? renderAssistantContent(message.content) : message.content}</p>
                 </div>
               </div>
             ))}
