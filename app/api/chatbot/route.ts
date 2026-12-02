@@ -44,12 +44,24 @@ function extractOutputText(payload: any): string {
 }
 
 function productSearchTerm(message: string): string {
+  const category = message.match(/\\b(laptops?|notebooks?|desktops?|computers?|printers?|phones?|tablets?|monitors?|keyboards?|mice|mouse|accessories)\\b/i)?.[0]?.toLowerCase();
+  if (category) {
+    if (category.startsWith("laptop") || category.startsWith("notebook")) return "laptop";
+    if (category.startsWith("desktop") || category.startsWith("computer")) return "computer";
+    if (category.startsWith("printer")) return "printer";
+    if (category.startsWith("phone")) return "phone";
+    if (category.startsWith("tablet")) return "tablet";
+    if (category.startsWith("monitor")) return "monitor";
+    if (category.startsWith("keyboard")) return "keyboard";
+    if (category === "mice" || category === "mouse") return "mouse";
+    return "accessories";
+  }
   return message
-    .replace(/\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|my budget is|budget|around|under|below|maximum|up to|mwk|mk|million|for|with|and|or|your|you|do|is|are|does|it|this|that|a|an|the)\b/gi, " ")
-    .replace(/\b\d+(?:[,.]\d+)?\s*(?:million|m|mwk|mk)?\b/gi, " ")
-    .replace(/\b(university|student|office|work|study|business|gaming|programming|design|editing|school)\b/gi, " ")
+    .replace(/\\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|my budget is|budget|around|under|below|maximum|up to|mwk|mk|million|for|with|and|or|your|you|do|is|are|does|it|this|that|a|an|the)\\b/gi, " ")
+    .replace(/\\b\\d+(?:[,.]\\d+)?\\s*(?:million|m|mwk|mk)?\\b/gi, " ")
+    .replace(/\\b(university|student|office|work|study|business|gaming|programming|design|editing|school)\\b/gi, " ")
     .replace(/[?!,.;:]/g, " ")
-    .replace(/\s+/g, " ")
+    .replace(/\\s+/g, " ")
     .trim()
     .slice(0, 100);
 }
@@ -139,14 +151,26 @@ export async function POST(request: NextRequest) {
   if (productIntent) {
     const query = productSearchTerm(productSearchContext);
     if (query) {
-      const result = await searchShop({
+      let result = await searchShop({
         query,
         maxPrice: maximumBudget,
-        availableOnly: true,
+        availableOnly: false,
         page: 1,
         pageSize: 24,
         sort: maximumBudget ? "price_asc" : "featured",
       });
+
+      // If the customer's budget has no matches, show the closest catalogue
+      // options above the budget instead of returning an empty shortlist.
+      if (maximumBudget && result.items.length === 0) {
+        result = await searchShop({
+          query,
+          availableOnly: false,
+          page: 1,
+          pageSize: 24,
+          sort: "price_asc",
+        });
+      }
       productResults = result.items.slice(0, 4);
     }
   }
@@ -234,10 +258,11 @@ export async function POST(request: NextRequest) {
     "For order and payment questions, only use the authenticated customer's order context supplied below. If sign-in is required, direct the customer to /login. If no matching order appears, say no matching order was found in the signed-in account. Never reveal another customer's information. Do not ask for passwords, card details, PINs, one-time codes or full payment credentials.",
     "For questions outside the supplied facts, admit the limitation and offer a human handoff through /contact. Never fabricate policy or stock information.",
     "Do not ask visitors to send private tracking codes or personal payment information in chat. Do not claim to have contacted staff or changed an order.",
-    "For product discovery, use the conversation history. When a visitor first asks broadly for a product, ask one focused question about budget or intended use. When they provide a budget or use case in a follow-up, use those details to refine the catalogue search. Do not repeat the same generic recommendations when a more specific request has been made. Recommend only products in the supplied catalogue records. If the filtered catalogue has no suitable results, say no matching in-stock products were found and offer the full catalogue or human assistance.",
+    "For product discovery, use the conversation history. When a visitor first asks broadly for a product, ask one focused question about budget or intended use. When they provide a budget or use case in a follow-up, use those details to refine the catalogue search. Do not repeat the same generic recommendations when a more specific request has been made. Recommend only products in the supplied catalogue records. If no products fall within the stated budget, explain this and compare the closest available catalogue options above the budget. Always report the stock status shown in each product record.",
     "Keep responses to roughly 2-5 sentences. Ask one focused follow-up question when needed.",
     "BUSINESS CONTEXT: " + JSON.stringify(businessContext),
     "CURRENT PRODUCT PAGE: " + JSON.stringify(currentPageProduct),
+    "CUSTOMER MAXIMUM BUDGET (MWK): " + (maximumBudget ?? "not specified"),
     "MATCHING CATALOGUE PRODUCTS: " + JSON.stringify(products),
     "AUTHENTICATED ORDER ACCESS: " + orderAccess,
     "CUSTOMER ORDER CONTEXT: " + JSON.stringify(orderContext),
