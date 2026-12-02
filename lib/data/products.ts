@@ -30,7 +30,7 @@ function getValidSalePrice(salePrice: unknown, regularPrice: number): number | n
     : null;
 }
 
-function productListSelect(requireMatchingInventory = false) {
+function productListSelect(requireMatchingInventory = false, includeSpecifications = false) {
   const inventoryRelation = requireMatchingInventory
     ? "inventory:storefront_inventory_status!inner"
     : "inventory:storefront_inventory_status";
@@ -40,7 +40,8 @@ function productListSelect(requireMatchingInventory = false) {
   category:categories ( id, name, slug ),
   product_images ( id, storage_path, alt_text, display_order, is_primary, variant_id ),
   ${inventoryRelation} ( status, variant_id ),
-  product_variants ( id, price, sale_price, status, created_at )
+  product_variants ( id, price, sale_price, status, created_at ),
+  ${includeSpecifications ? "product_specifications ( value, variant_id, specification_definitions ( key, label, unit, display_order ) )" : ""}
 `;
 }
 
@@ -106,6 +107,14 @@ function toListItem(row: any): ProductListItem {
     category: row.category ?? null,
     primary_image: primary,
     inventory_status: status as any,
+    specifications: (row.product_specifications ?? []).map((specification: any) => ({
+      variant_id: specification.variant_id ?? null,
+      key: specification.specification_definitions?.key ?? "",
+      label: specification.specification_definitions?.label ?? "",
+      value: specification.value,
+      unit: specification.specification_definitions?.unit ?? null,
+      display_order: specification.specification_definitions?.display_order ?? 0,
+    })),
   };
 }
 
@@ -205,7 +214,7 @@ export async function searchShop(filters: ShopFilters): Promise<ShopResult> {
   const ids = priceRows.map((row: any) => row.product_id);
   const { data: products, error: productsError } = await (supabase
     .from("products")
-    .select(productListSelect()) as any)
+    .select(productListSelect(false, Boolean(filters.includeSpecifications))) as any)
     .eq("status", "published")
     .in("id", ids);
 
