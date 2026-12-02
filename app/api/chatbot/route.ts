@@ -132,7 +132,7 @@ function rankProductsForUseCase(products: any[], message: string, preservePriceO
 
 function extractBudgetRange(message: string): { minPrice?: number; maxPrice?: number } {
   const text = message.toLowerCase().replace(/,/g, "");
-  const matches = Array.from(text.matchAll(/\b(mwk|mk)?\s*(\d+(?:\.\d+)?)\s*(million|m|thousand|k)?\b/g));
+  const matches = Array.from(text.matchAll(/\b(mwk|mk|k)?\s*(\d+(?:\.\d+)?)\s*(million|m|thousand|k)?\b/g));
   const amounts = matches
     .map((match) => {
       const currency = match[1] ?? "";
