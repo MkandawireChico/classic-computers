@@ -158,7 +158,7 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
         <section
           role="dialog"
           aria-label="Classic Computers chat assistant"
-          className="fixed inset-x-3 bottom-3 z-[90] flex h-[min(680px,calc(100dvh-6rem))] flex-col overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-[0_24px_70px_-28px_rgba(15,55,85,0.28)] sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[min(680px,calc(100dvh-8rem))] sm:w-[390px]"
+          className="fixed inset-0 z-[90] flex h-[100dvh] flex-col overflow-hidden border border-sky-100 bg-white shadow-[0_24px_70px_-28px_rgba(15,55,85,0.28)] sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(680px,calc(100dvh-3rem))] sm:w-[390px] sm:rounded-3xl"
         >
           <header className="flex items-center justify-between gap-3 border-b border-sky-100 bg-[#edf7fd] px-4 py-4 text-slate-900">
             <div className="flex min-w-0 items-center gap-3">
