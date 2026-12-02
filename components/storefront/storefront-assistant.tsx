@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import type { FormEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -42,7 +43,7 @@ function statusLabel(status: string): string {
   return labels[status] ?? "Stock not confirmed";
 }
 
-function renderAssistantContent(content: string): ReactNode {
+function renderAssistantContent(content: string, onNavigate: () => void): ReactNode {
   const pattern = /\[([^\]]+)\]\((\/(?!\/)[^\s)]*|https:\/\/[^\s)]+)\)/g;
   const nodes: ReactNode[] = [];
   let cursor = 0;
@@ -55,13 +56,13 @@ function renderAssistantContent(content: string): ReactNode {
     const href = match[2];
     if (href && href.startsWith("/") && !href.startsWith("//")) {
       nodes.push(
-        <Link key={key++} href={href} className="font-semibold text-brand-800 underline underline-offset-2 hover:text-brand-950">
+        <Link key={key++} href={href} onClick={onNavigate} className="font-semibold text-brand-800 underline underline-offset-2 hover:text-brand-950">
           {label}
         </Link>,
       );
     } else if (href && href.startsWith("https://")) {
       nodes.push(
-        <a key={key++} href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-800 underline underline-offset-2 hover:text-brand-950">
+        <a key={key++} href={href} target="_blank" rel="noopener noreferrer" onClick={onNavigate} className="font-semibold text-brand-800 underline underline-offset-2 hover:text-brand-950">
           {label}
         </a>,
       );
@@ -75,7 +76,7 @@ function renderAssistantContent(content: string): ReactNode {
   return nodes;
 }
 
-export function StorefrontAssistant() {
+export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
   const pathname = usePathname() ?? "/";
   const [isOpen, setIsOpen] = useState(false);
   const [draft, setDraft] = useState("");
@@ -161,7 +162,7 @@ export function StorefrontAssistant() {
         >
           <header className="flex items-center justify-between gap-3 border-b border-sky-100 bg-[#edf7fd] px-4 py-4 text-slate-900">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-sky-200 bg-white text-sm font-black text-brand-700 shadow-sm">CC</div>
+              <div className="relative flex h-11 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sky-100 bg-white px-1 shadow-sm">{logoUrl ? <Image src={logoUrl} alt="Classic Computers logo" fill sizes="56px" className="object-contain p-1" /> : <span className="text-[9px] font-extrabold leading-tight text-brand-800">CLASSIC<br />COMPUTERS</span>}</div>
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold text-slate-900">Classic Computers</p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-600">
@@ -184,7 +185,7 @@ export function StorefrontAssistant() {
             {messages.map((message, index) => (
               <div key={index} className={message.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div className={message.role === "user" ? "max-w-[88%] rounded-2xl rounded-br-md bg-brand-700 px-3.5 py-3 text-sm leading-6 text-white shadow-sm" : "max-w-[92%] rounded-2xl rounded-bl-md border border-sky-100 bg-white px-3.5 py-3 text-sm leading-6 text-slate-700 shadow-[0_3px_12px_-8px_rgba(15,55,85,0.2)]"}>
-                  <p className={message.role === "user" ? "whitespace-pre-wrap text-white" : "whitespace-pre-wrap text-slate-700"}>{message.role === "assistant" ? renderAssistantContent(message.content) : message.content}</p>
+                  <p className={message.role === "user" ? "whitespace-pre-wrap text-white" : "whitespace-pre-wrap text-slate-700"}>{message.role === "assistant" ? renderAssistantContent(message.content, () => setIsOpen(false)) : message.content}</p>
                 </div>
               </div>
             ))}
