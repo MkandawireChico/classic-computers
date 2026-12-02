@@ -46,6 +46,7 @@ function extractOutputText(payload: any): string {
 
 function productSearchTerm(message: string): string {
   const category = message.match(/\b(laptops?|notebooks?|desktops?|computers?|printers?|phones?|tablets?|monitors?|keyboards?|mice|mouse|accessories)\b/i)?.[0]?.toLowerCase();
+  if (category?.startsWith("computer")) return "";
   const normalizedCategory = category
     ? category.startsWith("laptop") || category.startsWith("notebook") ? "laptop"
       : category.startsWith("desktop") ? "desktop"
