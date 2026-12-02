@@ -250,47 +250,76 @@ async function handleChatbotPost(request: NextRequest) {
   if (productIntent) {
     const query = productSearchTerm(productSearchContext);
     const hasBudget = budgetRange.minPrice !== undefined || budgetRange.maxPrice !== undefined;
+    const isLaptopSearch = /\b(laptops?|notebooks?)\b/i.test(productSearchContext);
+    const sort = hasBudget ? "price_asc" : "featured";
 
-    // Fetch catalogue candidates in price order, then enforce the customer's
-    // budget against the displayed catalogue price in application code.
-    // This avoids relying on the RPC's price-filter result as the sole check.
-    let result = await searchShop({
-      query: query || undefined,
-      availableOnly: false,
-      includeSpecifications: true,
-      page: 1,
-      pageSize: 100,
-      sort: hasBudget ? "price_asc" : "featured",
-    });
+    // Laptop discovery uses the actual laptop categories, not a text search.
+    // This avoids missing products when their descriptions/specifications do
+    // not contain the word "laptop".
+    let matchingProducts: any[] = [];
+    if (isLaptopSearch) {
+      const categorySlugs = ["laptop-computers", "laptops"];
+      let categoryResults = await Promise.all(categorySlugs.map((categorySlug) =>
+        searchShop({
+          categorySlug,
+          availableOnly: false,
+          includeSpecifications: true,
+          page: 1,
+          pageSize: 100,
+          sort,
+        }),
+      ));
 
-    // Specification joins are supplementary. If they fail, retry the
-    // catalogue lookup without them so product discovery still works.
-    if (result.items.length === 0) {
-      result = await searchShop({
+      let categoryItems = categoryResults.flatMap((result) => result.items);
+      // Specification data is useful for recommendations but must never
+      // prevent the core catalogue list from loading.
+      if (categoryItems.length === 0) {
+        categoryResults = await Promise.all(categorySlugs.map((categorySlug) =>
+          searchShop({
+            categorySlug,
+            availableOnly: false,
+            page: 1,
+            pageSize: 100,
+            sort,
+          }),
+        ));
+        categoryItems = categoryResults.flatMap((result) => result.items);
+      }
+
+      matchingProducts = Array.from(
+        new Map(categoryItems.map((product) => [product.id, product])).values(),
+      );
+    } else {
+      let result = await searchShop({
         query: query || undefined,
         availableOnly: false,
+        includeSpecifications: true,
         page: 1,
         pageSize: 100,
-        sort: hasBudget ? "price_asc" : "featured",
+        sort,
       });
+
+      if (result.items.length === 0) {
+        result = await searchShop({
+          query: query || undefined,
+          availableOnly: false,
+          page: 1,
+          pageSize: 100,
+          sort,
+        });
+      }
+      matchingProducts = result.items;
     }
 
-    const isLaptopSearch = /\\b(laptops?|notebooks?)\\b/i.test(productSearchContext);
-    let matchingProducts = isLaptopSearch
-      ? result.items.filter((product) =>
-          ["laptop-computers", "laptops"].includes(product.category?.slug ?? ""),
-        )
-      : result.items;
-
     if (hasBudget) {
-      const withinBudget = result.items.filter((product) =>
+      const withinBudget = matchingProducts.filter((product) =>
         (budgetRange.minPrice === undefined || product.display_price >= budgetRange.minPrice) &&
         (budgetRange.maxPrice === undefined || product.display_price <= budgetRange.maxPrice),
       );
 
-      // If nothing fits, show the nearest catalogue options rather than
-      // claiming the catalogue has no products in the requested category.
-      matchingProducts = withinBudget.length > 0 ? withinBudget : result.items;
+      // Keep category filtering intact. If no item fits, show the closest
+      // products from the same category instead of unrelated catalogue items.
+      if (withinBudget.length > 0) matchingProducts = withinBudget;
     }
 
     productResults = rankProductsForUseCase(
