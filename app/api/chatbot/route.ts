@@ -152,7 +152,7 @@ function extractBudgetRange(message: string): { minPrice?: number; maxPrice?: nu
   return {};
 }
 
-export async function POST(request: NextRequest) {
+async function handleChatbotPost(request: NextRequest) {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
@@ -537,6 +537,22 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       { error: "The assistant is temporarily unavailable. Please contact our team for help." },
       { status: 502 },
+    );
+  }
+}
+
+
+export async function POST(request: NextRequest) {
+  try {
+    return await handleChatbotPost(request);
+  } catch (error) {
+    const details = error instanceof Error
+      ? { name: error.name, message: error.message }
+      : { name: "UnknownError", message: String(error) };
+    console.error("Classic Computers assistant unhandled route error:", details);
+    return NextResponse.json(
+      { error: "Chat support encountered a server error while preparing your request. Please try again or contact our team." },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
     );
   }
 }
