@@ -31,6 +31,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
     trackInterestEvent({ name: "repair_request_started" });
   }, []);
 
+  const [selectedBrand, setSelectedBrand] = useState("");
   const [formData, setFormData] = useState({
     deviceType: "",
     brand: "",
@@ -295,15 +296,32 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
                 <label htmlFor="brand" className="text-sm font-semibold text-slate-700">
                   Brand
                 </label>
-                <input
+                <select
                   id="brand"
-                  type="text"
-                  maxLength={100}
-                  value={formData.brand}
-                  onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                  placeholder="e.g. Dell, HP, Lenovo"
+                  value={selectedBrand}
+                  onChange={(e) => {
+                    setSelectedBrand(e.target.value);
+                    setFormData({ ...formData, brand: e.target.value === "Other" ? "" : e.target.value });
+                  }}
                   className="cc-form-control"
-                />
+                >
+                  <option value="">Choose brand (optional)</option>
+                  <option value="Dell">Dell</option>
+                  <option value="HP">HP</option>
+                  <option value="Lenovo">Lenovo</option>
+                  <option value="Apple">Apple</option>
+                  <option value="Acer">Acer</option>
+                  <option value="ASUS">ASUS</option>
+                  <option value="Microsoft">Microsoft</option>
+                  <option value="Samsung">Samsung</option>
+                  <option value="Canon">Canon</option>
+                  <option value="Epson">Epson</option>
+                  <option value="Brother">Brother</option>
+                  <option value="Other">Other brand</option>
+                </select>
+                {selectedBrand === "Other" ? (
+                  <input type="text" maxLength={100} value={formData.brand} onChange={(e) => setFormData({ ...formData, brand: e.target.value })} placeholder="Enter the brand name" className="cc-form-control mt-2" />
+                ) : null}
               </div>
 
               <div className="space-y-1.5">
