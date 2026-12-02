@@ -78,15 +78,16 @@ function productSearchTerm(message: string): string {
 
 
 function rankProductsForUseCase(products: any[], message: string, preservePriceOrder: boolean): any[] {
-  if (preservePriceOrder) return products;
-
   const text = message.toLowerCase();
   const programming = /\b(programming|coding|developer|software development)\b/.test(text);
   const gaming = /\b(gaming|games|game development)\b/.test(text);
-  const creative = /\b(video editing|graphic design|photo editing|3d design|cad|engineering design)\b/.test(text);
-  const studyOrOffice = /\b(school|student|study|university|office|business|work)\b/.test(text);
+  const creative = /\b(video editing|graphic design|photo editing|3d design|cad|engineering design|content creation)\b/.test(text);
+  const studyOrOffice = /\b(school|student|study|university|office|business|work|accounting|teaching|research)\b/.test(text);
+  const generalUse = /\b(browsing|internet|streaming|emails?|basic use|everyday use)\b/.test(text);
+  const hasUseCase = programming || gaming || creative || studyOrOffice || generalUse;
 
-  if (!programming && !gaming && !creative && !studyOrOffice) return products;
+  if (preservePriceOrder && !hasUseCase) return products;
+  if (!hasUseCase) return products;
 
   const scored = products.map((product) => {
     const specifications = product.specifications ?? [];
@@ -104,33 +105,46 @@ function rankProductsForUseCase(products: any[], message: string, preservePriceO
     const graphics = String(graphicsSpec?.value ?? "");
     const storageType = String(storageTypeSpec?.value ?? "");
     const dedicatedGraphics = /\b(nvidia|geforce|rtx|gtx|radeon rx|radeon pro)\b/i.test(graphics);
-
+    const fastStorage = /ssd|nvme/i.test(storageType + " " + String(storageSpec?.value ?? ""));
     let score = 0;
-    if (programming || gaming || creative) {
-      if (ram >= 32) score += 5;
-      else if (ram >= 16) score += 4;
-      else if (ram >= 8) score += 2;
-      if (/\b(i7|i9|core ultra|ryzen 7|ryzen 9)\b/i.test(processor)) score += 3;
-      else if (/\b(i5|ryzen 5)\b/i.test(processor)) score += 2;
-      if (storage >= 512) score += 1;
-      if (/ssd|nvme/i.test(storageType + " " + String(storageSpec?.value ?? ""))) score += 1;
-    } else if (studyOrOffice) {
-      if (ram >= 16) score += 3;
-      else if (ram >= 8) score += 2;
-      if (/ssd|nvme/i.test(storageType + " " + String(storageSpec?.value ?? ""))) score += 1;
-      if (ram > 0 && ram < 8) score -= 2;
+
+    if (studyOrOffice || generalUse) {
+      if (ram >= 16) score += 4;
+      else if (ram >= 8) score += 3;
+      else if (ram > 0) score -= 2;
+      if (fastStorage) score += 2;
+      if (/\b(i5|i7|i9|core ultra|ryzen 5|ryzen 7|ryzen 9)\b/i.test(processor)) score += 2;
+      if (generalUse && /\b(i3|celeron|pentium|athlon)\b/i.test(processor)) score += 1;
     }
-    if ((gaming || creative) && dedicatedGraphics) score += 5;
-    return { product, score, dedicatedGraphics };
+
+    if (programming) {
+      if (ram >= 32) score += 6;
+      else if (ram >= 16) score += 4;
+      else if (ram >= 8) score += 1;
+      if (/\b(i7|i9|core ultra|ryzen 7|ryzen 9)\b/i.test(processor)) score += 4;
+      else if (/\b(i5|ryzen 5)\b/i.test(processor)) score += 2;
+      if (storage >= 512) score += 2;
+      if (fastStorage) score += 2;
+    }
+
+    if (creative) {
+      if (ram >= 32) score += 5;
+      else if (ram >= 16) score += 3;
+      if (/\b(i7|i9|core ultra|ryzen 7|ryzen 9)\b/i.test(processor)) score += 3;
+      if (storage >= 512) score += 2;
+      if (dedicatedGraphics) score += 5;
+    }
+
+    if (gaming && dedicatedGraphics) score += 10;
+    if (gaming && !dedicatedGraphics) score -= 3;
+
+    return { product, score };
   });
 
-  if (gaming && !scored.some((entry) => entry.dedicatedGraphics)) return [];
-  const candidates = gaming ? scored.filter((entry) => entry.dedicatedGraphics) : scored;
-  return candidates
+  return scored
     .sort((a, b) => b.score - a.score || a.product.display_price - b.product.display_price)
     .map((entry) => entry.product);
 }
-
 function extractBudgetRange(message: string): { minPrice?: number; maxPrice?: number } {
   const text = message.toLowerCase().replace(/,/g, "");
   const matches = Array.from(text.matchAll(/\b(mwk|mk|k)?\s*(\d+(?:\.\d+)?)\s*(million|m|thousand|k)?\b/g));
@@ -528,7 +542,7 @@ async function handleChatbotPost(request: NextRequest) {
     "For questions outside the supplied facts, admit the limitation and offer a human handoff through /contact. Never fabricate policy or stock information. When referring customers to a website page, use a clickable Markdown link in the exact form [descriptive page name](/page-path), using only the supplied page paths.",
 
     "Do not ask visitors to send private tracking codes or personal payment information in chat. Do not claim to have contacted staff or changed an order.",
-    "For product discovery, use the conversation history and the full published catalogue search results supplied below, never the homepage featured-product list as a substitute for the catalogue. Remember budget ranges and clarifications across turns. A confirmed range must apply both its minimum and maximum price. Use the displayed catalogue price, including the starting price of active variants. Product specifications are supplied where available; compare them directly and do not invent missing specifications. If the matching catalogue count below is greater than zero, state the total number of matching products. Show only the four products in the current result batch, then invite the visitor to ask for more. When the visitor asks to see more, show the next batch without repeating earlier products. If there are no more products in the current batch, say all matching products have been shown. Never claim there are no catalogue listings when matching products are supplied. If no products fit a budget, say so and offer the nearest catalogue options from the same requested category. Always state the product's current inventory status and link to its product page when recommending it.",
+    "For product discovery, use the conversation history and the full published catalogue search results supplied below, never the homepage featured-product list as a substitute for the catalogue. Remember budget ranges and clarifications across turns. A confirmed range must apply both its minimum and maximum price. Use the displayed catalogue price, including the starting price of active variants. Product specifications are supplied where available; compare them directly and do not invent missing specifications. For tailored recommendations, use the customer's stated purpose, budget, preferred brand and required specifications to rank suitable products. Explain briefly why each recommendation fits, using only verified catalogue details. If the customer asks for a recommendation but has not explained the intended use, ask what they will mainly use the device for before presenting a tailored shortlist. If the use is clear but the budget is missing, ask for the budget or offer options across available price levels. For gaming or creative-work requests, never describe a product as gaming-ready or suitable for demanding creative work without verified supporting specifications. If dedicated graphics are not listed, say they are not verified rather than assuming they are absent or present. If the matching catalogue count below is greater than zero, state the total number of matching products. Show only the four products in the current result batch, then invite the visitor to ask for more. When the visitor asks to see more, show the next batch without repeating earlier products. If there are no more products in the current batch, say all matching products have been shown. Never claim there are no catalogue listings when matching products are supplied. If no products fit a budget, say so and offer the nearest catalogue options from the same requested category. Always state the product's current inventory status and link to its product page when recommending it.",
     "You are also a customer-service assistant. Use the CUSTOMER SERVICE KNOWLEDGE below for payment methods, returns, refunds, warranty, delivery, rentals, repairs, student deals and corporate supply. Answer directly with the verified facts and include the relevant website page link. Never say you do not know a fact when it is supplied in this knowledge. Never invent exceptions, refund methods, fees, service times, rental availability or payment confirmation. Do not disclose bank account numbers or mobile-money wallet numbers in chat; direct customers to the secure checkout/order instructions. Do not request payment PINs, OTPs, card security codes or passwords.",
     "For payments, list only methods marked as enabled below. If asked, name the supported banks and mobile-money providers listed below, but never disclose account or wallet numbers. Explain that checkout shows the options applicable to an order. For refunds, explain the seven-day request window, proof-of-purchase requirement and individual assessment. Make clear a request is not automatic approval. For warranties, distinguish new sealed laptops from certified refurbished/ex-UK laptops and explain exclusions carefully. For delivery, explain shop collection and the courier options. You may state the checkout's usual estimate of around MWK 30,000 per laptop as indicative only; the final charge depends on route, courier and delivery method, home delivery usually costs extra, and the customer pays the courier directly. Never present the estimate as a confirmed quote or add it to the website order total.",
     "For rentals, use the live rental listings and rates supplied below. State that submitting a request does not confirm a booking. For repairs, explain the assessment and quotation process, and offer the repair request or tracking page. For student deals, use the active offers supplied below when available, explain eligibility and verification, and never promise an offer before approval. If the offer lookup is unavailable, say the team must confirm current offers. For corporate supply, explain the quotation process and ask about equipment, quantities and delivery requirements.",
