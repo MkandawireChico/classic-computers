@@ -15,7 +15,9 @@ type SuggestedProduct = {
 };
 
 const QUICK_PROMPTS = [
-  "Help me find a laptop",
+  "Find a laptop within my budget",
+  "What payment methods do you accept?",
+  "What is your returns policy?",
   "How do rentals work?",
   "I need help with a repair",
 ];
@@ -81,7 +83,7 @@ export function StorefrontAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      content: "Hello! I’m the Classic Computers assistant. Ask me about products, prices, rentals, repairs or your order.",
+      content: "Hello! I’m the Classic Computers assistant. Ask about products, payments, delivery, returns, warranties, rentals, repairs, student deals or orders.",
     },
   ]);
   const [products, setProducts] = useState<SuggestedProduct[]>([]);
@@ -134,7 +136,7 @@ export function StorefrontAssistant() {
   function startNewChat() {
     setMessages([{
       role: "assistant",
-      content: "Hello! I’m the Classic Computers assistant. Ask me about products, prices, rentals, repairs or your order.",
+      content: "Hello! I’m the Classic Computers assistant. Ask about products, payments, delivery, returns, warranties, rentals, repairs, student deals or orders.",
     }]);
     setProducts([]);
     setError(null);
