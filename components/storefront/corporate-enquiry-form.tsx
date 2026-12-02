@@ -187,9 +187,15 @@ export function CorporateEnquiryForm() {
         </div>
         <div className="cc-form-field sm:col-span-2">
           <p className="cc-form-label">Preferred response method</p>
-          <div className="flex flex-wrap gap-5">
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700"><input type="radio" name="preferredContactMethod" value="email" checked={preferredContactMethod === "email"} onChange={() => setPreferredContactMethod("email")} className="h-4 w-4 accent-brand-700" /> Email</label>
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700"><input type="radio" name="preferredContactMethod" value="whatsapp" checked={preferredContactMethod === "whatsapp"} onChange={() => setPreferredContactMethod("whatsapp")} className="h-4 w-4 accent-brand-700" /> WhatsApp</label>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className={`flex min-h-[88px] cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${preferredContactMethod === "email" ? "border-brand-700 bg-brand-50 ring-1 ring-brand-700/15" : "border-slate-200 bg-white hover:border-slate-300"}`}>
+              <input type="radio" name="preferredContactMethod" value="email" checked={preferredContactMethod === "email"} onChange={() => setPreferredContactMethod("email")} className="mt-1 h-4 w-4 accent-brand-700" />
+              <span><span className="block text-sm font-bold text-slate-900">Email</span><span className="mt-1 block text-xs leading-5 text-slate-500">Receive your quotation and follow-up by email.</span></span>
+            </label>
+            <label className={`flex min-h-[88px] cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${preferredContactMethod === "whatsapp" ? "border-brand-700 bg-brand-50 ring-1 ring-brand-700/15" : "border-slate-200 bg-white hover:border-slate-300"}`}>
+              <input type="radio" name="preferredContactMethod" value="whatsapp" checked={preferredContactMethod === "whatsapp"} onChange={() => setPreferredContactMethod("whatsapp")} className="mt-1 h-4 w-4 accent-brand-700" />
+              <span><span className="block text-sm font-bold text-slate-900">WhatsApp</span><span className="mt-1 block text-xs leading-5 text-slate-500">Get a response through your WhatsApp number.</span></span>
+            </label>
           </div>
           <p className="text-xs leading-5 text-slate-500">We require the contact detail for your selected method. Add the other detail if you want an alternative way for our team to reach you.</p>
         </div>
