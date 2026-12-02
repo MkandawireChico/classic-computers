@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth/current-user";
+import { getMyPermissions } from "@/lib/auth/permissions";
 import { Hero } from "@/components/storefront/hero";
 import { PromotionsSection } from "@/components/storefront/promotions-section";
 import { FeaturedProductsSection } from "@/components/storefront/featured-products-section";
@@ -26,6 +29,12 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
+  const user = await getCurrentUser();
+  if (user) {
+    const permissions = await getMyPermissions();
+    redirect(permissions.size > 0 ? "/admin" : "/account");
+  }
+
   const [categories, featuredProducts] = await Promise.all([
     getCategories(),
     getFeaturedProducts(16),
