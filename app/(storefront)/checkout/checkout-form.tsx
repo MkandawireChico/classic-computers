@@ -143,13 +143,14 @@ export function CheckoutForm({
   }
 
   return (
-    <form action={handleSubmit} aria-busy={isPending} className="space-y-6 sm:space-y-7">
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Secure order placement</p>
-        <h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Checkout</h2>
-        <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Confirm your contact details, choose collection or courier delivery, then select how you will pay. Your final order total is confirmed before submission.</p>
-        <ol className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600 sm:grid-cols-4"><li className="rounded-lg bg-slate-50 px-3 py-2">01 Contact</li><li className="rounded-lg bg-slate-50 px-3 py-2">02 Delivery</li><li className="rounded-lg bg-slate-50 px-3 py-2">03 Payment</li><li className="rounded-lg bg-slate-50 px-3 py-2">04 Notes</li></ol>
-      </header>
+    <form action={handleSubmit} aria-busy={isPending} className="space-y-5 sm:space-y-6">
+      <div className="flex items-center justify-between gap-3 px-1 pb-1">
+        <div>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-700">Order information</p>
+          <h2 className="mt-1 text-xl font-bold tracking-tight text-[#10243a] sm:text-2xl">A few details before you place your order</h2>
+        </div>
+        <span className="hidden rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-800 sm:inline-flex">Secure checkout</span>
+      </div>
       {hasUnavailableItems ? (
         <Alert variant="warning">
           Some products in your cart are unavailable. Remove them before placing your order. <Link href="/cart" className="font-bold underline underline-offset-2">Review your cart</Link>.
@@ -166,7 +167,7 @@ export function CheckoutForm({
       ) : null}
 
       {!isAuthenticated ? (
-        <fieldset disabled={isPending} className="cc-form-section space-y-5 transition-opacity disabled:opacity-70">
+        <fieldset disabled={isPending} className="cc-form-section cc-checkout-section space-y-5 transition-opacity disabled:opacity-70">
           <legend className="px-3 text-lg font-extrabold text-navy-950">01 · Your contact details</legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
@@ -213,12 +214,12 @@ export function CheckoutForm({
           </div>
         </fieldset>
       ) : (
-        <p className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
+        <p className="cc-checkout-account rounded-2xl border border-sky-100 bg-white p-5 text-sm text-slate-700 shadow-sm">
           Ordering as <span className="font-extrabold text-navy-950">{userEmail}</span>
         </p>
       )}
 
-      <fieldset disabled={isPending} className="cc-form-section space-y-4 transition-opacity disabled:opacity-70">
+      <fieldset disabled={isPending} className="cc-form-section cc-checkout-section space-y-4 transition-opacity disabled:opacity-70">
         <legend className="px-3 text-lg font-extrabold text-navy-950">02 · Collection and delivery</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className={`cc-form-choice ${fulfillmentType === "pickup" ? "border-brand-500 bg-brand-50 ring-2 ring-brand-100" : ""}`}>
@@ -310,7 +311,7 @@ export function CheckoutForm({
         ) : null}
       </fieldset>
 
-      <fieldset disabled={isPending} className="cc-form-section space-y-5 transition-opacity disabled:opacity-70">
+      <fieldset disabled={isPending} className="cc-form-section cc-checkout-section space-y-5 transition-opacity disabled:opacity-70">
         <legend className="px-3 text-lg font-extrabold text-navy-950">03 · Payment method</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           {enabledMethods.map((method) => (
@@ -429,7 +430,7 @@ export function CheckoutForm({
         </Alert>
       ) : null}
 
-      <div className="cc-form-section space-y-3">
+      <div className="cc-form-section cc-checkout-section space-y-3">
         <label htmlFor="notes" className="cc-form-label">
           Order notes (optional)
         </label>
@@ -441,7 +442,7 @@ export function CheckoutForm({
         />
       </div>
 
-      <div className="cc-form-submit-bar rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <div className="cc-form-submit-bar rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_16px_38px_-24px_rgba(9,26,49,0.45)] sm:p-5">
       <Button
         type="submit"
         isLoading={isPending}
@@ -453,7 +454,7 @@ export function CheckoutForm({
             !selectedProvider) ||
           (fulfillmentType === "delivery" && courierDeliveryMode === "home_delivery" && isAuthenticated && addresses.length === 0)
         }
-        className="min-h-14 w-full rounded-2xl bg-navy-900 px-8 py-4 text-base font-extrabold text-white shadow-[0_16px_30px_-16px_rgba(9,20,38,0.65)] transition hover:bg-navy-800"
+        className="min-h-14 w-full rounded-xl bg-[#102b49] px-8 py-4 text-base font-extrabold text-white shadow-[0_14px_28px_-14px_rgba(9,26,49,0.65)] transition hover:bg-[#17446b]"
       >
         Place order
       </Button>
