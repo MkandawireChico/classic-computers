@@ -5,6 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const GROUPS = [
+  { title: "Discover Classic Computers", links: [
+    ["/shop", "Shop products", "bag"],
+    ["/repairs", "Repair services", "wrench"],
+    ["/rentals", "Equipment rentals", "calendar"],
+    ["/student-deals", "Student offers", "cap"],
+    ["/corporate", "Corporate supply", "users"],
+    ["/contact", "Contact the team", "message"],
+  ] },
   { title: "My account", links: [
     ["/account", "Overview", "home"],
     ["/account/profile", "Personal profile", "user"],
