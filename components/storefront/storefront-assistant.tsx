@@ -95,6 +95,32 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, isSending, isOpen]);
 
+  // A route change means the visitor has followed a link. Always dismiss the
+  // assistant so the destination page is not left underneath the chat panel.
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  // Lock the document itself while the assistant is open. The conversation
+  // remains the only scrollable region, including on touch devices.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousDocumentOverflow = document.documentElement.style.overflow;
+    const previousOverscroll = document.body.style.overscrollBehavior;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overscrollBehavior = "none";
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousDocumentOverflow;
+      document.body.style.overscrollBehavior = previousOverscroll;
+    };
+  }, [isOpen]);
+
   async function sendMessage(value: string) {
     const content = value.trim();
     if (!content || isSending) return;
@@ -155,6 +181,15 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
   return (
     <>
       {isOpen ? (
+        <button
+          type="button"
+          aria-label="Close chat and return to the page"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-[89] cursor-default bg-slate-950/45 backdrop-blur-[2px]"
+        />
+      ) : null}
+
+      {isOpen ? (
         <section
           role="dialog"
           aria-label="Classic Computers chat assistant"
@@ -181,7 +216,7 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
             </div>
           </header>
 
-          <div className="flex-1 space-y-4 overflow-y-auto bg-[#f8fbfe] px-3 py-4 sm:px-4" aria-live="polite">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-[#f8fbfe] px-3 py-4 sm:px-4" aria-live="polite">
             {messages.map((message, index) => (
               <div key={index} className={message.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div className={message.role === "user" ? "max-w-[88%] rounded-2xl rounded-br-md bg-brand-700 px-3.5 py-3 text-sm leading-6 text-white shadow-sm" : "max-w-[92%] rounded-2xl rounded-bl-md border border-sky-100 bg-white px-3.5 py-3 text-sm leading-6 text-slate-700 shadow-[0_3px_12px_-8px_rgba(15,55,85,0.2)]"}>
