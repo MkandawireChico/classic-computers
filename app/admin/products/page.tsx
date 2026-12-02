@@ -8,6 +8,8 @@ import { getPublicStorageUrl } from "@/lib/storage";
 import { formatMoney } from "@/lib/format/money";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/storefront/pagination";
+import { getMyPermissions } from "@/lib/auth/permissions";
+import { DeleteProductButton } from "@/components/admin/delete-product-button";
 
 const STATUS_VARIANT: Record<string, "neutral" | "success" | "warning"> = {
   draft: "warning",
