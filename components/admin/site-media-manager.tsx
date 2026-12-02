@@ -185,11 +185,11 @@ export function SiteMediaManager({ items }: { items: AdminSiteMediaItem[] }) {
                   const url = getPublicStorageUrl("site-media", item.storage_path);
                   return (
                     <article key={item.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                      <div className="relative aspect-video overflow-hidden bg-slate-100">
+                      <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-slate-50 p-2">
                         {item.media_type === "video" ? (
                           <video src={url} controls muted playsInline preload="metadata" aria-label={item.alt_text} className="h-full w-full object-contain" />
                         ) : (
-                          <Image src={url} alt={item.alt_text} fill sizes="(max-width: 639px) 100vw, 33vw" className="object-cover" />
+                          <Image src={url} alt={item.alt_text} fill sizes="(max-width: 639px) 100vw, 33vw" className="object-contain" />
                         )}
                       </div>
                       <div className="space-y-3 p-3.5">
