@@ -5,6 +5,7 @@ import { getMyOrders } from "@/lib/data/orders";
 import { getProductBySlug, searchShop } from "@/lib/data/products";
 import { getBusinessInfo, getHours, getPaymentMethods } from "@/lib/data/site-settings";
 import { getRentableProducts } from "@/lib/data/rental-tracking";
+import { BANK_PROVIDERS, MOBILE_MONEY_PROVIDERS } from "@/lib/payments/manual-payment";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -353,6 +354,8 @@ export async function POST(request: NextRequest) {
   const customerServiceKnowledge = {
     payments: {
       enabled_methods: paymentMethodsForAssistant,
+      bank_options: paymentMethods.bank_transfer ? BANK_PROVIDERS.map((provider) => provider.name) : [],
+      mobile_money_options: paymentMethods.mobile_money ? MOBILE_MONEY_PROVIDERS.map((provider) => provider.name) : [],
       instruction: "The payment options shown at checkout are authoritative for each order. Never provide bank account or wallet numbers in chat. Never request a PIN, OTP, card security code or password.",
     },
     returns_and_refunds: {
@@ -374,6 +377,9 @@ export async function POST(request: NextRequest) {
     delivery_and_collection: {
       process: "Choose an option shown at checkout. Enter a complete delivery address and reachable phone number. Check the order confirmation.",
       variable_details: "Charges, destination coverage and expected timing depend on the order and must be confirmed where checkout does not display them.",
+      options: ["Collect from Classic Computers", "Courier office collection", "Courier home or business delivery"],
+      listed_couriers: ["CTS Courier", "Speed Courier", "Ankolo.com Courier", "Ampex Courier", "Kwezy Courier", "SOSOSO Courier", "Tam Tam / Nala Courier", "Other courier subject to team confirmation"],
+      courier_charge_guidance: "The checkout currently states the usual courier charge is around MWK 30,000 per laptop. The final amount depends on courier, route and delivery method. Home delivery usually costs extra. Customers pay the courier directly; the courier charge is not included in the product price or website order total.",
       page: "/delivery",
     },
     rentals: {
