@@ -110,9 +110,17 @@ export function StorefrontAssistant() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: nextMessages, pagePath: pathname }),
       });
-      const data = await response.json();
+      const responseText = await response.text();
+      let data: { error?: string; message?: string; products?: SuggestedProduct[] };
+      try {
+        data = JSON.parse(responseText) as typeof data;
+      } catch {
+        console.error("Chat support returned a non-JSON response:", response.status, responseText.slice(0, 500));
+        setError(`Chat support returned an unexpected response (HTTP ${response.status}). Please try again or contact our team.`);
+        return;
+      }
       if (!response.ok) {
-        setError(data.error ?? "Chat support is temporarily unavailable. Please contact our team.");
+        setError(data.error ?? `Chat support is temporarily unavailable (HTTP ${response.status}). Please contact our team.`);
         return;
       }
       setProducts(data.products ?? []);
