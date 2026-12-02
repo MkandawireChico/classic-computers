@@ -48,7 +48,8 @@ function productSearchTerm(message: string): string {
   const category = message.match(/\b(laptops?|notebooks?|desktops?|computers?|printers?|phones?|tablets?|monitors?|keyboards?|mice|mouse|accessories)\b/i)?.[0]?.toLowerCase();
   const normalizedCategory = category
     ? category.startsWith("laptop") || category.startsWith("notebook") ? "laptop"
-      : category.startsWith("desktop") || category.startsWith("computer") ? "computer"
+      : category.startsWith("desktop") ? "desktop"
+      : category.startsWith("computer") ? ""
       : category.startsWith("printer") ? "printer"
       : category.startsWith("phone") ? "phone"
       : category.startsWith("tablet") ? "tablet"
@@ -181,9 +182,9 @@ export async function POST(request: NextRequest) {
   }
   if (productIntent) {
     const query = productSearchTerm(productSearchContext);
-    if (query) {
+    {
       let result = await searchShop({
-        query,
+        query: query || undefined,
         minPrice: budgetRange.minPrice,
         maxPrice: budgetRange.maxPrice,
         availableOnly: false,
@@ -196,7 +197,7 @@ export async function POST(request: NextRequest) {
       // options above the budget instead of returning an empty shortlist.
       if ((budgetRange.minPrice !== undefined || budgetRange.maxPrice !== undefined) && result.items.length === 0) {
         result = await searchShop({
-          query,
+          query: query || undefined,
           availableOnly: false,
           page: 1,
           pageSize: 24,
@@ -240,7 +241,7 @@ export async function POST(request: NextRequest) {
       slug: product.slug,
       brand: product.brand?.name ?? null,
       price_mwk: product.display_price,
-      regular_price_mwk: product.sale_price ? product.base_price : null,
+      regular_price_mwk: product.regular_price !== product.display_price ? product.regular_price : null,
       inventory_status: product.inventory_status ?? "not_confirmed",
       condition: product.condition,
       warranty: detail?.warranty_text ?? null,
