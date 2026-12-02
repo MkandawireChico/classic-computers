@@ -204,7 +204,14 @@ export async function POST(request: NextRequest) {
   const recentUserMessages = body.messages.filter((message) => message.role === "user").slice(-4).map((message) => message.content);
   const conversationProductText = recentUserMessages.join(" ");
   const serviceIntent = /\b(rent(?:al)?s?|hire|repairs?|repair|fix|technician|track my repair|order status|track my order|delivery status|payment status)\b/i.test(userText);
-  const productIntent = !serviceIntent && /\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product|stock|price|cost|available|recommend|model)\b/i.test(userText + " " + conversationProductText);
+  const customerServiceIntent = /\b(payment|refund|return|warranty|delivery|rent|repair|order|student deals?|corporate|quotation|contact|opening hours)\b/i.test(userText);
+  const currentProductIntent = /\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product|stock|price|cost|available|recommend|model)\b/i.test(userText);
+  const productFollowUp = /^(yes|yes please|no|no thanks|that one|those|the cheaper one|show more|more options|another one|same budget|correct|that's right)$/i.test(userText.trim()) ||
+    /\b(cheaper|more expensive|under|below|between|budget|up to|around|for school|for study|for work|for office|programming|coding|gaming|16gb|32gb|i5|i7|hp|dell|lenovo|asus|acer)\b/i.test(userText) ||
+    /\b\d[\d,.]*\s*(?:to|-|–)\s*\d[\d,.]*\b/.test(userText);
+  const hasRecentProductContext = /\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product)\b/i.test(conversationProductText);
+  const productIntent = !serviceIntent && !customerServiceIntent &&
+    (currentProductIntent || (productFollowUp && hasRecentProductContext));
   const productSearchContext = productIntent ? conversationProductText : userText;
   const lastMessage = body.messages[body.messages.length - 1];
   const previousMessage = body.messages[body.messages.length - 2];
