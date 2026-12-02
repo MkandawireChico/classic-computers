@@ -25,7 +25,7 @@ export async function PromotionsSection() {
             const external = Boolean(promotion.cta_url?.startsWith("http://") || promotion.cta_url?.startsWith("https://"));
             return (
               <article key={promotion.id} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
-                <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
+                <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-slate-50 p-2 sm:p-3">
                   {promotion.media.media_type === "video" ? (
                     <video
                       src={mediaUrl}
@@ -42,7 +42,7 @@ export async function PromotionsSection() {
                       alt={promotion.media.alt_text}
                       fill
                       sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                      className="object-contain"
                     />
                   )}
                 </div>
