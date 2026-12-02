@@ -32,7 +32,7 @@ export default async function HomePage() {
   const user = await getCurrentUser();
   if (user) {
     const permissions = await getMyPermissions();
-    redirect(permissions.size > 0 ? "/admin" : "/account");
+    if (permissions.size > 0) redirect("/admin");
   }
 
   const [categories, featuredProducts] = await Promise.all([
