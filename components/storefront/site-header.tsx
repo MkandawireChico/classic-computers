@@ -7,6 +7,7 @@ import { SearchBox } from "./search-box";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getMyPermissions } from "@/lib/auth/permissions";
 import { getCartItemCount } from "@/lib/data/cart";
+import { SmartHeader } from "./smart-header";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
@@ -30,15 +31,16 @@ export async function SiteHeader() {
   const permissions = user ? await getMyPermissions() : new Set<string>();
 
   return (
-    <header className="cc-page-header sticky top-0 z-30">
-      <div className="border-b border-slate-100 bg-[#f7f9fc]">
+    <SmartHeader>
+    <header className="cc-page-header">
+      <div className="cc-header-announcement border-b border-slate-100 bg-[#f7f9fc]">
         <div className="section-shell flex min-h-8 items-center justify-between gap-3 text-[10px] font-semibold tracking-[0.04em] text-slate-500 sm:text-[11px]">
           <p className="truncate">Computers, ICT equipment and practical support.</p>
           <p className="hidden shrink-0 text-navy-800 sm:block">Blantyre, Malawi</p>
         </div>
       </div>
 
-      <div className="section-shell flex min-h-[4.75rem] items-center justify-between gap-3 py-2 sm:gap-5 lg:min-h-[5.25rem]">
+      <div className="cc-header-main section-shell flex min-h-[4.75rem] items-center justify-between gap-3 py-2 sm:gap-5 lg:min-h-[5.25rem]">
         <Link href="/" aria-label="Classic Computers home" className="group flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3">
           {logoUrl ? (
             <span className="relative block h-10 w-[3.5rem] shrink-0 overflow-hidden sm:h-12 sm:w-[4.5rem]">
@@ -78,7 +80,7 @@ export async function SiteHeader() {
         </div>
       </div>
 
-      <div className="hidden border-t border-slate-100 bg-white lg:block">
+      <div className="cc-header-desktop-nav hidden border-t border-slate-100 bg-white lg:block">
         <nav aria-label="Primary" className="section-shell flex items-center justify-between gap-1 py-1.5 2xl:py-2">
           {NAV_LINKS.filter((link) => !["/about", "/reviews"].includes(link.href)).map((link) => (
             <Link key={link.href} href={link.href} className="group relative inline-flex min-h-10 items-center justify-center rounded-lg px-3 text-[12px] font-bold text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 xl:px-4 xl:text-[13px]">
@@ -89,8 +91,9 @@ export async function SiteHeader() {
         </nav>
       </div>
 
-      <div className="border-t border-slate-100 bg-white px-4 py-2 md:px-6 lg:hidden"><SearchBox /></div>
+      <div className="cc-header-search border-t border-slate-100 bg-white px-4 py-2 md:px-6 lg:hidden"><SearchBox /></div>
     </header>
+    </SmartHeader>
   );
 }
 
