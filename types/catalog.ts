@@ -162,6 +162,7 @@ export interface ShopFilters {
   sort?: "featured" | "newest" | "price_asc" | "price_desc" | "name";
   page?: number;
   pageSize?: number;
+  includeSpecifications?: boolean;
 }
 
 export interface ShopResult {
