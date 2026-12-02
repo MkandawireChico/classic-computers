@@ -65,7 +65,14 @@ export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
   if (origin) {
     try {
-      if (new URL(origin).host !== request.nextUrl.host) {
+      const originHost = new URL(origin).host.toLowerCase();
+      const trustedRequestHosts = [
+        request.headers.get("x-forwarded-host")?.split(",")[0]?.trim(),
+        request.headers.get("host"),
+        request.nextUrl.host,
+      ].filter((host): host is string => Boolean(host)).map((host) => host.toLowerCase());
+
+      if (!trustedRequestHosts.includes(originHost)) {
         return NextResponse.json({ error: "Request not allowed." }, { status: 403 });
       }
     } catch {
