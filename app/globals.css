@@ -148,6 +148,37 @@ body {
     @apply rounded-[1.5rem] border border-slate-200/90 bg-white p-5 shadow-[0_24px_70px_-42px_rgba(9,20,38,0.32)] sm:p-8 lg:p-9;
   }
 
+
+  .cc-checkout-section {
+    position: relative;
+    border-color: #dce5ef;
+    border-radius: 1.35rem;
+    padding: 1.35rem;
+    box-shadow: 0 14px 38px -30px rgba(9, 26, 49, 0.34);
+  }
+
+  .cc-checkout-section > legend {
+    padding: 0 0.55rem;
+    color: #102b49;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .cc-checkout-section:focus-within {
+    border-color: #b9d8ed;
+  }
+
+  .cc-checkout-account {
+    box-shadow: 0 14px 34px -28px rgba(9, 26, 49, 0.3);
+  }
+
+  @media (min-width: 640px) {
+    .cc-checkout-section {
+      padding: 1.65rem;
+    }
+  }
+
   .cc-form-section {
     @apply rounded-2xl border border-slate-200 bg-white p-5 sm:p-6;
   }
