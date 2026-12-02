@@ -123,7 +123,8 @@ function rankProductsForUseCase(products: any[], message: string, preservePriceO
   });
 
   if (gaming && !scored.some((entry) => entry.dedicatedGraphics)) return [];
-  return scored
+  const candidates = gaming ? scored.filter((entry) => entry.dedicatedGraphics) : scored;
+  return candidates
     .sort((a, b) => b.score - a.score || a.product.display_price - b.product.display_price)
     .map((entry) => entry.product);
 }
