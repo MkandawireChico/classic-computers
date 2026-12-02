@@ -121,7 +121,7 @@ export function BackButton({ className = "" }: { className?: string }) {
   }
 
   return (
-    <div className={`mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8 ${className}`}>
+    <div className={`mx-auto w-full max-w-7xl self-stretch px-4 pt-4 text-left sm:px-6 lg:px-8 ${className}`}>
       <button
         type="button"
         onClick={handleBack}
