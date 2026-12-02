@@ -5,7 +5,10 @@ import { StorefrontAssistant } from "@/components/storefront/storefront-assistan
 import { getSiteMedia } from "@/lib/data/site-media";
 import { getPublicStorageUrl } from "@/lib/storage";
 
-export default function StorefrontLayout({ children }: { children: React.ReactNode }) {
+export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
+  const logoMedia = await getSiteMedia("logo", 1);
+  const logoUrl = logoMedia[0] ? getPublicStorageUrl("site-media", logoMedia[0].storage_path) : null;
+
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
