@@ -40,8 +40,7 @@ function productListSelect(requireMatchingInventory = false, includeSpecificatio
   category:categories ( id, name, slug ),
   product_images ( id, storage_path, alt_text, display_order, is_primary, variant_id ),
   ${inventoryRelation} ( status, variant_id ),
-  product_variants ( id, price, sale_price, status, created_at ),
-  ${includeSpecifications ? "product_specifications ( value, variant_id, specification_definitions ( key, label, unit, display_order ) )" : ""}
+  product_variants ( id, price, sale_price, status, created_at)${includeSpecifications ? ", product_specifications ( value, variant_id, specification_definitions ( key, label, unit, display_order ) )" : ""}
 `;
 }
 
