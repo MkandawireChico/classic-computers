@@ -266,18 +266,25 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
               <label htmlFor="deviceType" className="text-sm font-semibold text-slate-700">
                 Device type <span className="text-red-500">*</span>
               </label>
-              <input
+              <select
                 id="deviceType"
-                type="text"
                 required
                 aria-invalid={Boolean(validationErrors.deviceType)}
                 aria-describedby={validationErrors.deviceType ? "deviceType-error" : undefined}
-                maxLength={80}
                 value={formData.deviceType}
                 onChange={(e) => setFormData({ ...formData, deviceType: e.target.value })}
-                placeholder="e.g. Laptop, Desktop, Tablet"
                 className={`cc-form-control ${validationErrors.deviceType ? "border-red-300 focus:border-red-500" : ""}`}
-              />
+              >
+                <option value="">Choose your device</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Desktop computer">Desktop computer</option>
+                <option value="All-in-one computer">All-in-one computer</option>
+                <option value="Monitor">Monitor</option>
+                <option value="Printer">Printer</option>
+                <option value="Tablet">Tablet</option>
+                <option value="Smartphone">Smartphone</option>
+                <option value="Other">Other device</option>
+              </select>
               {validationErrors.deviceType && (
                 <p id="deviceType-error" className="text-xs text-red-600">{validationErrors.deviceType}</p>
               )}
