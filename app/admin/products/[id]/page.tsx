@@ -11,6 +11,7 @@ import { SpecificationsManager } from "@/components/admin/specifications-manager
 import { ImagesManager } from "@/components/admin/images-manager";
 import { RentalSettingsManager } from "@/components/admin/rental-settings-manager";
 import { AdminDetailHeader } from "@/components/admin/admin-detail-header";
+import { DeleteProductButton } from "@/components/admin/delete-product-button";
 
 export default async function EditProductPage({ params }: { params: { id: string } }) {
   try {
@@ -68,6 +69,15 @@ export default async function EditProductPage({ params }: { params: { id: string
         backHref="/admin/products"
         backLabel="Back to products"
       />
+
+      {permissions.has("products.delete") ? (
+        <div className="flex justify-end rounded-2xl border border-rose-100 bg-rose-50/50 p-3 sm:p-4">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+            <p className="text-xs leading-5 text-slate-600">Remove this listing from the catalogue. Products with order history are archived.</p>
+            <DeleteProductButton productId={product.id} productName={product.name} />
+          </div>
+        </div>
+      ) : null}
 
       <nav aria-label="Product editor sections" className="sticky top-2 z-30 -mx-1 overflow-x-auto rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-sm backdrop-blur">
         <div className="flex min-w-max gap-2">
