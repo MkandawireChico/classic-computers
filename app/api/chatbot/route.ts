@@ -5,6 +5,7 @@ import { getMyOrders } from "@/lib/data/orders";
 import { getProductBySlug, searchShop } from "@/lib/data/products";
 import { getBusinessInfo, getHours, getPaymentMethods } from "@/lib/data/site-settings";
 import { getRentableProducts } from "@/lib/data/rental-tracking";
+import { getActiveStudentDiscounts } from "@/lib/data/student-deals";
 import { BANK_PROVIDERS, MOBILE_MONEY_PROVIDERS } from "@/lib/payments/manual-payment";
 
 export const runtime = "nodejs";
@@ -226,16 +227,18 @@ export async function POST(request: NextRequest) {
     ? extractBudgetRange(confirmedBudgetText || conversationProductText)
     : {};
   const rentalIntent = /\b(rent(?:al)?s?|hire|equipment rental)\b/i.test(conversationProductText);
+  const studentIntent = /\b(student|student deals?|student discount|student offer)\b/i.test(conversationProductText);
   const orderIntent = /\b(order|purchase)\b/i.test(userText) && /\b(my|track|where|status|update|payment|delivery|number|confirmation|recent)\b/i.test(userText);
   const currentProductMatch = body.pagePath?.match(/^\/product\/([^/?#]+)/);
   const supabase = createClient();
 
-  const [businessInfo, hours, paymentMethods, authResult, rentalProducts] = await Promise.all([
+  const [businessInfo, hours, paymentMethods, authResult, rentalProducts, studentDiscounts] = await Promise.all([
     getBusinessInfo(),
     getHours(),
     getPaymentMethods(),
     supabase.auth.getUser(),
     rentalIntent ? getRentableProducts() : Promise.resolve([]),
+    studentIntent ? getActiveStudentDiscounts() : Promise.resolve({ offers: [], unavailable: false }),
   ]);
 
   let productResults: any[] = [];
@@ -408,6 +411,18 @@ export async function POST(request: NextRequest) {
     },
     student_deals: {
       process: "Create an account, submit student details for verification and wait for team review. Approved students who are signed in receive eligible active offers on qualifying products.",
+      active_offers_unavailable: studentDiscounts.unavailable,
+      active_offers: studentDiscounts.offers.map((offer) => ({
+        name: offer.name,
+        discount_type: offer.type,
+        discount_value: offer.value,
+        minimum_quantity: offer.min_quantity,
+        minimum_order_total_mwk: offer.min_order_total,
+        maximum_discount_mwk: offer.max_discount_amount,
+        valid_from: offer.starts_at,
+        valid_until: offer.ends_at,
+        eligible_products: offer.products.map((product) => product.name),
+      })),
       page: "/student-deals",
       verification_page: "/account/student-verification",
     },
@@ -454,7 +469,7 @@ export async function POST(request: NextRequest) {
     "For product discovery, use the conversation history and the full published catalogue search results supplied below, never the homepage featured-product list as a substitute for the catalogue. Remember budget ranges and clarifications across turns. A confirmed range must apply both its minimum and maximum price. Use the displayed catalogue price, including the starting price of active variants. Product specifications are supplied where available; compare them directly and do not invent missing specifications. If a query asks for a feature that is not present in the supplied records, say you cannot verify the match and offer to check with the team. If no products fit a budget, say so and offer the nearest catalogue options. Always state the product's current inventory status and link to its product page when recommending it.",
     "You are also a customer-service assistant. Use the CUSTOMER SERVICE KNOWLEDGE below for payment methods, returns, refunds, warranty, delivery, rentals, repairs, student deals and corporate supply. Answer directly with the verified facts and include the relevant website page link. Never say you do not know a fact when it is supplied in this knowledge. Never invent exceptions, refund methods, fees, service times, rental availability or payment confirmation. Do not disclose bank account numbers or mobile-money wallet numbers in chat; direct customers to the secure checkout/order instructions. Do not request payment PINs, OTPs, card security codes or passwords.",
     "For payments, list only methods marked as enabled below. If asked, name the supported banks and mobile-money providers listed below, but never disclose account or wallet numbers. Explain that checkout shows the options applicable to an order. For refunds, explain the seven-day request window, proof-of-purchase requirement and individual assessment. Make clear a request is not automatic approval. For warranties, distinguish new sealed laptops from certified refurbished/ex-UK laptops and explain exclusions carefully. For delivery, explain shop collection and the courier options. You may state the checkout's usual estimate of around MWK 30,000 per laptop as indicative only; the final charge depends on route, courier and delivery method, home delivery usually costs extra, and the customer pays the courier directly. Never present the estimate as a confirmed quote or add it to the website order total.",
-    "For rentals, use the live rental listings and rates supplied below. State that submitting a request does not confirm a booking. For repairs, explain the assessment and quotation process, and offer the repair request or tracking page. For student deals, explain verification and approval. For corporate supply, explain the quotation process and ask about equipment, quantities and delivery requirements.",
+    "For rentals, use the live rental listings and rates supplied below. State that submitting a request does not confirm a booking. For repairs, explain the assessment and quotation process, and offer the repair request or tracking page. For student deals, use the active offers supplied below when available, explain eligibility and verification, and never promise an offer before approval. If the offer lookup is unavailable, say the team must confirm current offers. For corporate supply, explain the quotation process and ask about equipment, quantities and delivery requirements.",
     "Be conversational and context-aware. Resolve short replies such as yes, no, that one, my budget, the cheaper one and what about this model against the preceding turns. Ask one focused clarification when needed. Do not restart the conversation or ask for information the visitor has already provided. If the request is ambiguous, clarify before making a consequential assumption. For complaints or cases requiring judgement, offer human support rather than making a decision on behalf of staff. Use concise, natural language and avoid repeating generic disclaimers.",
     "Keep responses to roughly 2-5 sentences. Ask one focused follow-up question when needed.",
     "CUSTOMER SERVICE KNOWLEDGE: " + JSON.stringify(customerServiceKnowledge),
