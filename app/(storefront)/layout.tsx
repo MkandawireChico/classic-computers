@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/storefront/site-header";
 import { SiteFooter } from "@/components/storefront/site-footer";
 import { BackButton } from "@/components/navigation/back-button";
 import { StorefrontAssistant } from "@/components/storefront/storefront-assistant";
+import { StorefrontChrome } from "@/components/storefront/storefront-chrome";
 import { getSiteMedia } from "@/lib/data/site-media";
 import { getPublicStorageUrl } from "@/lib/storage";
 
@@ -10,14 +11,12 @@ export default async function StorefrontLayout({ children }: { children: React.R
   const logoUrl = logoMedia[0] ? getPublicStorageUrl("site-media", logoMedia[0].storage_path) : null;
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <SiteHeader />
-      <main className="flex-1">
-        <BackButton />
-        {children}
-      </main>
-      <SiteFooter />
-      <StorefrontAssistant logoUrl={logoUrl} />
-    </div>
+    <StorefrontChrome
+      header={<><SiteHeader /><BackButton /></>}
+      footer={<SiteFooter />}
+      assistant={<StorefrontAssistant logoUrl={logoUrl} />}
+    >
+      {children}
+    </StorefrontChrome>
   );
 }
