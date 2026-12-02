@@ -44,13 +44,21 @@ function extractOutputText(payload: any): string {
 }
 
 function productSearchTerm(message: string): string {
-  const cleaned = message
-    .replace(/\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|a|an|the|for|with|and|or|your|you|do|is|are|does|it|this|that)\b/gi, " ")
+  return message
+    .replace(/\\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|my budget is|budget|around|under|below|maximum|up to|mwk|mk|million|for|with|and|or|your|you|do|is|are|does|it|this|that|a|an|the)\\b/gi, " ")
     .replace(/[?!,.;:]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  const category = message.match(/\b(laptops?|notebooks?|desktops?|computers?|printers?|phones?|tablets?|monitors?|keyboards?|mice|mouse|accessories)\b/i);
-  return (category?.[0] ?? cleaned).slice(0, 80).trim();
+    .replace(/\\s+/g, " ")
+    .trim()
+    .slice(0, 100);
+}
+
+function extractMaximumBudget(message: string): number | undefined {
+  const text = message.toLowerCase().replace(/,/g, "");
+  const million = text.match(/(?:mwk|mk)?\\s*(\\d+(?:\\.\\d+)?)\\s*(?:million|m)\\b|\\b(?:million|m)\\s*(\\d+(?:\\.\\d+)?)/);
+  if (million) return Math.round(Number(million[1] ?? million[2]) * 1_000_000);
+  const amount = text.match(/(?:mwk|mk)\\s*(\\d{5,})|\\b(\\d{6,})\\s*(?:mwk|mk)?\\b/);
+  if (amount) return Number(amount[1] ?? amount[2]);
+  return undefined;
 }
 
 export async function POST(request: NextRequest) {
@@ -104,8 +112,13 @@ export async function POST(request: NextRequest) {
   }
 
   const userText = latestUserMessage.content;
-  const productIntent = /\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product|stock|price|cost|available|recommend|model)\b/i.test(userText);
-  const orderIntent = /\b(my order|order status|track my order|delivery status|where is my order|payment status|order number)\b/i.test(userText);
+  const recentUserMessages = body.messages.filter((message) => message.role === "user").slice(-4).map((message) => message.content);
+  const conversationProductText = recentUserMessages.join(" ");
+  const serviceIntent = /\\b(rentals?|hire|repairs?|repair|fix|technician|track my repair|order status|track my order|delivery status|payment status)\\b/i.test(userText);
+  const productIntent = !serviceIntent && /\\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product|stock|price|cost|available|recommend|model)\\b/i.test(userText + " " + conversationProductText);
+  const productSearchContext = productIntent ? conversationProductText : userText;
+  const maximumBudget = productIntent ? extractMaximumBudget(conversationProductText) : undefined;
+  const orderIntent = /\\b(my order|order status|track my order|delivery status|where is my order|payment status|order number)\\b/i.test(userText);
   const currentProductMatch = body.pagePath?.match(/^\/product\/([^/?#]+)/);
   const supabase = createClient();
 
@@ -122,10 +135,17 @@ export async function POST(request: NextRequest) {
     currentProduct = await getProductBySlug(decodeURIComponent(currentProductSlug));
   }
   if (productIntent) {
-    const query = productSearchTerm(userText);
+    const query = productSearchTerm(productSearchContext);
     if (query) {
-      const result = await searchShop({ query, page: 1, pageSize: 4, sort: "featured" });
-      productResults = result.items;
+      const result = await searchShop({
+        query,
+        maxPrice: maximumBudget,
+        availableOnly: true,
+        page: 1,
+        pageSize: 24,
+        sort: maximumBudget ? "price_asc" : "featured",
+      });
+      productResults = result.items.slice(0, 4);
     }
   }
 
@@ -212,6 +232,7 @@ export async function POST(request: NextRequest) {
     "For order and payment questions, only use the authenticated customer's order context supplied below. If sign-in is required, direct the customer to /login. If no matching order appears, say no matching order was found in the signed-in account. Never reveal another customer's information. Do not ask for passwords, card details, PINs, one-time codes or full payment credentials.",
     "For questions outside the supplied facts, admit the limitation and offer a human handoff through /contact. Never fabricate policy or stock information.",
     "Do not ask visitors to send private tracking codes or personal payment information in chat. Do not claim to have contacted staff or changed an order.",
+    "For product discovery, use the conversation history. When a visitor first asks broadly for a product, ask one focused question about budget or intended use. When they provide a budget or use case in a follow-up, use those details to refine the catalogue search. Do not repeat the same generic recommendations when a more specific request has been made. Recommend only products in the supplied catalogue records. If the filtered catalogue has no suitable results, say no matching in-stock products were found and offer the full catalogue or human assistance.",
     "Keep responses to roughly 2-5 sentences. Ask one focused follow-up question when needed.",
     "BUSINESS CONTEXT: " + JSON.stringify(businessContext),
     "CURRENT PRODUCT PAGE: " + JSON.stringify(currentPageProduct),
