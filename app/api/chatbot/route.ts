@@ -254,9 +254,9 @@ async function handleChatbotPost(request: NextRequest) {
     const hasBudget = budgetRange.minPrice !== undefined || budgetRange.maxPrice !== undefined;
     const isLaptopSearch = /\b(laptops?|notebooks?)\b/i.test(productSearchContext);
     const sort = hasBudget ? "price_asc" : "featured";
-    const showMoreIntent = /\\b(show|see|list|give)\\s+(me\\s+)?(more|next)\\b|\\bnext\\s+(four|4|results|options)\\b/i.test(userText);
+    const showMoreIntent = /\b(show|see|list|give)\s+(me\s+)?(more|next)\b|\bnext\s+(four|4|results|options)\b/i.test(userText);
     const previousShowMoreRequests = body.messages.slice(0, -1).filter((message) =>
-      message.role === "user" && /\\b(show|see|list|give)\\s+(me\\s+)?(more|next)\\b|\\bnext\\s+(four|4|results|options)\\b/i.test(message.content),
+      message.role === "user" && /\b(show|see|list|give)\s+(me\s+)?(more|next)\b|\bnext\s+(four|4|results|options)\b/i.test(message.content),
     ).length;
     productResultOffset = showMoreIntent ? (previousShowMoreRequests + 1) * 4 : 0;
 
