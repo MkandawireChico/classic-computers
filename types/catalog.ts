@@ -54,6 +54,7 @@ export interface ProductListItem {
   category: { id: string; name: string; slug: string } | null;
   primary_image: ProductImage | null;
   inventory_status: InventoryStatus | null;
+  specifications?: ProductSpecification[];
 }
 
 export interface ProductDetail extends ProductListItem {
