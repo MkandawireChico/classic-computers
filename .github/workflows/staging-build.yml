@@ -110,6 +110,12 @@ jobs:
           setsid -w ssh-add "$HOME/.ssh/staging_deploy_key" < /dev/null
           rm -f "$HOME/.ssh/staging_deploy_key" "$RUNNER_TEMP/ssh-askpass.sh"
 
+          # Keep the agent available to the upload and remote-deploy steps.
+          {
+            echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK"
+            echo "SSH_AGENT_PID=$SSH_AGENT_PID"
+          } >> "$GITHUB_ENV"
+
           ssh-keyscan -T 10 -p "$STAGING_SSH_PORT" -t rsa,ecdsa,ed25519 "$STAGING_SSH_HOST" > "$HOME/.ssh/known_hosts" 2>/dev/null
           chmod 600 "$HOME/.ssh/known_hosts"
 
