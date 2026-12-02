@@ -14,8 +14,8 @@ const initialState: AuthActionState = { error: null };
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" isLoading={pending} className="min-h-12 w-full rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800">
-      Sign in
+    <Button type="submit" isLoading={pending} disabled={pending} className="min-h-12 w-full rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-800">
+      {pending ? "Signing you in..." : "Sign in to your account"}
     </Button>
   );
 }
@@ -43,9 +43,7 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
     try {
       const result = await resendSignupConfirmation(email, redirectTo);
       if (result.error) setResendError(result.error);
-      else {
-        setResendMessage(result.message ?? "The request was accepted; email delivery is not confirmed.");
-      }
+      else setResendMessage(result.message ?? "The request was accepted; email delivery is not confirmed.");
     } catch {
       setResendError("Could not request another confirmation link. Check your connection and try again.");
     } finally {
@@ -53,86 +51,66 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
     }
   };
 
-  const handleOAuthSignIn = async (provider: "google" | "azure" | "apple") => {
+  const handleOAuthSignIn = async (provider: "google" | "azure") => {
     const supabase = createBrowserClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
     );
-
     const safeRedirect = redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//") ? redirectTo : "/account";
-
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider,
-      options: {
-        redirectTo: getAuthRedirectUrl(`/auth/callback?next=${encodeURIComponent(safeRedirect)}`),
-      },
+      options: { redirectTo: getAuthRedirectUrl(`/auth/callback?next=${encodeURIComponent(safeRedirect)}`) },
     });
 
     if (error) {
       console.error("OAuth sign-in error:", error);
-      window.location.href = `/sign-in?error=${encodeURIComponent("Failed to sign in with " + provider)}`;
+      window.location.href = `/sign-in?error=${encodeURIComponent("Failed to sign in with " + (provider === "azure" ? "Microsoft" : "Google"))}`;
       return;
     }
-
-    if (data.url) {
-      window.location.href = data.url;
-    }
+    if (data.url) window.location.href = data.url;
   };
 
   return (
     <div className="space-y-6">
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Customer account</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Welcome back</h2><p className="mt-1 text-sm leading-6 text-slate-600">Sign in to view orders, manage bookings and update your account details.</p></header>
       <AuthProviderButtons onProviderSelect={handleOAuthSignIn} />
 
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t-2 border-surface-border" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-white px-3 text-sm font-bold text-slate-500">Or continue with email</span>
-        </div>
+      <div className="relative flex items-center" aria-hidden="true">
+        <span className="h-px flex-1 bg-slate-200" />
+        <span className="px-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Or sign in with email</span>
+        <span className="h-px flex-1 bg-slate-200" />
       </div>
 
-      <form action={formAction} className="cc-form-section space-y-5">
+      <form action={formAction} className="space-y-5">
         {redirectTo ? <input type="hidden" name="redirectTo" value={redirectTo} /> : null}
         {state.error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{state.error}</Alert></div> : null}
         {state.error?.startsWith("Please confirm your email") ? (
           <div className="space-y-3">
             {resendError ? <div role="alert" aria-live="assertive"><Alert variant="danger">{resendError}</Alert></div> : null}
             {resendMessage ? <div role="status" aria-live="polite"><Alert variant="info">{resendMessage}</Alert></div> : null}
-            <Button
-              type="button"
-              onClick={handleResend}
-              disabled={resending || resendCooldown > 0}
-              isLoading={resending}
-              className="w-full"
-            >
+            <Button type="button" onClick={handleResend} disabled={resending || resendCooldown > 0} isLoading={resending} className="w-full">
               {resendCooldown > 0 ? `Resend link in ${resendCooldown}s` : "Resend confirmation link"}
             </Button>
           </div>
         ) : null}
 
         <div className="space-y-2">
-          <label htmlFor="email" className="cc-form-label">
-            Email
-          </label>
+          <label htmlFor="email" className="block text-sm font-semibold text-navy-900">Email address</label>
           <input
             id="email"
             ref={emailInput}
             name="email"
             type="email"
             autoComplete="email"
+            placeholder="you@example.com"
             required
-            className="cc-form-control"
+            className="cc-form-control min-h-12 rounded-xl border-slate-300 px-4 text-sm focus:border-brand-600 focus:ring-brand-600"
           />
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <label htmlFor="password" className="text-sm font-bold text-navy-800">
-              Password
-            </label>
-            <a href="/reset-password" className="text-sm font-bold text-brand-700 hover:text-brand-900 transition-colors">
+          <div className="flex items-center justify-between gap-3">
+            <label htmlFor="password" className="block text-sm font-semibold text-navy-900">Password</label>
+            <a href="/reset-password" className="text-sm font-semibold text-brand-700 transition-colors hover:text-brand-900 hover:underline">
               Forgot password?
             </a>
           </div>
@@ -141,12 +119,15 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
             name="password"
             type="password"
             autoComplete="current-password"
+            placeholder="Enter your password"
             required
-            className="cc-form-control"
+            className="cc-form-control min-h-12 rounded-xl border-slate-300 px-4 text-sm focus:border-brand-600 focus:ring-brand-600"
           />
         </div>
 
-        <div className="cc-form-submit-bar"><SubmitButton /></div>
+        <div className="pt-1">
+          <SubmitButton />
+        </div>
       </form>
     </div>
   );
