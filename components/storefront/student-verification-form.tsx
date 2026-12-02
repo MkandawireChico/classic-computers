@@ -13,6 +13,7 @@ export function StudentVerificationForm() {
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [institution, setInstitution] = useState("");
   const submissionKey = useRef<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -38,6 +39,7 @@ export function StudentVerificationForm() {
     try {
       submissionKey.current ??= getOrCreateSubmissionKey("student-verification");
       formData.set("submissionKey", submissionKey.current);
+      formData.set("institution", institution === "Other" ? formData.get("otherInstitution")?.toString().trim() ?? "" : institution);
 
       const result = await submitStudentVerificationAction(formData);
       if (!result.success) {
@@ -123,13 +125,33 @@ export function StudentVerificationForm() {
             <label htmlFor="student-institution" className="cc-form-label">
               Institution name
             </label>
-            <input
+            <select
               id="student-institution"
               name="institution"
               required
-              maxLength={160}
+              value={institution}
+              onChange={(event) => setInstitution(event.target.value)}
               className="cc-form-control"
-            />
+            >
+              <option value="">Choose your institution</option>
+              <option value="University of Malawi">University of Malawi</option>
+              <option value="Malawi University of Business and Applied Sciences">Malawi University of Business and Applied Sciences (MUBAS)</option>
+              <option value="Malawi University of Science and Technology">Malawi University of Science and Technology (MUST)</option>
+              <option value="Mzuzu University">Mzuzu University</option>
+              <option value="Lilongwe University of Agriculture and Natural Resources">Lilongwe University of Agriculture and Natural Resources (LUANAR)</option>
+              <option value="Malawi College of Accountancy">Malawi College of Accountancy (MCA)</option>
+              <option value="Other">Other institution</option>
+            </select>
+            {institution === "Other" ? (
+              <input
+                id="student-other-institution"
+                name="otherInstitution"
+                required
+                maxLength={160}
+                placeholder="Enter your institution name"
+                className="cc-form-control mt-2"
+              />
+            ) : null}
           </div>
           <div className="space-y-1.5">
             <label htmlFor="student-id-number" className="cc-form-label">
