@@ -249,32 +249,37 @@ async function handleChatbotPost(request: NextRequest) {
   }
   if (productIntent) {
     const query = productSearchTerm(productSearchContext);
-    {
-      let result = await searchShop({
-        query: query || undefined,
-        minPrice: budgetRange.minPrice,
-        maxPrice: budgetRange.maxPrice,
-        availableOnly: false,
-        includeSpecifications: true,
-        page: 1,
-        pageSize: 100,
-        sort: budgetRange.maxPrice ? "price_asc" : "featured",
-      });
+    const hasBudget = budgetRange.minPrice !== undefined || budgetRange.maxPrice !== undefined;
 
-      // If the customer's budget has no matches, show the closest catalogue
-      // options above the budget instead of returning an empty shortlist.
-      if ((budgetRange.minPrice !== undefined || budgetRange.maxPrice !== undefined) && result.items.length === 0) {
-        result = await searchShop({
-          query: query || undefined,
-          availableOnly: false,
-          includeSpecifications: true,
-          page: 1,
-          pageSize: 100,
-          sort: "price_asc",
-        });
-      }
-      productResults = rankProductsForUseCase(result.items, productSearchContext, Boolean(budgetRange.maxPrice)).slice(0, 4);
+    // Fetch catalogue candidates in price order, then enforce the customer's
+    // budget against the displayed catalogue price in application code.
+    // This avoids relying on the RPC's price-filter result as the sole check.
+    const result = await searchShop({
+      query: query || undefined,
+      availableOnly: false,
+      includeSpecifications: true,
+      page: 1,
+      pageSize: 100,
+      sort: hasBudget ? "price_asc" : "featured",
+    });
+
+    let matchingProducts = result.items;
+    if (hasBudget) {
+      const withinBudget = result.items.filter((product) =>
+        (budgetRange.minPrice === undefined || product.display_price >= budgetRange.minPrice) &&
+        (budgetRange.maxPrice === undefined || product.display_price <= budgetRange.maxPrice),
+      );
+
+      // If nothing fits, show the nearest catalogue options rather than
+      // claiming the catalogue has no products in the requested category.
+      matchingProducts = withinBudget.length > 0 ? withinBudget : result.items;
     }
+
+    productResults = rankProductsForUseCase(
+      matchingProducts,
+      productSearchContext,
+      Boolean(budgetRange.maxPrice),
+    ).slice(0, 4);
   }
 
   let orderContext: any = null;
