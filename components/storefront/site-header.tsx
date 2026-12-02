@@ -41,7 +41,7 @@ export async function SiteHeader() {
       </div>
 
       <div className="cc-header-main section-shell flex min-h-[4.75rem] items-center justify-between gap-3 py-2 sm:gap-5 lg:min-h-[5.25rem]">
-        <Link href="/" aria-label="Classic Computers home" className="group flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3">
+        <Link href={user ? (permissions.size > 0 ? "/admin" : "/account") : "/"} aria-label={user ? (permissions.size > 0 ? "Open staff dashboard" : "Open customer account") : "Classic Computers home"} className="group flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3">
           {logoUrl ? (
             <span className="relative block h-10 w-[3.5rem] shrink-0 overflow-hidden sm:h-12 sm:w-[4.5rem]">
               <Image src={logoUrl} alt="" fill sizes="72px" className="object-contain object-left" />
