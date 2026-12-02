@@ -45,20 +45,20 @@ function extractOutputText(payload: any): string {
 
 function productSearchTerm(message: string): string {
   return message
-    .replace(/\\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|my budget is|budget|around|under|below|maximum|up to|mwk|mk|million|for|with|and|or|your|you|do|is|are|does|it|this|that|a|an|the)\\b/gi, " ")
-    .replace(/\\b\\d+(?:[,.]\\d+)?\\s*(?:million|m|mwk|mk)?\\b/gi, " ")
-    .replace(/\\b(university|student|office|work|study|business|gaming|programming|design|editing|school)\\b/gi, " ")
+    .replace(/\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|my budget is|budget|around|under|below|maximum|up to|mwk|mk|million|for|with|and|or|your|you|do|is|are|does|it|this|that|a|an|the)\b/gi, " ")
+    .replace(/\b\d+(?:[,.]\d+)?\s*(?:million|m|mwk|mk)?\b/gi, " ")
+    .replace(/\b(university|student|office|work|study|business|gaming|programming|design|editing|school)\b/gi, " ")
     .replace(/[?!,.;:]/g, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .slice(0, 100);
 }
 
 function extractMaximumBudget(message: string): number | undefined {
   const text = message.toLowerCase().replace(/,/g, "");
-  const million = text.match(/(?:mwk|mk)?\\s*(\\d+(?:\\.\\d+)?)\\s*(?:million|m)\\b|\\b(?:million|m)\\s*(\\d+(?:\\.\\d+)?)/);
+  const million = text.match(/(?:mwk|mk)?\s*(\d+(?:\.\d+)?)\s*(?:million|m)\b|\b(?:million|m)\s*(\d+(?:\.\d+)?)/);
   if (million) return Math.round(Number(million[1] ?? million[2]) * 1_000_000);
-  const amount = text.match(/(?:mwk|mk)\\s*(\\d{5,})|\\b(\\d{6,})\\s*(?:mwk|mk)?\\b/);
+  const amount = text.match(/(?:mwk|mk)\s*(\d{5,})|\b(\d{6,})\s*(?:mwk|mk)?\b/);
   if (amount) return Number(amount[1] ?? amount[2]);
   return undefined;
 }
@@ -116,11 +116,11 @@ export async function POST(request: NextRequest) {
   const userText = latestUserMessage.content;
   const recentUserMessages = body.messages.filter((message) => message.role === "user").slice(-4).map((message) => message.content);
   const conversationProductText = recentUserMessages.join(" ");
-  const serviceIntent = /\\b(rentals?|hire|repairs?|repair|fix|technician|track my repair|order status|track my order|delivery status|payment status)\\b/i.test(userText);
-  const productIntent = !serviceIntent && /\\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product|stock|price|cost|available|recommend|model)\\b/i.test(userText + " " + conversationProductText);
+  const serviceIntent = /\b(rentals?|hire|repairs?|repair|fix|technician|track my repair|order status|track my order|delivery status|payment status)\b/i.test(userText);
+  const productIntent = !serviceIntent && /\b(laptop|notebook|desktop|computer|printer|phone|tablet|monitor|keyboard|mouse|accessor|product|stock|price|cost|available|recommend|model)\b/i.test(userText + " " + conversationProductText);
   const productSearchContext = productIntent ? conversationProductText : userText;
   const maximumBudget = productIntent ? extractMaximumBudget(conversationProductText) : undefined;
-  const orderIntent = /\\b(my order|order status|track my order|delivery status|where is my order|payment status|order number)\\b/i.test(userText);
+  const orderIntent = /\b(my order|order status|track my order|delivery status|where is my order|payment status|order number)\b/i.test(userText);
   const currentProductMatch = body.pagePath?.match(/^\/product\/([^/?#]+)/);
   const supabase = createClient();
 
