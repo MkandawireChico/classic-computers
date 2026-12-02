@@ -46,6 +46,8 @@ function extractOutputText(payload: any): string {
 function productSearchTerm(message: string): string {
   return message
     .replace(/\\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|my budget is|budget|around|under|below|maximum|up to|mwk|mk|million|for|with|and|or|your|you|do|is|are|does|it|this|that|a|an|the)\\b/gi, " ")
+    .replace(/\\b\\d+(?:[,.]\\d+)?\\s*(?:million|m|mwk|mk)?\\b/gi, " ")
+    .replace(/\\b(university|student|office|work|study|business|gaming|programming|design|editing|school)\\b/gi, " ")
     .replace(/[?!,.;:]/g, " ")
     .replace(/\\s+/g, " ")
     .trim()
