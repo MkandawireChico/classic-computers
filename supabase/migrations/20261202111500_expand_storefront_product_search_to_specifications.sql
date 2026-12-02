@@ -106,7 +106,7 @@ as $$
               or exists (
                 select 1
                 from public.product_specifications ps
-                join public.specification_definitions sd on sd.id = ps.specification_definition_id
+                join public.specification_definitions sd on sd.id = ps.spec_definition_id
                 where ps.product_id = pp.id
                   and (
                     lower(concat_ws(' ', ps.value, sd.unit, sd.label, sd.key))
