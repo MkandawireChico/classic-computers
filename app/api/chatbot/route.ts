@@ -242,6 +242,8 @@ async function handleChatbotPost(request: NextRequest) {
   ]);
 
   let productResults: any[] = [];
+  let catalogueMatchCount = 0;
+  let productResultOffset = 0;
   let currentProduct: any = null;
   const currentProductSlug = currentProductMatch?.[1];
   if (currentProductSlug) {
@@ -252,6 +254,11 @@ async function handleChatbotPost(request: NextRequest) {
     const hasBudget = budgetRange.minPrice !== undefined || budgetRange.maxPrice !== undefined;
     const isLaptopSearch = /\b(laptops?|notebooks?)\b/i.test(productSearchContext);
     const sort = hasBudget ? "price_asc" : "featured";
+    const showMoreIntent = /\\b(show|see|list|give)\\s+(me\\s+)?(more|next)\\b|\\bnext\\s+(four|4|results|options)\\b/i.test(userText);
+    const previousShowMoreRequests = body.messages.slice(0, -1).filter((message) =>
+      message.role === "user" && /\\b(show|see|list|give)\\s+(me\\s+)?(more|next)\\b|\\bnext\\s+(four|4|results|options)\\b/i.test(message.content),
+    ).length;
+    productResultOffset = showMoreIntent ? (previousShowMoreRequests + 1) * 4 : 0;
 
     // Laptop discovery uses the actual laptop categories, not a text search.
     // This avoids missing products when their descriptions/specifications do
@@ -262,7 +269,7 @@ async function handleChatbotPost(request: NextRequest) {
       let categoryResults = await Promise.all(categorySlugs.map((categorySlug) =>
         searchShop({
           categorySlug,
-          availableOnly: false,
+          availableOnly: isLaptopSearch ? true : false,
           includeSpecifications: true,
           page: 1,
           pageSize: 100,
@@ -277,7 +284,7 @@ async function handleChatbotPost(request: NextRequest) {
         categoryResults = await Promise.all(categorySlugs.map((categorySlug) =>
           searchShop({
             categorySlug,
-            availableOnly: false,
+            availableOnly: isLaptopSearch ? true : false,
             page: 1,
             pageSize: 100,
             sort,
@@ -322,11 +329,13 @@ async function handleChatbotPost(request: NextRequest) {
       if (withinBudget.length > 0) matchingProducts = withinBudget;
     }
 
-    productResults = rankProductsForUseCase(
+    const rankedProducts = rankProductsForUseCase(
       matchingProducts,
       productSearchContext,
       Boolean(budgetRange.maxPrice),
-    ).slice(0, 4);
+    );
+    catalogueMatchCount = rankedProducts.length;
+    productResults = rankedProducts.slice(productResultOffset, productResultOffset + 4);
   }
 
   let orderContext: any = null;
@@ -519,7 +528,7 @@ async function handleChatbotPost(request: NextRequest) {
     "For questions outside the supplied facts, admit the limitation and offer a human handoff through /contact. Never fabricate policy or stock information. When referring customers to a website page, use a clickable Markdown link in the exact form [descriptive page name](/page-path), using only the supplied page paths.",
 
     "Do not ask visitors to send private tracking codes or personal payment information in chat. Do not claim to have contacted staff or changed an order.",
-    "For product discovery, use the conversation history and the full published catalogue search results supplied below, never the homepage featured-product list as a substitute for the catalogue. Remember budget ranges and clarifications across turns. A confirmed range must apply both its minimum and maximum price. Use the displayed catalogue price, including the starting price of active variants. Product specifications are supplied where available; compare them directly and do not invent missing specifications. If the matching catalogue products list below contains one or more products, you MUST acknowledge and recommend matching items from that list. Never claim there are no catalogue listings when matching products are supplied. If no products fit a budget, say so and offer the nearest catalogue options from the same requested category. Always state the product's current inventory status and link to its product page when recommending it.",
+    "For product discovery, use the conversation history and the full published catalogue search results supplied below, never the homepage featured-product list as a substitute for the catalogue. Remember budget ranges and clarifications across turns. A confirmed range must apply both its minimum and maximum price. Use the displayed catalogue price, including the starting price of active variants. Product specifications are supplied where available; compare them directly and do not invent missing specifications. If the matching catalogue count below is greater than zero, state the total number of matching products. Show only the four products in the current result batch, then invite the visitor to ask for more. When the visitor asks to see more, show the next batch without repeating earlier products. If there are no more products in the current batch, say all matching products have been shown. Never claim there are no catalogue listings when matching products are supplied. If no products fit a budget, say so and offer the nearest catalogue options from the same requested category. Always state the product's current inventory status and link to its product page when recommending it.",
     "You are also a customer-service assistant. Use the CUSTOMER SERVICE KNOWLEDGE below for payment methods, returns, refunds, warranty, delivery, rentals, repairs, student deals and corporate supply. Answer directly with the verified facts and include the relevant website page link. Never say you do not know a fact when it is supplied in this knowledge. Never invent exceptions, refund methods, fees, service times, rental availability or payment confirmation. Do not disclose bank account numbers or mobile-money wallet numbers in chat; direct customers to the secure checkout/order instructions. Do not request payment PINs, OTPs, card security codes or passwords.",
     "For payments, list only methods marked as enabled below. If asked, name the supported banks and mobile-money providers listed below, but never disclose account or wallet numbers. Explain that checkout shows the options applicable to an order. For refunds, explain the seven-day request window, proof-of-purchase requirement and individual assessment. Make clear a request is not automatic approval. For warranties, distinguish new sealed laptops from certified refurbished/ex-UK laptops and explain exclusions carefully. For delivery, explain shop collection and the courier options. You may state the checkout's usual estimate of around MWK 30,000 per laptop as indicative only; the final charge depends on route, courier and delivery method, home delivery usually costs extra, and the customer pays the courier directly. Never present the estimate as a confirmed quote or add it to the website order total.",
     "For rentals, use the live rental listings and rates supplied below. State that submitting a request does not confirm a booking. For repairs, explain the assessment and quotation process, and offer the repair request or tracking page. For student deals, use the active offers supplied below when available, explain eligibility and verification, and never promise an offer before approval. If the offer lookup is unavailable, say the team must confirm current offers. For corporate supply, explain the quotation process and ask about equipment, quantities and delivery requirements.",
@@ -529,7 +538,9 @@ async function handleChatbotPost(request: NextRequest) {
     "BUSINESS CONTEXT: " + JSON.stringify(businessContext),
     "CURRENT PRODUCT PAGE: " + JSON.stringify(currentPageProduct),
     "CUSTOMER BUDGET RANGE (MWK): " + JSON.stringify(budgetRange),
-    "MATCHING CATALOGUE PRODUCTS: " + JSON.stringify(products),
+    "TOTAL MATCHING CATALOGUE PRODUCTS: " + catalogueMatchCount,
+    "CURRENT RESULT BATCH: " + JSON.stringify({ start: catalogueMatchCount ? productResultOffset + 1 : 0, end: Math.min(productResultOffset + products.length, catalogueMatchCount), total: catalogueMatchCount, hasMore: productResultOffset + products.length < catalogueMatchCount }),
+    "MATCHING CATALOGUE PRODUCTS IN THIS BATCH: " + JSON.stringify(products),
     "AUTHENTICATED ORDER ACCESS: " + orderAccess,
     "CUSTOMER ORDER CONTEXT: " + JSON.stringify(orderContext),
   ].join("\n\n");
@@ -576,6 +587,8 @@ async function handleChatbotPost(request: NextRequest) {
 
     return NextResponse.json({
       message,
+      productCount: catalogueMatchCount,
+      hasMoreProducts: productResultOffset + products.length < catalogueMatchCount,
       products: products.map((product) => ({
         name: product.name,
         slug: product.slug,
