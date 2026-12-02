@@ -10,7 +10,7 @@ const GROUPS = [
     ["/repairs", "Repair services", "wrench"],
     ["/rentals", "Equipment rentals", "calendar"],
     ["/student-deals", "Student offers", "cap"],
-    ["/corporate", "Corporate supply", "users"],
+    ["/corporate/enquire", "Corporate supply", "users"],
     ["/contact", "Contact the team", "message"],
   ] },
   { title: "My account", links: [
