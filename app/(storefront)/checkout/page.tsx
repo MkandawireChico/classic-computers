@@ -31,61 +31,52 @@ export default async function CheckoutPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#f4f7fb]">
-      <div className="section-shell max-w-7xl py-8 sm:py-12">
-        <header className="mb-7 rounded-[1.75rem] border border-slate-200 bg-white px-5 py-6 shadow-[0_16px_45px_rgba(15,23,42,0.04)] sm:mb-8 sm:px-8 sm:py-8">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-800">
-            Checkout
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">
-            Complete your order
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-            Add your contact details, select pickup or delivery, then choose a payment method.
-          </p>
-        </header>
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-7">
-          <aside className="order-1 h-fit rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_52px_rgba(15,23,42,0.055)] sm:p-6 lg:order-2 lg:sticky lg:top-28" aria-labelledby="checkout-summary-heading">
-            <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
-              <h2 id="checkout-summary-heading" className="text-lg font-extrabold text-navy-950">Your order</h2>
-              <Link href="/cart" className="inline-flex min-h-11 items-center rounded-md text-xs font-bold text-brand-800 underline underline-offset-4 hover:text-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Edit cart</Link>
+    <main className="min-h-screen bg-[#f3f6fb] pb-16">
+      <section className="relative isolate overflow-hidden bg-[#091a31] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-80">
+          <div className="absolute -right-24 -top-36 h-96 w-96 rounded-full bg-[#168bce]/25 blur-3xl" />
+          <div className="absolute -bottom-48 left-1/3 h-80 w-80 rounded-full bg-[#5268d8]/20 blur-3xl" />
+          <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(9,26,49,0.98)_0%,rgba(12,39,68,0.94)_55%,rgba(10,48,78,0.88)_100%)]" />
+        </div>
+        <div className="section-shell relative py-9 sm:py-12 lg:py-14">
+          <nav aria-label="Breadcrumb" className="mb-7 flex items-center gap-2 text-xs font-semibold text-slate-300">
+            <Link href="/cart" className="transition hover:text-white">Shopping cart</Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-white">Checkout</span>
+          </nav>
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-sky-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Secure order placement
+              </p>
+              <h1 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl">
+                Checkout, made clear.
+              </h1>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
+                Review your items, choose how to receive your order and select a payment method. You will see the confirmed order total before making a transfer.
+              </p>
             </div>
-            <ul className="divide-y divide-slate-100">
-              {availableItems.map((item) => {
-                const imageUrl = item.imagePath ? getPublicStorageUrl("product-images", item.imagePath) : null;
-                return (
-                  <li key={item.cartItemId} className="flex gap-3 py-4">
-                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
-                      {imageUrl ? (
-                        <Image src={imageUrl} alt={item.imageAlt ?? item.productName} fill sizes="64px" className="object-contain p-1" />
-                      ) : (
-                        <div className="flex h-full items-center justify-center text-[10px] font-semibold text-slate-400">No image</div>
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      {item.productSlug ? (
-                        <Link href={"/product/" + item.productSlug} className="line-clamp-2 text-sm font-bold leading-5 text-navy-950 hover:text-brand-800">{item.productName}</Link>
-                      ) : (
-                        <p className="line-clamp-2 text-sm font-bold leading-5 text-[#10243a]">{item.productName}</p>
-                      )}
-                      {item.variantName ? <p className="mt-1 text-xs text-slate-500">{item.variantName}</p> : null}
-                      <p className="mt-1 text-xs text-slate-500">Qty {item.quantity} · {formatMoney(item.unitPrice)} each</p>
-                    </div>
-                    <p className="shrink-0 text-sm font-bold tabular-nums text-slate-900">{formatMoney(item.unitPrice * item.quantity)}</p>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="border-t border-slate-200 pt-4">
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-semibold text-slate-600">Items subtotal</span>
-                <span className="text-lg font-extrabold tabular-nums text-[#10243a]">{formatMoney(cart.subtotal)}</span>
-              </div>
-              <p className="mt-2 text-xs leading-5 text-slate-500">Eligible discounts are applied automatically when you place your order. Your order confirmation shows the discount and final total before you make a bank or mobile-money transfer.</p>
-              <p className="mt-2 text-xs leading-5 text-slate-500">Courier charges are paid directly to the courier and are not included in your order total.</p>
+            <div className="grid grid-cols-3 gap-2 sm:min-w-[390px]">
+              {[
+                ["01", "Your details"],
+                ["02", "Fulfilment"],
+                ["03", "Payment"],
+              ].map(([number, label], index) => (
+                <div key={number} className="rounded-xl border border-white/15 bg-white/[0.07] px-3 py-3 backdrop-blur-sm">
+                  <span className="block text-[10px] font-extrabold tracking-[0.16em] text-sky-300">{number}</span>
+                  <span className="mt-1 block text-xs font-semibold text-white sm:text-sm">{label}</span>
+                  <span className={`mt-3 block h-1 rounded-full ${index === 0 ? "bg-sky-400" : "bg-white/20"}`} />
+                </div>
+              ))}
             </div>
-          </aside>
-          <div className="order-2 min-w-0 lg:order-1">
+          </div>
+        </div>
+      </section>
+
+      <div className="section-shell pt-7 sm:pt-9">
+        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_390px] xl:gap-8">
+          <div className="min-w-0">
             <CheckoutForm
               isAuthenticated={Boolean(user)}
               userEmail={user?.email ?? null}
@@ -94,6 +85,63 @@ export default async function CheckoutPage() {
               hasUnavailableItems={cart.items.length > availableItems.length}
             />
           </div>
+
+          <aside className="order-first h-fit overflow-hidden rounded-[1.65rem] border border-slate-200 bg-white shadow-[0_22px_65px_-38px_rgba(9,26,49,0.38)] xl:order-last xl:sticky xl:top-28" aria-labelledby="checkout-summary-heading">
+            <div className="bg-[#102b49] px-5 py-5 text-white sm:px-6">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-300">Order overview</p>
+                  <h2 id="checkout-summary-heading" className="mt-1 text-xl font-bold tracking-tight text-white">Your selection</h2>
+                </div>
+                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-white">{availableItems.length} {availableItems.length === 1 ? "item" : "items"}</span>
+              </div>
+              <Link href="/cart" className="mt-4 inline-flex min-h-9 items-center gap-2 text-xs font-bold text-sky-200 underline decoration-sky-300/50 underline-offset-4 transition hover:text-white">
+                Edit shopping cart
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+
+            <div className="px-5 sm:px-6">
+              <ul className="divide-y divide-slate-100">
+                {availableItems.map((item) => {
+                  const imageUrl = item.imagePath ? getPublicStorageUrl("product-images", item.imagePath) : null;
+                  return (
+                    <li key={item.cartItemId} className="flex gap-3 py-5">
+                      <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-[#f6f8fb]">
+                        {imageUrl ? (
+                          <Image src={imageUrl} alt={item.imageAlt ?? item.productName} fill sizes="76px" className="object-contain p-2" />
+                        ) : (
+                          <div className="flex h-full items-center justify-center text-[10px] font-semibold text-slate-400">No image</div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        {item.productSlug ? (
+                          <Link href={"/product/" + item.productSlug} className="line-clamp-2 text-sm font-bold leading-5 text-[#10243a] transition hover:text-brand-800">{item.productName}</Link>
+                        ) : (
+                          <p className="line-clamp-2 text-sm font-bold leading-5 text-[#10243a]">{item.productName}</p>
+                        )}
+                        {item.variantName ? <p className="mt-1 text-xs text-slate-500">{item.variantName}</p> : null}
+                        <p className="mt-1 text-xs text-slate-500">Qty {item.quantity} · {formatMoney(item.unitPrice)} each</p>
+                        <p className="mt-2 text-sm font-extrabold tabular-nums text-[#10243a]">{formatMoney(item.unitPrice * item.quantity)}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="border-t border-slate-200 py-5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm font-semibold text-slate-600">Items subtotal</span>
+                  <span className="text-xl font-extrabold tabular-nums text-[#10243a]">{formatMoney(cart.subtotal)}</span>
+                </div>
+                <p className="mt-3 text-xs leading-5 text-slate-500">Eligible discounts are applied automatically when you place your order. Your order confirmation shows the discount and final total before you make a bank or mobile-money transfer.</p>
+                <div className="mt-4 rounded-xl border border-sky-100 bg-sky-50/80 p-3.5">
+                  <p className="text-xs font-bold text-[#12395b]">Delivery is arranged separately</p>
+                  <p className="mt-1 text-xs leading-5 text-slate-600">Courier charges are paid directly to the courier. They are not included in your order total.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </main>
