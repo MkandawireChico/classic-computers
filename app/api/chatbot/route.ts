@@ -59,7 +59,8 @@ function productSearchTerm(message: string): string {
     : "";
 
   const technicalTerms = message.toLowerCase().match(/\b(?:hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother|intel|amd|ryzen|core|i[3579]|[0-9]{1,2}gb|[0-9]{3,4}gb|ssd|hdd|nvme|touchscreen|gaming|convertible|2-in-1|oled|ips|fullhd|4k|wifi|ethernet|bluetooth|laser|inkjet)\b/g) ?? [];
-  const uniqueTerms = [...new Set([normalizedCategory, ...technicalTerms].filter(Boolean))];
+  const modelTerms = message.toLowerCase().match(/\b[a-z]{1,5}-[a-z0-9-]{3,}\b|\b[a-z]{1,5}\d{2,}[a-z0-9-]*\b/g) ?? [];
+  const uniqueTerms = [...new Set([normalizedCategory, ...technicalTerms, ...modelTerms].filter(Boolean))];
   if (uniqueTerms.length) return uniqueTerms.join(" ");
 
   return message
