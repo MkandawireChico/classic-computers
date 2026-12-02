@@ -3,7 +3,8 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getMyOrders } from "@/lib/data/orders";
 import { getProductBySlug, searchShop } from "@/lib/data/products";
-import { getBusinessInfo, getHours } from "@/lib/data/site-settings";
+import { getBusinessInfo, getHours, getPaymentMethods } from "@/lib/data/site-settings";
+import { getRentableProducts } from "@/lib/data/rental-tracking";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -57,28 +58,33 @@ function productSearchTerm(message: string): string {
     return "accessories";
   }
   return message
-    .replace(/\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|my budget is|budget|around|under|below|maximum|up to|mwk|mk|million|for|with|and|or|your|you|do|is|are|does|it|this|that|a|an|the)\b/gi, " ")
-    .replace(/\b\d+(?:[,.]\d+)?\s*(?:million|m|mwk|mk)?\b/gi, " ")
-    .replace(/\b(university|student|office|work|study|business|gaming|programming|design|editing|school)\b/gi, " ")
+    .replace(/\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|my budget is|budget|between|range|around|under|below|maximum|up to|mwk|mk|million|thousand|for|with|and|or|your|you|do|is|are|does|it|this|that|a|an|the)\b/gi, " ")
+    .replace(/\b\d+(?:[,.]\d+)?\s*(?:million|m|thousand|k|mwk|mk)?\b/gi, " ")
     .replace(/[?!,.;:]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 100);
 }
 
-function extractMaximumBudget(message: string): number | undefined {
+function extractBudgetRange(message: string): { minPrice?: number; maxPrice?: number } {
   const text = message.toLowerCase().replace(/,/g, "");
-  const million = [...text.matchAll(/(?:mwk|mk)?\s*(\d+(?:\.\d+)?)\s*(?:million|m)\b|\b(?:million|m)\s*(\d+(?:\.\d+)?)/g)];
-  if (million.length) {
-    return Math.round(Number(million[million.length - 1][1] ?? million[million.length - 1][2]) * 1_000_000);
-  }
+  const matches = Array.from(text.matchAll(/\b(mwk|mk)?\s*(\d+(?:\.\d+)?)\s*(million|m|thousand|k)?\b/g));
+  const amounts = matches
+    .map((match) => {
+      const currency = match[1] ?? "";
+      const rawValue = match[2] ?? "";
+      const unit = match[3] ?? "";
+      const value = Number(rawValue);
+      const multiplier = unit === "million" || unit === "m" ? 1_000_000 : unit === "thousand" || unit === "k" ? 1_000 : 1;
+      return { value: Math.round(value * multiplier), hasUnit: Boolean(unit), hasCurrency: Boolean(currency) };
+    })
+    .filter((item) => Number.isFinite(item.value) && item.value > 0 &&
+      (item.hasUnit || item.hasCurrency || item.value >= 100_000));
 
-  const explicitAmounts = [...text.matchAll(/(?:mwk|mk)\s*(\d{5,})|\b(\d{6,})\s*(?:mwk|mk)?\b/g)]
-    .map((match) => Number(match[1] ?? match[2]))
-    .filter(Number.isFinite);
-  if (explicitAmounts.length) return Math.max(...explicitAmounts);
-
-  return undefined;
+  const unique = [...new Set(amounts.map((item) => item.value))].sort((a, b) => a - b);
+  if (unique.length >= 2) return { minPrice: unique[0], maxPrice: unique[unique.length - 1] };
+  if (unique.length === 1) return { maxPrice: unique[0] };
+  return {};
 }
 
 export async function POST(request: NextRequest) {
@@ -145,17 +151,20 @@ export async function POST(request: NextRequest) {
     previousMessage?.role === "assistant"
       ? previousMessage.content
       : "";
-  const maximumBudget = productIntent
-    ? extractMaximumBudget(confirmedBudgetText || conversationProductText)
-    : undefined;
+  const budgetRange = productIntent
+    ? extractBudgetRange(confirmedBudgetText || conversationProductText)
+    : {};
+  const rentalIntent = /\b(rentals?|hire|equipment rental|rent a laptop)\b/i.test(conversationProductText);
   const orderIntent = /\b(my order|order status|track my order|delivery status|where is my order|payment status|order number)\b/i.test(userText);
   const currentProductMatch = body.pagePath?.match(/^\/product\/([^/?#]+)/);
   const supabase = createClient();
 
-  const [businessInfo, hours, authResult] = await Promise.all([
+  const [businessInfo, hours, paymentMethods, authResult, rentalProducts] = await Promise.all([
     getBusinessInfo(),
     getHours(),
+    getPaymentMethods(),
     supabase.auth.getUser(),
+    rentalIntent ? getRentableProducts() : Promise.resolve([]),
   ]);
 
   let productResults: any[] = [];
@@ -169,16 +178,17 @@ export async function POST(request: NextRequest) {
     if (query) {
       let result = await searchShop({
         query,
-        maxPrice: maximumBudget,
+        minPrice: budgetRange.minPrice,
+        maxPrice: budgetRange.maxPrice,
         availableOnly: false,
         page: 1,
         pageSize: 24,
-        sort: maximumBudget ? "price_asc" : "featured",
+        sort: budgetRange.maxPrice ? "price_asc" : "featured",
       });
 
       // If the customer's budget has no matches, show the closest catalogue
       // options above the budget instead of returning an empty shortlist.
-      if (maximumBudget && result.items.length === 0) {
+      if ((budgetRange.minPrice !== undefined || budgetRange.maxPrice !== undefined) && result.items.length === 0) {
         result = await searchShop({
           query,
           availableOnly: false,
@@ -215,7 +225,7 @@ export async function POST(request: NextRequest) {
   }
 
   const productDetails = await Promise.all(
-    productResults.slice(0, 3).map((product) => getProductBySlug(product.slug)),
+    productResults.map((product) => getProductBySlug(product.slug)),
   );
   const products = productResults.map((product, index) => {
     const detail = productDetails[index];
@@ -223,12 +233,22 @@ export async function POST(request: NextRequest) {
       name: product.name,
       slug: product.slug,
       brand: product.brand?.name ?? null,
-      price_mwk: product.sale_price ?? product.base_price,
+      price_mwk: product.display_price,
       regular_price_mwk: product.sale_price ? product.base_price : null,
       inventory_status: product.inventory_status ?? "not_confirmed",
       condition: product.condition,
       warranty: detail?.warranty_text ?? null,
       description: detail?.description ?? null,
+      category: detail?.category?.name ?? null,
+      specifications: detail?.specifications?.map((specification) => ({
+        name: specification.label,
+        value: specification.value,
+        unit: specification.unit,
+      })) ?? [],
+      variants: detail?.variants?.filter((variant) => variant.status === "active").map((variant) => ({
+        name: variant.name,
+        price_mwk: variant.sale_price ?? variant.price,
+      })) ?? [],
     };
   });
 
@@ -244,10 +264,81 @@ export async function POST(request: NextRequest) {
       }
     : null;
 
+  const enabledPaymentMethods = [
+    paymentMethods.pay_at_shop ? "Pay at the shop" : null,
+    paymentMethods.bank_transfer ? "Bank transfer" : null,
+    paymentMethods.mobile_money ? "Mobile money (Airtel Money and TNM Mpamba)" : null,
+  ].filter((method): method is string => Boolean(method));
+
+  const customerServiceKnowledge = {
+    payments: {
+      enabled_methods: enabledPaymentMethods,
+      instruction: "The payment options shown at checkout are authoritative for each order. Never provide bank account or wallet numbers in chat. Never request a PIN, OTP, card security code or password.",
+    },
+    returns_and_refunds: {
+      request_window: "Contact Classic Computers within seven days of purchase.",
+      proof_required: "Provide proof of purchase.",
+      process: "Contact the team before returning the item. Requests are assessed individually based on purchase circumstances, product condition, information supplied and applicable warranty.",
+      limitations: "A return request is not an approval. The website does not promise an automatic refund or exchange and does not specify refund method, change-of-mind eligibility or fees.",
+      page: "/returns",
+    },
+    warranty: {
+      new_sealed_laptops: "Manufacturer warranty stated for the specific product; model and duration vary.",
+      certified_refurbished_and_ex_uk_laptops: "Published policy states three months of warranty coverage.",
+      covered_faults: "Internal hardware faults, subject to the applicable product terms.",
+      exclusions: ["Physical or liquid damage", "Unauthorised third-party repairs", "Software or virus issues", "Power-surge damage"],
+      parts_and_accessories: "Replacement parts such as chargers, keyboards and LCD screens do not carry a supplier warranty under the published policy.",
+      other_products: "Coverage varies. Check the product listing or ask the team.",
+      page: "/warranty",
+    },
+    delivery_and_collection: {
+      process: "Choose an option shown at checkout. Enter a complete delivery address and reachable phone number. Check the order confirmation.",
+      variable_details: "Charges, destination coverage and expected timing depend on the order and must be confirmed where checkout does not display them.",
+      page: "/delivery",
+    },
+    rentals: {
+      process: "Customers submit a request. It is not a confirmed booking until the team checks availability and confirms arrangements.",
+      rates: "Daily, weekly and monthly rates are shown when published for each listed rental item. Deposit and other arrangements are discussed before confirmation.",
+      requirements: "The terms page states proof of identity and signed rental terms are required before equipment is released.",
+      products: rentalProducts.map((product) => ({
+        name: product.productName,
+        variant: product.variantName,
+        daily_rate_mwk: product.dailyRate,
+        weekly_rate_mwk: product.weeklyRate,
+        monthly_rate_mwk: product.monthlyRate,
+        listed_deposit_mwk: product.depositAmount,
+        available_quantity: product.availableQuantity,
+        inventory_status: product.inventoryStatus,
+      })),
+      page: "/rentals",
+      request_page: "/rentals/book",
+    },
+    repairs: {
+      process: "Submit the device details and describe the fault. The team reviews the request and follows up about assessment and next steps.",
+      pricing: "The issue, scope of work and quoted cost are discussed before repair work proceeds. Do not promise a diagnosis, price or completion date.",
+      safety: "Customers should not send or leave equipment until they receive instructions. Advise backing up important files where possible and never ask for account passwords.",
+      tracking_page: "/repairs/track",
+      request_page: "/repairs/book",
+    },
+    student_deals: {
+      process: "Create an account, submit student details for verification and wait for team review. Approved students who are signed in receive eligible active offers on qualifying products.",
+      page: "/student-deals",
+      verification_page: "/account/student-verification",
+    },
+    corporate_supply: {
+      process: "Organisations submit equipment, specifications, quantities and delivery requirements. The team reviews the enquiry, clarifies requirements and prepares a quotation. A submitted enquiry is not an accepted order.",
+      page: "/corporate",
+      enquiry_page: "/corporate/enquire",
+    },
+    faq_page: "/faq",
+    contact_page: "/contact",
+  };
+
   const businessContext = {
     name: businessInfo?.name ?? "Classic Computers LLC",
     address: businessInfo?.address ?? "Blantyre, Malawi",
     phone: businessInfo?.phone ?? null,
+    alternate_phone: businessInfo?.phone_alt ?? null,
     whatsapp: businessInfo?.whatsapp ?? null,
     email: businessInfo?.email ?? null,
     opening_hours: hours?.enabled ? hours.schedule : null,
@@ -274,11 +365,16 @@ export async function POST(request: NextRequest) {
     "For order and payment questions, only use the authenticated customer's order context supplied below. If sign-in is required, direct the customer to /login. If no matching order appears, say no matching order was found in the signed-in account. Never reveal another customer's information. Do not ask for passwords, card details, PINs, one-time codes or full payment credentials.",
     "For questions outside the supplied facts, admit the limitation and offer a human handoff through /contact. Never fabricate policy or stock information.",
     "Do not ask visitors to send private tracking codes or personal payment information in chat. Do not claim to have contacted staff or changed an order.",
-    "For product discovery, use the conversation history. When a visitor first asks broadly for a product, ask one focused question about budget or intended use. When they provide a budget or use case in a follow-up, use those details to refine the catalogue search. Do not repeat the same generic recommendations when a more specific request has been made. Recommend only products in the supplied catalogue records. If no products fall within the stated budget, explain this and compare the closest available catalogue options above the budget. Always report the stock status shown in each product record.",
+    "For product discovery, use the conversation history and the full published catalogue search results supplied below, never the homepage featured-product list as a substitute for the catalogue. Remember budget ranges and clarifications across turns. A confirmed range must apply both its minimum and maximum price. Use the displayed catalogue price, including the starting price of active variants. Product specifications are supplied where available; compare them directly and do not invent missing specifications. If a query asks for a feature that is not present in the supplied records, say you cannot verify the match and offer to check with the team. If no products fit a budget, say so and offer the nearest catalogue options. Always state the product's current inventory status and link to its product page when recommending it.",
+    "You are also a customer-service assistant. Use the CUSTOMER SERVICE KNOWLEDGE below for payment methods, returns, refunds, warranty, delivery, rentals, repairs, student deals and corporate supply. Answer directly with the verified facts and include the relevant website page link. Never say you do not know a fact when it is supplied in this knowledge. Never invent exceptions, refund methods, fees, service times, rental availability or payment confirmation. Do not disclose bank account numbers or mobile-money wallet numbers in chat; direct customers to the secure checkout/order instructions. Do not request payment PINs, OTPs, card security codes or passwords.",
+    "For payments, list only methods marked as enabled below. Explain that checkout shows the options applicable to an order. For refunds, explain the seven-day request window, proof-of-purchase requirement and individual assessment. Make clear a request is not automatic approval. For warranties, distinguish new sealed laptops from certified refurbished/ex-UK laptops and explain exclusions carefully. For delivery, do not promise a charge, destination or delivery time unless shown for the specific order.",
+    "For rentals, use the live rental listings and rates supplied below. State that submitting a request does not confirm a booking. For repairs, explain the assessment and quotation process, and offer the repair request or tracking page. For student deals, explain verification and approval. For corporate supply, explain the quotation process and ask about equipment, quantities and delivery requirements.",
+    "Be conversational and context-aware. Resolve short replies such as yes, no, that one, my budget, the cheaper one and what about this model against the preceding turns. Ask one focused clarification when needed. Do not restart the conversation or ask for information the visitor has already provided. If the request is ambiguous, clarify before making a consequential assumption. For complaints or cases requiring judgement, offer human support rather than making a decision on behalf of staff. Use concise, natural language and avoid repeating generic disclaimers.",
     "Keep responses to roughly 2-5 sentences. Ask one focused follow-up question when needed.",
+    "CUSTOMER SERVICE KNOWLEDGE: " + JSON.stringify(customerServiceKnowledge),
     "BUSINESS CONTEXT: " + JSON.stringify(businessContext),
     "CURRENT PRODUCT PAGE: " + JSON.stringify(currentPageProduct),
-    "CUSTOMER MAXIMUM BUDGET (MWK): " + (maximumBudget ?? "not specified"),
+    "CUSTOMER BUDGET RANGE (MWK): " + JSON.stringify(budgetRange),
     "MATCHING CATALOGUE PRODUCTS: " + JSON.stringify(products),
     "AUTHENTICATED ORDER ACCESS: " + orderAccess,
     "CUSTOMER ORDER CONTEXT: " + JSON.stringify(orderContext),
