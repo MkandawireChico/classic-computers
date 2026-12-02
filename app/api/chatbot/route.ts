@@ -254,7 +254,7 @@ async function handleChatbotPost(request: NextRequest) {
     // Fetch catalogue candidates in price order, then enforce the customer's
     // budget against the displayed catalogue price in application code.
     // This avoids relying on the RPC's price-filter result as the sole check.
-    const result = await searchShop({
+    let result = await searchShop({
       query: query || undefined,
       availableOnly: false,
       includeSpecifications: true,
@@ -263,7 +263,25 @@ async function handleChatbotPost(request: NextRequest) {
       sort: hasBudget ? "price_asc" : "featured",
     });
 
-    let matchingProducts = result.items;
+    // Specification joins are supplementary. If they fail, retry the
+    // catalogue lookup without them so product discovery still works.
+    if (result.items.length === 0) {
+      result = await searchShop({
+        query: query || undefined,
+        availableOnly: false,
+        page: 1,
+        pageSize: 100,
+        sort: hasBudget ? "price_asc" : "featured",
+      });
+    }
+
+    const isLaptopSearch = /\\b(laptops?|notebooks?)\\b/i.test(productSearchContext);
+    let matchingProducts = isLaptopSearch
+      ? result.items.filter((product) =>
+          ["laptop-computers", "laptops"].includes(product.category?.slug ?? ""),
+        )
+      : result.items;
+
     if (hasBudget) {
       const withinBudget = result.items.filter((product) =>
         (budgetRange.minPrice === undefined || product.display_price >= budgetRange.minPrice) &&
