@@ -1,4 +1,4 @@
-name: Staging Linux Build
+name: Staging Linux Build and Deploy
 
 on:
   push:
@@ -59,10 +59,98 @@ jobs:
           zip -qr "$GITHUB_WORKSPACE/classic-computers-staging-deploy.zip" .
           unzip -l "$GITHUB_WORKSPACE/classic-computers-staging-deploy.zip" | grep -m 1 '.next/BUILD_ID'
 
-      - name: Upload staging deployment
+      - name: Upload staging deployment artifact
         uses: actions/upload-artifact@v4
         with:
           name: classic-computers-staging-deploy
           path: classic-computers-staging-deploy.zip
           if-no-files-found: error
           retention-days: 7
+
+  deploy:
+    name: Deploy to cPanel preview only
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/redesign/phase-1-foundation'
+    timeout-minutes: 15
+    env:
+      STAGING_SSH_HOST: 69.72.248.210
+      STAGING_SSH_PORT: 22
+      STAGING_SSH_USER: classiccomputers
+      STAGING_DEPLOY_PATH: /home/classiccomputers/preview-classic-computers
+      STAGING_SITE_URL: https://preview.classiccomputers.mw
+
+    steps:
+      - name: Download deployment artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: classic-computers-staging-deploy
+
+      - name: Prepare encrypted SSH authentication and verify server host keys
+        env:
+          STAGING_SSH_PRIVATE_KEY: ${{ secrets.STAGING_SSH_PRIVATE_KEY }}
+          STAGING_SSH_PASSPHRASE: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$STAGING_SSH_PRIVATE_KEY" > "$HOME/.ssh/staging_deploy_key"
+          chmod 600 "$HOME/.ssh/staging_deploy_key"
+
+          cat > "$RUNNER_TEMP/ssh-askpass.sh" <<'ASKPASS'
+          #!/bin/sh
+          printf '%s\n' "$STAGING_SSH_PASSPHRASE"
+          ASKPASS
+          chmod 700 "$RUNNER_TEMP/ssh-askpass.sh"
+
+          export DISPLAY=:0
+          export SSH_ASKPASS="$RUNNER_TEMP/ssh-askpass.sh"
+          export SSH_ASKPASS_REQUIRE=force
+          setsid -w ssh-add "$HOME/.ssh/staging_deploy_key" < /dev/null
+          rm -f "$HOME/.ssh/staging_deploy_key" "$RUNNER_TEMP/ssh-askpass.sh"
+
+          ssh-keyscan -T 10 -p "$STAGING_SSH_PORT" -t rsa,ecdsa,ed25519 "$STAGING_SSH_HOST" > "$HOME/.ssh/known_hosts" 2>/dev/null
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          ACTUAL_FINGERPRINTS="$(ssh-keygen -lf "$HOME/.ssh/known_hosts" | awk '{print $2}' | sort)"
+          EXPECTED_FINGERPRINTS="$(printf '%s\n' \
+            'SHA256:AdC1mO7P8UdnwDU5fSbpQycG5Pvgg0Q2Uh+6kQWjcOU' \
+            'SHA256:TnPsls1e1rJjLJRLFSwyVaz4RYRvYFHFL1fJ/s9jll4' \
+            'SHA256:9VDDOaS1IoyVKlagHdE0B8zTAvy4XwlMLaWrIG133vI' | sort)"
+          if [ "$ACTUAL_FINGERPRINTS" != "$EXPECTED_FINGERPRINTS" ]; then
+            echo "The cPanel SSH host fingerprints do not match the fingerprints supplied for this deployment."
+            echo "Expected:"
+            printf '%s\n' "$EXPECTED_FINGERPRINTS"
+            echo "Received:"
+            printf '%s\n' "$ACTUAL_FINGERPRINTS"
+            exit 1
+          fi
+          echo "All three cPanel SSH host fingerprints match."
+
+      - name: Upload build archive to preview server
+        run: |
+          set -euo pipefail
+          scp -P "$STAGING_SSH_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            classic-computers-staging-deploy.zip \
+            "$STAGING_SSH_USER@$STAGING_SSH_HOST:/home/classiccomputers/classic-computers-staging-deploy.zip"
+
+      - name: Extract build and restart preview application
+        run: |
+          set -euo pipefail
+          ssh -p "$STAGING_SSH_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$STAGING_SSH_USER@$STAGING_SSH_HOST" \
+            "set -eu; DEPLOY_PATH='$STAGING_DEPLOY_PATH'; ARCHIVE='/home/classiccomputers/classic-computers-staging-deploy.zip'; test -d \"\$DEPLOY_PATH\"; mkdir -p \"\$DEPLOY_PATH/tmp\"; unzip -oq \"\$ARCHIVE\" -d \"\$DEPLOY_PATH\"; test -s \"\$DEPLOY_PATH/.next/BUILD_ID\"; touch \"\$DEPLOY_PATH/tmp/restart.txt\"; rm -f \"\$ARCHIVE\"; echo 'Preview build extracted and restart signal written.'"
+
+      - name: Verify preview website responds
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            --retry 12 --retry-delay 5 --retry-all-errors --max-time 30 \
+            "$STAGING_SITE_URL/" -o /dev/null
+          echo "Preview website returned a successful HTTP response."
