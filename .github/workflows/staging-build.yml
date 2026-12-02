@@ -106,6 +106,7 @@ jobs:
           export DISPLAY=:0
           export SSH_ASKPASS="$RUNNER_TEMP/ssh-askpass.sh"
           export SSH_ASKPASS_REQUIRE=force
+          eval "$(ssh-agent -s)"
           setsid -w ssh-add "$HOME/.ssh/staging_deploy_key" < /dev/null
           rm -f "$HOME/.ssh/staging_deploy_key" "$RUNNER_TEMP/ssh-askpass.sh"
 
