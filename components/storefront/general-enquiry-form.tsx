@@ -14,6 +14,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [topic, setTopic] = useState("product");
   const submissionKey = useRef<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -147,27 +148,26 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
       {/* Enquiry Details Section */}
       <div className="cc-form-section space-y-5">
         <div><p className="text-xs font-bold uppercase tracking-wide text-brand-700">02 · Message</p><h3 className="mt-1 text-base font-bold tracking-tight text-navy-950">Enquiry details</h3><p className="mt-1 text-sm text-slate-600">Select the closest topic and include enough detail for our team to assist.</p></div>
-        <div className="space-y-2">
-          <label htmlFor="enquiry-topic" className="cc-form-label">
-            Enquiry topic
-          </label>
-          <select
-            id="enquiry-topic"
-            name="topic"
-            disabled={isPending}
-            defaultValue="product"
-            className="cc-form-control"
-          >
-            <option value="product">Product enquiry</option>
-            <option value="stock">Product availability and stock</option>
-            <option value="pricing">Pricing</option>
-            <option value="rental">Laptop rental</option>
-            <option value="corporate">Corporate supply</option>
-            <option value="repair">Repairs and technical support</option>
-            <option value="order_assistance">Order assistance</option>
-            <option value="other">General enquiry</option>
-          </select>
-        </div>
+        <fieldset disabled={isPending} className="space-y-3">
+          <legend className="cc-form-label">What do you need help with?</legend>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {[
+              ["product", "Product advice", "Help choosing a computer or accessory"],
+              ["stock", "Stock and availability", "Check whether an item is available"],
+              ["pricing", "Pricing", "Ask about prices or a quotation"],
+              ["rental", "Equipment rental", "Ask about laptop and equipment rentals"],
+              ["corporate", "Business and institutional supply", "Bulk orders and procurement"],
+              ["repair", "Repairs and technical support", "Get help with a device problem"],
+              ["order_assistance", "Order support", "Help with an existing order"],
+              ["other", "Something else", "A question outside these topics"],
+            ].map(([value, title, description]) => (
+              <label key={value} className={`flex min-h-[76px] cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${topic === value ? "border-brand-700 bg-brand-50 ring-1 ring-brand-700/15" : "border-slate-200 bg-white hover:border-slate-300"}`}>
+                <input type="radio" name="topic" value={value} checked={topic === value} onChange={() => setTopic(value)} className="mt-1 h-4 w-4 shrink-0 accent-brand-700" />
+                <span className="min-w-0"><span className="block text-sm font-bold text-slate-900">{title}</span><span className="mt-1 block text-xs leading-5 text-slate-500">{description}</span></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <div className="space-y-2">
           <label htmlFor="enquiry-message" className="cc-form-label">
             Message
