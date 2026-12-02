@@ -46,17 +46,22 @@ function extractOutputText(payload: any): string {
 
 function productSearchTerm(message: string): string {
   const category = message.match(/\b(laptops?|notebooks?|desktops?|computers?|printers?|phones?|tablets?|monitors?|keyboards?|mice|mouse|accessories)\b/i)?.[0]?.toLowerCase();
-  if (category) {
-    if (category.startsWith("laptop") || category.startsWith("notebook")) return "laptop";
-    if (category.startsWith("desktop") || category.startsWith("computer")) return "computer";
-    if (category.startsWith("printer")) return "printer";
-    if (category.startsWith("phone")) return "phone";
-    if (category.startsWith("tablet")) return "tablet";
-    if (category.startsWith("monitor")) return "monitor";
-    if (category.startsWith("keyboard")) return "keyboard";
-    if (category === "mice" || category === "mouse") return "mouse";
-    return "accessories";
-  }
+  const normalizedCategory = category
+    ? category.startsWith("laptop") || category.startsWith("notebook") ? "laptop"
+      : category.startsWith("desktop") || category.startsWith("computer") ? "computer"
+      : category.startsWith("printer") ? "printer"
+      : category.startsWith("phone") ? "phone"
+      : category.startsWith("tablet") ? "tablet"
+      : category.startsWith("monitor") ? "monitor"
+      : category.startsWith("keyboard") ? "keyboard"
+      : category === "mice" || category === "mouse" ? "mouse"
+      : "accessories"
+    : "";
+
+  const technicalTerms = message.toLowerCase().match(/\b(?:hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother|intel|amd|ryzen|core|i[3579]|[0-9]{1,2}gb|[0-9]{3,4}gb|ssd|hdd|nvme|touchscreen|gaming|convertible|2-in-1|oled|ips|fullhd|4k|wifi|ethernet|bluetooth|laser|inkjet)\b/g) ?? [];
+  const uniqueTerms = [...new Set([normalizedCategory, ...technicalTerms].filter(Boolean))];
+  if (uniqueTerms.length) return uniqueTerms.join(" ");
+
   return message
     .replace(/\b(do you have|have you got|show me|find me|looking for|recommend|suggest|please|what is the price of|how much is|how much does|price|cost|available|availability|in stock|tell me about|information about|details about|can i get|i need|i want|my budget is|budget|between|range|around|under|below|maximum|up to|mwk|mk|million|thousand|for|with|and|or|your|you|do|is|are|does|it|this|that|a|an|the)\b/gi, " ")
     .replace(/\b\d+(?:[,.]\d+)?\s*(?:million|m|thousand|k|mwk|mk)?\b/gi, " ")
@@ -255,7 +260,7 @@ export async function POST(request: NextRequest) {
   const currentPageProduct = currentProduct
     ? {
         name: currentProduct.name,
-        price_mwk: currentProduct.sale_price ?? currentProduct.base_price,
+        price_mwk: currentProduct.display_price,
         inventory_status: currentProduct.inventory_status,
         warranty: currentProduct.warranty_text,
         description: currentProduct.description,
@@ -269,10 +274,18 @@ export async function POST(request: NextRequest) {
     paymentMethods.bank_transfer ? "Bank transfer" : null,
     paymentMethods.mobile_money ? "Mobile money (Airtel Money and TNM Mpamba)" : null,
   ].filter((method): method is string => Boolean(method));
+  const hasPaymentSettings = [
+    paymentMethods.pay_at_shop,
+    paymentMethods.bank_transfer,
+    paymentMethods.mobile_money,
+  ].some((value) => typeof value === "boolean");
+  const paymentMethodsForAssistant = hasPaymentSettings
+    ? enabledPaymentMethods
+    : ["Pay at the shop", "Bank transfer", "Mobile money"];
 
   const customerServiceKnowledge = {
     payments: {
-      enabled_methods: enabledPaymentMethods,
+      enabled_methods: paymentMethodsForAssistant,
       instruction: "The payment options shown at checkout are authoritative for each order. Never provide bank account or wallet numbers in chat. Never request a PIN, OTP, card security code or password.",
     },
     returns_and_refunds: {
