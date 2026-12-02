@@ -53,13 +53,13 @@ function renderAssistantContent(content: string): ReactNode {
     if (match.index > cursor) nodes.push(content.slice(cursor, match.index));
     const label = match[1];
     const href = match[2];
-    if (href.startsWith("/") && !href.startsWith("//")) {
+    if (href && href.startsWith("/") && !href.startsWith("//")) {
       nodes.push(
         <Link key={key++} href={href} className="font-semibold text-brand-800 underline underline-offset-2 hover:text-brand-950">
           {label}
         </Link>,
       );
-    } else if (href.startsWith("https://")) {
+    } else if (href && href.startsWith("https://")) {
       nodes.push(
         <a key={key++} href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-800 underline underline-offset-2 hover:text-brand-950">
           {label}
