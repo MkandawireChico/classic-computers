@@ -300,7 +300,7 @@ async function handleChatbotPost(request: NextRequest) {
     const query = productSearchTerm(productSearchContext);
     const hasBudget = budgetRange.minPrice !== undefined || budgetRange.maxPrice !== undefined;
     const isLaptopSearch = /\b(laptops?|notebooks?)\b/i.test(productSearchContext);
-    const lowestPriceIntent = /cheapest|lowest[- ]priced|lowest price|least expensive|most affordable|budget[- ]friendly/i.test(productSearchContext);
+    const lowestPriceIntent = /\b(cheapest|lowest|least expensive|most affordable|budget[- ]friendly)\b/i.test(productSearchContext);
     const sort = hasBudget || lowestPriceIntent ? "price_asc" : "featured";
     const showMoreIntent = /\b(show|see|list|give)\s+(me\s+)?(more|next)\b|\bnext\s+(four|4|results|options)\b/i.test(userText);
     const previousShowMoreRequests = body.messages.slice(0, -1).filter((message) =>
@@ -651,6 +651,7 @@ async function handleChatbotPost(request: NextRequest) {
         price: product.price_mwk,
         inventoryStatus: product.inventory_status,
         condition: product.condition,
+        specifications: product.specifications,
       })),
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
