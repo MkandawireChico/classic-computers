@@ -29,7 +29,7 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
   const needsLegacyReconciliation = order.paymentTransactions.length === 0 && order.payment_status !== "unpaid";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 lg:col-span-4">
       <AdminDetailHeader
         eyebrow="Commerce · Order desk"
         title={`Order ${order.order_number}`}
@@ -48,10 +48,33 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
         hasCourier={Boolean(order.delivery_snapshot?.courier?.provider)}
       />
 
+      <section aria-label="Order summary" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Order total</p>
+          <p className="mt-2 text-xl font-extrabold tabular-nums text-navy-950">{formatMoney(order.total)}</p>
+          <p className="mt-1 text-xs text-slate-500">{order.items.length} product line{order.items.length === 1 ? "" : "s"}</p>
+        </div>
+        <div className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Order status</p>
+          <div className="mt-3"><Badge variant={order.order_status === "completed" ? "success" : order.order_status === "cancelled" ? "danger" : order.order_status === "pending" ? "warning" : "info"}>{order.order_status.replace(/_/g, " ")}</Badge></div>
+          <p className="mt-2 text-xs text-slate-500">Current fulfilment stage</p>
+        </div>
+        <div className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Payment status</p>
+          <div className="mt-3"><Badge variant={order.payment_status === "paid" ? "success" : order.payment_status === "unpaid" ? "warning" : "info"}>{order.payment_status.replace(/_/g, " ")}</Badge></div>
+          <p className="mt-2 text-xs text-slate-500">Verified received: {formatMoney(totalReceived)}</p>
+        </div>
+        <div className="rounded-2xl border border-surface-border bg-white p-4 shadow-sm">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Fulfilment</p>
+          <p className="mt-2 text-xl font-extrabold capitalize text-navy-950">{order.fulfillment_type}</p>
+          <p className="mt-1 text-xs text-slate-500">{order.fulfillment_type === "delivery" ? "Courier or local delivery" : "Customer collection"}</p>
+        </div>
+      </section>
+
       <OrderPhysicalFulfilment orderId={order.id} items={order.items} initial={order.physicalFulfilment} />
 
-      <section aria-label="Order and customer information" className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
+      <section aria-label="Order and customer information" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="space-y-5 lg:col-span-8">
           <Card>
             <CardHeader>
               <CardTitle>Items</CardTitle>
