@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requirePermission } from "@/lib/auth/permissions";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
-import { listAdminOrders } from "@/lib/data/admin/orders";
+import { getAdminOrderOverview, listAdminOrders } from "@/lib/data/admin/orders";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/storefront/pagination";
 import { formatMoney } from "@/lib/format/money";
@@ -38,19 +38,28 @@ export default async function AdminOrdersPage({
   const fulfillmentType = typeof searchParams.fulfillment === "string" ? searchParams.fulfillment : undefined;
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
 
-  const result = await listAdminOrders({ query, status, paymentStatus, fulfillmentType, page, pageSize: 25 });
+  const [result, overview] = await Promise.all([listAdminOrders({ query, status, paymentStatus, fulfillmentType, page, pageSize: 25 }), getAdminOrderOverview()]);
   const ageInDays = (createdAt: string) => Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / 86_400_000));
 
   return (
     <div>
-      <AdminPageHeader eyebrow="Commerce · Order management" title="Orders" description="Review purchases, payment status and fulfilment progress." />
-      <div className="mb-5 flex justify-end">
-        <Link href="/admin/courier" className="inline-flex min-h-10 items-center rounded-lg border border-brand-200 bg-brand-50 px-4 text-sm font-semibold text-brand-800 transition hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-          Courier operations
-        </Link>
-      </div>
+      <AdminPageHeader
+        eyebrow="Commerce · Order management"
+        title="Orders"
+        description="A clear view of customer purchases, payment progress and fulfilment."
+        action={<Link href="/admin/courier" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-semibold text-brand-800 transition hover:border-brand-300 hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Courier operations</Link>}
+      />
+      <section aria-label="Order overview" className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+        <div className="rounded-2xl border border-surface-border border-t-[3px] border-t-navy-800 bg-white p-4 shadow-sm"><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">All orders</p><p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums text-navy-950">{overview.total.toLocaleString("en-MW")}</p><p className="mt-1 text-xs text-slate-500">Orders recorded</p></div>
+        <div className="rounded-2xl border border-surface-border border-t-[3px] border-t-amber-500 bg-white p-4 shadow-sm"><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Awaiting action</p><p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums text-navy-950">{overview.pending.toLocaleString("en-MW")}</p><p className="mt-1 text-xs text-slate-500">Pending confirmation</p></div>
+        <div className="rounded-2xl border border-surface-border border-t-[3px] border-t-blue-500 bg-white p-4 shadow-sm"><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">In progress</p><p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums text-navy-950">{overview.inProgress.toLocaleString("en-MW")}</p><p className="mt-1 text-xs text-slate-500">Being prepared or sent</p></div>
+        <div className="rounded-2xl border border-surface-border border-t-[3px] border-t-rose-500 bg-white p-4 shadow-sm"><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Payment due</p><p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums text-navy-950">{overview.paymentDue.toLocaleString("en-MW")}</p><p className="mt-1 text-xs text-slate-500">Unpaid or partial</p></div>
+        <div className="rounded-2xl border border-surface-border border-t-[3px] border-t-emerald-500 bg-white p-4 shadow-sm"><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Completed</p><p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums text-navy-950">{overview.completed.toLocaleString("en-MW")}</p><p className="mt-1 text-xs text-slate-500">Fulfilled orders</p></div>
+      </section>
 
-      <form className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-surface-border bg-white p-3 shadow-sm sm:p-4" method="get">
+      <form className="mb-5 rounded-2xl border border-surface-border bg-white p-4 shadow-sm sm:p-5" method="get">
+        <div className="mb-4"><h2 className="text-sm font-extrabold text-navy-950">Find an order</h2><p className="mt-1 text-xs text-slate-500">Search by order number or narrow the list by status and fulfilment.</p></div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
         <input
           type="search"
           name="q"
@@ -58,9 +67,9 @@ export default async function AdminOrdersPage({
           maxLength={100}
           defaultValue={query}
           placeholder="Search order number…"
-          className="min-h-11 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         />
-        <select name="status" aria-label="Filter orders by fulfilment status" defaultValue={status ?? ""} className="min-h-10 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+        <select name="status" aria-label="Filter orders by fulfilment status" defaultValue={status ?? ""} className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="">All statuses</option>
           {["pending", "confirmed", "processing", "ready_for_pickup", "out_for_delivery", "completed", "cancelled", "refunded"].map((s) => (
             <option key={s} value={s}>
@@ -68,7 +77,7 @@ export default async function AdminOrdersPage({
             </option>
           ))}
         </select>
-        <select name="payment" aria-label="Filter orders by payment status" defaultValue={paymentStatus ?? ""} className="min-h-11 rounded-card border border-surface-border bg-white px-3 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+        <select name="payment" aria-label="Filter orders by payment status" defaultValue={paymentStatus ?? ""} className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 text-sm text-navy-950 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="">All payment statuses</option>
           {["unpaid", "paid", "partial", "partially_refunded", "refunded"].map((s) => (
             <option key={s} value={s}>
@@ -76,17 +85,20 @@ export default async function AdminOrdersPage({
             </option>
           ))}
         </select>
-        <select name="fulfillment" aria-label="Filter orders by fulfilment method" defaultValue={fulfillmentType ?? ""} className="rounded-card border border-surface-border px-3 py-1.5 text-sm">
+        <select name="fulfillment" aria-label="Filter orders by fulfilment method" defaultValue={fulfillmentType ?? ""} className="min-h-11 w-full rounded-xl border border-surface-border bg-white px-3 py-2 text-sm text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <option value="">Pickup + delivery</option>
           <option value="pickup">Pickup</option>
           <option value="delivery">Delivery</option>
         </select>
-        <button type="submit" className="min-h-10 rounded-card bg-brand-700 px-4 text-sm font-semibold text-white transition hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+        <div className="flex items-center gap-2 sm:col-span-2 xl:col-span-1">
+        <button type="submit" className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Apply filters
         </button>
-        <Link href="/admin/orders" className="inline-flex min-h-10 items-center rounded-card px-3 text-sm font-semibold text-slate-600 transition hover:bg-surface-muted hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+        <Link href="/admin/orders" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-surface-border px-4 text-sm font-semibold text-slate-600 transition hover:bg-surface-muted hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           Clear
         </Link>
+        </div>
+        </div>
       </form>
 
       <div className="space-y-3 md:hidden">
