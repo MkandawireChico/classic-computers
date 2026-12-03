@@ -25,6 +25,30 @@ export interface AdminOrderFilters {
   pageSize?: number;
 }
 
+
+export async function getAdminOrderOverview() {
+  const supabase = createClient();
+  const [all, pending, inProgress, paymentDue, completed] = await Promise.all([
+    supabase.from("orders").select("id", { count: "exact", head: true }),
+    supabase.from("orders").select("id", { count: "exact", head: true }).eq("order_status", "pending"),
+    supabase.from("orders").select("id", { count: "exact", head: true }).in("order_status", ["confirmed", "processing", "ready_for_pickup", "out_for_delivery"]),
+    supabase.from("orders").select("id", { count: "exact", head: true }).in("payment_status", ["unpaid", "partial"]),
+    supabase.from("orders").select("id", { count: "exact", head: true }).eq("order_status", "completed"),
+  ]);
+  const failed = [all, pending, inProgress, paymentDue, completed].find((result) => result.error);
+  if (failed?.error) {
+    console.error("getAdminOrderOverview failed:", failed.error.message);
+    throw new Error("Could not load the order overview. Please refresh and try again.");
+  }
+  return {
+    total: all.count ?? 0,
+    pending: pending.count ?? 0,
+    inProgress: inProgress.count ?? 0,
+    paymentDue: paymentDue.count ?? 0,
+    completed: completed.count ?? 0,
+  };
+}
+
 export async function listAdminOrders(filters: AdminOrderFilters) {
   const supabase = createClient();
   const requestedPage = filters.page ?? 1;
