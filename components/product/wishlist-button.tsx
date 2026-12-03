@@ -61,7 +61,7 @@ export function WishlistButton({
 
   return (
     <div className="space-y-2">
-      <Button variant="outline" className="min-h-11" onClick={handleClick} isLoading={isPending} disabled={isPending}>
+      <Button variant="outline" className="min-h-11 w-full sm:w-auto" onClick={handleClick} isLoading={isPending} disabled={isPending}>
         {inWishlist ? "Remove from wishlist" : "Wishlist"}
       </Button>
       {error ? <Alert variant="danger">{error}</Alert> : null}
