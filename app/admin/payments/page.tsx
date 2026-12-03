@@ -32,7 +32,8 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
   const verifiedPayments = result.items.reduce((sum, order) => sum + order.payments, 0);
   const refunds = result.items.reduce((sum, order) => sum + order.refunds, 0);
   const unresolved = result.items.filter((order) => order.needs_reconciliation).length;
-  const missingReferences = result.items.reduce((count, order) => count + order.transactions.filter((transaction) => needsProviderReference(transaction.provider, transaction.provider_reference)).length, 0);\n  const exceptions = unresolved + missingReferences;
+  const missingReferences = result.items.reduce((count, order) => count + order.transactions.filter((transaction) => needsProviderReference(transaction.provider, transaction.provider_reference)).length, 0);
+  const exceptions = unresolved + missingReferences;
   const outstanding = result.items.reduce((sum, order) => sum + (order.outstanding ?? 0), 0);
   const start = result.total === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
   const end = Math.min(result.page * result.pageSize, result.total);
