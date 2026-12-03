@@ -21,7 +21,11 @@ export function PaymentTransactionForm({
 }) {
   const router = useRouter();
   const [transactionType, setTransactionType] = useState<"payment" | "refund">("payment");
-  const [provider, setProvider] = useState(paymentMethod.replace(/_/g, " "));
+  const providerOptions = ["TNM Mpamba", "Airtel Money", "Standard Bank", "National Bank of Malawi", "FDH Bank", "Cash at shop", "Bank transfer"];
+  const initialProvider = paymentMethod === "pay_at_shop" ? "Cash at shop" : paymentMethod === "bank_transfer" ? "Bank transfer" : "";
+  const [providerChoice, setProviderChoice] = useState(initialProvider || "Other");
+  const [otherProvider, setOtherProvider] = useState("");
+  const provider = providerChoice === "Other" ? otherProvider : providerChoice;
   const [amount, setAmount] = useState("");
   const [reference, setReference] = useState("");
   const [verified, setVerified] = useState(false);
@@ -132,18 +136,22 @@ export function PaymentTransactionForm({
           </select>
         </label>
         <label className="block text-xs font-semibold text-slate-700">
-          Provider
-          <input
-            id="order-transaction-provider"
-            disabled={pending || confirmTransaction}
-            required
-            maxLength={80}
-            value={provider}
-            onChange={(event) => setProvider(event.target.value)}
-            placeholder="e.g. Standard Bank, TNM Mpamba"
-            className="cc-form-control mt-1"
-          />
+          Payment provider
+          <select id="order-transaction-provider" disabled={pending || confirmTransaction} required value={providerChoice}
+            onChange={(event) => { setProviderChoice(event.target.value); setError(null); }}
+            className="cc-form-control mt-1">
+            {providerOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+            <option value="Other">Other provider</option>
+          </select>
         </label>
+        {providerChoice === "Other" ? (
+          <label className="block text-xs font-semibold text-slate-700">
+            Specify provider
+            <input id="order-transaction-provider-other" disabled={pending || confirmTransaction} required maxLength={80}
+              value={otherProvider} onChange={(event) => setOtherProvider(event.target.value)}
+              placeholder="Enter provider name" className="cc-form-control mt-1" />
+          </label>
+        ) : null}
         <label className="block text-xs font-semibold text-slate-700">
           Amount ({currency})
           <input
