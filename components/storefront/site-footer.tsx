@@ -56,20 +56,20 @@ export async function SiteFooter() {
     : null;
 
   return (
-    <footer className="bg-[#10243a] text-slate-300">
+    <footer className="bg-[#0756b9] text-blue-50">
       <div className="section-shell grid gap-8 py-9 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.35fr_repeat(3,minmax(0,1fr))] lg:gap-8 lg:py-11">
         <section className="min-w-0 sm:col-span-2 lg:col-span-1">
           <Link href="/" aria-label="Classic Computers home" className="inline-flex items-center text-lg font-extrabold tracking-tight text-white">
-            Classic <span className="ml-1.5 text-cyan-300">Computers</span>
+            Classic <span className="ml-1.5 text-blue-100">Computers</span>
           </Link>
-          <p className="mt-3 max-w-xs text-sm leading-6 text-slate-300">
+          <p className="mt-3 max-w-xs text-sm leading-6 text-blue-50">
             Computers, ICT equipment and practical technology support in Blantyre.
           </p>
           <div className="mt-4 space-y-2 text-sm">
             {businessInfo?.address ? (
               <p className="max-w-xs leading-5 text-slate-300">
                 {businessInfo.address}
-                {directionsUrl ? <> · <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-300 hover:text-white">Directions</a></> : null}
+                {directionsUrl ? <> · <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-blue-100">Directions</a></> : null}
               </p>
             ) : null}
             {contactPhones.map((phone) => (
@@ -90,7 +90,7 @@ export async function SiteFooter() {
             <ul className="mt-3 space-y-1">
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="inline-flex min-h-8 items-center text-sm leading-5 text-slate-300 transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+                  <Link href={link.href} className="inline-flex min-h-8 items-center text-sm leading-5 text-slate-300 transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-100">
                     {link.label}
                   </Link>
                 </li>
@@ -100,8 +100,8 @@ export async function SiteFooter() {
         ))}
       </div>
 
-      <div className="border-t border-white/10 bg-[#0b1b2d]">
-        <div className="section-shell flex flex-col gap-3 py-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-white/20 bg-[#06489a]">
+        <div className="section-shell flex flex-col gap-3 py-4 text-xs text-blue-100 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Classic Computers LLC · Blantyre, Malawi</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {acceptedPaymentMethods.length > 0 ? (
