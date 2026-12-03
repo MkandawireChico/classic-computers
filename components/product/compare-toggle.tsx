@@ -27,6 +27,7 @@ export function CompareToggle({ productId, isComparing = false, compact = false 
         return;
       }
       setSelected(result.ids.includes(productId));
+      window.dispatchEvent(new Event("cc:compare-updated"));
       router.refresh();
     } catch {
       setMessage("Unable to update your comparison. Please try again.");
@@ -53,7 +54,7 @@ export function CompareToggle({ productId, isComparing = false, compact = false 
             : "border-surface-border bg-surface/90 text-gray-600 hover:bg-surface"
         }`}
       >
-        {isPending ? "Saving…" : selected ? "Comparing" : "Compare"}
+        {isPending ? "Saving…" : selected ? "Added ✓" : "Compare"}
       </button>
       {message ? <span role="alert" aria-live="assertive" className="max-w-48 text-[11px] leading-4 text-red-700">{message}</span> : null}
     </div>
