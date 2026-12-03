@@ -41,10 +41,6 @@ export async function listAdminPaymentRegister(filters: PaymentRegisterFilters):
   const supabase = createClient();
   const requestedPage = filters.page ?? 1;
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 100_000) : 1;
-  const pageSize = filters.pageSize ?? 25;
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize - 1;
-
   const requestedPageSize = filters.pageSize ?? 25;
   const pageSize = Number.isSafeInteger(requestedPageSize) && requestedPageSize > 0
     ? Math.min(requestedPageSize, 100)
