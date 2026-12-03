@@ -88,7 +88,7 @@ export async function listAdminPaymentRegister(filters: PaymentRegisterFilters):
   for (const transaction of transactionResult.data ?? []) {
     const entry: PaymentRegisterTransaction = {
       id: transaction.id,
-      transaction_type: transaction.transaction_type,
+      transaction_type: transaction.transaction_type as "payment" | "refund",
       provider: transaction.provider,
       amount: Number(transaction.amount),
       currency: transaction.currency,
