@@ -650,7 +650,6 @@ async function handleChatbotPost(request: NextRequest) {
         price: product.price_mwk,
         inventoryStatus: product.inventory_status,
         condition: product.condition,
-        specifications: product.specifications,
       })),
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
