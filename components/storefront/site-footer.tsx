@@ -69,7 +69,7 @@ export async function SiteFooter() {
             {businessInfo?.address ? (
               <p className="max-w-xs leading-5 text-slate-300">
                 {businessInfo.address}
-                {directionsUrl ? <> · <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-blue-100">Directions</a></> : null}
+                {directionsUrl ? <> · <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-blue-100">Directions ↗</a></> : null}
               </p>
             ) : null}
             {contactPhones.map((phone) => (
