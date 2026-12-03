@@ -1,6 +1,34 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 
+export interface PaymentRegisterTransaction {
+  id: string;
+  transaction_type: "payment" | "refund";
+  provider: string;
+  amount: number;
+  currency: string;
+  provider_reference: string | null;
+  created_at: string;
+}
+
+export interface PaymentRegisterOrder {
+  id: string;
+  order_number: string;
+  created_at: string;
+  order_status: string;
+  payment_status: string;
+  payment_method: string;
+  total: number;
+  currency: string;
+  customer_name: string;
+  transactions: PaymentRegisterTransaction[];
+  payments: number;
+  refunds: number;
+  net_received: number;
+  outstanding: number | null;
+  needs_reconciliation: boolean;
+}
+
 export interface PaymentRegisterFilters {
   query?: string;
   paymentStatus?: string;
@@ -9,7 +37,7 @@ export interface PaymentRegisterFilters {
   pageSize?: number;
 }
 
-export async function listAdminPaymentRegister(filters: PaymentRegisterFilters) {
+export async function listAdminPaymentRegister(filters: PaymentRegisterFilters): Promise<{ items: PaymentRegisterOrder[]; total: number; page: number; pageSize: number }> {
   const supabase = createClient();
   const requestedPage = filters.page ?? 1;
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 100_000) : 1;
