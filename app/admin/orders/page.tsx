@@ -40,6 +40,8 @@ export default async function AdminOrdersPage({
 
   const [result, overview] = await Promise.all([listAdminOrders({ query, status, paymentStatus, fulfillmentType, page, pageSize: 25 }), getAdminOrderOverview()]);
   const ageInDays = (createdAt: string) => Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / 86_400_000));
+  const firstResult = result.total === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
+  const lastResult = Math.min(result.page * result.pageSize, result.total);
 
   return (
     <div>
@@ -101,6 +103,11 @@ export default async function AdminOrdersPage({
         </div>
       </form>
 
+      <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm font-semibold text-navy-950">Order register</p>
+        <p className="text-xs tabular-nums text-slate-500">Showing {firstResult.toLocaleString("en-MW")}–{lastResult.toLocaleString("en-MW")} of {result.total.toLocaleString("en-MW")} orders</p>
+      </div>
+
       <div className="space-y-3 md:hidden">
         {result.items.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">No orders match these filters.</div>
@@ -128,12 +135,15 @@ export default async function AdminOrdersPage({
                     : "No balance due"}
               </p>
             </div>
+            <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-bold text-brand-700">
+              <span>Open order record</span><span aria-hidden="true">→</span>
+            </div>
           </Link>
         ))}
       </div>
 
       <div className="hidden overflow-x-auto rounded-2xl border border-surface-border bg-white shadow-sm md:block">
-        <table aria-label="Orders and payment status" className="w-full min-w-[820px] text-sm">
+        <table aria-label="Orders and payment status" className="w-full min-w-[900px] text-sm">
           <thead className="bg-surface-muted text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
               <th scope="col" className="p-3">Order</th>
@@ -142,19 +152,20 @@ export default async function AdminOrdersPage({
               <th scope="col" className="p-3">Status</th>
               <th scope="col" className="p-3">Payment</th>
               <th scope="col" className="p-3">Balance</th>
-              <th scope="col" className="p-3">Fulfillment</th>
+              <th scope="col" className="p-3">Fulfilment</th>
+              <th scope="col" className="p-3 text-right">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-border">
             {result.items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-slate-500">
+                <td colSpan={8} className="p-6 text-center text-slate-500">
                   No orders found.
                 </td>
               </tr>
             ) : (
               result.items.map((o) => (
-                <tr key={o.id} className="hover:bg-surface-muted">
+                <tr key={o.id} className="transition-colors hover:bg-blue-50/40">
                   <td className="p-3">
                     <Link href={`/admin/orders/${o.id}`} className="rounded-sm font-semibold text-brand-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                       {o.order_number}
@@ -174,6 +185,7 @@ export default async function AdminOrdersPage({
                     {o.outstanding_balance === null ? "Review legacy record" : o.outstanding_balance > 0 ? formatMoney(o.outstanding_balance) : "Settled"}
                   </td>
                   <td className="p-3 text-slate-600 capitalize">{o.fulfillment_type}</td>
+                  <td className="p-3 text-right"><Link href={`/admin/orders/${o.id}`} className="inline-flex min-h-9 items-center rounded-lg border border-brand-200 px-3 text-xs font-bold text-brand-800 transition hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">View order <span className="ml-2" aria-hidden="true">→</span></Link></td>
                 </tr>
               ))
             )}
