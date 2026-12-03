@@ -29,9 +29,10 @@ export default async function AdminProductsPage({
   const categoryId = typeof searchParams.category === "string" ? searchParams.category : undefined;
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
 
-  const [result, categories] = await Promise.all([
+  const [result, categories, permissions] = await Promise.all([
     listAdminProducts({ query, status, categoryId, page, pageSize: 25 }),
     getCategories(),
+    getMyPermissions(),
   ]);
 
   return (
@@ -144,6 +145,9 @@ export default async function AdminProductsPage({
                     >
                       Edit
                     </Link>
+                    {permissions.has("products.delete") ? (
+                      <DeleteProductButton productId={p.id} productName={p.name} compact />
+                    ) : null}
                   </td>
                 </tr>
               ))
