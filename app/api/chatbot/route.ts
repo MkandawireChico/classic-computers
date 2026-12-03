@@ -149,19 +149,19 @@ function buildCustomerProfile(messages: Array<{ role: "user" | "assistant"; cont
   const userText = messages.filter((message) => message.role === "user").slice(-8).map((message) => message.content).join(" ").toLowerCase();
   const assistantText = messages.filter((message) => message.role === "assistant").slice(-8).map((message) => message.content).join("\n");
   const useCases = [
-    ["study", /\\b(student|school|study|university|college|research|assignments)\\b/],
-    ["office and business", /\\b(office|business|accounting|admin|work|teaching)\\b/],
-    ["programming", /\\b(programming|coding|developer|software development)\\b/],
-    ["gaming", /\\b(gaming|games|game development)\\b/],
-    ["design and creative work", /\\b(graphic design|video editing|photo editing|3d design|cad|creative work)\\b/],
-    ["general everyday use", /\\b(browsing|internet|streaming|emails?|everyday use|basic use)\\b/],
+    ["study", /\b(student|school|study|university|college|research|assignments)\b/],
+    ["office and business", /\b(office|business|accounting|admin|work|teaching)\b/],
+    ["programming", /\b(programming|coding|developer|software development)\b/],
+    ["gaming", /\b(gaming|games|game development)\b/],
+    ["design and creative work", /\b(graphic design|video editing|photo editing|3d design|cad|creative work)\b/],
+    ["general everyday use", /\b(browsing|internet|streaming|emails?|everyday use|basic use)\b/],
   ].filter(([, pattern]) => (pattern as RegExp).test(userText)).map(([label]) => label);
-  const brands = [...new Set((userText.match(/\\b(hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother)\\b/g) ?? []).map((brand) => brand.toUpperCase()))];
+  const brands = [...new Set((userText.match(/\b(hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother)\b/g) ?? []).map((brand) => brand.toUpperCase()))];
   const specifications = [...new Set([
-    ...(userText.match(/\\b(?:[0-9]{1,2}\\s?gb\\s?(?:ram|memory)?|[0-9]{1,2}\\s?tb|i[3579]|ryzen\\s?[3579]|ssd|nvme|touchscreen|dedicated graphics|backlit keyboard|full hd|4k|oled|ips)\\b/g) ?? []),
+    ...(userText.match(/\b(?:[0-9]{1,2}\s?gb\s?(?:ram|memory)?|[0-9]{1,2}\s?tb|i[3579]|ryzen\s?[3579]|ssd|nvme|touchscreen|dedicated graphics|backlit keyboard|full hd|4k|oled|ips)\b/g) ?? []),
   ])];
-  const deviceCategory = userText.match(/\\b(laptops?|notebooks?|desktops?|printers?|phones?|tablets?|monitors?|keyboards?|mice|mouse|accessories)\\b/)?.[0] ?? null;
-  const discussedProducts = [...assistantText.matchAll(/\\[([^\\]]+)\\]\\(\\/product\\/([^\\s)]+)\\)/g)]
+  const deviceCategory = userText.match(/\b(laptops?|notebooks?|desktops?|printers?|phones?|tablets?|monitors?|keyboards?|mice|mouse|accessories)\b/)?.[0] ?? null;
+  const discussedProducts = [...assistantText.matchAll(/\[([^\]]+)\]\(\/product\/([^\s)]+)\)/g)]
     .map((match) => ({ name: match[1].slice(0, 100), slug: match[2] }))
     .filter((item, index, all) => all.findIndex((candidate) => candidate.slug === item.slug) === index)
     .slice(-6);
