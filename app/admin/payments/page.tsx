@@ -10,7 +10,7 @@ const first = (value: string | string[] | undefined) => typeof value === "string
 const paymentTone: Record<string, "neutral" | "success" | "warning" | "danger" | "info"> = {
   unpaid: "warning", partial: "info", paid: "success", partially_refunded: "info", refunded: "neutral",
 };
-const orderTone: Record<string, "neutral" | "success" | "warning" | "danger" | "info"> = {
+const needsProviderReference = (provider: string, reference: string | null) => {\n  const name = provider.trim().toLowerCase();\n  const electronicProvider = name.includes("tnm") || name.includes("airtel") || name.includes("bank");\n  return electronicProvider && !reference?.trim();\n};\nconst orderTone: Record<string, "neutral" | "success" | "warning" | "danger" | "info"> = {
   pending: "warning", confirmed: "info", processing: "info", ready_for_pickup: "info",
   out_for_delivery: "info", completed: "success", cancelled: "danger", refunded: "neutral",
 };
@@ -26,7 +26,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
 
   const verifiedPayments = result.items.reduce((sum, order) => sum + order.payments, 0);
   const refunds = result.items.reduce((sum, order) => sum + order.refunds, 0);
-  const unresolved = result.items.filter((order) => order.needs_reconciliation).length;
+  const unresolved = result.items.filter((order) => order.needs_reconciliation).length;\n  const missingReferences = result.items.reduce((count, order) => count + order.transactions.filter((transaction) => needsProviderReference(transaction.provider, transaction.provider_reference)).length, 0);\n  const exceptions = unresolved + missingReferences;
   const outstanding = result.items.reduce((sum, order) => sum + (order.outstanding ?? 0), 0);
   const start = result.total === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
   const end = Math.min(result.page * result.pageSize, result.total);
@@ -66,7 +66,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
 
       <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-4 text-sm leading-6 text-blue-950">
         <p className="font-bold">How reconciliation works</p>
-        <p className="mt-1">Only staff-verified entries count as received funds. Customer-submitted references do not count as confirmed payments. Open an order to verify a provider transaction, record a payment or issue a documented refund.</p>
+        <p className="mt-1">Only staff-verified entries count as received funds. Customer-submitted references do not count as confirmed payments. Exceptions flag historical payment statuses without ledger entries and electronic-provider transactions missing a reference. Cash-at-shop entries are not flagged for missing references. Open an order to review and correct a record.</p>
       </div>
 
       <form method="get" className="grid gap-3 rounded-2xl border border-surface-border bg-white p-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -133,8 +133,8 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
                     <td className="p-3 font-semibold tabular-nums text-emerald-700">{formatMoney(order.net_received)}</td>
                     <td className="p-3 font-semibold tabular-nums text-rose-700">{formatMoney(order.refunds)}</td>
                     <td className="p-3 font-semibold tabular-nums">{order.outstanding === null ? <span className="text-amber-800">Review required</span> : formatMoney(order.outstanding)}</td>
-                    <td className="p-3"><div className="min-w-[190px] space-y-1.5">{order.transactions.length === 0 ? <span className="text-xs text-slate-400">No ledger entries</span> : <><p className="text-[11px] font-semibold text-slate-500">{order.transactions.length} recorded {order.transactions.length === 1 ? "entry" : "entries"}</p>{order.transactions.slice(0, 2).map((transaction) => <div key={transaction.id} className="text-xs"><p className="font-semibold capitalize text-slate-700">{transaction.transaction_type} · {transaction.provider} · {formatMoney(transaction.amount)}</p><p className="max-w-[220px] truncate text-[11px] text-slate-500" title={transaction.provider_reference ?? undefined}>{transaction.provider_reference ? `Ref: ${transaction.provider_reference}` : "No reference"}</p></div>)}</>}</div></td>
-                    <td className="p-3"><Badge variant={paymentTone[order.payment_status] ?? "neutral"}>{order.payment_status.replace(/_/g, " ")}</Badge>{order.needs_reconciliation ? <p className="mt-1 text-[11px] font-semibold text-amber-800">Legacy record</p> : null}</td>
+                    <td className="p-3"><div className="min-w-[190px] space-y-1.5">{order.transactions.length === 0 ? <span className="text-xs text-slate-400">No ledger entries</span> : <><p className="text-[11px] font-semibold text-slate-500">{order.transactions.length} recorded {order.transactions.length === 1 ? "entry" : "entries"}</p>{order.transactions.slice(0, 2).map((transaction) => <div key={transaction.id} className="text-xs"><p className="font-semibold capitalize text-slate-700">{transaction.transaction_type} · {transaction.provider} · {formatMoney(transaction.amount)}</p><p className="max-w-[220px] truncate text-[11px] text-slate-500" title={transaction.provider_reference ?? undefined}>{transaction.provider_reference ? `Ref: ${transaction.provider_reference}` : "No reference"}</p>{needsProviderReference(transaction.provider, transaction.provider_reference) ? <p className="mt-0.5 text-[11px] font-semibold text-amber-800">Review: missing provider reference</p> : null}</div>)}</>}</div></td>
+                    <td className="p-3"><Badge variant={paymentTone[order.payment_status] ?? "neutral"}>{order.payment_status.replace(/_/g, " ")}</Badge>{order.needs_reconciliation ? <p className="mt-1 text-[11px] font-semibold text-amber-800">Legacy record</p> : null}{order.transactions.some((transaction) => needsProviderReference(transaction.provider, transaction.provider_reference)) ? <p className="mt-1 text-[11px] font-semibold text-amber-800">Missing reference</p> : null}</td>
                     <td className="p-3 text-right"><Link href={`/admin/orders/${order.id}`} className="inline-flex min-h-9 items-center rounded-lg border border-surface-border px-3 text-xs font-bold text-brand-700 hover:bg-brand-50">Review</Link></td>
                   </tr>)}
                 </tbody>
