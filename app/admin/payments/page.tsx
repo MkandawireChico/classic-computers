@@ -10,7 +10,12 @@ const first = (value: string | string[] | undefined) => typeof value === "string
 const paymentTone: Record<string, "neutral" | "success" | "warning" | "danger" | "info"> = {
   unpaid: "warning", partial: "info", paid: "success", partially_refunded: "info", refunded: "neutral",
 };
-const needsProviderReference = (provider: string, reference: string | null) => {\n  const name = provider.trim().toLowerCase();\n  const electronicProvider = name.includes("tnm") || name.includes("airtel") || name.includes("bank");\n  return electronicProvider && !reference?.trim();\n};\nconst orderTone: Record<string, "neutral" | "success" | "warning" | "danger" | "info"> = {
+const needsProviderReference = (provider: string, reference: string | null) => {
+  const name = provider.trim().toLowerCase();
+  const electronicProvider = name.includes("tnm") || name.includes("airtel") || name.includes("bank");
+  return electronicProvider && !reference?.trim();
+};
+const orderTone: Record<string, "neutral" | "success" | "warning" | "danger" | "info"> = {
   pending: "warning", confirmed: "info", processing: "info", ready_for_pickup: "info",
   out_for_delivery: "info", completed: "success", cancelled: "danger", refunded: "neutral",
 };
