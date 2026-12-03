@@ -125,7 +125,7 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
     const content = value.trim();
     if (!content || isSending) return;
 
-    const nextMessages = [...messages, { role: "user" as const, content }].slice(-10);
+    const nextMessages = [...messages, { role: "user" as const, content }].slice(-20);
     setMessages(nextMessages);
     setDraft("");
     setError(null);
@@ -155,7 +155,7 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
         role: "assistant",
         content: typeof data.message === "string" ? data.message : "I could not prepare a response. Please contact our team for help.",
       };
-      setMessages((current) => [...current, assistantMessage].slice(-12));
+      setMessages((current) => [...current, assistantMessage].slice(-20));
     } catch {
       setError("We could not reach chat support. Please try again or contact our team.");
     } finally {
