@@ -46,6 +46,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { href: "/admin/supplier-documents", label: "Supplier Documents", permission: "suppliers.documents.read" },
       { href: "/admin/supplier-lifecycle", label: "Supplier Lifecycle", permission: "suppliers.compliance.read" },
       { href: "/admin/orders", label: "Orders", permission: "orders.read" },
+      { href: "/admin/payments", label: "Payments & Reconciliation", permission: "orders.read" },
       { href: "/admin/documents", label: "Quotations & Invoices", permission: "documents.read", anyPermissions: ["orders.read", "repairs.read", "rentals.read"] },
       { href: "/admin/discounts", label: "Discounts", permission: "settings.write" },
       { href: "/admin/customers", label: "Customers", permission: "customers.read" },
