@@ -302,9 +302,11 @@ async function handleChatbotPost(request: NextRequest) {
     const isLaptopSearch = /\b(laptops?|notebooks?)\b/i.test(productSearchContext);
     const lowestPriceIntent = /\b(cheapest|lowest|least expensive|most affordable|budget[- ]friendly)\b/i.test(productSearchContext);
     const sort = hasBudget || lowestPriceIntent ? "price_asc" : "featured";
-    const showMoreIntent = /\b(show|see|list|give)\s+(me\s+)?(more|next)\b|\bnext\s+(four|4|results|options)\b/i.test(userText);
+    const showMoreIntent = /\b(more|next)\b/i.test(userText.trim()) ||
+      /\b(show|see|list|give)\s+(me\s+)?(more|next)\b|\bnext\s+(four|4|results|options)\b/i.test(userText);
     const previousShowMoreRequests = body.messages.slice(0, -1).filter((message) =>
-      message.role === "user" && /\b(show|see|list|give)\s+(me\s+)?(more|next)\b|\bnext\s+(four|4|results|options)\b/i.test(message.content),
+      message.role === "user" && (/^\s*(more|next)\s*[.!?]*\s*$/i.test(message.content) ||
+        /\b(show|see|list|give)\s+(me\s+)?(more|next)\b|\bnext\s+(four|4|results|options)\b/i.test(message.content)),
     ).length;
     productResultOffset = showMoreIntent ? (previousShowMoreRequests + 1) * 4 : 0;
 
@@ -372,9 +374,9 @@ async function handleChatbotPost(request: NextRequest) {
         (budgetRange.maxPrice === undefined || product.display_price <= budgetRange.maxPrice),
       );
 
-      // Keep category filtering intact. If no item fits, show the closest
-      // products from the same category instead of unrelated catalogue items.
-      if (withinBudget.length > 0) matchingProducts = withinBudget;
+      // Never present over-budget products as matching a customer's budget.
+      // An empty result is meaningful and should be explained honestly.
+      matchingProducts = withinBudget;
     }
 
     const rankedProducts = rankProductsForUseCase(
