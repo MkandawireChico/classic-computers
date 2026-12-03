@@ -422,7 +422,6 @@ async function handleChatbotPost(request: NextRequest) {
       regular_price_mwk: product.regular_price !== product.display_price ? product.regular_price : null,
       inventory_status: product.inventory_status ?? "not_confirmed",
       condition: product.condition,
-        specifications: product.specifications,
       warranty: detail?.warranty_text ?? null,
       description: detail?.description ?? null,
       category: detail?.category?.name ?? null,
