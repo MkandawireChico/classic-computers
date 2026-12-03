@@ -56,7 +56,7 @@ export async function SiteFooter() {
     : null;
 
   return (
-    <footer className="bg-[#0756b9] text-blue-50">
+    <footer className="bg-[#10243a] text-slate-300">
       <div className="section-shell grid gap-8 py-10 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.35fr_repeat(3,minmax(0,1fr))] lg:gap-8 lg:py-12">
         <section className="min-w-0 sm:col-span-2 lg:col-span-1">
           <Link href="/" aria-label="Classic Computers home" className="inline-flex items-center text-lg font-extrabold tracking-tight text-white">
@@ -100,7 +100,7 @@ export async function SiteFooter() {
         ))}
       </div>
 
-      <div className="border-t border-white/25 bg-[#06489a]">
+      <div className="border-t border-white/25 bg-[#0b1b2d]">
         <div className="section-shell flex flex-col gap-3 py-4 text-xs text-blue-100 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Classic Computers LLC · Blantyre, Malawi</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
