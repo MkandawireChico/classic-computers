@@ -6,13 +6,14 @@ import { usePathname } from "next/navigation";
 import type { FormEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
-type ChatMessage = { role: "user" | "assistant"; content: string };
+type ChatMessage = { role: "user" | "assistant"; content: string; products?: SuggestedProduct[] };
 type SuggestedProduct = {
   name: string;
   slug: string;
   price: number;
   inventoryStatus: string;
   condition: string;
+  specifications?: Array<{ name: string; value: string | number; unit?: string | null }>;
 };
 
 const QUICK_PROMPTS = [
@@ -87,7 +88,6 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
       content: "Hello! I’m the Classic Computers assistant. Ask about products, payments, delivery, returns, warranties, rentals, repairs, student deals or orders.",
     },
   ]);
-  const [products, setProducts] = useState<SuggestedProduct[]>([]);
   const [error, setError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -150,10 +150,10 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
         setError(data.error ?? `Chat support is temporarily unavailable (HTTP ${response.status}). Please contact our team.`);
         return;
       }
-      setProducts(data.products ?? []);
       const assistantMessage: ChatMessage = {
         role: "assistant",
         content: typeof data.message === "string" ? data.message : "I could not prepare a response. Please contact our team for help.",
+        products: data.products ?? [],
       };
       setMessages((current) => [...current, assistantMessage].slice(-20));
     } catch {
@@ -173,7 +173,6 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
       role: "assistant",
       content: "Hello! I’m the Classic Computers assistant. Ask about products, payments, delivery, returns, warranties, rentals, repairs, student deals or orders.",
     }]);
-    setProducts([]);
     setError(null);
     setDraft("");
   }
@@ -221,6 +220,29 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
               <div key={index} className={message.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div className={message.role === "user" ? "max-w-[88%] rounded-2xl rounded-br-md bg-brand-700 px-3.5 py-3 text-sm leading-6 text-white shadow-sm" : "max-w-[92%] rounded-2xl rounded-bl-md border border-sky-100 bg-white px-3.5 py-3 text-sm leading-6 text-slate-700 shadow-[0_3px_12px_-8px_rgba(15,55,85,0.2)]"}>
                   <p className={message.role === "user" ? "whitespace-pre-wrap text-white" : "whitespace-pre-wrap text-slate-700"}>{message.role === "assistant" ? renderAssistantContent(message.content, () => setIsOpen(false)) : message.content}</p>
+                  {message.role === "assistant" && message.products?.length ? (
+                    <div className="mt-3 space-y-2 border-t border-slate-100 pt-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">Matching products</p>
+                      {message.products.map((product) => (
+                        <Link key={product.slug} href={"/product/" + product.slug} onClick={() => setIsOpen(false)} className="block rounded-xl border border-slate-200 bg-slate-50 p-3 transition hover:border-brand-300 hover:bg-white">
+                          <span className="block text-sm font-semibold leading-5 text-slate-900">{product.name}</span>
+                          <span className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-brand-800">{formatMoney(product.price)}</span>
+                            <span className="text-[11px] font-medium text-slate-500">{statusLabel(product.inventoryStatus)}</span>
+                          </span>
+                          {product.specifications?.length ? (
+                            <span className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-slate-200 pt-2">
+                              {product.specifications.slice(0, 4).map((spec, specIndex) => (
+                                <span key={specIndex} className="min-w-0 text-[11px] leading-4 text-slate-600">
+                                  <span className="font-semibold text-slate-700">{spec.name}: </span>{spec.value}{spec.unit ? " " + spec.unit : ""}
+                                </span>
+                              ))}
+                            </span>
+                          ) : null}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </div>
             ))}
@@ -250,20 +272,6 @@ export function StorefrontAssistant({ logoUrl }: { logoUrl?: string | null }) {
               </div>
             ) : null}
 
-            {products.length > 0 ? (
-              <div className="space-y-2">
-                <p className="px-1 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">Catalogue matches</p>
-                {products.map((product) => (
-                  <Link key={product.slug} href={"/product/" + product.slug} onClick={() => setIsOpen(false)} className="block rounded-2xl border border-sky-100 bg-white p-3 transition hover:border-brand-300 hover:shadow-sm">
-                    <span className="block text-sm font-semibold text-slate-900">{product.name}</span>
-                    <span className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-brand-800">{formatMoney(product.price)}</span>
-                      <span className="text-[11px] font-medium text-slate-500">{statusLabel(product.inventoryStatus)}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            ) : null}
             <div ref={messagesEndRef} />
           </div>
 
