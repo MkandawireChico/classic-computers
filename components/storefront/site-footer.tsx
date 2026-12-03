@@ -100,15 +100,29 @@ export async function SiteFooter() {
         ))}
       </div>
 
-      <div className="border-t border-white/25 bg-[#0b1b2d]">
-        <div className="section-shell flex flex-col gap-3 py-4 text-xs text-blue-100 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Classic Computers LLC · Blantyre, Malawi</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="border-t border-white/10 bg-[#0b1b2d]">
+        <div className="section-shell flex flex-col gap-4 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-slate-400">
+            © {new Date().getFullYear()} Classic Computers LLC
+            <span className="mx-2 text-slate-600">·</span>
+            Blantyre, Malawi
+          </p>
+          <div className="flex flex-col gap-3 sm:items-end">
             {acceptedPaymentMethods.length > 0 ? (
-              <span>Payments: {acceptedPaymentMethods.join(" · ")}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="mr-1 font-semibold uppercase tracking-[0.12em] text-slate-400">Payments</span>
+                {acceptedPaymentMethods.map((method) => (
+                  <span key={method} className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-slate-200">
+                    {method}
+                  </span>
+                ))}
+              </div>
             ) : null}
-            <Link href="/privacy" className="hover:text-cyan-300">Privacy</Link>
-            <Link href="/terms" className="hover:text-cyan-300">Terms</Link>
+            <nav aria-label="Legal" className="flex items-center gap-4 text-slate-400">
+              <Link href="/privacy" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-100">Privacy</Link>
+              <span aria-hidden="true" className="h-3 w-px bg-white/15" />
+              <Link href="/terms" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-100">Terms</Link>
+            </nav>
           </div>
         </div>
       </div>
