@@ -116,10 +116,10 @@ Availability depends on your requested dates and quantity. Our team will confirm
               <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">Submitting this form does not reserve equipment or confirm a booking.</p>
             </div>
 
-            <div className="rounded-2xl bg-navy-900 p-5 text-white">
-              <h2 className="text-base font-semibold">Need help choosing?</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-200">Contact the team if you are unsure which equipment suits your project or training needs.</p>
-              <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded-lg text-sm font-bold text-brand-200 underline decoration-brand-200/50 underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900">Contact Classic Computers</Link>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="text-base font-semibold text-slate-950">Need help choosing?</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Contact the team if you are unsure which equipment suits your project or training needs.</p>
+              <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded-lg text-sm font-bold text-brand-800 underline decoration-brand-300 underline-offset-4 hover:text-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Contact Classic Computers</Link>
             </div>
           </aside>
         </div>
