@@ -16,7 +16,7 @@ const messageSchema = z.object({
   content: z.string().trim().min(1).max(1200),
 });
 const requestSchema = z.object({
-  messages: z.array(messageSchema).min(1).max(10),
+  messages: z.array(messageSchema).min(1).max(20),
   pagePath: z.string().max(240).optional(),
 });
 
@@ -217,7 +217,7 @@ async function handleChatbotPost(request: NextRequest) {
   }
 
   const userText = latestUserMessage.content;
-  const recentUserMessages = body.messages.filter((message) => message.role === "user").slice(-4).map((message) => message.content);
+  const recentUserMessages = body.messages.filter((message) => message.role === "user").slice(-8).map((message) => message.content);
   const conversationProductText = recentUserMessages.join(" ");
   const serviceIntent = /\b(rent(?:al)?s?|hire|repairs?|repair|fix|technician|track my repair|order status|track my order|delivery status|payment status)\b/i.test(userText);
   const customerServiceIntent = /\b(payment|refund|return|warranty|delivery|rent|repair|order|student deals?|corporate|quotation|contact|opening hours)\b/i.test(userText);
@@ -576,7 +576,7 @@ async function handleChatbotPost(request: NextRequest) {
         model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
         messages: [
           { role: "system", content: instructions },
-          ...body.messages.slice(-8).map((message) => ({
+          ...body.messages.slice(-18).map((message) => ({
             role: message.role,
             content: message.content,
           })),
