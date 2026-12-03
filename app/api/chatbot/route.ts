@@ -156,7 +156,7 @@ function buildCustomerProfile(messages: Array<{ role: "user" | "assistant"; cont
     ["design and creative work", /\b(graphic design|video editing|photo editing|3d design|cad|creative work)\b/],
     ["general everyday use", /\b(browsing|internet|streaming|emails?|everyday use|basic use)\b/],
   ].filter(([, pattern]) => (pattern as RegExp).test(userText)).map(([label]) => label);
-  const brands = [...new Set((userText.match(/\b(hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother)\b/g) ?? []).map((brand) => brand.toUpperCase()))];
+  const brands = [...new Set((userText.match(/\b(hp|dell|lenovo|asus|acer|apple|msi|samsung|canon|epson|brother)\b/g) ?? []).map((brand) => (brand ?? "").toUpperCase()))];
   const specifications = [...new Set([
     ...(userText.match(/\b(?:[0-9]{1,2}\s?gb\s?(?:ram|memory)?|[0-9]{1,2}\s?tb|i[3579]|ryzen\s?[3579]|ssd|nvme|touchscreen|dedicated graphics|backlit keyboard|full hd|4k|oled|ips)\b/g) ?? []),
   ])];
@@ -299,7 +299,8 @@ async function handleChatbotPost(request: NextRequest) {
     const query = productSearchTerm(productSearchContext);
     const hasBudget = budgetRange.minPrice !== undefined || budgetRange.maxPrice !== undefined;
     const isLaptopSearch = /\b(laptops?|notebooks?)\b/i.test(productSearchContext);
-    const sort = hasBudget ? "price_asc" : "featured";
+    const lowestPriceIntent = /cheapest|lowest[- ]priced|lowest price|least expensive|most affordable|budget[- ]friendly/i.test(productSearchContext);
+    const sort = hasBudget || lowestPriceIntent ? "price_asc" : "featured";
     const showMoreIntent = /\b(show|see|list|give)\s+(me\s+)?(more|next)\b|\bnext\s+(four|4|results|options)\b/i.test(userText);
     const previousShowMoreRequests = body.messages.slice(0, -1).filter((message) =>
       message.role === "user" && /\b(show|see|list|give)\s+(me\s+)?(more|next)\b|\bnext\s+(four|4|results|options)\b/i.test(message.content),
@@ -315,7 +316,7 @@ async function handleChatbotPost(request: NextRequest) {
       let categoryResults = await Promise.all(categorySlugs.map((categorySlug) =>
         searchShop({
           categorySlug,
-          availableOnly: isLaptopSearch ? true : false,
+          availableOnly: false,
           includeSpecifications: true,
           page: 1,
           pageSize: 100,
@@ -378,7 +379,7 @@ async function handleChatbotPost(request: NextRequest) {
     const rankedProducts = rankProductsForUseCase(
       matchingProducts,
       productSearchContext,
-      Boolean(budgetRange.maxPrice),
+      Boolean(budgetRange.maxPrice) || lowestPriceIntent,
     );
     catalogueMatchCount = rankedProducts.length;
     productResults = rankedProducts.slice(productResultOffset, productResultOffset + 4);
