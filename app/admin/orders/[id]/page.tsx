@@ -29,7 +29,7 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
   const needsLegacyReconciliation = order.paymentTransactions.length === 0 && order.payment_status !== "unpaid";
 
   return (
-    <div className="space-y-5 lg:col-span-4">
+    <div className="space-y-5">
       <AdminDetailHeader
         eyebrow="Commerce · Order desk"
         title={`Order ${order.order_number}`}
@@ -73,8 +73,8 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
 
       <OrderPhysicalFulfilment orderId={order.id} items={order.items} initial={order.physicalFulfilment} />
 
-      <section aria-label="Order and customer information" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-8">
+      <section aria-label="Order and customer information" className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        <div className="min-w-0 space-y-5 lg:col-span-8">
           <Card>
             <CardHeader>
               <CardTitle>Items</CardTitle>
@@ -171,7 +171,7 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
           </Card>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-5 lg:col-span-4">
           <Card>
             <CardHeader><CardTitle>Customer invoice</CardTitle></CardHeader>
             <OrderInvoiceControl orderId={order.id} />
