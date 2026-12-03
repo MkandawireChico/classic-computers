@@ -6,6 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { updateOrderStatusAction } from "@/app/admin/orders/actions";
 
+const STATUS_LABELS: Record<string, string> = {
+  pending: "Pending", confirmed: "Confirmed", processing: "Processing",
+  ready_for_pickup: "Ready for pickup", out_for_delivery: "Out for delivery",
+  completed: "Completed", cancelled: "Cancelled", refunded: "Refunded",
+};
+
 const NEXT_STATUS: Record<string, string[]> = {
   pending: ["confirmed", "cancelled"],
   confirmed: ["processing", "cancelled"],
@@ -71,23 +77,25 @@ export function OrderStatusControls({
       ) : null}
 
       {statusOptions.length > 0 ? (
-        <div>
-          <p id="order-status-actions-label" className="mb-1 text-xs font-medium uppercase text-gray-500">Move order to</p>
-          <div className="flex flex-wrap gap-2" aria-labelledby="order-status-actions-label" aria-busy={isPending}>
+        <section className="rounded-xl border border-slate-200 bg-slate-50 p-4" aria-labelledby="order-status-actions-label">
+          <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 id="order-status-actions-label" className="text-sm font-bold text-slate-950">Next order action</h3>
+              <p className="text-xs leading-5 text-slate-600">Select the next valid stage for this order.</p>
+            </div>
+            <span className="inline-flex w-fit rounded-full bg-white px-3 py-1 text-xs font-semibold capitalize text-slate-600 ring-1 ring-slate-200">
+              Current: {STATUS_LABELS[currentStatus] ?? currentStatus.replace(/_/g, " ")}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2" aria-busy={isPending}>
             {statusOptions.map((s) => (
-              <Button
-                key={s}
-                size="sm"
-                variant={s === "cancelled" ? "danger" : "outline"}
-                isLoading={isPending}
-                disabled={isPending}
-                onClick={() => handleStatus(s)}
-              >
-                {s.replace(/_/g, " ")}
+              <Button key={s} size="sm" variant={s === "cancelled" ? "danger" : "outline"}
+                isLoading={isPending} disabled={isPending} onClick={() => handleStatus(s)}>
+                {STATUS_LABELS[s] ?? s.replace(/_/g, " ")}
               </Button>
             ))}
           </div>
-        </div>
+        </section>
       ) : (
         <p className="text-xs text-gray-500">This order status is final.</p>
       )}
