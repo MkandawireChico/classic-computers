@@ -162,7 +162,7 @@ function buildCustomerProfile(messages: Array<{ role: "user" | "assistant"; cont
   ])];
   const deviceCategory = userText.match(/\b(laptops?|notebooks?|desktops?|printers?|phones?|tablets?|monitors?|keyboards?|mice|mouse|accessories)\b/)?.[0] ?? null;
   const discussedProducts = [...assistantText.matchAll(/\[([^\]]+)\]\(\/product\/([^\s)]+)\)/g)]
-    .map((match) => ({ name: match[1].slice(0, 100), slug: match[2] }))
+    .map((match) => ({ name: (match[1] ?? "").slice(0, 100), slug: match[2] ?? "" }))
     .filter((item, index, all) => all.findIndex((candidate) => candidate.slug === item.slug) === index)
     .slice(-6);
 
