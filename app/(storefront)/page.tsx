@@ -13,8 +13,8 @@ import { CorporateSupplySection } from "@/components/storefront/corporate-supply
 import { ReviewsSection } from "@/components/storefront/reviews-section";
 
 export const metadata: Metadata = {
-  title: "Classic Computers | Find Your Technology",
-  description: "Search laptops, computers and ICT equipment from Classic Computers in Malawi.",
+  title: "Computers & ICT Equipment in Malawi",
+  description: "Shop laptops, desktop computers, printers, accessories and ICT equipment from Classic Computers LLC in Blantyre, Malawi. Business supply, rentals and repairs.",
   alternates: { canonical: "/" },
 };
 
@@ -39,8 +39,17 @@ export default async function HomePage() {
     }))
     .filter((category) => category.children.length > 0);
 
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Classic Computers",
+    alternateName: ["Classic Computers LLC", "classiccomputers.mw"],
+    url: "https://classiccomputers.mw/",
+  };
+
   return (
     <main className="bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       <section aria-labelledby="home-search-heading" className="relative overflow-hidden border-b border-slate-200 bg-[#f7f9fc]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(59,130,246,0.10),transparent_52%)]" />
         <div className="section-shell relative flex min-h-[390px] flex-col items-center justify-center py-14 text-center sm:min-h-[440px] sm:py-20 lg:min-h-[480px]">
