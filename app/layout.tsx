@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description:
     "Computers, laptops, phones, tablets, printers and ICT equipment in Blantyre, Malawi — sales, rentals, and repairs.",
   openGraph: {
-    siteName: "Classic Computers LLC",
+    siteName: "Classic Computers",
     type: "website",
     locale: "en_MW",
   },
