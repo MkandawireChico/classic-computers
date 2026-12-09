@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { getBusinessInfo } from "@/lib/data/site-settings";
+import { getSiteMedia } from "@/lib/data/site-media";
+import { getPublicStorageUrl } from "@/lib/storage";
 import { AnalyticsConsentBanner } from "@/components/storefront/analytics-consent";
 import { AnalyticsPageTracker } from "@/components/storefront/analytics-page-tracker";
 import "./globals.css";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://classiccomputers.mw";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Classic Computers LLC",
     template: "%s | Classic Computers LLC",
@@ -26,15 +30,17 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  const businessInfo = await getBusinessInfo();
+  const siteUrl = SITE_URL;
+  const [businessInfo, logoMedia] = await Promise.all([getBusinessInfo(), getSiteMedia("logo", 1)]);
+  const logoUrl = logoMedia[0] ? getPublicStorageUrl("site-media", logoMedia[0].storage_path) : undefined;
 
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "ComputerStore",
     name: businessInfo?.name ?? "Classic Computers LLC",
-    image: `${siteUrl}/logo.png`,
-    "@id": siteUrl,
+    image: logoUrl ? [logoUrl] : undefined,
+    logo: logoUrl,
+    "@id": `${siteUrl}/#business`,
     url: siteUrl,
     telephone: businessInfo?.phone ?? "+265995837735",
     email: businessInfo?.email ?? "info@classiccomputers.mw",
