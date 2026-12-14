@@ -10,7 +10,7 @@ import {
   renewSubmissionKey,
 } from "@/lib/client/submission-key";
 
-export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boolean }) {
+export function GeneralEnquiryForm({ isAuthenticated, defaultName = "", defaultEmail = "" }: { isAuthenticated: boolean; defaultName?: string; defaultEmail?: string }) {
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -103,6 +103,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
             <input
               id="enquiry-name"
               name="name"
+              defaultValue={defaultName}
               disabled={isPending}
               required
               autoComplete="name"
@@ -132,6 +133,7 @@ export function GeneralEnquiryForm({ isAuthenticated }: { isAuthenticated: boole
           <input
             id="enquiry-email"
             name="email"
+            defaultValue={defaultEmail}
             disabled={isPending}
             type="email"
             autoComplete="email"
