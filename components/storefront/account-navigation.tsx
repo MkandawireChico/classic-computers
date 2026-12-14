@@ -5,36 +5,35 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const GROUPS = [
-  { title: "Discover Classic Computers", links: [
-    ["/shop", "Shop products", "bag"],
-    ["/repairs", "Repair services", "wrench"],
-    ["/rentals", "Equipment rentals", "calendar"],
-    ["/student-deals", "Student offers", "cap"],
-    ["/corporate/enquire", "Corporate supply", "users"],
-    ["/contact", "Contact the team", "message"],
-  ] },
-  { title: "My account", links: [
+  { title: "Your account", links: [
     ["/account", "Overview", "home"],
     ["/account/profile", "Personal profile", "user"],
-    ["/account/addresses", "Addresses", "pin"],
+    ["/account/addresses", "Saved addresses", "pin"],
     ["/account/settings", "Password & security", "settings"],
+    ["/account/notifications", "Notifications", "bell"],
   ] },
-  { title: "My activity", links: [
-    ["/account/orders", "My orders", "bag"],
-    ["/account/quotations", "My quotations", "file-text"],
-    ["/account/invoices", "My invoices", "file-text"],
-    ["/account/reviews", "My reviews", "star"],
-    ["/account/repairs", "My repairs", "wrench"],
-    ["/account/rentals", "My rentals", "calendar"],
+  { title: "Orders & documents", links: [
+    ["/account/orders", "Orders", "bag"],
+    ["/account/quotations", "Quotations", "file"],
+    ["/account/invoices", "Invoices", "file"],
+    ["/account/reviews", "Product reviews", "star"],
+  ] },
+  { title: "Services & requests", links: [
+    ["/repairs/book", "Book a repair", "wrench"],
+    ["/account/repairs", "Track repairs", "wrench"],
+    ["/rentals", "Browse equipment rentals", "calendar"],
+    ["/account/rentals", "Track rentals", "calendar"],
+    ["/corporate/enquire", "Business supply request", "building"],
     ["/account/enquiries", "My enquiries", "message"],
   ] },
-  { title: "My benefits", links: [
-    ["/account/student-verification", "Student deals", "cap"],
-    ["/account/referrals", "Referrals", "users"],
+  { title: "Shop & benefits", links: [
+    ["/shop", "Browse products", "bag"],
     ["/account/wishlist", "Wishlist", "heart"],
-    ["/compare", "Product comparison", "compare"],
+    ["/compare", "Compare products", "compare"],
+    ["/student-deals", "Student offers", "cap"],
+    ["/account/student-verification", "Student verification", "cap"],
+    ["/account/referrals", "Referrals", "users"],
   ] },
-  { title: "Communication", links: [["/account/notifications", "Notifications", "bell"]] },
 ] as const;
 
 function Icon({ name }: { name: string }) {
@@ -52,15 +51,11 @@ function Icon({ name }: { name: string }) {
     heart: "M20.8 8.6c0 5.2-8.8 11-8.8 11S3.2 13.8 3.2 8.6A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.8 2.1Z",
     compare: "M8 4H4v16h4M16 4h4v16h-4M9 8h6m-6 4h6m-6 4h6",
     bell: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9Zm4 13h4",
-    "file-text": "M7 3h7l5 5v13H7zM14 3v6h5M10 13h6m-6 4h6",
+    file: "M7 3h7l5 5v13H7zM14 3v6h5M10 13h6m-6 4h6",
     star: "m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z",
+    building: "M3 21h18M5 21V5l7-3v19m7 0V9l-7-4M9 9v.01M9 13v.01M9 17v.01M15 13v.01M15 17v.01",
   };
-
-  return (
-    <svg aria-hidden="true" className="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d={paths[name] ?? paths.home} />
-    </svg>
-  );
+  return <svg aria-hidden="true" className="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name] ?? paths.home} /></svg>;
 }
 
 function isActivePath(pathname: string, href: string): boolean {
@@ -71,7 +66,7 @@ export function AccountNavigation() {
   const pathname = usePathname() ?? "/account";
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -79,110 +74,69 @@ export function AccountNavigation() {
     document.body.style.overflow = "hidden";
     const panel = panelRef.current;
     const trigger = triggerRef.current;
-    const focusable = () =>
-      panel?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      );
+    const focusable = () => panel?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
     focusable()?.[0]?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const elements = focusable();
-      if (!elements || elements.length === 0) return;
-      const first = elements.item(0);
-      const last = elements.item(elements.length - 1);
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Tab") {
+        const elements = focusable();
+        if (!elements?.length) return;
+        const first = elements[0], last = elements[elements.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
       trigger?.focus();
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-  let active: readonly [string, string, string] | undefined = undefined;
-  for (const group of GROUPS) {
-    for (const link of group.links) {
-      if (isActivePath(pathname, link[0])) {
-        active = link;
-        break;
-      }
-    }
-    if (active) break;
-  }
+  useEffect(() => setIsOpen(false), [pathname]);
 
   return (
-    <>
-      <nav aria-label="Account navigation" className="hidden lg:block">
-        <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-[1.4rem] border border-blue-800 bg-gradient-to-b from-blue-800 via-blue-800 to-blue-950 p-3 shadow-[0_18px_42px_rgba(29,78,216,0.22)]">
-          <div className="mb-4 rounded-xl border border-white/15 bg-white/10 px-3 py-4">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-100/80">Classic Computers</p>
-            <p className="mt-1 text-sm font-extrabold tracking-wide text-white">CUSTOMER PORTAL</p>
-            <p className="mt-1 text-xs leading-5 text-blue-100/75">Your purchases, services and account details.</p>
-          </div>
-          {GROUPS.map((group) => (
-            <section key={group.title} className="mb-5 last:mb-0">
-              <h2 className="mb-2 px-3 pt-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-200/75">{group.title}</h2>
-              <ul className="space-y-1">
-                {group.links.map(([href, label, icon]) => {
-                  const selected = isActivePath(pathname, href);
-                  return (
-                    <li key={href}>
-                      <Link href={href} aria-current={selected ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-800 ${selected ? "bg-white font-extrabold text-blue-900 shadow-[0_4px_14px_rgba(15,23,42,0.14)]" : "text-blue-50/90 hover:bg-blue-700 hover:text-white"}`}>
-                        <Icon name={icon} /><span className="min-w-0 flex-1">{label}</span>
-                        {selected ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-blue-300" /> : null}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          ))}
+    <div className="relative z-30 mb-5 sm:mb-7">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-[0_5px_20px_rgba(15,45,90,0.05)] sm:px-5">
+        <div className="min-w-0">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Customer workspace</p>
+          <p className="mt-0.5 text-sm font-semibold text-slate-700">Everything you need, in one place.</p>
         </div>
-      </nav>
-
-      <div className="relative lg:hidden">
-        <button ref={triggerRef} type="button" aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="mobile-account-navigation" onClick={() => setIsOpen((open) => !open)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-blue-700 px-4 text-left text-sm font-bold text-white shadow-[0_8px_20px_rgba(29,78,216,0.2)] transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
-          <span className="flex min-w-0 items-center gap-3"><Icon name={active?.[2] ?? "home"} /><span className="truncate">{active?.[1] ?? "Account menu"}</span></span>
-          <svg aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <button ref={triggerRef} type="button" aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="customer-account-menu" onClick={() => setIsOpen(value => !value)} className="inline-flex min-h-11 items-center gap-2.5 rounded-xl bg-blue-700 px-4 text-sm font-extrabold text-white shadow-[0_7px_18px_rgba(29,78,216,0.2)] transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+          <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          Account menu
+          <svg aria-hidden="true" className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </button>
-        {isOpen ? (
-          <div className="fixed inset-0 z-50 lg:hidden">
-            <button type="button" aria-label="Close account menu" onClick={() => setIsOpen(false)} className="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]" />
-            <nav ref={panelRef} id="mobile-account-navigation" aria-label="Account navigation" aria-labelledby="mobile-account-navigation-title" aria-modal="true" role="dialog" className="absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-2xl">
-              <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-5">
-                <div><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-700">Classic Computers</p><p id="mobile-account-navigation-title" className="mt-1 text-lg font-extrabold text-slate-950">Your account</p></div>
-                <button type="button" onClick={() => setIsOpen(false)} aria-label="Close account menu" className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-xl text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">×</button>
-              </div>
-              {GROUPS.map((group) => (
-                <section key={group.title} className="mb-5 last:mb-0">
-                  <h2 className="mb-2 px-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">{group.title}</h2>
-                  <ul className="space-y-1">
+      </div>
+      {isOpen ? (
+        <div className="fixed inset-0 z-50">
+          <button type="button" aria-label="Close account menu" onClick={() => setIsOpen(false)} className="absolute inset-0 bg-slate-950/55 backdrop-blur-[2px]" />
+          <div ref={panelRef} id="customer-account-menu" role="dialog" aria-modal="true" aria-label="Customer account menu" className="absolute inset-x-0 top-0 max-h-[88dvh] overflow-y-auto rounded-b-[1.6rem] border border-slate-200 bg-white p-4 pt-5 shadow-2xl sm:inset-x-6 sm:top-6 sm:rounded-[1.6rem] sm:p-6 lg:inset-x-[8%] lg:top-10 lg:p-8">
+            <div className="mb-6 flex items-start justify-between gap-4 border-b border-slate-100 pb-5">
+              <div><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-700">Classic Computers</p><h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">Your customer portal</h2><p className="mt-1 text-sm text-slate-500">Shop, request services and manage everything linked to your account.</p></div>
+              <button type="button" onClick={() => setIsOpen(false)} aria-label="Close account menu" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-xl text-slate-600 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">×</button>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+              {GROUPS.map(group => (
+                <section key={group.title}>
+                  <h3 className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{group.title}</h3>
+                  <ul className="space-y-1.5">
                     {group.links.map(([href, label, icon]) => {
                       const selected = isActivePath(pathname, href);
-                      return <li key={href}><Link href={href} aria-current={selected ? "page" : undefined} onClick={() => setIsOpen(false)} className={"flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 " + (selected ? "bg-blue-700 text-white shadow-sm" : "text-slate-700 hover:bg-blue-50 hover:text-blue-800")}><Icon name={icon} />{label}{selected ? <span className="ml-auto h-1.5 w-1.5 rounded-full bg-blue-600" /> : null}</Link></li>;
+                      return <li key={href}><Link href={href} aria-current={selected ? "page" : undefined} onClick={() => setIsOpen(false)} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${selected ? "bg-blue-700 text-white shadow-sm" : "text-slate-700 hover:bg-blue-50 hover:text-blue-800"}`}><Icon name={icon} /><span className="min-w-0 flex-1">{label}</span>{selected ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white" /> : null}</Link></li>;
                     })}
                   </ul>
                 </section>
               ))}
-            </nav>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+              <p className="text-xs text-slate-500">Your account, orders, services and support in one workspace.</p>
+              <button type="button" onClick={() => setIsOpen(false)} className="min-h-10 rounded-lg px-4 text-sm font-bold text-blue-800 hover:bg-blue-50">Close menu</button>
+            </div>
           </div>
-        ) : null}
-      </div>
-    </>
+        </div>
+      ) : null}
+    </div>
   );
 }
