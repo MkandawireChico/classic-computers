@@ -135,13 +135,13 @@ export default async function CorporatePage() {
         </div>
       </section>
 
-      <section aria-labelledby="corporate-process-heading" className="mt-14 rounded-3xl bg-navy-950 px-6 py-9 text-white sm:mt-16 sm:px-9 sm:py-11">
+      <section aria-labelledby="corporate-process-heading" className="mt-14 rounded-3xl border border-slate-200 bg-surface-muted px-6 py-9 text-navy-950 sm:mt-16 sm:px-9 sm:py-11">
         <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">How enquiries work</p>
-            <h2 id="corporate-process-heading" className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">A clear route from request to quotation.</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-200">Give us the information you have. Our team will follow up to clarify the rest.</p>
-            <Link href="/corporate/enquire" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-50">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">How enquiries work</p>
+            <h2 id="corporate-process-heading" className="mt-2 text-2xl font-extrabold leading-tight text-navy-950 sm:text-3xl">A clear route from request to quotation.</h2>
+            <p className="mt-3 text-sm leading-6 text-slate-600">Give us the information you have. Our team will follow up to clarify the rest.</p>
+            <Link href="/corporate/enquire" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
               Start a corporate enquiry
             </Link>
           </div>
@@ -151,10 +151,10 @@ export default async function CorporatePage() {
               { number: "02", title: "Review and clarify", detail: "We review your request and contact you about specifications or availability." },
               { number: "03", title: "Receive a quotation", detail: "We discuss pricing and the next steps before any order is confirmed." },
             ].map((item) => (
-              <li key={item.number} className="rounded-2xl border border-white/15 bg-white/5 p-4">
-                <p className="text-xs font-extrabold tracking-[0.14em] text-brand-200">{item.number}</p>
-                <h3 className="mt-3 text-sm font-bold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-200">{item.detail}</p>
+              <li key={item.number} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p className="text-xs font-extrabold tracking-[0.14em] text-brand-700">{item.number}</p>
+                <h3 className="mt-3 text-sm font-bold text-navy-950">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{item.detail}</p>
               </li>
             ))}
           </ol>
