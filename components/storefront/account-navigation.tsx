@@ -21,7 +21,8 @@ const GROUPS = [
   { title: "Services & requests", links: [
     ["/account/repairs/new", "Request a repair", "wrench"],
     ["/account/repairs", "Track repairs", "wrench"],
-    ["/account/rentals", "My rentals", "calendar"],
+    ["/account/rentals/browse", "Browse equipment rentals", "calendar"],
+    ["/account/rentals", "My rental requests", "calendar"],
     ["/account/rentals", "Track rentals", "calendar"],
     ["/account/enquiries", "Business and supply enquiries", "building"],
     ["/account/enquiries", "My enquiries", "message"],
