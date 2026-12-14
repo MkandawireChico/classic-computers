@@ -69,126 +69,14 @@ export default async function AccountOverviewPage() {
       ) : null}
 
 
-      {promotions.length > 0 ? (
-        <section aria-labelledby="account-offers-heading" className="space-y-4">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">From Classic Computers</p>
-              <h2 id="account-offers-heading" className="mt-1 text-xl font-extrabold tracking-tight text-navy-950">Offers and updates</h2>
-              <p className="mt-1 text-sm text-slate-600">Current promotions and announcements from our team.</p>
-            </div>
-            <Link href="/shop" className="text-sm font-bold text-blue-800 underline decoration-blue-300 underline-offset-4 hover:text-navy-950">Explore the shop</Link>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            {promotions.slice(0, 4).map((promotion) => (
-              <article key={promotion.id} className="flex min-w-0 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_8px_24px_rgba(29,78,216,0.045)]">
-                <div className="relative hidden w-28 shrink-0 bg-slate-100 sm:block">
-                  {promotion.media.media_type === "image" ? (
-                    <Image src={getPublicStorageUrl("site-media", promotion.media.storage_path)} alt={promotion.media.alt_text || promotion.title} fill sizes="112px" className="object-cover" />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-xs font-semibold text-slate-500">Update</div>
-                  )}
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col p-4">
-                  <h3 className="font-bold text-navy-950">{promotion.title}</h3>
-                  {promotion.description ? <p className="mt-1 line-clamp-2 text-sm leading-5 text-slate-600">{promotion.description}</p> : null}
-                  {promotion.cta_label && promotion.cta_url?.startsWith("/") ? (
-                    <Link href={promotion.cta_url} className="mt-3 inline-flex min-h-9 w-fit items-center text-xs font-bold text-blue-800 underline decoration-blue-300 underline-offset-4">{promotion.cta_label} ↗</Link>
-                  ) : null}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {featuredProducts.length > 0 ? (
-        <section aria-labelledby="account-products-heading" className="space-y-4">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Shop the catalogue</p>
-              <h2 id="account-products-heading" className="mt-1 text-xl font-extrabold tracking-tight text-navy-950">Featured products</h2>
-              <p className="mt-1 text-sm text-slate-600">See product details, pricing and availability from your account.</p>
-            </div>
-            <Link href="/shop" className="inline-flex min-h-10 items-center rounded-xl bg-navy-950 px-4 text-sm font-bold text-white transition-colors hover:bg-blue-800">Browse all products ↗</Link>
-          </div>
-          <ProductGrid products={featuredProducts} mode="featured" />
-        </section>
-      ) : null}
-
-      <section aria-labelledby="account-services-heading" className="space-y-4">
-        <div>
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">More from Classic Computers</p>
-          <h2 id="account-services-heading" className="mt-1 text-xl font-extrabold tracking-tight text-navy-950">Shop and services</h2>
-          <p className="mt-1 text-sm text-slate-600">Start a new request or find the right service from your account.</p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {[
-            { href: "/repairs/book", eyebrow: "Technical support", title: "Book a repair", detail: "Request diagnostics, maintenance or a repair for your device.", action: "Start repair request" },
-            { href: "/rentals", eyebrow: "Short-term equipment", title: "Rent equipment", detail: "Browse equipment available for temporary business or personal use.", action: "Explore rentals" },
-            { href: "/student-deals", eyebrow: "Student benefits", title: "Student offers", detail: "View student offers and manage your verification status.", action: "View student offers" },
-            { href: "/corporate/enquire", eyebrow: "Business and institutions", title: "Request a quotation", detail: "Tell our team about your equipment or supply requirements.", action: "Make an enquiry" },
-            { href: "/contact", eyebrow: "Personal assistance", title: "Talk to our team", detail: "Get help choosing products or understanding our services.", action: "Contact Classic Computers" },
-            { href: "/account/wishlist", eyebrow: "Saved products", title: "Your wishlist", detail: "Return to products you have saved for later.", action: "View wishlist" },
-          ].map((item) => (
-            <Link key={item.href} href={item.href} className="group flex min-h-[164px] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-700">{item.eyebrow}</span>
-              <span className="mt-2 text-base font-extrabold text-navy-950">{item.title}</span>
-              <span className="mt-1 flex-1 text-sm leading-5 text-slate-600">{item.detail}</span>
-              <span className="mt-4 text-xs font-bold text-blue-800 group-hover:text-navy-950">{item.action} ↗</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-
-
-      <section aria-labelledby="account-shortcuts-heading" className="space-y-4">
-        <div>
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Account management</p>
-          <h2 id="account-shortcuts-heading" className="mt-1 text-xl font-extrabold tracking-tight text-slate-950">Account tools</h2>
-          <p className="mt-1 text-sm text-slate-600">Manage your saved details, documents and updates.</p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-          {[
-            ["/account/profile", "Personal profile"],
-            ["/account/addresses", "Saved addresses"],
-            ["/account/notifications", "Notifications"],
-            ["/account/quotations", "My quotations"],
-            ["/account/invoices", "My invoices"],
-            ["/account/wishlist", "Wishlist"],
-          ].map(([href, label]) => (
-            <Link key={href as string} href={href as string} className="group flex min-h-[82px] items-center rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_4px_16px_rgba(29,78,216,0.045)] transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:px-4">
-              <span className="flex-1">{label}</span>
-              <span aria-hidden="true" className="text-blue-700 transition-transform group-hover:translate-x-0.5">↗</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {(summary.unreadNotificationCount ?? 0) > 0 || studentVerification?.status === "pending" ? (
-        <section aria-label="Account notices" className="space-y-2">
-          {studentVerification?.status === "pending" ? (
-            <Link href="/account/student-verification" className="flex min-h-12 items-center rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 transition-colors hover:border-amber-300 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">
-              <span><strong>Student verification pending.</strong> Your application is awaiting staff review.</span>
-            </Link>
-          ) : null}
-          {summary.unreadNotificationCount !== null && summary.unreadNotificationCount > 0 ? (
-            <Link href="/account/notifications" className="flex min-h-12 items-center rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950 transition-colors hover:border-sky-300 hover:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700">
-              <span><strong>{summary.unreadNotificationCount} unread notification{summary.unreadNotificationCount === 1 ? "" : "s"}.</strong> Review your latest account updates.</span>
-            </Link>
-          ) : null}
-        </section>
-      ) : null}
-
       {/* Dashboard Cards */}
       <div>
-        <h2 className="text-lg font-extrabold text-navy-950">Recent activity</h2>
-        <p className="mt-1 text-sm text-slate-600">A quick look at your orders, services and account benefits.</p>
+        <h2 className="text-xl font-extrabold tracking-tight text-slate-950">Recent activity</h2>
+        <p className="mt-1 text-sm text-slate-600">Your latest purchases, repairs, rentals and customer requests.</p>
       </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {/* Recent Orders */}
-        <div className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_8px_24px_rgba(29,78,216,0.045)]">
           <div className="mb-4 flex items-center justify-between">
             <h3 className="text-base font-bold text-navy-950">Recent Orders</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400">
@@ -219,7 +107,7 @@ export default async function AccountOverviewPage() {
                 <Link
                   key={o.id}
                   href={`/account/orders/${o.id}`}
-                  className="flex flex-col gap-3 rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:border-surface-border hover:bg-slate-100 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-xl border border-blue-100 bg-blue-50/50 p-3 text-sm transition-colors hover:border-blue-200 hover:bg-blue-50 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <p className="break-all font-semibold text-navy-950">{o.order_number}</p>
@@ -316,7 +204,7 @@ export default async function AccountOverviewPage() {
                 <Link
                   key={r.id}
                   href={`/account/rentals/${r.id}`}
-                  className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:bg-slate-100 hover:border-surface-border"
+                  className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:bg-blue-50 hover:border-blue-200"
                 >
                   <div className="min-w-0">
                     <p className="break-words font-semibold text-navy-950">{r.product_name ?? "Rental"}</p>
@@ -453,6 +341,120 @@ export default async function AccountOverviewPage() {
           </Link>
         </div>
       </div>
+
+      {promotions.length > 0 ? (
+        <section aria-labelledby="account-offers-heading" className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">From Classic Computers</p>
+              <h2 id="account-offers-heading" className="mt-1 text-xl font-extrabold tracking-tight text-navy-950">Offers and updates</h2>
+              <p className="mt-1 text-sm text-slate-600">Current promotions and announcements from our team.</p>
+            </div>
+            <Link href="/shop" className="text-sm font-bold text-blue-800 underline decoration-blue-300 underline-offset-4 hover:text-navy-950">Explore the shop</Link>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {promotions.slice(0, 4).map((promotion) => (
+              <article key={promotion.id} className="flex min-w-0 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_8px_24px_rgba(29,78,216,0.045)]">
+                <div className="relative hidden w-28 shrink-0 bg-slate-100 sm:block">
+                  {promotion.media.media_type === "image" ? (
+                    <Image src={getPublicStorageUrl("site-media", promotion.media.storage_path)} alt={promotion.media.alt_text || promotion.title} fill sizes="112px" className="object-cover" />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-xs font-semibold text-slate-500">Update</div>
+                  )}
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col p-4">
+                  <h3 className="font-bold text-navy-950">{promotion.title}</h3>
+                  {promotion.description ? <p className="mt-1 line-clamp-2 text-sm leading-5 text-slate-600">{promotion.description}</p> : null}
+                  {promotion.cta_label && promotion.cta_url?.startsWith("/") ? (
+                    <Link href={promotion.cta_url} className="mt-3 inline-flex min-h-9 w-fit items-center text-xs font-bold text-blue-800 underline decoration-blue-300 underline-offset-4">{promotion.cta_label} ↗</Link>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {featuredProducts.length > 0 ? (
+        <section aria-labelledby="account-products-heading" className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Shop the catalogue</p>
+              <h2 id="account-products-heading" className="mt-1 text-xl font-extrabold tracking-tight text-navy-950">Featured products</h2>
+              <p className="mt-1 text-sm text-slate-600">See product details, pricing and availability from your account.</p>
+            </div>
+            <Link href="/shop" className="inline-flex min-h-10 items-center rounded-xl bg-navy-950 px-4 text-sm font-bold text-white transition-colors hover:bg-blue-800">Browse all products ↗</Link>
+          </div>
+          <ProductGrid products={featuredProducts} mode="featured" />
+        </section>
+      ) : null}
+
+      <section aria-labelledby="account-services-heading" className="space-y-4">
+        <div>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">More from Classic Computers</p>
+          <h2 id="account-services-heading" className="mt-1 text-xl font-extrabold tracking-tight text-navy-950">Shop and services</h2>
+          <p className="mt-1 text-sm text-slate-600">Start a new request or find the right service from your account.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {[
+            { href: "/repairs/book", eyebrow: "Technical support", title: "Book a repair", detail: "Request diagnostics, maintenance or a repair for your device.", action: "Start repair request" },
+            { href: "/rentals", eyebrow: "Short-term equipment", title: "Rent equipment", detail: "Browse equipment available for temporary business or personal use.", action: "Explore rentals" },
+            { href: "/student-deals", eyebrow: "Student benefits", title: "Student offers", detail: "View student offers and manage your verification status.", action: "View student offers" },
+            { href: "/corporate/enquire", eyebrow: "Business and institutions", title: "Request a quotation", detail: "Tell our team about your equipment or supply requirements.", action: "Make an enquiry" },
+            { href: "/contact", eyebrow: "Personal assistance", title: "Talk to our team", detail: "Get help choosing products or understanding our services.", action: "Contact Classic Computers" },
+            { href: "/account/wishlist", eyebrow: "Saved products", title: "Your wishlist", detail: "Return to products you have saved for later.", action: "View wishlist" },
+          ].map((item) => (
+            <Link key={item.href} href={item.href} className="group flex min-h-[164px] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-700">{item.eyebrow}</span>
+              <span className="mt-2 text-base font-extrabold text-navy-950">{item.title}</span>
+              <span className="mt-1 flex-1 text-sm leading-5 text-slate-600">{item.detail}</span>
+              <span className="mt-4 text-xs font-bold text-blue-800 group-hover:text-navy-950">{item.action} ↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+
+
+      <section aria-labelledby="account-shortcuts-heading" className="space-y-4">
+        <div>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Account management</p>
+          <h2 id="account-shortcuts-heading" className="mt-1 text-xl font-extrabold tracking-tight text-slate-950">Account tools</h2>
+          <p className="mt-1 text-sm text-slate-600">Manage your saved details, documents and updates.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+          {[
+            ["/account/profile", "Personal profile"],
+            ["/account/addresses", "Saved addresses"],
+            ["/account/notifications", "Notifications"],
+            ["/account/quotations", "My quotations"],
+            ["/account/invoices", "My invoices"],
+            ["/account/wishlist", "Wishlist"],
+          ].map(([href, label]) => (
+            <Link key={href as string} href={href as string} className="group flex min-h-[82px] items-center rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_4px_16px_rgba(29,78,216,0.045)] transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:px-4">
+              <span className="flex-1">{label}</span>
+              <span aria-hidden="true" className="text-blue-700 transition-transform group-hover:translate-x-0.5">↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {(summary.unreadNotificationCount ?? 0) > 0 || studentVerification?.status === "pending" ? (
+        <section aria-label="Account notices" className="space-y-2">
+          {studentVerification?.status === "pending" ? (
+            <Link href="/account/student-verification" className="flex min-h-12 items-center rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 transition-colors hover:border-amber-300 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">
+              <span><strong>Student verification pending.</strong> Your application is awaiting staff review.</span>
+            </Link>
+          ) : null}
+          {summary.unreadNotificationCount !== null && summary.unreadNotificationCount > 0 ? (
+            <Link href="/account/notifications" className="flex min-h-12 items-center rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950 transition-colors hover:border-sky-300 hover:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700">
+              <span><strong>{summary.unreadNotificationCount} unread notification{summary.unreadNotificationCount === 1 ? "" : "s"}.</strong> Review your latest account updates.</span>
+            </Link>
+          ) : null}
+        </section>
+      ) : null}
+
+
     </div>
   );
 }
