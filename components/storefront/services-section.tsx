@@ -40,22 +40,22 @@ export async function ServicesSection() {
           </h2>
         </div>
 
-        <div className="grid gap-8 sm:gap-9 lg:grid-cols-3 lg:gap-6">
+        <div className="grid gap-9 sm:gap-10 lg:grid-cols-3 lg:gap-7">
           {SERVICES.map((service, index) => {
             const item = media[index];
 
             return (
               <article key={service.href} className="flex min-w-0 flex-col gap-3 sm:gap-4">
-                <div className="min-h-[76px]">
-                  <h3 className="text-lg font-bold tracking-tight text-navy-950 sm:text-xl">{service.title}</h3>
-                  <p className="mt-1.5 max-w-sm text-sm leading-6 text-slate-600">{service.description}</p>
-                  <span className="mt-2 inline-flex text-sm font-semibold text-brand-800 underline decoration-brand-300 underline-offset-4">Explore {service.title}</span>
+                <div className="min-h-[76px] lg:min-h-[184px]">
+                  <h3 className="text-lg font-bold tracking-tight text-navy-950 sm:text-xl lg:text-2xl">{service.title}</h3>
+                  <p className="mt-2 max-w-md text-sm leading-6 text-slate-600 lg:text-base lg:leading-7">{service.description}</p>
+                  <span className="mt-3 inline-flex text-sm font-semibold text-brand-800 underline decoration-brand-300 underline-offset-4 lg:text-base">Explore {service.title}</span>
                 </div>
 
                 <Link
                   href={service.href}
                   aria-label={`Explore ${service.title}`}
-                  className="group relative block aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-sky-100 via-blue-50 to-slate-100 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_50px_-34px_rgba(9,20,38,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+                  className="group relative block aspect-[16/9] overflow-hidden rounded-2xl lg:aspect-[4/3] border border-slate-200 bg-gradient-to-br from-sky-100 via-blue-50 to-slate-100 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_50px_-34px_rgba(9,20,38,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
                 >
                   {item ? (
                     <Image
