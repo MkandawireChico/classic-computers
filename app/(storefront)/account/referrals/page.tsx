@@ -12,9 +12,9 @@ export default async function AccountReferralsPage() {
       <AccountPageHeader eyebrow="Benefits · Referrals" title="Referrals" description="Share your referral code. Referrals and any configured rewards appear here." />
 
       {referralCode ? (
-        <div className="flex flex-col gap-4 rounded-xl border border-brand-200 bg-brand-50/70 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex flex-col gap-4 rounded-xl border border-blue-200 bg-blue-50/70 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-900">Your referral code</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-900">Your referral code</p>
             <p className="mt-2 break-all font-mono text-2xl font-extrabold text-navy-950">{referralCode}</p>
             <p className="mt-2 max-w-xl text-sm leading-6 text-navy-700">Share this code with friends. Referrals that use it when signing up are listed below.</p>
           </div>
