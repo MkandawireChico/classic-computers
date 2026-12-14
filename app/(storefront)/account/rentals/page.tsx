@@ -40,7 +40,7 @@ export default async function AccountRentalsPage() {
           <h3 className="text-lg font-bold text-navy-950">No rental bookings yet</h3>
           <p className="mt-2 text-sm leading-6 text-navy-700">Explore available equipment and request a rental when you need it.</p>
           <Link
-            href="/rentals"
+            href="/account/rentals/browse"
             className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
