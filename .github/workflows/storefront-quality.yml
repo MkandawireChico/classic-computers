@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - redesign/phase-1-foundation
+      - security/next16-upgrade
   pull_request:
     branches:
       - main
