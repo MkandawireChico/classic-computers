@@ -11,7 +11,7 @@ const STATUS_LABEL = {
 
 const STATUS_CLASS = {
   pending: "bg-amber-50 text-amber-800",
-  approved: "bg-brand-50 text-brand-800",
+  approved: "bg-blue-50 text-blue-800",
   rejected: "bg-rose-50 text-rose-800",
   hidden: "bg-slate-100 text-navy-700",
 } as const;
@@ -40,14 +40,14 @@ export default async function MyReviewsPage() {
         eyebrow="My activity · Customer feedback"
         title="My reviews"
         description="Track moderation, read responses and review eligible purchases or services."
-        action={<Link href="/account/reviews/write" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Find an eligible transaction</Link>}
+        action={<Link href="/account/reviews/write" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">Find an eligible transaction</Link>}
       />
 
       {reviews.length === 0 ? (
         <div role="status" className="rounded-2xl border border-dashed border-surface-border bg-white p-7 text-center shadow-sm">
           <h2 className="font-bold text-navy-950">You haven&apos;t submitted any reviews yet</h2>
           <p className="mt-2 text-sm text-navy-700">Review links are available on completed orders, returned rentals and completed repairs.</p>
-          <Link href="/account/reviews/write" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Find a transaction</Link>
+          <Link href="/account/reviews/write" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">Find a transaction</Link>
         </div>
       ) : (
         <div className="space-y-4">
@@ -57,7 +57,7 @@ export default async function MyReviewsPage() {
               <article key={review.id} className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wide text-brand-800">{review.review_type} review</p>
+                    <p className="text-xs font-bold uppercase tracking-wide text-blue-800">{review.review_type} review</p>
                     <h2 className="mt-1 font-bold text-navy-950">{review.product?.name ?? review.title ?? "Customer experience"}</h2>
                   </div>
                   <span role="status" className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_CLASS[review.status]}`}>
@@ -77,7 +77,7 @@ export default async function MyReviewsPage() {
                     {review.admin_response_at ? <p className="mt-2 text-xs text-slate-500">{new Date(review.admin_response_at).toLocaleDateString("en-MW", { timeZone: "Africa/Blantyre", dateStyle: "long" })}</p> : null}
                   </div>
                 ) : null}
-                {retryHref ? <Link href={retryHref} className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-brand-700 px-3 text-sm font-semibold text-brand-800 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">Resubmit review</Link> : null}
+                {retryHref ? <Link href={retryHref} className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-blue-700 px-3 text-sm font-semibold text-blue-800 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">Resubmit review</Link> : null}
               </article>
             );
           })}
