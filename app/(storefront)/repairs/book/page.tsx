@@ -90,10 +90,10 @@ export default async function BookRepairPage() {
               <p className="mt-4 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">Sending a request does not confirm a diagnosis, price or completion date.</p>
             </section>
 
-            <section className="rounded-2xl bg-[#102f49] p-5 text-white">
-              <h2 className="text-base font-bold">Need help first?</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-200">If you are unsure what to select or need to explain a special situation, contact the team before submitting.</p>
-              <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded-lg text-sm font-bold text-cyan-200 underline decoration-cyan-200/50 underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900">Contact Classic Computers</Link>
+            <section className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-50 p-5 text-slate-800 shadow-sm">
+              <h2 className="text-base font-bold text-slate-950">Need help first?</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">If you are unsure what to select or need to explain a special situation, contact the team before submitting.</p>
+              <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded-lg text-sm font-bold text-blue-700 underline decoration-blue-300 underline-offset-4 transition-colors hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">Contact Classic Computers</Link>
             </section>
           </aside>
         </div>
