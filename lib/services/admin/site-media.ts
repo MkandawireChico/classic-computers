@@ -10,6 +10,7 @@ export type SiteMediaPlacement =
   | "rental_promo"
   | "corporate_promo"
   | "repair_promo"
+  | "student_promo"
   | "location"
   | "promotions"
   | "footer_logo"
@@ -65,7 +66,7 @@ const EXTENSIONS: Record<string, string> = {
 };
 const PLACEMENTS = new Set<SiteMediaPlacement>([
   "logo", "homepage_hero", "homepage_banner", "store_photo", "rental_promo",
-  "corporate_promo", "repair_promo", "location", "promotions", "footer_logo", "other",
+  "corporate_promo", "repair_promo", "student_promo", "location", "promotions", "footer_logo", "other",
 ]);
 
 export async function registerSiteMediaUpload(

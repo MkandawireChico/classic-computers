@@ -17,6 +17,7 @@ const PLACEMENTS: { value: SiteMediaPlacement; label: string }[] = [
   { value: "rental_promo", label: "Rental services" },
   { value: "corporate_promo", label: "Corporate enquiries" },
   { value: "repair_promo", label: "Repairs" },
+  { value: "student_promo", label: "Student deals" },
   { value: "location", label: "Location and shop" },
   { value: "promotions", label: "Promotions" },
   { value: "store_photo", label: "Store photography" },

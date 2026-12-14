@@ -29,6 +29,20 @@ export const getSiteMedia = cache(async function getSiteMedia(
   }
 });
 
+export const getServiceCardMedia = cache(async function getServiceCardMedia(placement: "rental_promo" | "repair_promo" | "student_promo"): Promise<SiteMediaItem | null> {
+  try {
+    const supabase = createClient();
+    const { data, error } = await (supabase.from("site_media") as any)
+      .select("id, storage_path, alt_text, title, media_type, mime_type")
+      .eq("placement", placement).eq("is_active", true).eq("media_type", "image")
+      .order("display_order", { ascending: true }).limit(1).maybeSingle();
+    if (error) { console.error(`getServiceCardMedia(${placement}) failed:`, error.message); return null; }
+    return (data ?? null) as SiteMediaItem | null;
+  } catch (err) {
+    console.error(`getServiceCardMedia(${placement}) failed:`, err instanceof Error ? err.message : String(err)); return null;
+  }
+});
+
 export const getActivePromotions = cache(async function getActivePromotions(): Promise<PublicPromotion[]> {
   try {
     const supabase = createClient();
