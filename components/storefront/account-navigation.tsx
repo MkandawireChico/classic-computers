@@ -128,18 +128,18 @@ export function AccountNavigation() {
   return (
     <>
       <nav aria-label="Account navigation" className="hidden lg:block">
-        <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950 p-3 shadow-[0_18px_42px_rgba(15,23,42,0.16)]">
+        <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-[1.4rem] border border-blue-800 bg-gradient-to-b from-blue-800 via-blue-800 to-blue-950 p-3 shadow-[0_18px_42px_rgba(29,78,216,0.22)]">
           {GROUPS.map((group) => (
             <section key={group.title} className="mb-5 last:mb-0">
-              <h2 className="mb-2 px-3 pt-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-500">{group.title}</h2>
+              <h2 className="mb-2 px-3 pt-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-200/75">{group.title}</h2>
               <ul className="space-y-1">
                 {group.links.map(([href, label, icon]) => {
                   const selected = isActivePath(pathname, href);
                   return (
                     <li key={href}>
-                      <Link href={href} aria-current={selected ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 ${selected ? "bg-white font-bold text-navy-950 shadow-sm" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}>
+                      <Link href={href} aria-current={selected ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-800 ${selected ? "bg-white font-extrabold text-blue-900 shadow-[0_4px_14px_rgba(15,23,42,0.14)]" : "text-blue-50/90 hover:bg-blue-700 hover:text-white"}`}>
                         <Icon name={icon} /><span className="min-w-0 flex-1">{label}</span>
-                        {selected ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-600" /> : null}
+                        {selected ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-blue-300" /> : null}
                       </Link>
                     </li>
                   );
@@ -151,7 +151,7 @@ export function AccountNavigation() {
       </nav>
 
       <div className="relative lg:hidden">
-        <button ref={triggerRef} type="button" aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="mobile-account-navigation" onClick={() => setIsOpen((open) => !open)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-brand-700 px-4 text-left text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+        <button ref={triggerRef} type="button" aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="mobile-account-navigation" onClick={() => setIsOpen((open) => !open)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-blue-700 px-4 text-left text-sm font-bold text-white shadow-[0_8px_20px_rgba(29,78,216,0.2)] transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
           <span className="flex min-w-0 items-center gap-3"><Icon name={active?.[2] ?? "home"} /><span className="truncate">{active?.[1] ?? "Account menu"}</span></span>
           <svg aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
@@ -160,8 +160,8 @@ export function AccountNavigation() {
             <button type="button" aria-label="Close account menu" onClick={() => setIsOpen(false)} className="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]" />
             <nav ref={panelRef} id="mobile-account-navigation" aria-label="Account navigation" aria-labelledby="mobile-account-navigation-title" aria-modal="true" role="dialog" className="absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-2xl">
               <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-5">
-                <div><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-700">Classic Computers</p><p id="mobile-account-navigation-title" className="mt-1 text-lg font-extrabold text-slate-950">Your account</p></div>
-                <button type="button" onClick={() => setIsOpen(false)} aria-label="Close account menu" className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-xl text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">×</button>
+                <div><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-700">Classic Computers</p><p id="mobile-account-navigation-title" className="mt-1 text-lg font-extrabold text-slate-950">Your account</p></div>
+                <button type="button" onClick={() => setIsOpen(false)} aria-label="Close account menu" className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-xl text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">×</button>
               </div>
               {GROUPS.map((group) => (
                 <section key={group.title} className="mb-5 last:mb-0">
@@ -169,7 +169,7 @@ export function AccountNavigation() {
                   <ul className="space-y-1">
                     {group.links.map(([href, label, icon]) => {
                       const selected = isActivePath(pathname, href);
-                      return <li key={href}><Link href={href} aria-current={selected ? "page" : undefined} onClick={() => setIsOpen(false)} className={"flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 " + (selected ? "bg-brand-50 text-brand-800" : "text-slate-700 hover:bg-brand-50 hover:text-brand-800")}><Icon name={icon} />{label}{selected ? <span className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-600" /> : null}</Link></li>;
+                      return <li key={href}><Link href={href} aria-current={selected ? "page" : undefined} onClick={() => setIsOpen(false)} className={"flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 " + (selected ? "bg-blue-700 text-white shadow-sm" : "text-slate-700 hover:bg-blue-50 hover:text-blue-800")}><Icon name={icon} />{label}{selected ? <span className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-600" /> : null}</Link></li>;
                     })}
                   </ul>
                 </section>
