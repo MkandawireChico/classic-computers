@@ -26,7 +26,7 @@ export default async function AccountOverviewPage() {
   const actions = [
     { href: "/account/catalog", label: "Browse products", detail: "Explore computers and accessories", icon: "▦" },
     { href: "/account/repairs/new", label: "Request a repair", detail: "Submit a device service request", icon: "⌁" },
-    { href: "/account/rentals", label: "Manage rentals", detail: "Review your equipment bookings", icon: "◷" },
+    { href: "/account/rentals/browse", label: "Browse rentals", detail: "Explore equipment and request dates", icon: "◷" },
     { href: "/account/quotations", label: "My quotations", detail: "Review prices and proposals", icon: "▤" },
     { href: "/account/invoices", label: "My invoices", detail: "Access billing documents", icon: "▧" },
     { href: "/account/enquiries", label: "My enquiries", detail: "Follow up on requests", icon: "✉" },
