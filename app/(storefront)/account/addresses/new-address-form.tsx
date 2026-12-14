@@ -42,7 +42,7 @@ export function NewAddressForm() {
 
   return (
     <form id="new-address-form" action={handleSubmit} aria-busy={isPending} className="mt-4 max-w-3xl space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-      <header><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Account addresses</p><h3 className="mt-1 text-lg font-bold text-navy-950">Add a delivery address</h3><p className="mt-1 text-sm leading-6 text-slate-600">Choose your district or city, then enter the street, area or delivery point. Malawi is the default location.</p></header>
+      <header><p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">Account addresses</p><h3 className="mt-1 text-lg font-bold text-navy-950">Add a delivery address</h3><p className="mt-1 text-sm leading-6 text-slate-600">Choose your district or city, then enter the street, area or delivery point. Malawi is the default location.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       <fieldset disabled={isPending} className="cc-form-section space-y-6 disabled:opacity-70">
@@ -98,7 +98,7 @@ export function NewAddressForm() {
       {/* Options */}
       <div className="space-y-4 border-t border-slate-100 pt-5">
         <label className="flex items-center gap-3 text-sm text-navy-700 cursor-pointer">
-          <input type="checkbox" name="isDefault" className="h-4 w-4 rounded border-surface-border text-brand-500 focus:ring-brand-500" />
+          <input type="checkbox" name="isDefault" className="h-4 w-4 rounded border-surface-border text-blue-500 focus:ring-blue-500" />
           Set as default address
         </label>
       </div>
