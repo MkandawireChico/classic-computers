@@ -8,21 +8,21 @@ const SERVICES = [
     placement: "rental_promo" as const,
     href: "/rentals",
     title: "Laptop Rentals",
-    description: "Flexible laptop rentals for work, study and business.",
+    description: "Short- and long-term laptop rentals with pre-configured devices, flexible periods, and technical support.",
     fallback: "Laptop rental imagery",
   },
   {
     placement: "repair_promo" as const,
     href: "/repairs",
-    title: "Laptop Repairs",
-    description: "Laptop diagnostics, repairs and technical support.",
+    title: "Repairs & Maintenance",
+    description: "Diagnostics, screen replacements, and hardware/software repairs by technicians, plus service ticket tracking.",
     fallback: "Laptop repair imagery",
   },
   {
     placement: "student_promo" as const,
     href: "/student-deals",
     title: "Student Deals",
-    description: "Special offers to help students get more from their budget.",
+    description: "Student-friendly laptops and tech essentials with verification details and current offers.",
     fallback: "Student offers imagery",
   },
 ];
@@ -49,6 +49,7 @@ export async function ServicesSection() {
                 <div className="min-h-[76px]">
                   <h3 className="text-lg font-bold tracking-tight text-navy-950 sm:text-xl">{service.title}</h3>
                   <p className="mt-1.5 max-w-sm text-sm leading-6 text-slate-600">{service.description}</p>
+                  <span className="mt-2 inline-flex text-sm font-semibold text-brand-800 underline decoration-brand-300 underline-offset-4">Explore {service.title}</span>
                 </div>
 
                 <Link
