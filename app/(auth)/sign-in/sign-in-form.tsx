@@ -14,7 +14,7 @@ const initialState: AuthActionState = { error: null };
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" isLoading={pending} disabled={pending} className="min-h-12 w-full rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-800">
+    <Button type="submit" isLoading={pending} disabled={pending} className="min-h-12 w-full rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800">
       {pending ? "Signing you in..." : "Sign in to your account"}
     </Button>
   );
@@ -103,14 +103,14 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
             autoComplete="email"
             placeholder="you@example.com"
             required
-            className="cc-form-control min-h-12 rounded-xl border-slate-300 px-4 text-sm focus:border-brand-600 focus:ring-brand-600"
+            className="cc-form-control min-h-12 rounded-xl border-slate-300 px-4 text-sm focus:border-blue-700 focus:ring-blue-700"
           />
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-3">
             <label htmlFor="password" className="block text-sm font-semibold text-navy-900">Password</label>
-            <a href="/reset-password" className="text-sm font-semibold text-brand-700 transition-colors hover:text-brand-900 hover:underline">
+            <a href="/reset-password" className="text-sm font-semibold text-blue-700 transition-colors hover:text-blue-900 hover:underline">
               Forgot password?
             </a>
           </div>
