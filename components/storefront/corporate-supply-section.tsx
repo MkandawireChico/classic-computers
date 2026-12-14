@@ -19,18 +19,18 @@ export async function CorporateSupplySection() {
         <div className="max-w-xl">
           <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-700">For organisations</p>
           <h2 id="corporate-supply-heading" className="mt-3 text-[clamp(2.4rem,4.3vw,4rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
-            Technology supply for work at scale.
+            Equipment for your business or institution.
           </h2>
           <p className="mt-4 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">
-            Planning an office setup, equipment refresh or institutional purchase? Tell us what your organisation needs and request a quotation from our team.
+            Setting up an office or purchasing equipment for your organisation? Share your requirements with our team and request a quotation.
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link href="/corporate/enquire" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-brand-700 px-6 py-3 text-sm font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f9fc]">
-              Request a quotation <span aria-hidden="true">↗</span>
+              Request a Quote <span aria-hidden="true">↗</span>
             </Link>
             <Link href="/contact" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 px-6 py-3 text-sm font-bold text-navy-900 transition-colors hover:border-brand-400 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
-              Contact our team
+              Contact Our Team
             </Link>
           </div>
 
