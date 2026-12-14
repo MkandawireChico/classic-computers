@@ -56,7 +56,7 @@ export default async function AccountStudentVerificationPage() {
             </Alert>
           ) : null}
           {verification.status === "expired" ? <Alert variant="warning" className="mt-4">Your verification has expired. Submit updated student details for review.</Alert> : null}
-          {verification.status === "approved" ? <Link href="/student-deals" className="mt-4 inline-flex min-h-11 items-center rounded-lg font-semibold text-brand-800 underline underline-offset-4 hover:text-brand-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">View student offers</Link> : null}
+          {verification.status === "approved" ? <Link href="/student-deals" className="mt-4 inline-flex min-h-11 items-center rounded-lg font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">View student offers</Link> : null}
         </div>
       ) : null}
 
