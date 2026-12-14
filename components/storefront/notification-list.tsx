@@ -111,7 +111,7 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
         {notifications.map((n) => {
           const href = notificationLink(n);
           const content = (
-            <div className={`rounded-xl border p-4 transition-colors sm:p-5 ${n.is_read ? "border-surface-border bg-white" : "border-brand-200 bg-brand-50/70"}`}>
+            <div className={`rounded-xl border p-4 transition-colors sm:p-5 ${n.is_read ? "border-surface-border bg-white" : "border-blue-200 bg-blue-50/70"}`}>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-3">
@@ -130,7 +130,7 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
           return (
             <div key={n.id} className="flex items-stretch gap-2">
               {href ? (
-                <Link href={href} className="flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" onClick={() => !n.is_read && markRead(n.id)}>
+                <Link href={href} className="flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" onClick={() => !n.is_read && markRead(n.id)}>
                   {content}
                 </Link>
               ) : (
@@ -142,7 +142,7 @@ export function NotificationList({ notifications }: { notifications: MyNotificat
                   disabled={isPending}
                   onClick={() => markRead(n.id)}
                   aria-label={`Mark "${n.title}" as read`}
-                  className="min-h-11 min-w-11 shrink-0 self-start rounded-lg border border-surface-border bg-white p-3 text-navy-700 transition-colors hover:bg-surface-muted hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50"
+                  className="min-h-11 min-w-11 shrink-0 self-start rounded-lg border border-surface-border bg-white p-3 text-navy-700 transition-colors hover:bg-surface-muted hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
