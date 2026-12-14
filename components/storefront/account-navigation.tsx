@@ -80,6 +80,7 @@ export function AccountNavigation() {
         const elements = focusable();
         if (!elements?.length) return;
         const first = elements[0], last = elements[elements.length - 1];
+        if (!first || !last) return;
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
