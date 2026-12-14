@@ -22,7 +22,7 @@ export async function ServicesSection() {
           <p className="max-w-md text-sm leading-7 text-slate-600 sm:text-base">Get practical support for your equipment, explore rental options and view current student offers.</p>
         </div>
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
-          {SERVICES.map((service, index) => {
+          {SERVICES.map((service) => {
             const item = media[index];
             return (
               <Link key={service.href} href={service.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_50px_-34px_rgba(9,20,38,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
@@ -41,6 +41,7 @@ export async function ServicesSection() {
                     </div>
                   )}
                 </div>
+              </Link>
             );
           })}
         </div>
