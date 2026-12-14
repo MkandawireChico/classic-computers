@@ -15,7 +15,7 @@ const initialState: AuthActionState = { error: null };
 function SignUpSubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" isLoading={pending} disabled={pending} className="min-h-12 w-full rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800">
+    <Button type="submit" isLoading={pending} disabled={pending} className="min-h-12 w-full rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-800">
       {pending ? "Creating account..." : "Create account"}
     </Button>
   );
@@ -121,7 +121,7 @@ export function SignUpForm({ initialReferralCode, redirectTo }: { initialReferra
 
   return (
     <div className="space-y-6">
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Customer account</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Create your account</h2><p className="mt-1 text-sm leading-6 text-slate-600">Register to manage purchases, rentals, repairs and account details in one place.</p></header>
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">Customer account</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Create your account</h2><p className="mt-1 text-sm leading-6 text-slate-600">Register to manage purchases, rentals, repairs and account details in one place.</p></header>
       <AuthProviderButtons onProviderSelect={handleOAuthSignIn} />
 
       <div className="relative">
