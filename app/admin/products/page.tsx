@@ -25,7 +25,7 @@ export default async function AdminProductsPage({
   await requirePermission("products.read");
 
   const query = typeof searchParams.q === "string" ? searchParams.q : undefined;
-  const status = typeof searchParams.status === "string" ? searchParams.status : undefined;
+  const status = typeof searchParams.status === "string" ? searchParams.status : "active";
   const categoryId = typeof searchParams.category === "string" ? searchParams.category : undefined;
   const page = typeof searchParams.page === "string" ? Number(searchParams.page) : 1;
 
@@ -54,10 +54,11 @@ export default async function AdminProductsPage({
           <span className="sr-only">Filter by publication status</span>
         <select
           name="status"
-          defaultValue={status ?? ""}
+          defaultValue={status}
           className="min-h-11 rounded-card border border-surface-border bg-white px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
         >
-          <option value="">All statuses</option>
+          <option value="active">Non-archived</option>
+          <option value="all">All statuses</option>
           <option value="draft">Draft</option>
           <option value="published">Published</option>
           <option value="archived">Archived</option>
