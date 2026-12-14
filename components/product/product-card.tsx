@@ -74,16 +74,16 @@ export function ProductCard({
               : null}
           </div>
 
-          <h3 className={`mt-2 line-clamp-2 text-base font-semibold leading-[1.4] text-navy-950 ${isFeatured ? "min-h-[2.8rem]" : "min-h-[2.75rem]"}`}>
+          <h3 className={`mt-2 line-clamp-2 text-base font-bold leading-[1.4] text-[#173653] ${isFeatured ? "min-h-[2.8rem]" : "min-h-[2.75rem]"}`}>
             {product.name}
           </h3>
 
           <p className="mt-1 truncate text-[10px] font-medium tracking-wide text-slate-400">
-            SKU: {product.sku}
+            {isCatalog ? `SKU: ${product.sku}` : null}
           </p>
 
           <div className="mt-auto pt-4">
-            <div className="flex min-h-[4.75rem] items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5">
+            <div className="flex min-h-[4.75rem] items-center justify-between gap-3 rounded-xl bg-[#f4f8fc] px-3 py-2.5">
               <div className="flex min-w-0 flex-col">
                 {hasListedPrice ? (
                   <>
@@ -93,7 +93,7 @@ export function ProductCard({
                         <span className="mt-1 text-xs font-medium text-slate-400 line-through">{formatMoney(product.regular_price)}</span>
                       </>
                     ) : (
-                      <span className="break-words text-xl font-extrabold leading-tight text-navy-950">{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
+                      <span className="break-words text-xl font-extrabold leading-tight text-[#173653]">{product.has_active_variants ? "From " : ""}{formatMoney(product.display_price)}</span>
                     )}
                     {product.has_active_variants ? <span className="mt-1 text-[10px] font-medium text-slate-500">Price varies by option</span> : null}
                   </>
