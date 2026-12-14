@@ -29,7 +29,8 @@ export default async function AccountOverviewPage() {
     { href: "/account/rentals/browse", label: "Browse rentals", detail: "Explore equipment and request dates", icon: "◷" },
     { href: "/account/quotations", label: "My quotations", detail: "Review prices and proposals", icon: "▤" },
     { href: "/account/invoices", label: "My invoices", detail: "Access billing documents", icon: "▧" },
-    { href: "/account/enquiries", label: "My enquiries", detail: "Follow up on requests", icon: "✉" },
+    { href: "/account/support", label: "Contact customer care", detail: "Send a message and get help", icon: "✉" },
+    { href: "/account/enquiries", label: "My enquiries", detail: "Follow up on requests", icon: "↗" },
   ];
 
   return (
