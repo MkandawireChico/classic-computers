@@ -23,12 +23,10 @@ const GROUPS = [
     ["/account/repairs", "Track repairs", "wrench"],
     ["/account/rentals/browse", "Browse equipment rentals", "calendar"],
     ["/account/rentals", "My rental requests", "calendar"],
-    ["/account/enquiries", "Business and supply enquiries", "building"],
   ] },
   { title: "Shop & benefits", links: [
     ["/account/catalog", "Browse products", "bag"],
     ["/account/wishlist", "Wishlist", "heart"],
-    ["/account/student-verification", "Student benefits", "cap"],
     ["/account/student-verification", "Student verification", "cap"],
     ["/account/referrals", "Referrals", "users"],
   ] },
