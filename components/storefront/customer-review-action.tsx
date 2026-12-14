@@ -33,7 +33,7 @@ export function CustomerReviewAction({
       {review ? (
         <div>
           <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
-            review.status === "approved" ? "bg-brand-50 text-brand-800"
+            review.status === "approved" ? "bg-blue-50 text-blue-800"
               : review.status === "rejected" ? "bg-rose-50 text-rose-800"
                 : review.status === "hidden" ? "bg-slate-100 text-slate-700"
                   : "bg-amber-50 text-amber-800"
@@ -47,13 +47,13 @@ export function CustomerReviewAction({
             </p>
           ) : null}
           {review.status === "rejected" ? (
-            <Link href={reviewUrl} className="mt-2 inline-flex min-h-10 items-center rounded-lg bg-brand-700 px-3 text-sm font-semibold text-white hover:bg-brand-800">
+            <Link href={reviewUrl} className="mt-2 inline-flex min-h-10 items-center rounded-lg bg-blue-700 px-3 text-sm font-semibold text-white hover:bg-blue-800">
               Resubmit review
             </Link>
           ) : null}
         </div>
       ) : eligible ? (
-        <Link href={reviewUrl} className="inline-flex min-h-10 items-center rounded-lg border border-brand-700 px-3 text-sm font-semibold text-brand-800 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+        <Link href={reviewUrl} className="inline-flex min-h-10 items-center rounded-lg border border-blue-700 px-3 text-sm font-semibold text-blue-800 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
           Review this {label}
         </Link>
       ) : (
