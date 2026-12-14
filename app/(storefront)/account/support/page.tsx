@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { createClient } from "@/lib/supabase/server";
 import { getBusinessInfo, getHours } from "@/lib/data/site-settings";
@@ -6,9 +7,10 @@ import { GeneralEnquiryForm } from "@/components/storefront/general-enquiry-form
 
 export default async function AccountSupportPage() {
   const user = await getCurrentUser();
+  if (!user) redirect("/sign-in");
   const supabase = createClient();
   const [{ data: profile }, business, hours] = await Promise.all([
-    (supabase.from("profiles") as any).select("full_name").eq("id", user?.id).maybeSingle(),
+    (supabase.from("profiles") as any).select("full_name").eq("id", user.id).maybeSingle(),
     getBusinessInfo(),
     getHours(),
   ]);
@@ -38,7 +40,7 @@ export default async function AccountSupportPage() {
             <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-700">Direct contact</p>
             <h2 className="mt-1 text-lg font-extrabold text-slate-950">Talk to our team</h2>
             <div className="mt-4 space-y-3">
-              {phone ? <a href={`tel:${phone.replace(/[^\\d+]/g, "")}`} className="flex min-h-12 items-center gap-3 rounded-xl bg-slate-50 px-3 text-sm font-bold text-slate-800 hover:bg-blue-50 hover:text-blue-800"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-800">☎</span>{phone}</a> : null}
+              {phone ? <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="flex min-h-12 items-center gap-3 rounded-xl bg-slate-50 px-3 text-sm font-bold text-slate-800 hover:bg-blue-50 hover:text-blue-800"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-800">☎</span>{phone}</a> : null}
               {email ? <a href={`mailto:${email}`} className="flex min-h-12 items-center gap-3 rounded-xl bg-slate-50 px-3 text-sm font-bold text-slate-800 hover:bg-blue-50 hover:text-blue-800"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-800">✉</span><span className="break-all">{email}</span></a> : null}
               {business?.address ? <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Visit us</p><p className="mt-1 text-sm leading-6 text-slate-700">{business.address}</p></div> : null}
               {hours?.enabled && hours.schedule ? <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-3"><p className="text-xs font-bold uppercase tracking-wide text-blue-800">Business hours</p><p className="mt-1 text-sm leading-6 text-slate-700">{hours.schedule}</p></div> : null}
