@@ -130,10 +130,8 @@ export default async function AccountLayout({ children }: { children: React.Reac
         </div>
       </header>
 
-      <div className="grid min-w-0 gap-4 lg:grid-cols-[256px_minmax(0,1fr)] lg:gap-8">
-        <AccountNavigation />
-        <main className="min-w-0">{children}</main>
-      </div>
+      <AccountNavigation />
+      <main className="min-w-0">{children}</main>
     </div>
   );
 }
