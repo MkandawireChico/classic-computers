@@ -56,7 +56,8 @@ export async function listAdminProducts(filters: AdminProductFilters): Promise<A
     )
     .order("updated_at", { ascending: false });
 
-  if (filters.status) query = query.eq("status", filters.status);
+  if (filters.status === "active") query = query.neq("status", "archived");
+  else if (filters.status && filters.status !== "all") query = query.eq("status", filters.status);
   if (filters.categoryId) query = query.eq("category_id", filters.categoryId);
   if (filters.query && filters.query.trim()) {
     const term = filters.query.trim().replace(/[%_]/g, "");
