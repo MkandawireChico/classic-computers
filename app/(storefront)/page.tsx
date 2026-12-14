@@ -134,11 +134,24 @@ export default async function HomePage() {
               </div>
               <Link href="/shop" className="text-sm font-bold text-brand-800 hover:text-brand-900">View all products ↗</Link>
             </div>
-            <nav aria-label="Popular product categories" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {topCategories.slice(0, 10).map((category, index) => (
-                <Link key={category.id} href={`/shop/${category.slug}`} className="group flex min-h-[94px] items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#fbfdff] px-4 py-4 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:bg-[#f1f8fd] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-                  <span className="min-w-0 text-sm font-bold leading-5 text-[#173653]">{formatCategoryName(category.name)}</span>
-                  <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eaf4fb] text-brand-800 transition-colors group-hover:bg-brand-700 group-hover:text-white">{index + 1 < 10 ? "↗" : "→"}</span>
+            <nav aria-label="Popular product categories" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+              {topCategories.slice(0, 10).map((category) => (
+                <Link
+                  key={category.id}
+                  href={`/shop/${category.slug}`}
+                  className="group flex min-h-[132px] flex-col justify-between rounded-2xl border border-[#d8e8f5] bg-[#f2f8fd] p-4 shadow-[0_5px_18px_-14px_rgba(23,75,116,0.35)] transition-all duration-200 hover:-translate-y-1 hover:border-brand-300 hover:bg-[#eaf4fc] hover:shadow-[0_16px_28px_-18px_rgba(23,75,116,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:min-h-[148px] sm:p-5"
+                >
+                  <span className="flex items-start justify-between gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white bg-white text-brand-800 shadow-sm">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="4" width="18" height="13" rx="2" />
+                        <path d="M8 21h8M12 17v4M2 19h20" />
+                      </svg>
+                    </span>
+                    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-brand-800 shadow-sm transition-all group-hover:bg-brand-700 group-hover:text-white">↗</span>
+                  </span>
+                  <span className="mt-5 block text-base font-extrabold leading-5 tracking-[-0.02em] text-[#173653] sm:text-lg">{formatCategoryName(category.name)}</span>
+                  <span className="mt-1 block text-xs font-semibold text-brand-800">Shop category</span>
                 </Link>
               ))}
             </nav>
