@@ -35,12 +35,12 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
   return (
     <div className="space-y-6">
       <header className="border-b border-slate-200 pb-5">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Rental details</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">Rental details</p>
         <div className="mt-1 flex flex-wrap items-center gap-3">
           <h1 className="break-words text-2xl font-extrabold text-slate-950 sm:text-3xl">{rental.product_name ?? "Rental booking"}</h1>
           <Badge variant={STATUS_VARIANT[rental.status] ?? "info"}>{rental.status.replace(/_/g, " ")}</Badge>
         </div>
-        <Link href="/account/rentals" className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-lg text-sm font-medium text-brand-700 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+        <Link href="/account/rentals" className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-lg text-sm font-medium text-blue-700 transition-colors hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m15 18-6-6 6" />
             <path d="M9 18h6" />
@@ -119,7 +119,7 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
           <ol aria-label="Rental status history" className="space-y-4 border-l border-slate-200 pl-4">
             {rental.statusHistory.map((event, i) => (
               <li key={i} className="relative text-sm text-slate-700">
-                <div className="absolute -left-[21px] flex h-3 w-3 items-center justify-center rounded-full bg-brand-700 ring-4 ring-white"></div>
+                <div className="absolute -left-[21px] flex h-3 w-3 items-center justify-center rounded-full bg-blue-700 ring-4 ring-white"></div>
                 <span className="font-semibold capitalize text-slate-950">{event.to_status.replace(/_/g, " ")}</span>
                 <span className="mt-1 block text-xs text-slate-500 sm:ml-2 sm:mt-0 sm:inline">{formatDateTime(event.created_at)}</span>
               </li>
