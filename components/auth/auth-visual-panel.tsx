@@ -32,7 +32,7 @@ export async function AuthVisualPanel({
   const imageAlt = sitePhoto?.alt_text ?? productPhoto?.alt_text ?? "Technology available from Classic Computers";
 
   return (
-    <section className="relative isolate flex min-h-[300px] overflow-hidden bg-[#081827] text-white sm:min-h-[360px] lg:min-h-screen lg:items-end">
+    <section className="relative isolate flex min-h-[300px] overflow-hidden bg-blue-800 text-white sm:min-h-[360px] lg:min-h-screen lg:items-end">
       {imageUrl ? (
         <Image
           src={imageUrl}
@@ -43,15 +43,15 @@ export async function AuthVisualPanel({
           className="object-cover"
         />
       ) : (
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgba(20,158,205,0.4),transparent_42%),linear-gradient(135deg,#0b2238,#071321)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgba(59,130,246,0.42),transparent_42%),linear-gradient(135deg,#1d4ed8,#102a68)]" />
       )}
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#061321] via-[#071827]/75 to-[#071827]/25" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[#071827]/15" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-900/65 to-blue-800/20" />
+      <div aria-hidden="true" className="absolute inset-0 bg-blue-950/10" />
 
       <div className="relative z-10 w-full px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-16 xl:px-16">
         <div className="max-w-xl">
-          <p className="mb-4 inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-200 sm:text-xs">
-            <span className="h-px w-8 bg-cyan-300" />
+          <p className="mb-4 inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-blue-100 sm:text-xs">
+            <span className="h-px w-8 bg-blue-200" />
             {eyebrow}
           </p>
           <h1 className="max-w-lg text-3xl font-semibold leading-[1.04] tracking-tight text-white sm:text-4xl lg:text-5xl xl:text-6xl">
@@ -61,10 +61,10 @@ export async function AuthVisualPanel({
             {description}
           </p>
 
-          <div className="mt-8 grid gap-3 border-t border-white/20 pt-5 sm:grid-cols-3 lg:grid-cols-1 lg:gap-4">
+          <div className="mt-8 grid gap-3 border-t border-white/25 pt-5 sm:grid-cols-3 lg:grid-cols-1 lg:gap-4">
             {points.map((point, index) => (
               <div key={point} className="flex items-center gap-3 text-sm font-semibold text-white">
-                <span className="text-[10px] font-bold tracking-[0.16em] text-cyan-300">0{index + 1}</span>
+                <span className="text-[10px] font-bold tracking-[0.16em] text-blue-200">0{index + 1}</span>
                 <span>{point}</span>
               </div>
             ))}
