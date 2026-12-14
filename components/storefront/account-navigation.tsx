@@ -11,6 +11,7 @@ const GROUPS = [
     ["/account/addresses", "Saved addresses", "pin"],
     ["/account/settings", "Password & security", "settings"],
     ["/account/notifications", "Notifications", "bell"],
+    ["/account/support", "Contact customer care", "message"],
   ] },
   { title: "Orders & documents", links: [
     ["/account/orders", "Orders", "bag"],
@@ -23,6 +24,7 @@ const GROUPS = [
     ["/account/repairs", "Track repairs", "wrench"],
     ["/account/rentals/browse", "Browse equipment rentals", "calendar"],
     ["/account/rentals", "My rental requests", "calendar"],
+    ["/account/enquiries", "My enquiries", "message"],
   ] },
   { title: "Shop & benefits", links: [
     ["/account/catalog", "Browse products", "bag"],
