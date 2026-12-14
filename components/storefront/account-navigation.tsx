@@ -174,7 +174,7 @@ export function AccountNavigation() {
                   <ul className="space-y-1">
                     {group.links.map(([href, label, icon]) => {
                       const selected = isActivePath(pathname, href);
-                      return <li key={href}><Link href={href} aria-current={selected ? "page" : undefined} onClick={() => setIsOpen(false)} className={"flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 " + (selected ? "bg-blue-700 text-white shadow-sm" : "text-slate-700 hover:bg-blue-50 hover:text-blue-800")}><Icon name={icon} />{label}{selected ? <span className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-600" /> : null}</Link></li>;
+                      return <li key={href}><Link href={href} aria-current={selected ? "page" : undefined} onClick={() => setIsOpen(false)} className={"flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 " + (selected ? "bg-blue-700 text-white shadow-sm" : "text-slate-700 hover:bg-blue-50 hover:text-blue-800")}><Icon name={icon} />{label}{selected ? <span className="ml-auto h-1.5 w-1.5 rounded-full bg-blue-600" /> : null}</Link></li>;
                     })}
                   </ul>
                 </section>
