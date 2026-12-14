@@ -9,8 +9,8 @@ const SERVICES = [
     placement: "rental" as const,
     href: "/rentals",
     title: "Laptop rentals",
-    description: "Ask our team about equipment availability, rental periods and pricing.",
-    action: "Explore rentals",
+    description: "Contact us to discuss available laptops, rental periods and pricing.",
+    action: "Enquire About Rentals",
     icon: <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="1.5" stroke="currentColor" strokeWidth="1.6" /><path d="M2 21h20l-2-4H4l-2 4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>,
   },
   {
@@ -18,8 +18,8 @@ const SERVICES = [
     placement: "repair" as const,
     href: "/repairs",
     title: "Repairs & support",
-    description: "Submit a repair request and follow your ticket through the service process.",
-    action: "Book a repair",
+    description: "Request a repair and track the progress of your service ticket.",
+    action: "Request a Repair",
     icon: <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>,
   },
   {
@@ -28,7 +28,7 @@ const SERVICES = [
     href: "/student-deals",
     title: "Student deals",
     description: "Visit the student deals page for verification information and current offers.",
-    action: "View student deals",
+    action: "View Student Offers",
     icon: <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true"><path d="m2 9 10-6 10 6-10 6L2 9Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M6 12v5c3.5 3 8.5 3 12 0v-5M22 9v7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>,
   },
 ];
@@ -47,11 +47,11 @@ export async function ServicesSection() {
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">Support beyond the sale</p>
             <h2 id="services-heading" className="mt-3 max-w-2xl text-[clamp(2.3rem,4vw,3.7rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
-              More ways we help you work.
+              Rentals, repairs and student offers
             </h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-slate-600 sm:text-base">
-            Equipment is only part of the job. Get in touch about rentals, technical support and student offers.
+            Get practical support for your equipment, explore rental options and view current student offers.
           </p>
         </div>
 
