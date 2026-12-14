@@ -65,14 +65,14 @@ export default async function HomePage() {
               Classic Computers · Blantyre, Malawi
             </p>
             <h1 id="home-hero-heading" className="mt-6 max-w-2xl text-[clamp(2.65rem,5.6vw,5.1rem)] font-bold leading-[0.99] tracking-[-0.07em] text-[#10243a]">
-              Technology for work, study and everyday life.
+              Computers and ICT solutions for work, study and business.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              Find computers and ICT equipment, get practical technical support, or talk to our team about supplying your organisation.
+              Shop computers and accessories, access technical support, or source equipment for your organisation in Malawi.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/shop" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-brand-700 px-6 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-14px_rgba(8,114,178,0.8)] transition-all hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
-                Shop computers & accessories <span aria-hidden="true">↗</span>
+                Shop Products <span aria-hidden="true">↗</span>
               </Link>
               <Link href="/corporate" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-white/90 px-6 py-3 text-sm font-bold text-[#173653] transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
                 Business solutions
@@ -80,16 +80,16 @@ export default async function HomePage() {
             </div>
             <div className="mt-9 grid max-w-xl grid-cols-3 gap-3 border-t border-brand-100 pt-6">
               <div>
-                <p className="text-sm font-extrabold text-[#173653] sm:text-base">Product sales</p>
-                <p className="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">Computers & ICT</p>
+                <p className="text-sm font-extrabold text-[#173653] sm:text-base">Computers & Accessories</p>
+                <p className="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">Browse our product range</p>
               </div>
               <div>
-                <p className="text-sm font-extrabold text-[#173653] sm:text-base">Technical care</p>
-                <p className="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">Repairs & support</p>
+                <p className="text-sm font-extrabold text-[#173653] sm:text-base">Repairs & Support</p>
+                <p className="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">Get help with your equipment</p>
               </div>
               <div>
-                <p className="text-sm font-extrabold text-[#173653] sm:text-base">For business</p>
-                <p className="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">Supply & rentals</p>
+                <p className="text-sm font-extrabold text-[#173653] sm:text-base">Business & Institutional Supply</p>
+                <p className="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">Discuss your equipment requirements</p>
               </div>
             </div>
           </div>
@@ -114,10 +114,10 @@ export default async function HomePage() {
               </div>
               <div className="flex flex-col gap-2 px-2 pb-1 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-3">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-700">Explore the catalogue</p>
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-700">Featured computer</p>
                   <p className="mt-1 truncate text-sm font-bold text-[#173653]">{heroProduct?.name ?? "Computers, accessories and ICT equipment"}</p>
                 </div>
-                <Link href="/shop" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-[#eaf4fb] px-4 text-xs font-bold text-brand-800 transition-colors hover:bg-brand-100">Browse products ↗</Link>
+                <Link href="/shop" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-[#eaf4fb] px-4 text-xs font-bold text-brand-800 transition-colors hover:bg-brand-100">View Products ↗</Link>
               </div>
             </div>
           </div>
@@ -129,7 +129,7 @@ export default async function HomePage() {
           <div className="section-shell py-10 sm:py-12">
             <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-700">Browse the range</p>
+                
                 <h2 id="quick-categories-heading" className="mt-2 text-2xl font-bold tracking-[-0.045em] text-[#10243a] sm:text-3xl">Shop by category</h2>
               </div>
               <Link href="/shop" className="text-sm font-bold text-brand-800 hover:text-brand-900">View all products ↗</Link>
@@ -153,9 +153,9 @@ export default async function HomePage() {
               <div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-700">Selected for you</p>
                 <h2 id="home-featured-heading" className="mt-2 text-2xl font-bold tracking-[-0.045em] text-[#10243a] sm:text-3xl">Featured products</h2>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">Explore selected computers and equipment from our current catalogue.</p>
+                <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">Explore computers and ICT equipment from our current range.</p>
               </div>
-              <Link href="/shop" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl border border-brand-200 bg-white px-4 text-sm font-bold text-brand-800 transition-colors hover:border-brand-400 hover:bg-brand-50">Explore the catalogue <span aria-hidden="true">↗</span></Link>
+              <Link href="/shop" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl border border-brand-200 bg-white px-4 text-sm font-bold text-brand-800 transition-colors hover:border-brand-400 hover:bg-brand-50">View All Products <span aria-hidden="true">↗</span></Link>
             </div>
             <ProductGrid products={featuredProducts} mode="featured" />
           </div>
@@ -167,7 +167,7 @@ export default async function HomePage() {
           <div className="section-shell py-12 sm:py-14">
             <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-700">Browse with confidence</p>
+                
                 <h2 id="all-categories-heading" className="mt-2 text-2xl font-bold tracking-[-0.045em] text-[#10243a] sm:text-3xl">Explore equipment types</h2>
               </div>
               <Link href="/shop" className="text-sm font-bold text-brand-800 hover:text-brand-900">Open full catalogue ↗</Link>
