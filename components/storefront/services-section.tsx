@@ -33,12 +33,11 @@ export async function ServicesSection() {
   return (
     <section aria-labelledby="services-heading" className="overflow-hidden bg-[#f5f8fc]">
       <div className="section-shell py-10 sm:py-12 lg:py-16">
-        <div className="mb-8 grid gap-4 border-b border-slate-200 pb-8 sm:mb-10 sm:pb-7 lg:grid-cols-[1fr_0.7fr] lg:items-end">
-          <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">Support beyond the sale</p>
-            <h2 id="services-heading" className="mt-3 max-w-2xl text-[clamp(2.3rem,4vw,3.7rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">Rentals, repairs and student offers</h2>
-          </div>
-          <p className="max-w-md text-sm leading-7 text-slate-600 sm:text-base">Get practical support for your equipment, explore rental options and view current student offers.</p>
+        <div className="mb-8 border-b border-slate-200 pb-7 sm:mb-10 sm:pb-8">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-800">Support beyond the sale</p>
+          <h2 id="services-heading" className="mt-3 max-w-2xl text-[clamp(2.3rem,4vw,3.7rem)] font-bold leading-[1.02] tracking-[-0.065em] text-navy-950">
+            Rentals, repairs and student offers
+          </h2>
         </div>
 
         <div className="grid gap-8 sm:gap-9 lg:grid-cols-3 lg:gap-6">
