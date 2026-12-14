@@ -78,9 +78,7 @@ export function ProductCard({
             {product.name}
           </h3>
 
-          <p className="mt-1 truncate text-[10px] font-medium tracking-wide text-slate-400">
-            {isCatalog ? `SKU: ${product.sku}` : null}
-          </p>
+          {isCatalog ? <p className="mt-1 truncate text-[10px] font-medium tracking-wide text-slate-400">SKU: {product.sku}</p> : null}
 
           <div className="mt-auto pt-4">
             <div className="flex min-h-[4.75rem] items-center justify-between gap-3 rounded-xl bg-[#f4f8fc] px-3 py-2.5">
