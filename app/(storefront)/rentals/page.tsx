@@ -231,14 +231,14 @@ export default async function RentalsPage() {
         </div>
       </section>
 
-      <section className="section-shell mt-12">
-        <div className="rounded-2xl bg-navy-900 px-6 py-8 text-white sm:px-9 sm:py-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
+      <section aria-labelledby="rental-tracking-heading" className="section-shell mt-12">
+        <div className="grid gap-6 rounded-2xl border border-slate-200 bg-surface-muted px-6 py-8 sm:px-9 sm:py-10 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">Need an update?</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Track your rental request.</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-200">Use the tracking code provided after submitting a guest request. Customers with an account can also view rental requests from their account.</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">Need an update?</p>
+            <h2 id="rental-tracking-heading" className="mt-2 text-2xl font-semibold tracking-tight text-navy-950 sm:text-3xl">Track your rental request.</h2>
+            <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">Use the tracking code provided after submitting a guest request. Customers with an account can also view rental requests from their account.</p>
           </div>
-          <div className="mt-6 w-full max-w-md rounded-xl bg-white p-4 text-slate-900 lg:mt-0">
+          <div className="w-full rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             <RentalTrackingWidget />
           </div>
         </div>
