@@ -129,6 +129,11 @@ export function AccountNavigation() {
     <>
       <nav aria-label="Account navigation" className="hidden lg:block">
         <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-[1.4rem] border border-blue-800 bg-gradient-to-b from-blue-800 via-blue-800 to-blue-950 p-3 shadow-[0_18px_42px_rgba(29,78,216,0.22)]">
+          <div className="mb-4 rounded-xl border border-white/15 bg-white/10 px-3 py-4">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-100/80">Classic Computers</p>
+            <p className="mt-1 text-sm font-extrabold tracking-wide text-white">CUSTOMER PORTAL</p>
+            <p className="mt-1 text-xs leading-5 text-blue-100/75">Your purchases, services and account details.</p>
+          </div>
           {GROUPS.map((group) => (
             <section key={group.title} className="mb-5 last:mb-0">
               <h2 className="mb-2 px-3 pt-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-200/75">{group.title}</h2>
