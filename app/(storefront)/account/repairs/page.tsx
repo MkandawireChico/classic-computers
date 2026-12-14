@@ -25,7 +25,7 @@ export default async function AccountRepairsPage() {
         eyebrow="Services · Service desk"
         title="My repairs"
         description="Track service progress and review updates from our team."
-        action={<Link href="/repairs/book" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">Book a repair <span aria-hidden="true">↗</span></Link>}
+        action={<Link href="/account/repairs/new" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">Request a repair <span aria-hidden="true">↗</span></Link>}
       />
 
       {repairs.length === 0 ? (
