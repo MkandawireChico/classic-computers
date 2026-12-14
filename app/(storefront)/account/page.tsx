@@ -45,7 +45,7 @@ export default async function AccountOverviewPage() {
         <h1 className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.04em] text-white sm:text-4xl">
           {summary.displayName ? `Welcome back, ${summary.displayName}` : "Your account overview"}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-blue-100 sm:text-base">
           Your Classic Computers account, all in one place. Manage purchases and services, explore student benefits and stay updated.
         </p>
         <Link href="/account/profile" className="mt-5 inline-flex min-h-11 items-center rounded-xl border border-white/20 bg-white px-5 text-sm font-extrabold text-blue-800 shadow-sm transition-colors hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
@@ -54,20 +54,34 @@ export default async function AccountOverviewPage() {
         </div>
       </header>
 
+      {metrics.length > 0 ? (
+        <section aria-label="Account summary" className="grid gap-3 sm:grid-cols-3">
+          {metrics.map((metric) => (
+            <Link key={metric.label} href={metric.href} className="group flex min-h-[112px] items-center justify-between gap-4 rounded-2xl border border-blue-100 bg-white px-4 py-4 shadow-[0_3px_14px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-5">
+              <span>
+                <span className="block text-sm font-semibold text-slate-700">{metric.label}</span>
+                <span className="mt-1 block text-xs text-slate-500">{metric.detail}</span>
+              </span>
+              <span className="text-3xl font-extrabold tracking-tight tabular-nums text-navy-950 group-hover:text-blue-900">{metric.value}</span>
+            </Link>
+          ))}
+        </section>
+      ) : null}
+
 
       {promotions.length > 0 ? (
         <section aria-labelledby="account-offers-heading" className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-700">From Classic Computers</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">From Classic Computers</p>
               <h2 id="account-offers-heading" className="mt-1 text-xl font-extrabold tracking-tight text-navy-950">Offers and updates</h2>
               <p className="mt-1 text-sm text-slate-600">Current promotions and announcements from our team.</p>
             </div>
-            <Link href="/shop" className="text-sm font-bold text-brand-800 underline decoration-brand-300 underline-offset-4 hover:text-navy-950">Explore the shop</Link>
+            <Link href="/shop" className="text-sm font-bold text-blue-800 underline decoration-blue-300 underline-offset-4 hover:text-navy-950">Explore the shop</Link>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             {promotions.slice(0, 4).map((promotion) => (
-              <article key={promotion.id} className="flex min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <article key={promotion.id} className="flex min-w-0 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_8px_24px_rgba(29,78,216,0.045)]">
                 <div className="relative hidden w-28 shrink-0 bg-slate-100 sm:block">
                   {promotion.media.media_type === "image" ? (
                     <Image src={getPublicStorageUrl("site-media", promotion.media.storage_path)} alt={promotion.media.alt_text || promotion.title} fill sizes="112px" className="object-cover" />
@@ -79,7 +93,7 @@ export default async function AccountOverviewPage() {
                   <h3 className="font-bold text-navy-950">{promotion.title}</h3>
                   {promotion.description ? <p className="mt-1 line-clamp-2 text-sm leading-5 text-slate-600">{promotion.description}</p> : null}
                   {promotion.cta_label && promotion.cta_url?.startsWith("/") ? (
-                    <Link href={promotion.cta_url} className="mt-3 inline-flex min-h-9 w-fit items-center text-xs font-bold text-brand-800 underline decoration-brand-300 underline-offset-4">{promotion.cta_label} ↗</Link>
+                    <Link href={promotion.cta_url} className="mt-3 inline-flex min-h-9 w-fit items-center text-xs font-bold text-blue-800 underline decoration-blue-300 underline-offset-4">{promotion.cta_label} ↗</Link>
                   ) : null}
                 </div>
               </article>
@@ -92,11 +106,11 @@ export default async function AccountOverviewPage() {
         <section aria-labelledby="account-products-heading" className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-700">Shop the catalogue</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Shop the catalogue</p>
               <h2 id="account-products-heading" className="mt-1 text-xl font-extrabold tracking-tight text-navy-950">Featured products</h2>
               <p className="mt-1 text-sm text-slate-600">See product details, pricing and availability from your account.</p>
             </div>
-            <Link href="/shop" className="inline-flex min-h-10 items-center rounded-xl bg-navy-950 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-800">Browse all products ↗</Link>
+            <Link href="/shop" className="inline-flex min-h-10 items-center rounded-xl bg-navy-950 px-4 text-sm font-bold text-white transition-colors hover:bg-blue-800">Browse all products ↗</Link>
           </div>
           <ProductGrid products={featuredProducts} mode="featured" />
         </section>
@@ -104,7 +118,7 @@ export default async function AccountOverviewPage() {
 
       <section aria-labelledby="account-services-heading" className="space-y-4">
         <div>
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-700">More from Classic Computers</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">More from Classic Computers</p>
           <h2 id="account-services-heading" className="mt-1 text-xl font-extrabold tracking-tight text-navy-950">Shop and services</h2>
           <p className="mt-1 text-sm text-slate-600">Start a new request or find the right service from your account.</p>
         </div>
@@ -117,49 +131,36 @@ export default async function AccountOverviewPage() {
             { href: "/contact", eyebrow: "Personal assistance", title: "Talk to our team", detail: "Get help choosing products or understanding our services.", action: "Contact Classic Computers" },
             { href: "/account/wishlist", eyebrow: "Saved products", title: "Your wishlist", detail: "Return to products you have saved for later.", action: "View wishlist" },
           ].map((item) => (
-            <Link key={item.href} href={item.href} className="group flex min-h-[164px] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-700">{item.eyebrow}</span>
+            <Link key={item.href} href={item.href} className="group flex min-h-[164px] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-700">{item.eyebrow}</span>
               <span className="mt-2 text-base font-extrabold text-navy-950">{item.title}</span>
               <span className="mt-1 flex-1 text-sm leading-5 text-slate-600">{item.detail}</span>
-              <span className="mt-4 text-xs font-bold text-brand-800 group-hover:text-navy-950">{item.action} ↗</span>
+              <span className="mt-4 text-xs font-bold text-blue-800 group-hover:text-navy-950">{item.action} ↗</span>
             </Link>
           ))}
         </div>
       </section>
 
-      {metrics.length > 0 ? (
-        <section aria-label="Account summary" className="grid gap-3 sm:grid-cols-3">
-          {metrics.map((metric) => (
-            <Link key={metric.label} href={metric.href} className="group flex min-h-[112px] items-center justify-between gap-4 rounded-2xl border border-surface-border bg-white px-4 py-4 shadow-[0_3px_14px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:p-5">
-              <span>
-                <span className="block text-sm font-semibold text-slate-700">{metric.label}</span>
-                <span className="mt-1 block text-xs text-slate-500">{metric.detail}</span>
-              </span>
-              <span className="text-3xl font-extrabold tracking-tight tabular-nums text-navy-950 group-hover:text-brand-900">{metric.value}</span>
-            </Link>
-          ))}
-        </section>
-      ) : null}
 
-      <section aria-labelledby="account-shortcuts-heading">
-        <div className="mb-3">
-          <h2 id="account-shortcuts-heading" className="text-lg font-extrabold text-navy-950">Useful shortcuts</h2>
-          <p className="mt-1 text-sm text-slate-600">Pick up where you need to.</p>
+
+      <section aria-labelledby="account-shortcuts-heading" className="space-y-4">
+        <div>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Account management</p>
+          <h2 id="account-shortcuts-heading" className="mt-1 text-xl font-extrabold tracking-tight text-slate-950">Account tools</h2>
+          <p className="mt-1 text-sm text-slate-600">Manage your saved details, documents and updates.</p>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
           {[
-            ["/shop", "Browse products"],
-            ["/repairs/book", "Book a repair"],
-            ["/rentals", "Explore rentals"],
-            ["/account/student-verification", "Student benefits"],
-            ["/corporate/enquire", "Request a quote"],
+            ["/account/profile", "Personal profile"],
             ["/account/addresses", "Saved addresses"],
             ["/account/notifications", "Notifications"],
             ["/account/quotations", "My quotations"],
             ["/account/invoices", "My invoices"],
+            ["/account/wishlist", "Wishlist"],
           ].map(([href, label]) => (
-            <Link key={href as string} href={href as string} className="flex min-h-[76px] items-center rounded-xl border border-surface-border bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-4">
-              <span>{label}</span>
+            <Link key={href as string} href={href as string} className="group flex min-h-[82px] items-center rounded-xl border border-blue-100 bg-white px-3 py-3 text-sm font-bold text-slate-800 shadow-[0_4px_16px_rgba(29,78,216,0.045)] transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:px-4">
+              <span className="flex-1">{label}</span>
+              <span aria-hidden="true" className="text-blue-700 transition-transform group-hover:translate-x-0.5">↗</span>
             </Link>
           ))}
         </div>
@@ -207,7 +208,7 @@ export default async function AccountOverviewPage() {
               <p className="mt-1 text-xs text-slate-400">Your order history will appear here</p>
               <Link
                 href="/shop"
-                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 Browse Shop
               </Link>
@@ -232,7 +233,7 @@ export default async function AccountOverviewPage() {
               ))}
             </div>
           )}
-          <Link href="/account/orders" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+          <Link href="/account/orders" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 transition-colors hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
             View all orders
           </Link>
         </div>
@@ -254,7 +255,7 @@ export default async function AccountOverviewPage() {
               <p className="mt-1 text-xs text-slate-400">Track your repair requests here</p>
               <Link
                 href="/repairs/book"
-                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 Book a Repair
               </Link>
@@ -265,7 +266,7 @@ export default async function AccountOverviewPage() {
                 <Link
                   key={r.id}
                   href={`/account/repairs/${r.id}`}
-                  className="flex min-h-16 flex-col items-start justify-between gap-3 rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:border-brand-300 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:flex-row sm:items-center"
+                  className="flex min-h-16 flex-col items-start justify-between gap-3 rounded-xl border border-surface-border bg-surface-muted p-3 text-sm transition-colors hover:border-blue-300 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:flex-row sm:items-center"
                 >
                   <div className="min-w-0">
                     <p className="break-all font-semibold text-navy-950">{r.ticket_number}</p>
@@ -276,7 +277,7 @@ export default async function AccountOverviewPage() {
               ))}
             </div>
           )}
-          <Link href="/account/repairs" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+          <Link href="/account/repairs" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 transition-colors hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
             View all repairs
           </Link>
         </div>
@@ -304,7 +305,7 @@ export default async function AccountOverviewPage() {
               <p className="mt-1 text-xs text-slate-400">Rent equipment for your needs</p>
               <Link
                 href="/rentals"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100"
               >
                 Browse Rentals
               </Link>
@@ -326,7 +327,7 @@ export default async function AccountOverviewPage() {
               ))}
             </div>
           )}
-          <Link href="/account/rentals" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+          <Link href="/account/rentals" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 transition-colors hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
             View all rentals
           </Link>
         </div>
@@ -350,17 +351,17 @@ export default async function AccountOverviewPage() {
               </Badge>
             </div>
             {summary.referralCode ? (
-              <div className="rounded-xl bg-brand-50 p-3">
-                <p className="text-xs font-semibold uppercase text-brand-600">Your referral code</p>
-                <p className="mt-1 font-mono text-lg font-bold text-brand-900">{summary.referralCode}</p>
-                <p className="mt-1 text-xs text-brand-600">Share your code with friends</p>
+              <div className="rounded-xl bg-blue-50 p-3">
+                <p className="text-xs font-semibold uppercase text-blue-600">Your referral code</p>
+                <p className="mt-1 font-mono text-lg font-bold text-blue-900">{summary.referralCode}</p>
+                <p className="mt-1 text-xs text-blue-600">Share your code with friends</p>
               </div>
             ) : null}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
               href="/account/student-verification"
-              className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+              className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               Verify Student
             </Link>
@@ -407,7 +408,7 @@ export default async function AccountOverviewPage() {
               ))}
             </div>
           )}
-          <Link href="/account/enquiries" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+          <Link href="/account/enquiries" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 transition-colors hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
             View all enquiries
           </Link>
         </div>
@@ -423,7 +424,7 @@ export default async function AccountOverviewPage() {
           </div>
           {summary.unreadNotificationCount !== null && summary.unreadNotificationCount > 0 ? (
             <div role="status" className="flex flex-col items-center justify-center py-6 text-center">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-600">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-600">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
                   <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
@@ -447,7 +448,7 @@ export default async function AccountOverviewPage() {
               <p className="mt-1 text-xs text-slate-400">No new notifications</p>
             </div>
           )}
-          <Link href="/account/notifications" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+          <Link href="/account/notifications" className="mt-4 inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 transition-colors hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
             View notifications
           </Link>
         </div>
