@@ -203,7 +203,8 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Repairs and technical support</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Request a device assessment</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Tell us about the device and the fault. Our team will review the request and confirm the next steps. Do not share passwords or PINs.</p></header>
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Repairs and technical support</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Request a device assessment</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Tell us about the device and the fault. Our team will review the request and confirm the next steps. Do not share passwords or PINs.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Progress Indicator */}
