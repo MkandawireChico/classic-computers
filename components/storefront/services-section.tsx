@@ -26,8 +26,8 @@ export async function ServicesSection() {
             const item = media[index];
             return (
               <Link key={service.href} href={service.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_50px_-34px_rgba(9,20,38,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
-                <div className="relative aspect-[5/4] overflow-hidden bg-gradient-to-br from-sky-100 via-blue-50 to-slate-100">
-                  {item ? <Image src={getPublicStorageUrl("site-media", item.storage_path)} alt={item.alt_text || service.fallback} fill sizes="(max-width: 1023px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.035]" /> : <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm font-medium text-slate-500">{service.fallback}. Upload an image in Admin → Site Media.</div>}
+                <div className={`relative overflow-hidden bg-gradient-to-br from-sky-100 via-blue-50 to-slate-100 ${index === 0 ? "aspect-[16/9] sm:aspect-[5/4]" : "aspect-[5/4]"}`}>
+                  {item ? <Image src={getPublicStorageUrl("site-media", item.storage_path)} alt={item.alt_text || service.fallback} fill sizes="(max-width: 1023px) 100vw, 33vw" className={index === 0 ? "object-contain p-1" : "object-cover transition-transform duration-700 group-hover:scale-[1.035]"} /> : <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm font-medium text-slate-500">{service.fallback}. Upload an image in Admin → Site Media.</div>}
                   <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-slate-950/55 px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] text-white backdrop-blur">{service.number}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
