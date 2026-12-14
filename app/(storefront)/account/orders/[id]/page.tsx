@@ -61,7 +61,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
 
       {paymentProvider && paymentCopyDetails && shouldShowPaymentInstructions ? (
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_14px_42px_rgba(15,23,42,0.04)] sm:p-6" aria-labelledby="order-payment-heading">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-800">Payment still required</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-800">Payment still required</p>
           <h2 id="order-payment-heading" className="mt-1 text-lg font-bold text-navy-950">
             Pay using {paymentProvider.name}
           </h2>
@@ -182,8 +182,8 @@ export default async function OrderDetailPage({ params }: { params: { id: string
           {courier ? <p>{courier.delivery_mode === "office_pickup" ? "Collect from the courier's office" : "Home / business delivery"}</p> : null}
           {courier ? <p className="mt-2 rounded-lg bg-amber-50 p-3 text-amber-950">The usual courier charge is around MWK 30,000 per laptop. The final amount depends on the courier, route and delivery method. Home delivery usually costs extra. Pay the courier directly when collecting the parcel or receiving delivery. No courier charge is included in your order total.</p> : null}
           {order.courierDispatch ? (
-            <div className="mt-4 rounded-xl border border-brand-200 bg-brand-50 p-4" aria-live="polite">
-              <p className="text-xs font-bold uppercase tracking-wide text-brand-800">Courier progress</p>
+            <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4" aria-live="polite">
+              <p className="text-xs font-bold uppercase tracking-wide text-blue-800">Courier progress</p>
               <p className="mt-1 font-semibold capitalize text-navy-950">{order.courierDispatch.dispatch_status.replace(/_/g, " ")}</p>
               {order.courierDispatch.tracking_reference ? <p className="mt-1 text-sm text-navy-800">Tracking reference: <span className="font-semibold">{order.courierDispatch.tracking_reference}</span></p> : null}
               {order.courierDispatch.customer_update ? <p className="mt-2 text-sm leading-6 text-navy-800">{order.courierDispatch.customer_update}</p> : null}
@@ -250,7 +250,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       <section className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6" aria-labelledby="order-updates-heading">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-700">Order fulfilment</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-700">Order fulfilment</p>
             <h2 id="order-updates-heading" className="mt-1 text-base font-bold text-navy-950">Order updates</h2>
           </div>
           <Badge variant="info">{order.order_status.replace(/_/g, " ")}</Badge>
@@ -259,7 +259,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
           <ol aria-label="Order fulfilment status history" className="mt-5 space-y-4 border-l border-surface-border pl-4">
             {order.statusHistory.map((event, index) => (
               <li key={index} className="relative text-sm">
-                <span className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand-600 ring-1 ring-brand-200" />
+                <span className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-blue-600 ring-1 ring-blue-200" />
                 <p className="font-semibold capitalize text-navy-950">{event.to_status.replace(/_/g, " ")}</p>
                 {event.from_status ? (
                   <p className="mt-0.5 text-xs text-slate-500">Moved from {event.from_status.replace(/_/g, " ")}</p>
@@ -276,7 +276,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       </section>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Link href="/account/orders" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:border-brand-500 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+        <Link href="/account/orders" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:border-blue-500 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
           Back to my orders
         </Link>
       </div>
