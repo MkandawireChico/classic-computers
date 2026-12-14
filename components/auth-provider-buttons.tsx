@@ -21,7 +21,7 @@ export function AuthProviderButtons({
           key={provider}
           type="button"
           variant="outline"
-          className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-navy-800 shadow-none transition-colors hover:border-brand-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30 focus-visible:ring-offset-2"
+          className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-navy-800 shadow-none transition-colors hover:border-blue-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 focus-visible:ring-offset-2"
           onClick={() => onProviderSelect(provider)}
         >
           <span className="flex w-full items-center justify-center gap-2.5">
