@@ -26,7 +26,7 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-5 rounded-2xl border border-surface-border bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
         <div>
-          <Link href="/account/repairs" className="inline-flex min-h-11 items-center rounded-lg text-sm font-semibold text-brand-700 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+          <Link href="/account/repairs" className="inline-flex min-h-11 items-center rounded-lg text-sm font-semibold text-blue-700 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
             ← Back to repairs
           </Link>
           <h1 className="mt-2 break-all text-2xl font-extrabold text-navy-950">{repair.ticket_number}</h1>
@@ -106,7 +106,7 @@ export default async function AccountRepairDetailPage({ params }: { params: { id
             <ol aria-label="Repair progress updates" className="mt-4 space-y-4 border-l-2 border-surface-border pl-4">
               {repair.updates.map((u, i) => (
                 <li key={i} className="relative">
-                  <div className="absolute -left-[21px] top-1 h-3 w-3 rounded-full bg-brand-600 border-2 border-white" />
+                  <div className="absolute -left-[21px] top-1 h-3 w-3 rounded-full bg-blue-600 border-2 border-white" />
                   <p className="text-sm text-navy-950">{u.note}</p>
                   <p className="mt-1 text-xs text-slate-500">{formatDate(u.created_at)}</p>
                 </li>
