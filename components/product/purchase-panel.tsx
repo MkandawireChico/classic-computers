@@ -127,11 +127,6 @@ export function PurchasePanel({
                 <span className="text-3xl font-extrabold tracking-tight text-navy-950">{formatMoney(price)}</span>
               )}
             </div>
-            {hasVariants && Number.isFinite(product.display_price) && product.display_price > 0 && product.display_price < effectivePrice ? (
-              <p className="mt-2 text-xs font-semibold text-brand-800">
-                Starting configurations from {formatMoney(product.display_price)}
-              </p>
-            ) : null}
           </>
         ) : (
           <div role="status" className="mt-2">
