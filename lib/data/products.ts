@@ -288,15 +288,11 @@ export const getProductBySlug = cache(async function getProductBySlug(slug: stri
     .sort((a: any, b: any) => a.display_order - b.display_order);
 
   const activeVariants = (row.product_variants ?? [])
-    .filter((variant: any) => variant.status === "active")
-    .sort((a: any, b: any) => {
-      const aPrice = getValidSalePrice(a.sale_price, Number(a.price)) ?? Number(a.price);
-      const bPrice = getValidSalePrice(b.sale_price, Number(b.price)) ?? Number(b.price);
-      return aPrice - bPrice || Number(a.price) - Number(b.price) || a.created_at.localeCompare(b.created_at);
-    });
-  const startingVariant = activeVariants[0] ?? null;
-  const startingVariantPrice = startingVariant
-    ? getValidSalePrice(startingVariant.sale_price, Number(startingVariant.price)) ?? Number(startingVariant.price)
+    .filter((variant: any) => variant.status === "active");
+  const defaultVariant =
+    activeVariants.find((variant: any) => variant.is_default) ?? activeVariants[0] ?? null;
+  const defaultVariantPrice = defaultVariant
+    ? getValidSalePrice(defaultVariant.sale_price, Number(defaultVariant.price)) ?? Number(defaultVariant.price)
     : null;
 
   const inventoryRows = (row.inventory ?? []).filter((i: any) => i.variant_id === null);
@@ -313,9 +309,9 @@ export const getProductBySlug = cache(async function getProductBySlug(slug: stri
     description: row.description,
     base_price: Number(row.base_price),
     sale_price: getValidSalePrice(row.sale_price, Number(row.base_price)),
-    display_price: Number(startingVariantPrice ?? getValidSalePrice(row.sale_price, Number(row.base_price)) ?? row.base_price),
-    regular_price: Number(startingVariant?.price ?? row.base_price),
-    has_active_variants: Boolean(startingVariant),
+    display_price: Number(defaultVariantPrice ?? getValidSalePrice(row.sale_price, Number(row.base_price)) ?? row.base_price),
+    regular_price: Number(defaultVariant?.price ?? row.base_price),
+    has_active_variants: Boolean(defaultVariant),
     condition: row.condition,
     is_featured: row.is_featured,
     warranty_text: row.warranty_text,
