@@ -75,7 +75,7 @@ export default function FAQPage() {
       <ContentCallout title="Still need help?">
         <p>Contact the team with your order number, product model or service reference so we can direct your request.</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#123653] px-5 text-sm font-bold text-white hover:bg-brand-800">Contact Classic Computers</Link>
+          <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-700 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-800">Contact Classic Computers</Link>
           <Link href="/reviews" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-brand-300 bg-white px-5 text-sm font-bold text-brand-800 hover:bg-brand-50">Customer reviews</Link>
         </div>
       </ContentCallout>
