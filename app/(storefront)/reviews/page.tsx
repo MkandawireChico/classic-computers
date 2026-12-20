@@ -129,7 +129,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Sear
                 Write a review
               </Link>
             ) : (
-              <Link href="/sign-in?redirectTo=%2Faccount%2Freviews%2Fwrite" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#0b2238] px-4 text-sm font-bold text-white hover:bg-cyan-800">
+              <Link href="/sign-in?redirectTo=%2Faccount%2Freviews%2Fwrite" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-800">
                 Sign in to write a review
               </Link>
             )}
