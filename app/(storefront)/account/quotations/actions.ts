@@ -4,9 +4,10 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
 export async function submitQuotationDecision(documentId: string, decision: "accepted" | "rejected", comment = "") {
-  if (!/^[0-9a-f-]{36}$/i.test(documentId) || !["accepted", "rejected"].includes(decision) || comment.length > 1000) {
+  if (typeof documentId !== "string" || !/^[0-9a-f-]{36}$/i.test(documentId) || !["accepted", "rejected"].includes(decision) || typeof comment !== "string" || comment.length > 1000) {
     return { success: false as const, error: "Invalid quotation decision." };
   }
+  const normalizedComment = comment.trim();
 
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -16,7 +17,7 @@ export async function submitQuotationDecision(documentId: string, decision: "acc
     document_id: documentId,
     customer_id: user.id,
     decision,
-    comment: comment.trim() || null,
+    comment: normalizedComment || null,
   });
   if (error) {
     console.error("submitQuotationDecision failed:", error.message);
