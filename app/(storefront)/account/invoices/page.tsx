@@ -33,7 +33,7 @@ export default async function AccountInvoicesPage() {
     <div className="space-y-5">
       <AccountPageHeader eyebrow="My documents" title="Invoices" description="View invoices issued to your account and track payment balances." />
       {error || transactionResult.error ? <p role="alert" aria-live="assertive" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">Your invoice or payment information could not be loaded. Refresh the page to try again.</p> : null}
-      {!error && !transactionResult.error && !invoices?.length ? <div className="rounded-2xl border border-surface-border bg-white p-8 text-center"><h2 className="font-bold text-navy-950">No invoices yet</h2><p className="mt-2 text-sm text-navy-700">Invoices issued to your account will appear here.</p></div> : null}
+      {!error && !transactionResult.error && !invoices?.length ? <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center"><h2 className="font-bold text-slate-950">No invoices yet</h2><p className="mt-2 text-sm text-slate-700">Invoices issued to your account will appear here.</p></div> : null}
       {!error && !transactionResult.error && invoices?.length ? (
         <div className="space-y-3">
           {invoices.map((invoice: any) => {
@@ -42,11 +42,11 @@ export default async function AccountInvoicesPage() {
             // portion of the invoice. Base the balance on verified payments.
             const outstanding = Math.max(0, Number(invoice.grand_total) - totals.paid);
             return (
-              <Link key={invoice.id} href={`/account/invoices/${invoice.id}`} className="flex min-h-20 flex-wrap items-center justify-between gap-4 rounded-2xl border border-surface-border bg-white p-4 shadow-sm transition hover:border-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
+              <Link key={invoice.id} href={`/account/invoices/${invoice.id}`} className="flex min-h-20 flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                 <div className="min-w-0">
-                  <p className="font-bold text-navy-950">Invoice #{invoice.document_number}</p>
+                  <p className="font-bold text-slate-950">Invoice #{invoice.document_number}</p>
                   <p className="mt-1 text-xs capitalize text-slate-500">{invoice.source_type} · {new Date(invoice.created_at).toLocaleDateString("en-GB", { timeZone: "Africa/Blantyre" })}</p>
-                  <p className="mt-1 text-xs font-semibold capitalize text-navy-700">{invoice.status.replaceAll("_", " ")}</p>
+                  <p className="mt-1 text-xs font-semibold capitalize text-slate-700">{invoice.status.replaceAll("_", " ")}</p>
                   <p className="mt-1 text-xs text-slate-600">
                     {[
                       outstanding > 0 ? `Outstanding: ${formatMoney(outstanding)}` : totals.paid > 0 ? "Payment verified in full" : "Payment not yet recorded",
@@ -55,7 +55,7 @@ export default async function AccountInvoicesPage() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold tabular-nums text-navy-950">{formatMoney(Number(invoice.grand_total))}</p>
+                  <p className="font-bold tabular-nums text-slate-950">{formatMoney(Number(invoice.grand_total))}</p>
                   <p className="mt-1 text-xs text-slate-500">Invoice total</p>
                 </div>
               </Link>
