@@ -99,7 +99,7 @@ export default async function AccountRentalDetailPage({ params }: { params: { id
             <dl className="space-y-3">
               <div className="flex justify-between gap-3"><dt className="text-slate-600">Verified payments</dt><dd className="font-semibold text-slate-950">{formatMoney(rental.total_paid)}</dd></div>
               {rental.total_refunded > 0 ? <div className="flex justify-between gap-3"><dt className="text-slate-600">Refunded</dt><dd className="font-semibold text-rose-700">{formatMoney(rental.total_refunded)}</dd></div> : null}
-              {rental.outstanding_balance !== null ? <div className="flex justify-between gap-3 border-t border-slate-200 pt-3"><dt className="font-semibold text-slate-900">Outstanding balance</dt><dd className="font-bold text-slate-950">{formatMoney(rental.outstanding_balance)}</dd></div> : rental.total_refunded > 0 ? <p role="status" className="rounded-lg bg-surface-muted p-3 text-xs text-navy-700">A refund has been recorded. No further payment is due under the current rental payment policy.</p> : null}
+              {rental.outstanding_balance !== null ? <div className="flex justify-between gap-3 border-t border-slate-200 pt-3"><dt className="font-semibold text-slate-900">Outstanding balance</dt><dd className="font-bold text-slate-950">{formatMoney(rental.outstanding_balance)}</dd></div> : rental.total_refunded > 0 ? <p role="status" className="rounded-lg bg-surface-muted p-3 text-xs text-slate-700">A refund has been recorded. No further payment is due under the current rental payment policy.</p> : null}
               {rental.total_charge === null ? <p className="text-xs text-slate-500">The agreed rental charge has not been set yet.</p> : null}
             </dl>
           </div>
