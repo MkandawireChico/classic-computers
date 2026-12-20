@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { getPublicStorageUrl } from "@/lib/storage";
 import { trackInterestEvent } from "@/lib/client/customer-interest-analytics";
@@ -23,6 +23,8 @@ export function ProductGallery({ images, productName, productId, variants = [] }
   }, [images, selectedVariantId]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const active = visibleImages[Math.min(activeIndex, Math.max(visibleImages.length - 1, 0))] ?? null;
   const selectedVariantHasImages = Boolean(selectedVariantId && images.some((image) => image.variant_id === selectedVariantId));
   const selectedVariantName = variants.find((variant) => variant.id === selectedVariantId)?.name ?? "Selected configuration";
@@ -34,20 +36,53 @@ export function ProductGallery({ images, productName, productId, variants = [] }
 
   useEffect(() => {
     if (!isLightboxOpen) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setIsLightboxOpen(false);
-      if (event.key === "ArrowLeft") {
+      if (event.key === "Escape") {
+        setIsLightboxOpen(false);
+        return;
+      }
+      if (event.key === "ArrowLeft" && visibleImages.length > 1) {
         setActiveIndex((index) => (index - 1 + visibleImages.length) % visibleImages.length);
       }
-      if (event.key === "ArrowRight") {
+      if (event.key === "ArrowRight" && visibleImages.length > 1) {
         setActiveIndex((index) => (index + 1) % visibleImages.length);
       }
+      if (event.key !== "Tab") return;
+
+      const focusable = Array.from(
+        lightboxRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      const activeElement = document.activeElement;
+      if (event.shiftKey && (activeElement === first || !lightboxRef.current?.contains(activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
+
     document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
     };
   }, [isLightboxOpen, visibleImages.length]);
 
@@ -177,9 +212,11 @@ export function ProductGallery({ images, productName, productId, variants = [] }
       {isLightboxOpen ? (
         <div
           className="fixed inset-0 z-[100] flex flex-col bg-slate-950/95 p-3 text-white backdrop-blur-sm sm:p-6"
+          ref={lightboxRef}
           role="dialog"
           aria-modal="true"
           aria-label={`Product image viewer for ${productName}`}
+          tabIndex={-1}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setIsLightboxOpen(false);
           }}
@@ -190,6 +227,7 @@ export function ProductGallery({ images, productName, productId, variants = [] }
               <p className="mt-0.5 text-xs text-white/60">Image {activeIndex + 1} of {visibleImages.length}</p>
             </div>
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={() => setIsLightboxOpen(false)}
               aria-label="Close image viewer"
