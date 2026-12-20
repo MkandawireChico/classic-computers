@@ -49,7 +49,7 @@ export default async function WishlistPage() {
                 )}
               </div>
               <div className="mt-4 flex-1">
-                <Link href={`/product/${product.slug}`} className="inline-flex min-h-11 items-center break-words rounded-sm text-base font-bold text-slate-950 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
+                <Link href={`/product/${product.slug}?source=account`} className="inline-flex min-h-11 items-center break-words rounded-sm text-base font-bold text-slate-950 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                   {product.name}
                 </Link>
                 {variantName ? <p className="mt-1 break-words text-xs font-medium text-slate-500">Configuration: {variantName}</p> : null}
