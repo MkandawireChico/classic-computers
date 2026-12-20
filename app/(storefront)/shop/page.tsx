@@ -150,7 +150,7 @@ export default async function ShopPage({
                 </p>
                 <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
                   {hasActiveFilters ? (
-                    <Link href="/shop" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-navy-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+                    <Link href="/shop" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                       Clear search and filters
                     </Link>
                   ) : null}
