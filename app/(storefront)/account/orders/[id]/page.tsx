@@ -62,10 +62,10 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       {paymentProvider && paymentCopyDetails && shouldShowPaymentInstructions ? (
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_14px_42px_rgba(15,23,42,0.04)] sm:p-6" aria-labelledby="order-payment-heading">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-800">Payment still required</p>
-          <h2 id="order-payment-heading" className="mt-1 text-lg font-bold text-navy-950">
+          <h2 id="order-payment-heading" className="mt-1 text-lg font-bold text-slate-950">
             Pay using {paymentProvider.name}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-navy-700">
+          <p className="mt-2 text-sm leading-6 text-slate-700">
             Send the outstanding amount below. Include your order number as the payment reference where possible. Your order status updates after our team verifies the transaction.
           </p>
           <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
@@ -97,18 +97,18 @@ export default async function OrderDetailPage({ params }: { params: { id: string
         </section>
       ) : null}
       {!hasVerifiedTransactions && ["paid", "partial"].includes(order.payment_status) ? (
-        <section className="rounded-2xl border border-surface-border bg-surface-muted p-5 sm:p-6" role="status">
-          <p className="text-sm font-bold text-navy-950">Payment record</p>
-          <p className="mt-1 text-sm leading-6 text-navy-700">
+        <section className="rounded-2xl border border-slate-200 bg-surface-muted p-5 sm:p-6" role="status">
+          <p className="text-sm font-bold text-slate-950">Payment record</p>
+          <p className="mt-1 text-sm leading-6 text-slate-700">
             The payment status is available, but detailed transaction history is not available for this order. Contact our team if you need payment or refund confirmation.
           </p>
         </section>
       ) : null}
 
       {order.payment_status === "partially_refunded" ? (
-        <section className="rounded-2xl border border-surface-border bg-surface-muted p-5 sm:p-6" role="status">
-          <p className="text-sm font-bold text-navy-950">Partial refund recorded</p>
-          <p className="mt-1 text-sm leading-6 text-navy-700">
+        <section className="rounded-2xl border border-slate-200 bg-surface-muted p-5 sm:p-6" role="status">
+          <p className="text-sm font-bold text-slate-950">Partial refund recorded</p>
+          <p className="mt-1 text-sm leading-6 text-slate-700">
             {hasVerifiedTransactions
               ? `We have recorded a refund of ${formatMoney(totalRefunded)}. Any remaining balance is shown in the payment summary above.`
               : "The order has a partial-refund status, but detailed transaction records are unavailable. Contact our team to confirm the refund amount."} Contact our team if you need further transaction details.
@@ -116,15 +116,15 @@ export default async function OrderDetailPage({ params }: { params: { id: string
         </section>
       ) : null}
       {order.payment_status === "refunded" ? (
-        <section className="rounded-2xl border border-surface-border bg-surface-muted p-5 sm:p-6" role="status">
-          <p className="text-sm font-bold text-navy-950">Payment marked as refunded</p>
-          <p className="mt-1 text-sm leading-6 text-navy-700">Contact our team if you need the refund transaction details.</p>
+        <section className="rounded-2xl border border-slate-200 bg-surface-muted p-5 sm:p-6" role="status">
+          <p className="text-sm font-bold text-slate-950">Payment marked as refunded</p>
+          <p className="mt-1 text-sm leading-6 text-slate-700">Contact our team if you need the refund transaction details.</p>
         </section>
       ) : null}
 
       {hasVerifiedTransactions ? (
-        <section className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6" aria-labelledby="verified-payments-heading">
-          <h2 id="verified-payments-heading" className="text-sm font-bold text-navy-950">Verified payments and refunds</h2>
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="verified-payments-heading">
+          <h2 id="verified-payments-heading" className="text-sm font-bold text-slate-950">Verified payments and refunds</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <PaymentDetail label="Net amount retained" value={formatMoney(totalReceived)} />
             <PaymentDetail label="Total refunded" value={formatMoney(totalRefunded)} />
@@ -133,9 +133,9 @@ export default async function OrderDetailPage({ params }: { params: { id: string
           </div>
           <ol aria-label="Verified payment and refund transactions" className="mt-4 space-y-3">
             {order.paymentTransactions.map((transaction) => (
-              <li key={transaction.id} className="flex flex-wrap items-start justify-between gap-3 border-t border-surface-border pt-3 text-sm">
+              <li key={transaction.id} className="flex flex-wrap items-start justify-between gap-3 border-t border-slate-200 pt-3 text-sm">
                 <div>
-                  <p className="font-semibold capitalize text-navy-950">{transaction.transaction_type} · {transaction.provider}</p>
+                  <p className="font-semibold capitalize text-slate-950">{transaction.transaction_type} · {transaction.provider}</p>
                   {transaction.provider_reference ? <p className="mt-1 text-xs text-slate-500">Reference: {transaction.provider_reference}</p> : null}
                   <p className="mt-1 text-xs text-slate-500">{new Date(transaction.created_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}</p>
                 </div>
@@ -149,12 +149,12 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       ) : null}
 
       {order.paymentHistory.length > 0 ? (
-        <section className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-history-heading">
-          <h2 id="payment-history-heading" className="text-sm font-bold text-navy-950">Payment updates</h2>
-          <ol aria-label="Payment status history" className="mt-4 space-y-3 border-l border-surface-border pl-4">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="payment-history-heading">
+          <h2 id="payment-history-heading" className="text-sm font-bold text-slate-950">Payment updates</h2>
+          <ol aria-label="Payment status history" className="mt-4 space-y-3 border-l border-slate-200 pl-4">
             {order.paymentHistory.map((event, index) => (
-              <li key={index} className="text-sm text-navy-700">
-                <p className="font-semibold capitalize text-navy-950">
+              <li key={index} className="text-sm text-slate-700">
+                <p className="font-semibold capitalize text-slate-950">
                   {event.from_status ? event.from_status.replace(/_/g, " ") + " → " : ""}
                   {event.to_status.replace(/_/g, " ")}
                 </p>
@@ -171,22 +171,22 @@ export default async function OrderDetailPage({ params }: { params: { id: string
       ) : null}
 
       {order.fulfillment_type === "delivery" && order.delivery_snapshot ? (
-        <section aria-labelledby="order-delivery-address-heading" className="rounded-2xl border border-surface-border bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
-          <h2 id="order-delivery-address-heading" className="mb-2 text-sm font-bold text-navy-950">{courier ? "Courier delivery" : "Delivery address"}</h2>
+        <section aria-labelledby="order-delivery-address-heading" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:p-6">
+          <h2 id="order-delivery-address-heading" className="mb-2 text-sm font-bold text-slate-950">{courier ? "Courier delivery" : "Delivery address"}</h2>
           {order.delivery_snapshot.full_name ? <p>{order.delivery_snapshot.full_name}</p> : null}
           {order.delivery_snapshot.line1 ? <p className="break-words">{order.delivery_snapshot.line1}</p> : null}
           {order.delivery_snapshot.line2 ? <p className="break-words">{order.delivery_snapshot.line2}</p> : null}
           <p>{[order.delivery_snapshot.city, order.delivery_snapshot.district].filter(Boolean).join(", ")}</p>
           {order.delivery_snapshot.phone ? <p>{order.delivery_snapshot.phone}</p> : null}
-          {courierName ? <p className="mt-2 font-semibold text-navy-950">Courier: {courierName}</p> : null}
+          {courierName ? <p className="mt-2 font-semibold text-slate-950">Courier: {courierName}</p> : null}
           {courier ? <p>{courier.delivery_mode === "office_pickup" ? "Collect from the courier's office" : "Home / business delivery"}</p> : null}
           {courier ? <p className="mt-2 rounded-lg bg-amber-50 p-3 text-amber-950">The usual courier charge is around MWK 30,000 per laptop. The final amount depends on the courier, route and delivery method. Home delivery usually costs extra. Pay the courier directly when collecting the parcel or receiving delivery. No courier charge is included in your order total.</p> : null}
           {order.courierDispatch ? (
             <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4" aria-live="polite">
               <p className="text-xs font-bold uppercase tracking-wide text-blue-800">Courier progress</p>
-              <p className="mt-1 font-semibold capitalize text-navy-950">{order.courierDispatch.dispatch_status.replace(/_/g, " ")}</p>
-              {order.courierDispatch.tracking_reference ? <p className="mt-1 text-sm text-navy-800">Tracking reference: <span className="font-semibold">{order.courierDispatch.tracking_reference}</span></p> : null}
-              {order.courierDispatch.customer_update ? <p className="mt-2 text-sm leading-6 text-navy-800">{order.courierDispatch.customer_update}</p> : null}
+              <p className="mt-1 font-semibold capitalize text-slate-950">{order.courierDispatch.dispatch_status.replace(/_/g, " ")}</p>
+              {order.courierDispatch.tracking_reference ? <p className="mt-1 text-sm text-slate-800">Tracking reference: <span className="font-semibold">{order.courierDispatch.tracking_reference}</span></p> : null}
+              {order.courierDispatch.customer_update ? <p className="mt-2 text-sm leading-6 text-slate-800">{order.courierDispatch.customer_update}</p> : null}
               {order.courierDispatch.dispatched_at ? <p className="mt-2 text-xs text-slate-600">Handed to courier: {new Date(order.courierDispatch.dispatched_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}</p> : null}
               {order.courierDispatch.delivered_at ? <p className="mt-1 text-xs text-slate-600">Delivered: {new Date(order.courierDispatch.delivered_at).toLocaleString("en-MW", { timeZone: "Africa/Blantyre" })}</p> : null}
             </div>
@@ -203,16 +203,16 @@ export default async function OrderDetailPage({ params }: { params: { id: string
         </p>
       ) : null}
 
-      <section aria-label="Items in this order" className="divide-y divide-slate-200 rounded-2xl border border-surface-border bg-white shadow-[0_4px_18px_rgba(15,23,42,0.045)]">
+      <section aria-label="Items in this order" className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-[0_4px_18px_rgba(15,23,42,0.045)]">
         {order.items.map((item) => (
           <div key={item.id} className="flex flex-col gap-4 p-4 text-sm sm:flex-row sm:items-start sm:justify-between sm:p-5">
             <div className="flex min-w-0 gap-3">
               {item.image_url ? (
-                <Image src={item.image_url} alt="" width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-lg border border-surface-border object-contain" />
+                <Image src={item.image_url} alt="" width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-lg border border-slate-200 object-contain" />
               ) : null}
               <div className="min-w-0">
-                <p className="break-words font-semibold text-navy-950">{item.product_name_snapshot}</p>
-                <p className="mt-1 text-navy-700">
+                <p className="break-words font-semibold text-slate-950">{item.product_name_snapshot}</p>
+                <p className="mt-1 text-slate-700">
                   {item.quantity} × {formatMoney(item.unit_price)}
                 </p>
                 <CustomerReviewAction
@@ -225,42 +225,42 @@ export default async function OrderDetailPage({ params }: { params: { id: string
                 />
               </div>
             </div>
-            <p className="shrink-0 font-semibold text-navy-950">{formatMoney(item.line_total)}</p>
+            <p className="shrink-0 font-semibold text-slate-950">{formatMoney(item.line_total)}</p>
           </div>
         ))}
       </section>
 
-      <section aria-label="Order total" className="ml-auto max-w-md space-y-2 rounded-2xl border border-surface-border bg-white p-5 text-sm shadow-sm sm:p-6">
-        <div className="flex justify-between text-navy-700">
+      <section aria-label="Order total" className="ml-auto max-w-md space-y-2 rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm sm:p-6">
+        <div className="flex justify-between text-slate-700">
           <span>Subtotal</span>
           <span>{formatMoney(order.subtotal)}</span>
         </div>
         {order.discount_total > 0 ? (
-          <div className="flex justify-between text-navy-700">
+          <div className="flex justify-between text-slate-700">
             <span>Discount</span>
             <span>-{formatMoney(order.discount_total)}</span>
           </div>
         ) : null}
-        <div className="flex justify-between border-t border-surface-border pt-3 text-base font-bold text-navy-950">
+        <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-950">
           <span>Total</span>
           <span>{formatMoney(order.total)}</span>
         </div>
       </section>
 
-      <section className="rounded-2xl border border-surface-border bg-white p-5 shadow-sm sm:p-6" aria-labelledby="order-updates-heading">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="order-updates-heading">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-700">Order fulfilment</p>
-            <h2 id="order-updates-heading" className="mt-1 text-base font-bold text-navy-950">Order updates</h2>
+            <h2 id="order-updates-heading" className="mt-1 text-base font-bold text-slate-950">Order updates</h2>
           </div>
           <Badge variant="info">{order.order_status.replace(/_/g, " ")}</Badge>
         </div>
         {order.statusHistory.length > 0 ? (
-          <ol aria-label="Order fulfilment status history" className="mt-5 space-y-4 border-l border-surface-border pl-4">
+          <ol aria-label="Order fulfilment status history" className="mt-5 space-y-4 border-l border-slate-200 pl-4">
             {order.statusHistory.map((event, index) => (
               <li key={index} className="relative text-sm">
                 <span className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-blue-600 ring-1 ring-blue-200" />
-                <p className="font-semibold capitalize text-navy-950">{event.to_status.replace(/_/g, " ")}</p>
+                <p className="font-semibold capitalize text-slate-950">{event.to_status.replace(/_/g, " ")}</p>
                 {event.from_status ? (
                   <p className="mt-0.5 text-xs text-slate-500">Moved from {event.from_status.replace(/_/g, " ")}</p>
                 ) : null}
@@ -271,7 +271,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
             ))}
           </ol>
         ) : (
-          <p role="status" className="mt-4 text-sm leading-6 text-navy-700">Your order has been received. Updates will appear here as our team processes the purchase.</p>
+          <p role="status" className="mt-4 text-sm leading-6 text-slate-700">Your order has been received. Updates will appear here as our team processes the purchase.</p>
         )}
       </section>
 
@@ -289,7 +289,7 @@ function PaymentDetail({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0 rounded-lg bg-surface-muted p-3">
       <dt className="text-xs font-medium text-slate-500">{label}</dt>
-      <dd className="mt-1 break-words font-bold text-navy-950">{value}</dd>
+      <dd className="mt-1 break-words font-bold text-slate-950">{value}</dd>
     </div>
   );
 }
