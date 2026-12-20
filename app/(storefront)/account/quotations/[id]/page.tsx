@@ -25,7 +25,7 @@ export default async function AccountQuotationDetailPage({ params }: { params: {
     { data: items, error: itemsError },
     { data: decision, error: decisionError },
   ] = await Promise.all([
-    ((supabase as any).from("business_document_items") as any).select("description,quantity,unit_price,line_total,sort_order").eq("document_id", document.id).order("sort_order", { ascending: true }),
+    ((supabase as any).from("business_document_items") as any).select("id,description,quantity,unit_price,line_total,sort_order").eq("document_id", document.id).order("sort_order", { ascending: true }),
     ((supabase as any).from("business_document_decisions") as any).select("decision,comment,created_at").eq("document_id", document.id).maybeSingle(),
   ]);
   if (itemsError || decisionError) {
@@ -47,7 +47,7 @@ export default async function AccountQuotationDetailPage({ params }: { params: {
         <div className="mt-5 overflow-x-auto">
           <table aria-label="Quotation line items" className="w-full min-w-[480px] text-left text-sm">
             <thead><tr className="border-b border-slate-200 text-xs uppercase text-slate-500"><th scope="col" className="py-2">Description</th><th scope="col" className="px-2 py-2 text-right">Qty</th><th scope="col" className="px-2 py-2 text-right">Unit price</th><th scope="col" className="py-2 text-right">Total</th></tr></thead>
-            <tbody>{(items ?? []).map((item: any) => <tr key={item.sort_order} className="border-b border-slate-200"><td className="break-words py-3 pr-2">{item.description}</td><td className="px-2 py-3 text-right">{item.quantity}</td><td className="px-2 py-3 text-right">{formatMoney(Number(item.unit_price))}</td><td className="py-3 text-right font-medium">{formatMoney(Number(item.line_total))}</td></tr>)}</tbody>
+            <tbody>{(items ?? []).map((item: any) => <tr key={item.id} className="border-b border-slate-200"><td className="break-words py-3 pr-2">{item.description}</td><td className="px-2 py-3 text-right">{item.quantity}</td><td className="px-2 py-3 text-right">{formatMoney(Number(item.unit_price))}</td><td className="py-3 text-right font-medium">{formatMoney(Number(item.line_total))}</td></tr>)}</tbody>
           </table>
         </div>
         <div className="ml-auto mt-5 max-w-sm space-y-2 text-sm">
