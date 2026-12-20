@@ -8,7 +8,7 @@ export default async function AccountEnquiriesPage() {
 
   return (
     <div className="space-y-6">
-      <AccountPageHeader eyebrow="Support · Your requests" title="My enquiries" description="Follow up on the questions and quote requests you have sent us." />
+            <AccountPageHeader eyebrow="Support · Your requests" title="My enquiries" description="Follow up on the questions and quote requests you have sent us." action={<Link href="/account/support" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">New enquiry <span aria-hidden="true" className="ml-2">↗</span></Link>} />
 
       {enquiries.length === 0 ? (
         <div role="status" className="rounded-2xl border border-dashed border-slate-200 bg-white p-7 text-center shadow-sm sm:p-10">
