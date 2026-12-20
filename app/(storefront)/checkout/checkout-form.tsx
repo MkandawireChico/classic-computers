@@ -106,8 +106,8 @@ export function CheckoutForm({
           guestEmail: formData.get("guestEmail")?.toString() || undefined,
           guestDeliveryLine1: formData.get("guestDeliveryLine1")?.toString() || undefined,
           guestDeliveryLine2: formData.get("guestDeliveryLine2")?.toString() || undefined,
-          guestDeliveryCity: undefined,
-          guestDeliveryDistrict: formData.get("guestDeliveryDistrict")?.toString() || undefined,
+          guestDeliveryCity: formData.get("guestDeliveryCity")?.toString() || undefined,
+          guestDeliveryDistrict: undefined,
         });
 
         if (!result.success) {
@@ -302,7 +302,7 @@ export function CheckoutForm({
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="guestDeliveryDistrict" className="text-sm font-bold text-slate-700">District / city</label>
-                  <MalawiLocationSelect id="guestDeliveryDistrict" name="guestDeliveryDistrict" required />
+                  <MalawiLocationSelect id="guestDeliveryCity" name="guestDeliveryCity" required />
                 </div>
                 <input type="hidden" name="guestDeliveryLine2" value="" />
               </div>
