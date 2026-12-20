@@ -24,6 +24,14 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
   const [currentStep, setCurrentStep] = useState<StepId>("device");
   const submissionKey = useRef<string | null>(null);
   const startedEventSent = useRef(false);
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  const previousStepRef = useRef<StepId>("device");
+
+  useEffect(() => {
+    if (previousStepRef.current === currentStep) return;
+    previousStepRef.current = currentStep;
+    stepHeadingRef.current?.focus();
+  }, [currentStep]);
 
   useEffect(() => {
     if (startedEventSent.current) return;
@@ -257,7 +265,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
       {currentStep === "device" && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-xl font-extrabold text-slate-900">Tell us about your device</h2>
+            <h2 ref={stepHeadingRef} tabIndex={-1} className="text-xl font-extrabold text-slate-900">Tell us about your device</h2>
             <p className="mt-2 text-sm text-slate-600">
               Provide the device details so our team can better understand what needs attention.
             </p>
@@ -373,7 +381,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
       {currentStep === "problem" && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-xl font-extrabold text-slate-900">What's happening with your device?</h2>
+            <h2 ref={stepHeadingRef} tabIndex={-1} className="text-xl font-extrabold text-slate-900">What's happening with your device?</h2>
             <p className="mt-2 text-sm text-slate-600">
               Tell us as much as you can about the problem so our team can better understand what needs attention.
             </p>
@@ -445,7 +453,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
       {currentStep === "contact" && !isAuthenticated && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-xl font-extrabold text-slate-900">Your contact information</h2>
+            <h2 ref={stepHeadingRef} tabIndex={-1} className="text-xl font-extrabold text-slate-900">Your contact information</h2>
             <p className="mt-2 text-sm text-slate-600">
               Provide your details so we can follow up about your repair request.
             </p>
@@ -547,7 +555,7 @@ export function RepairBookingForm({ isAuthenticated }: { isAuthenticated: boolea
       {(currentStep === "review" || (currentStep === "contact" && isAuthenticated)) && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-xl font-extrabold text-slate-900">Review your repair request</h2>
+            <h2 ref={stepHeadingRef} tabIndex={-1} className="text-xl font-extrabold text-slate-900">Review your repair request</h2>
             <p className="mt-2 text-sm text-slate-600">
               Please review the information below before submitting. You can go back to make changes.
             </p>
