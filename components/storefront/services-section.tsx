@@ -49,7 +49,7 @@ export async function ServicesSection() {
                 <div className="min-h-[76px] lg:min-h-[184px]">
                   <h3 className="text-lg font-bold tracking-tight text-navy-950 sm:text-xl lg:text-2xl">{service.title}</h3>
                   <p className="mt-2 max-w-md text-sm leading-6 text-slate-600 lg:text-base lg:leading-7">{service.description}</p>
-                  <span className="mt-3 inline-flex text-sm font-semibold text-brand-800 underline decoration-brand-300 underline-offset-4 lg:text-base">Explore {service.title}</span>
+                  <Link href={service.href} className="mt-3 inline-flex min-h-9 items-center text-sm font-semibold text-brand-800 underline decoration-brand-300 underline-offset-4 hover:text-brand-900 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 lg:text-base">Explore {service.title}</Link>
                 </div>
 
                 <Link
