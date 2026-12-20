@@ -23,7 +23,7 @@ export default async function OrdersPage() {
 
   return (
     <div className="space-y-5">
-      <AccountPageHeader eyebrow="Purchases · Order history" title="My orders" description="Review purchases, payment status and order progress." />
+            <AccountPageHeader eyebrow="Purchases · Order history" title="My orders" description="Review purchases, payment status and order progress." action={<Link href="/account/catalog" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">Browse products <span aria-hidden="true" className="ml-2">↗</span></Link>} />
 
       {orders.length === 0 ? (
         <div role="status" className="rounded-2xl border border-dashed border-slate-300 bg-white p-7 text-center shadow-sm sm:p-9">
