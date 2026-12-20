@@ -32,7 +32,7 @@ export function ProductCard({
   return (
     <article className="group relative h-full">
       <TrackedProductLink
-        href={"/product/" + product.slug}
+        href={"/product/" + product.slug + (isCatalog ? "?source=account" : "")}
         productId={product.id}
         trackSearchResult={searchResult}
         ariaLabel={`View ${product.name}`}
