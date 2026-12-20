@@ -125,7 +125,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Sear
                 : "Try changing the review type or star rating to see other approved reviews."}
             </p>
             {user ? (
-              <Link href="/account/reviews/write" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-navy-900 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+              <Link href="/account/reviews/write" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                 Write a review
               </Link>
             ) : (
