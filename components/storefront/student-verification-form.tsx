@@ -80,7 +80,8 @@ export function StudentVerificationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Student programme</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Verify your student status</h2><p className="mt-1 text-sm leading-6 text-slate-600">Submit your institution and student details. A supporting document is optional, but helps our team review your application.</p></header>
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Student programme</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Verify your student status</h2><p className="mt-1 text-sm leading-6 text-slate-600">Submit your institution and student details. A supporting document is optional, but helps our team review your application.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Personal Information */}
