@@ -5,7 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 
 const profileSchema = z.object({
-  fullName: z.string().trim().min(2, "Enter your full name."),
+  fullName: z.string().trim().min(2, "Enter your full name.").max(120, "Full name must be 120 characters or fewer."),
   phone: z.string().trim().max(30).optional(),
 });
 
