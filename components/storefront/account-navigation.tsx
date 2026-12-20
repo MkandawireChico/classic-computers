@@ -59,7 +59,10 @@ function Icon({ name }: { name: string }) {
 }
 
 function isActivePath(pathname: string, href: string): boolean {
-  return pathname === href || (href !== "/account" && pathname.startsWith(`${href}/`));
+  const matchingHrefs = GROUPS.flatMap((group) => group.links.map(([linkHref]) => linkHref))
+    .filter((linkHref) => pathname === linkHref || (linkHref !== "/account" && pathname.startsWith(`${linkHref}/`)));
+  const mostSpecificHref = matchingHrefs.sort((a, b) => b.length - a.length)[0];
+  return mostSpecificHref === href;
 }
 
 export function AccountNavigation() {
