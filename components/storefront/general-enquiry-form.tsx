@@ -89,7 +89,8 @@ export function GeneralEnquiryForm({ isAuthenticated, defaultName = "", defaultE
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">\n      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Customer support</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Send us an enquiry</h2><p className="mt-1 text-sm leading-6 text-slate-600">Choose the topic and tell us what you need. Provide a phone number or email address so our team has a way to respond.</p></header>
+    <form onSubmit={handleSubmit} aria-busy={isPending} className="space-y-6">
+      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Customer support</p><h2 className="mt-1 text-xl font-bold tracking-tight text-navy-950">Send us an enquiry</h2><p className="mt-1 text-sm leading-6 text-slate-600">Choose the topic and tell us what you need. Provide a phone number or email address so our team has a way to respond.</p></header>
       {error ? <div role="alert" aria-live="assertive"><Alert variant="danger">{error}</Alert></div> : null}
 
       {/* Your Information Section */}
