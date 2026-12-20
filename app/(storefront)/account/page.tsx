@@ -4,6 +4,19 @@ import { getMyStudentVerification } from "@/lib/data/account-student";
 import { getAccountDashboardSummary } from "@/lib/data/account-dashboard";
 import { formatMoney } from "@/lib/format/money";
 
+function ActionIcon({ name }: { name: string }) {
+  const paths: Record<string, string> = {
+    catalog: "M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z",
+    repair: "m14 6 4-4a5 5 0 0 1-6 7l-8 8a2 2 0 1 0 3 3l8-8a5 5 0 0 0 7-6l-4 4-4-4Z",
+    rental: "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16",
+    quotation: "M7 3h7l5 5v13H7zM14 3v6h5M10 13h6m-6 4h6",
+    invoice: "M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6m-6 4h6m-6 4h4",
+    support: "M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-4-.9L3 20l1.4-4.1A8 8 0 1 1 20 11.5Z",
+    enquiry: "M4 4h16v13H8l-4 3V4Zm4 5h8m-8 4h5",
+  };
+  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d={paths[name] ?? paths.catalog} /></svg>;
+}
+
 const STATUS_VARIANT: Record<string, "neutral" | "success" | "warning" | "danger" | "info"> = {
   pending: "warning", confirmed: "info", processing: "info",
   ready_for_pickup: "info", out_for_delivery: "info",
@@ -24,13 +37,13 @@ export default async function AccountOverviewPage() {
   ].filter((item) => item.value !== null);
 
   const actions = [
-    { href: "/account/catalog", label: "Browse products", detail: "Explore computers and accessories", icon: "▦" },
-    { href: "/account/repairs/new", label: "Request a repair", detail: "Submit a device service request", icon: "⌁" },
-    { href: "/account/rentals/browse", label: "Browse rentals", detail: "Explore equipment and request dates", icon: "◷" },
-    { href: "/account/quotations", label: "My quotations", detail: "Review prices and proposals", icon: "▤" },
-    { href: "/account/invoices", label: "My invoices", detail: "Access billing documents", icon: "▧" },
-    { href: "/account/support", label: "Contact customer care", detail: "Send a message and get help", icon: "✉" },
-    { href: "/account/enquiries", label: "My enquiries", detail: "Follow up on requests", icon: "↗" },
+    { href: "/account/catalog", label: "Browse products", detail: "Explore computers and accessories", icon: "catalog" },
+    { href: "/account/repairs/new", label: "Request a repair", detail: "Submit a device service request", icon: "repair" },
+    { href: "/account/rentals/browse", label: "Browse rentals", detail: "Explore equipment and request dates", icon: "rental" },
+    { href: "/account/quotations", label: "My quotations", detail: "Review prices and proposals", icon: "quotation" },
+    { href: "/account/invoices", label: "My invoices", detail: "Access billing documents", icon: "invoice" },
+    { href: "/account/support", label: "Contact customer care", detail: "Send a message and get help", icon: "support" },
+    { href: "/account/enquiries", label: "My enquiries", detail: "Follow up on requests", icon: "enquiry" },
   ];
 
   return (
@@ -60,7 +73,7 @@ export default async function AccountOverviewPage() {
         <SectionHeading eyebrow="Your workspace" title="What would you like to do?" description="Go straight to the service or account area you need." />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {actions.map((action) => <Link key={action.href} href={action.href} className="group flex min-h-[116px] items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_18px_rgba(15,23,42,0.035)] transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-            <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl font-bold text-blue-800 transition-colors group-hover:bg-blue-700 group-hover:text-white">{action.icon}</span>
+            <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-800 transition-colors group-hover:bg-blue-700 group-hover:text-white"><ActionIcon name={action.icon} /></span>
             <span className="min-w-0 flex-1"><span className="block text-sm font-extrabold text-slate-900">{action.label}</span><span className="mt-1 block text-xs leading-5 text-slate-500">{action.detail}</span><span className="mt-3 inline-flex text-xs font-bold text-blue-800">Open section <span className="ml-1 transition-transform group-hover:translate-x-1">→</span></span></span>
           </Link>)}
         </div>
