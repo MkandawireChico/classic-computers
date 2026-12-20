@@ -10,6 +10,7 @@ import { getCartItemCount } from "@/lib/data/cart";
 import { SmartHeader } from "./smart-header";
 
 const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
   { href: "/repairs", label: "Repairs" },
   { href: "/rentals", label: "Rentals" },
@@ -61,8 +62,8 @@ export async function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <Link
-            href="/account"
-            aria-label={user ? "My account" : "Sign in or create an account"}
+            href={user ? "/account" : "/sign-in"}
+            aria-label={user ? "My account" : "Sign in"}
             className="hidden h-10 items-center gap-2 rounded-xl px-3 text-xs font-bold text-navy-800 transition-colors hover:bg-slate-100 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:inline-flex"
           >
             <AccountIcon />
