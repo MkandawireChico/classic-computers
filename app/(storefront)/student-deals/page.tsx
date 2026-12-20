@@ -98,7 +98,7 @@ export default async function StudentDealsPage() {
             <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center">
               <Link
                 href={user ? "#verification" : signUpPath}
-                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#123653] px-6 py-3.5 text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3.5 text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
               >
                 {user && verification ? "View your application" : "Apply for student deals"}
               </Link>
@@ -375,7 +375,7 @@ export default async function StudentDealsPage() {
             <h2 id="student-help-heading" className="text-xl font-extrabold text-slate-950">Need help with student eligibility?</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">Contact our team if you have questions about verification, eligible products or an active offer.</p>
           </div>
-          <Link href="/contact" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[#123653] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+          <Link href="/contact" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             Contact Classic Computers
           </Link>
         </div>
