@@ -156,7 +156,7 @@ export default async function RentalsPage() {
                         {product.depositAmount ? <p className="border-t border-slate-100 pt-2 text-xs text-slate-500">Deposit: {formatMoney(product.depositAmount)}</p> : null}
                       </div>
                       <div className="mt-5 flex gap-2">
-                        <Link href={`/rentals/book?product=${encodeURIComponent(product.productId)}&variant=${encodeURIComponent(product.variantId ?? "")}`} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-[#123653] px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+                        <Link href={`/rentals/book?product=${encodeURIComponent(product.productId)}&variant=${encodeURIComponent(product.variantId ?? "")}`} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-brand-700 px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
                           Request rental
                         </Link>
                         <Link href={`/product/${product.productSlug}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50">
@@ -178,7 +178,7 @@ export default async function RentalsPage() {
               </div>
               <h3 className="mt-4 text-lg font-semibold text-slate-900">No equipment is listed right now</h3>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">Contact our team with your requirements. We will let you know whether suitable equipment is available.</p>
-              <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#123653] px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-800">Contact the team</Link>
+              <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-800">Contact the team</Link>
             </div>
           )}
         </div>
@@ -190,7 +190,7 @@ export default async function RentalsPage() {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">Before you submit</p>
             <h2 id="prepare-heading" className="mt-3 text-3xl font-semibold tracking-tight text-[#102033] sm:text-4xl">A few details help us prepare.</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">Have the basic information ready so our team can assess your request and get back to you with relevant options.</p>
-            <Link href="/rentals/book" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#123653] px-5 py-3 text-sm font-bold text-white hover:bg-brand-800">Start your request</Link>
+            <Link href="/rentals/book" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white hover:bg-brand-800">Start your request</Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
