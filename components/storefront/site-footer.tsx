@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getBusinessInfo } from "@/lib/data/site-settings";
+import { getCurrentUser } from "@/lib/auth/current-user";
 
 const FOOTER_GROUPS = [
   {
@@ -29,7 +30,7 @@ const FOOTER_GROUPS = [
       { href: "/delivery", label: "Delivery & collection" },
       { href: "/warranty", label: "Warranty" },
       { href: "/returns", label: "Returns & refunds" },
-      { href: "/account", label: "My account & orders" },
+      { href: user ? "/account" : "/sign-in", label: "My account & orders" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },
     ],
@@ -37,7 +38,7 @@ const FOOTER_GROUPS = [
 ];
 
 export async function SiteFooter() {
-  const businessInfo = await getBusinessInfo();
+  const [businessInfo, user] = await Promise.all([getBusinessInfo(), getCurrentUser()]);
   const contactPhones = [
     ...new Set(
       [businessInfo?.phone, businessInfo?.phone_alt].filter(
