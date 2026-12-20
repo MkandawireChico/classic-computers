@@ -69,7 +69,7 @@ export const checkoutSchema = z
       data.fulfillmentType === "delivery" &&
       data.courierDeliveryMode === "home_delivery" &&
       !data.deliveryAddressId &&
-      !(data.guestDeliveryLine1 && data.guestDeliveryDistrict)
+      !(data.guestDeliveryLine1 && data.guestDeliveryCity)
     ) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
