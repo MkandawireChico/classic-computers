@@ -51,7 +51,8 @@ export default async function AdminBusinessDocumentPage({ params }: { params: { 
   }
   const paid = (transactions ?? []).filter((row: any) => row.transaction_type === "payment").reduce((sum: number, row: any) => sum + Number(row.amount), 0);
   const refunded = (transactions ?? []).filter((row: any) => row.transaction_type === "refund").reduce((sum: number, row: any) => sum + Number(row.amount), 0);
-  const outstanding = refunded > 0 ? 0 : Math.max(0, Number(document.grand_total) - paid);
+  // Refunds are tracked separately. They do not erase any unpaid invoice balance.
+  const outstanding = Math.max(0, Number(document.grand_total) - paid);
   const refundable = Math.max(0, paid - refunded);
   const canRecordTransactions = document.document_type === "invoice" && (
     document.source_type === "order" ? permissions.has("orders.write")
