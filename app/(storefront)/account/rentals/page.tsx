@@ -27,7 +27,7 @@ export default async function AccountRentalsPage() {
 
   return (
     <div className="space-y-6">
-      <AccountPageHeader eyebrow="Services · Equipment hire" title="My rentals" description="Review booking periods, quantities and current status." />
+            <AccountPageHeader eyebrow="Services · Equipment hire" title="My rentals" description="Review booking periods, quantities and current status." action={<Link href="/account/rentals/browse" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">Browse rentals <span aria-hidden="true" className="ml-2">↗</span></Link>} />
 
       {rentals.length === 0 ? (
         <div role="status" className="rounded-2xl border border-dashed border-slate-200 bg-white p-7 text-center shadow-sm sm:p-9">
