@@ -1,10 +1,18 @@
 import Link from "next/link";
 import { ProductGrid } from "@/components/product/product-grid";
+import { Pagination } from "@/components/storefront/pagination";
 import { searchShop } from "@/lib/data/products";
 
-export default async function AccountCatalogPage({ searchParams }: { searchParams: { q?: string } }) {
+export default async function AccountCatalogPage({
+  searchParams,
+}: {
+  searchParams: { q?: string; page?: string };
+}) {
   const query = typeof searchParams?.q === "string" ? searchParams.q.trim().slice(0, 100) : "";
-  const result = await searchShop({ query, page: 1, pageSize: 24, sort: "featured" });
+  const requestedPage = Number.parseInt(searchParams?.page ?? "1", 10);
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const result = await searchShop({ query, page, pageSize: 24, sort: "featured" });
+  const paginationParams = query ? { q: query } : {};
 
   return (
     <div className="space-y-7">
@@ -22,6 +30,7 @@ export default async function AccountCatalogPage({ searchParams }: { searchParam
       <section>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-xl font-extrabold text-slate-950">{query ? "Search results" : "Available products"}</h2><p className="mt-1 text-sm text-slate-500">{result.total} product{result.total === 1 ? "" : "s"} found</p></div><Link href="/account/wishlist" className="text-sm font-bold text-blue-800 underline decoration-blue-300 underline-offset-4">View your wishlist</Link></div>
         <ProductGrid products={result.items} mode="catalog" emptyMessage={query ? "No products matched your search." : "No products are available in the catalogue right now."} />
+        <Pagination page={result.page} pageSize={result.pageSize} total={result.total} basePath="/account/catalog" searchParams={paginationParams} />
       </section>
       <p className="rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3 text-xs leading-5 text-slate-600">Product details and checkout are handled through the secure product pages. Your orders and documents stay available in this account workspace.</p>
     </div>
