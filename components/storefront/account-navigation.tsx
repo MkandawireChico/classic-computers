@@ -5,30 +5,32 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const GROUPS = [
-  { title: "Your account", links: [
-    ["/account", "Overview", "home"],
-    ["/account/profile", "Personal profile", "user"],
-    ["/account/addresses", "Saved addresses", "pin"],
-    ["/account/settings", "Password & security", "settings"],
-    ["/account/notifications", "Notifications", "bell"],
+  { title: "Overview", links: [
+    ["/account", "Account overview", "home"],
+  ] },
+  { title: "Discover", links: [
+    ["/account/catalog", "Browse products", "bag"],
+    ["/account/rentals/browse", "Browse equipment rentals", "calendar"],
+    ["/account/wishlist", "Wishlist", "heart"],
+  ] },
+  { title: "Services", links: [
+    ["/account/repairs/new", "Request a repair", "wrench"],
+    ["/account/repairs", "Track repairs", "wrench"],
+    ["/account/rentals", "My rental requests", "calendar"],
     ["/account/support", "Contact customer care", "message"],
   ] },
-  { title: "Orders & documents", links: [
+  { title: "My activity", links: [
     ["/account/orders", "Orders", "bag"],
     ["/account/quotations", "Quotations", "file"],
     ["/account/invoices", "Invoices", "file"],
     ["/account/reviews", "Product reviews", "star"],
-  ] },
-  { title: "Services & requests", links: [
-    ["/account/repairs/new", "Request a repair", "wrench"],
-    ["/account/repairs", "Track repairs", "wrench"],
-    ["/account/rentals/browse", "Browse equipment rentals", "calendar"],
-    ["/account/rentals", "My rental requests", "calendar"],
     ["/account/enquiries", "My enquiries", "message"],
+    ["/account/notifications", "Notifications", "bell"],
   ] },
-  { title: "Shop & benefits", links: [
-    ["/account/catalog", "Browse products", "bag"],
-    ["/account/wishlist", "Wishlist", "heart"],
+  { title: "My account", links: [
+    ["/account/profile", "Personal profile", "user"],
+    ["/account/addresses", "Saved addresses", "pin"],
+    ["/account/settings", "Password & security", "settings"],
     ["/account/student-verification", "Student verification", "cap"],
     ["/account/referrals", "Referrals", "users"],
   ] },
@@ -116,7 +118,7 @@ export function AccountNavigation() {
               <div><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-700">Classic Computers</p><h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">Your customer portal</h2><p className="mt-1 text-sm text-slate-500">Shop, request services and manage everything linked to your account.</p></div>
               <button type="button" onClick={() => setIsOpen(false)} aria-label="Close account menu" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-xl text-slate-600 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">×</button>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-5">
               {GROUPS.map(group => (
                 <section key={group.title}>
                   <h3 className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{group.title}</h3>
@@ -130,7 +132,7 @@ export function AccountNavigation() {
               ))}
             </div>
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-              <p className="text-xs text-slate-500">Your account, orders, services and support in one workspace.</p>
+              <p className="text-xs text-slate-500">Explore services, follow activity and manage your account in one workspace.</p>
               <button type="button" onClick={() => setIsOpen(false)} className="min-h-10 rounded-lg px-4 text-sm font-bold text-blue-800 hover:bg-blue-50">Close menu</button>
             </div>
           </div>
