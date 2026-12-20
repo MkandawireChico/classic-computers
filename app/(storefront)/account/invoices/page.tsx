@@ -44,7 +44,7 @@ export default async function AccountInvoicesPage() {
             return (
               <Link key={invoice.id} href={`/account/invoices/${invoice.id}`} className="flex min-h-20 flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                 <div className="min-w-0">
-                  <p className="font-bold text-slate-950">Invoice #{invoice.document_number}</p>
+                  <p className="break-all font-bold text-slate-950">Invoice #{invoice.document_number}</p>
                   <p className="mt-1 text-xs capitalize text-slate-500">{invoice.source_type} · {new Date(invoice.created_at).toLocaleDateString("en-GB", { timeZone: "Africa/Blantyre" })}</p>
                   <p className="mt-1 text-xs font-semibold capitalize text-slate-700">{invoice.status.replaceAll("_", " ")}</p>
                   <p className="mt-1 text-xs text-slate-600">
@@ -54,7 +54,7 @@ export default async function AccountInvoicesPage() {
                     ].filter(Boolean).join(" · ")}
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="max-w-full shrink-0 text-left sm:text-right">
                   <p className="font-bold tabular-nums text-slate-950">{formatMoney(Number(invoice.grand_total))}</p>
                   <p className="mt-1 text-xs text-slate-500">Invoice total</p>
                 </div>
