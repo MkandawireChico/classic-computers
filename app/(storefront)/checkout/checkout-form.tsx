@@ -301,7 +301,7 @@ export function CheckoutForm({
                   <input id="guestDeliveryLine1" name="guestDeliveryLine1" autoComplete="address-line1" maxLength={200} required className="cc-form-control" />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="guestDeliveryDistrict" className="text-sm font-bold text-slate-700">District / city</label>
+                  <label htmlFor="guestDeliveryCity" className="text-sm font-bold text-slate-700">District / city</label>
                   <MalawiLocationSelect id="guestDeliveryCity" name="guestDeliveryCity" required />
                 </div>
                 <input type="hidden" name="guestDeliveryLine2" value="" />
