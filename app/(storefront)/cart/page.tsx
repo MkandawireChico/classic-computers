@@ -139,7 +139,7 @@ export default async function CartPage() {
             {availableItems.length > 0 ? (
               <Link
                 href="/checkout"
-                className="mt-6 flex min-h-12 w-full items-center justify-center rounded-xl bg-navy-950 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                className="mt-6 flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-700 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
               >
                 Continue to checkout
               </Link>
