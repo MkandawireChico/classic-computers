@@ -78,7 +78,7 @@ export function ShopProductResults({
             type="button"
             onClick={loadMore}
             disabled={isPending}
-            className="inline-flex min-h-11 min-w-44 items-center justify-center rounded-xl bg-navy-900 px-6 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-h-11 min-w-44 items-center justify-center rounded-xl bg-brand-700 px-6 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60"
           >
             {isPending ? "Loading products…" : "Load more products"}
           </button>
