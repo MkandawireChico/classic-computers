@@ -24,6 +24,7 @@ export async function getCompareProducts(productIds: string[]): Promise<CompareP
     .from("products") as any)
     .select(`
       id, slug, name, base_price, sale_price, product_type, condition,
+      product_variants ( price, sale_price, is_default, status, created_at ),
       product_images ( storage_path, alt_text, display_order, is_primary, variant_id ),
       brand:brands ( name ),
       inventory:storefront_inventory_status ( status, variant_id ),
@@ -63,6 +64,20 @@ export async function getCompareProducts(productIds: string[]): Promise<CompareP
         else if (inventoryRows.some((item: any) => item.status === "coming_soon")) inventoryStatus = "coming_soon";
         else inventoryStatus = inventoryRows[0].status;
       }
+      const activeVariants = (row.product_variants ?? [])
+        .filter((variant: any) => variant.status === "active");
+      const defaultVariant =
+        activeVariants.find((variant: any) => variant.is_default) ?? activeVariants[0] ?? null;
+      const regularPrice = Number(defaultVariant?.price ?? row.base_price);
+      const variantSalePrice = defaultVariant?.sale_price == null ? null : Number(defaultVariant.sale_price);
+      const displayPrice = variantSalePrice !== null && Number.isFinite(variantSalePrice) && variantSalePrice > 0 && variantSalePrice < regularPrice
+        ? variantSalePrice
+        : regularPrice;
+      const productBasePrice = Number(row.base_price);
+      const productSalePrice = row.sale_price == null ? null : Number(row.sale_price);
+      const fallbackPrice = productSalePrice !== null && Number.isFinite(productSalePrice) && productSalePrice > 0 && productSalePrice < productBasePrice
+        ? productSalePrice
+        : productBasePrice;
       const images = (row.product_images ?? [])
         .filter((image: any) => image.variant_id === null)
         .sort((a: any, b: any) => a.display_order - b.display_order);
@@ -76,7 +91,7 @@ export async function getCompareProducts(productIds: string[]): Promise<CompareP
         slug: row.slug,
         name: row.name,
         brandName: row.brand?.name ?? null,
-        price: Number(row.sale_price !== null && Number(row.sale_price) < Number(row.base_price) ? row.sale_price : row.base_price),
+        price: defaultVariant ? displayPrice : fallbackPrice,
         condition: row.condition,
         imageUrl,
         imageAlt: primaryImage?.alt_text ?? row.name,
