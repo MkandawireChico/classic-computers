@@ -97,9 +97,7 @@ export async function SiteFooter() {
       <div className="border-t border-white/10 bg-[#0b1b2d]">
         <div className="section-shell flex justify-center py-5 text-center text-xs">
           <p className="text-slate-400">
-            © {new Date().getFullYear()} Classic Computers LLC
-            <span className="mx-2 text-slate-600">·</span>
-            Blantyre, Malawi
+            {new Date().getFullYear()} Classic Computers LLC · Blantyre, Malawi
           </p>
         </div>
       </div>
