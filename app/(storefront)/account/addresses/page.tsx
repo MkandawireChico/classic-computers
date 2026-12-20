@@ -30,7 +30,7 @@ export default async function AddressesPage() {
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
                   {address.label ? <span className="text-base font-bold text-slate-950">{address.label}</span> : null}
                   {address.is_default ? <Badge variant="info" className="text-xs">Default</Badge> : null}
                 </div>
