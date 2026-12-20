@@ -118,16 +118,25 @@ export async function updateAddress(input: unknown): Promise<AddressActionResult
   const customerId = await requireCustomerId();
   if (!customerId) return { success: false, error: "Sign in required." };
 
+  const supabase = createClient();
+  // Confirm ownership before changing the account's current default address.
+  const { data: ownedAddress, error: ownershipError } = await (supabase.from("addresses") as any)
+    .select("id")
+    .eq("id", parsed.data.id)
+    .eq("customer_id", customerId)
+    .maybeSingle();
+
+  if (ownershipError || !ownedAddress) {
+    if (ownershipError) console.error("Could not verify address ownership:", ownershipError.message);
+    return { success: false, error: "Address not found. Refresh the page and try again." };
+  }
+
   const defaultChange = parsed.data.isDefault ? await prepareDefaultChange(customerId) : null;
   if (defaultChange && !defaultChange.success) {
     return { success: false, error: "Could not update your default address. Your existing default was left unchanged." };
   }
 
-  const supabase = createClient();
-  // RLS (0006) already restricts this update to rows owned by the caller;
-  // the .eq("customer_id", ...) below is defense in depth, not the
-  // boundary itself.
-  const { error } = await (supabase.from("addresses") as any)
+  const { data: updatedAddress, error } = await (supabase.from("addresses") as any)
     .update({
       label: parsed.data.label || null,
       line1: parsed.data.line1,
@@ -136,12 +145,16 @@ export async function updateAddress(input: unknown): Promise<AddressActionResult
       is_default: parsed.data.isDefault ?? false,
     })
     .eq("id", parsed.data.id)
-    .eq("customer_id", customerId);
-  if (error) {
+    .eq("customer_id", customerId)
+    .select("id")
+    .maybeSingle();
+
+  if (error || !updatedAddress) {
     if (defaultChange?.success) {
       await restorePreviousDefault(customerId, defaultChange.previousDefaultId);
     }
-    return { success: false, error: "Could not update address." };
+    if (error) console.error("updateAddress failed:", error.message);
+    return { success: false, error: "Could not update address. Refresh the page and try again." };
   }
   return { success: true };
 }
