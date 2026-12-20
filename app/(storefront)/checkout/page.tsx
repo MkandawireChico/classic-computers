@@ -32,28 +32,28 @@ export default async function CheckoutPage() {
 
   return (
     <main className="min-h-screen bg-[#f3f6fb] pb-16">
-      <section className="relative isolate overflow-hidden bg-[#091a31] text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-80">
-          <div className="absolute -right-24 -top-36 h-96 w-96 rounded-full bg-[#168bce]/25 blur-3xl" />
-          <div className="absolute -bottom-48 left-1/3 h-80 w-80 rounded-full bg-[#5268d8]/20 blur-3xl" />
-          <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(9,26,49,0.98)_0%,rgba(12,39,68,0.94)_55%,rgba(10,48,78,0.88)_100%)]" />
+      <section className="relative isolate overflow-hidden border-b border-blue-100 bg-gradient-to-br from-white via-[#f2f8ff] to-[#e7f2ff] text-slate-900">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60">
+          <div className="absolute -right-24 -top-36 h-96 w-96 rounded-full bg-blue-300/30 blur-3xl" />
+          <div className="absolute -bottom-48 left-1/3 h-80 w-80 rounded-full bg-sky-200/50 blur-3xl" />
+          <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.72)_0%,rgba(239,247,255,0.52)_55%,rgba(226,240,255,0.48)_100%)]" />
         </div>
         <div className="section-shell relative py-9 sm:py-12 lg:py-14">
-          <nav aria-label="Breadcrumb" className="mb-7 flex items-center gap-2 text-xs font-semibold text-slate-300">
-            <Link href="/cart" className="transition hover:text-white">Shopping cart</Link>
+          <nav aria-label="Breadcrumb" className="mb-7 flex items-center gap-2 text-xs font-semibold text-slate-600">
+            <Link href="/cart" className="transition hover:text-brand-800">Shopping cart</Link>
             <span aria-hidden="true">/</span>
-            <span className="text-white">Checkout</span>
+            <span className="text-slate-900">Checkout</span>
           </nav>
           <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-sky-200">
+              <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-800 shadow-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 Secure order placement
               </p>
-              <h1 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 text-3xl font-extrabold tracking-[-0.04em] text-slate-950 sm:text-4xl lg:text-5xl">
                 Checkout, made clear.
               </h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
+              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
                 Review your items, choose how to receive your order and select a payment method. You will see the confirmed order total before making a transfer.
               </p>
             </div>
@@ -63,10 +63,10 @@ export default async function CheckoutPage() {
                 ["02", "Fulfilment"],
                 ["03", "Payment"],
               ].map(([number, label], index) => (
-                <div key={number} className="rounded-xl border border-white/15 bg-white/[0.07] px-3 py-3 backdrop-blur-sm">
-                  <span className="block text-[10px] font-extrabold tracking-[0.16em] text-sky-300">{number}</span>
-                  <span className="mt-1 block text-xs font-semibold text-white sm:text-sm">{label}</span>
-                  <span className={`mt-3 block h-1 rounded-full ${index === 0 ? "bg-sky-400" : "bg-white/20"}`} />
+                <div key={number} className="rounded-xl border border-blue-100 bg-white/85 px-3 py-3 shadow-sm backdrop-blur-sm">
+                  <span className="block text-[10px] font-extrabold tracking-[0.16em] text-brand-700">{number}</span>
+                  <span className="mt-1 block text-xs font-semibold text-slate-800 sm:text-sm">{label}</span>
+                  <span className={`mt-3 block h-1 rounded-full ${index === 0 ? "bg-brand-600" : "bg-slate-200"}`} />
                 </div>
               ))}
             </div>
