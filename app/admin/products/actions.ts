@@ -3,6 +3,21 @@
 import { revalidatePath } from "next/cache";
 import * as productService from "@/lib/services/admin/products";
 import * as rentalService from "@/lib/services/admin/rentals";
+import { createClient } from "@/lib/supabase/server";
+
+async function revalidateStorefrontProduct(productId: string) {
+  const supabase = createClient();
+  const { data } = await (supabase.from("products") as any)
+    .select("slug")
+    .eq("id", productId)
+    .maybeSingle();
+
+  if (data?.slug) revalidatePath(`/product/${data.slug}`);
+  revalidatePath("/");
+  revalidatePath("/shop");
+  revalidatePath("/shop/[slug]", "page");
+  revalidatePath("/search");
+}
 
 export async function createProductAction(input: unknown) {
   const result = await productService.createProduct(input);
@@ -13,8 +28,10 @@ export async function createProductAction(input: unknown) {
 export async function updateProductAction(input: unknown) {
   const result = await productService.updateProduct(input);
   if (result.success && typeof input === "object" && input && "id" in input) {
-    revalidatePath(`/admin/products/${(input as any).id}`);
+    const productId = String((input as any).id);
+    revalidatePath(`/admin/products/${productId}`);
     revalidatePath("/admin/products");
+    await revalidateStorefrontProduct(productId);
   }
   return result;
 }
@@ -39,7 +56,9 @@ export async function deleteProductAction(id: string) {
 export async function createVariantAction(input: unknown) {
   const result = await productService.createVariant(input);
   if (result.success && typeof input === "object" && input && "productId" in input) {
-    revalidatePath(`/admin/products/${(input as any).productId}`);
+    const productId = String((input as any).productId);
+    revalidatePath(`/admin/products/${productId}`);
+    await revalidateStorefrontProduct(productId);
   }
   return result;
 }
@@ -47,14 +66,19 @@ export async function createVariantAction(input: unknown) {
 export async function updateVariantAction(input: unknown) {
   const result = await productService.updateVariant(input);
   if (result.success && typeof input === "object" && input && "productId" in input) {
-    revalidatePath(`/admin/products/${(input as any).productId}`);
+    const productId = String((input as any).productId);
+    revalidatePath(`/admin/products/${productId}`);
+    await revalidateStorefrontProduct(productId);
   }
   return result;
 }
 
 export async function deactivateVariantAction(id: string, productId: string) {
   const result = await productService.deactivateVariant(id);
-  if (result.success) revalidatePath(`/admin/products/${productId}`);
+  if (result.success) {
+    revalidatePath(`/admin/products/${productId}`);
+    await revalidateStorefrontProduct(productId);
+  }
   return result;
 }
 
