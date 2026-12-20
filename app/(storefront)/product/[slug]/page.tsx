@@ -54,7 +54,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-export default async function ProductPage({ params }: { params: Params }) {
+export default async function ProductPage({ params, searchParams }: { params: Params; searchParams?: { source?: string } }) {
+  const fromAccount = searchParams?.source === "account";
   const product = await getProductBySlug(params.slug);
   if (!product) notFound();
 
@@ -153,15 +154,19 @@ export default async function ProductPage({ params }: { params: Params }) {
 
       <div className="section-shell py-4 sm:py-6 lg:py-8">
         <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium sm:mb-5 sm:text-sm">
-          <Link href="/shop" className="rounded px-1 font-semibold text-brand-700 transition-colors hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-            Shop
+          <Link href={fromAccount ? "/account/catalog" : "/shop"} className="rounded px-1 font-semibold text-brand-700 transition-colors hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+            {fromAccount ? "Your catalogue" : "Shop"}
           </Link>
           {product.category ? (
             <>
               <span aria-hidden="true" className="text-slate-300">/</span>
-              <Link href={`/shop/${product.category.slug}`} className="rounded px-1 font-semibold text-brand-700 transition-colors hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-                {formatCategoryName(product.category.name)}
-              </Link>
+              {fromAccount ? (
+                <span className="px-1 text-slate-600">{formatCategoryName(product.category.name)}</span>
+              ) : (
+                <Link href={`/shop/${product.category.slug}`} className="rounded px-1 font-semibold text-brand-700 transition-colors hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  {formatCategoryName(product.category.name)}
+                </Link>
+              )}
             </>
           ) : null}
           <span aria-hidden="true" className="text-slate-300">/</span>
