@@ -87,15 +87,15 @@ export default async function CheckoutPage() {
           </div>
 
           <aside className="order-first h-fit overflow-hidden rounded-[1.65rem] border border-slate-200 bg-white shadow-[0_22px_65px_-38px_rgba(9,26,49,0.38)] xl:order-last xl:sticky xl:top-28" aria-labelledby="checkout-summary-heading">
-            <div className="bg-[#102b49] px-5 py-5 text-white sm:px-6">
+            <div className="border-b border-blue-100 bg-gradient-to-br from-[#f3f8ff] to-[#e7f2ff] px-5 py-5 text-slate-900 sm:px-6">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-300">Order overview</p>
-                  <h2 id="checkout-summary-heading" className="mt-1 text-xl font-bold tracking-tight text-white">Your selection</h2>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-700">Order overview</p>
+                  <h2 id="checkout-summary-heading" className="mt-1 text-xl font-bold tracking-tight text-slate-950">Your selection</h2>
                 </div>
-                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-white">{availableItems.length} {availableItems.length === 1 ? "item" : "items"}</span>
+                <span className="rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-bold text-brand-800">{availableItems.length} {availableItems.length === 1 ? "item" : "items"}</span>
               </div>
-              <Link href="/cart" className="mt-4 inline-flex min-h-9 items-center gap-2 text-xs font-bold text-sky-200 underline decoration-sky-300/50 underline-offset-4 transition hover:text-white">
+              <Link href="/cart" className="mt-4 inline-flex min-h-9 items-center gap-2 text-xs font-bold text-brand-800 underline decoration-brand-300 underline-offset-4 transition hover:text-brand-950">
                 Edit shopping cart
                 <span aria-hidden="true">↗</span>
               </Link>
