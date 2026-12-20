@@ -45,7 +45,7 @@ export default async function AccountRepairsPage() {
               key={r.id}
               className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-panel sm:p-5"
             >
-              <Link href={`/account/repairs/${r.id}`} aria-label={`View repair ${r.ticket_number}`} className="group flex min-h-11 items-start justify-between gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+              <Link href={`/account/repairs/${r.id}`} aria-label={`View repair ${r.ticket_number}`} className="group flex min-h-11 flex-col items-start gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="break-all text-base font-bold text-slate-950">{r.ticket_number}</p>
