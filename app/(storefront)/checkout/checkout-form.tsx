@@ -454,7 +454,7 @@ export function CheckoutForm({
             !selectedProvider) ||
           (fulfillmentType === "delivery" && courierDeliveryMode === "home_delivery" && isAuthenticated && addresses.length === 0)
         }
-        className="min-h-14 w-full rounded-xl bg-[#102b49] px-8 py-4 text-base font-extrabold text-white shadow-[0_14px_28px_-14px_rgba(9,26,49,0.65)] transition hover:bg-[#17446b]"
+        className="min-h-14 w-full rounded-xl bg-brand-700 px-8 py-4 text-base font-extrabold text-white shadow-[0_14px_28px_-14px_rgba(29,78,216,0.38)] transition hover:bg-brand-800"
       >
         Place order
       </Button>
