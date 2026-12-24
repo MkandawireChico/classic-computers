@@ -2,43 +2,44 @@ import Link from "next/link";
 import { getBusinessInfo } from "@/lib/data/site-settings";
 import { getCurrentUser } from "@/lib/auth/current-user";
 
-const FOOTER_GROUPS = [
-  {
-    title: "Shop",
-    links: [
-      { href: "/shop", label: "All products" },
-      { href: "/shop?q=laptop", label: "Laptops" },
-      { href: "/shop?q=desktop", label: "Desktop computers" },
-      { href: "/shop?q=printer", label: "Printers & accessories" },
-      { href: "/student-deals", label: "Student deals" },
-    ],
-  },
-  {
-    title: "Services",
-    links: [
-      { href: "/repairs", label: "Repairs & support" },
-      { href: "/repairs/track", label: "Track a repair" },
-      { href: "/rentals", label: "Equipment rentals" },
-      { href: "/corporate", label: "Business & institutional supply" },
-    ],
-  },
-  {
-    title: "Help",
-    links: [
-      { href: "/contact", label: "Contact us" },
-      { href: "/faq", label: "FAQs" },
-      { href: "/delivery", label: "Delivery & collection" },
-      { href: "/warranty", label: "Warranty" },
-      { href: "/returns", label: "Returns & refunds" },
-      { href: user ? "/account" : "/sign-in", label: "My account & orders" },
-      { href: "/privacy", label: "Privacy" },
-      { href: "/terms", label: "Terms" },
-    ],
-  },
-];
+
 
 export async function SiteFooter() {
   const [businessInfo, user] = await Promise.all([getBusinessInfo(), getCurrentUser()]);
+  const FOOTER_GROUPS = [
+    {
+      title: "Shop",
+      links: [
+        { href: "/shop", label: "All products" },
+        { href: "/shop?q=laptop", label: "Laptops" },
+        { href: "/shop?q=desktop", label: "Desktop computers" },
+        { href: "/shop?q=printer", label: "Printers & accessories" },
+        { href: "/student-deals", label: "Student deals" },
+      ],
+    },
+    {
+      title: "Services",
+      links: [
+        { href: "/repairs", label: "Repairs & support" },
+        { href: "/repairs/track", label: "Track a repair" },
+        { href: "/rentals", label: "Equipment rentals" },
+        { href: "/corporate", label: "Business & institutional supply" },
+      ],
+    },
+    {
+      title: "Help",
+      links: [
+        { href: "/contact", label: "Contact us" },
+        { href: "/faq", label: "FAQs" },
+        { href: "/delivery", label: "Delivery & collection" },
+        { href: "/warranty", label: "Warranty" },
+        { href: "/returns", label: "Returns & refunds" },
+        { href: user ? "/account" : "/sign-in", label: "My account & orders" },
+        { href: "/privacy", label: "Privacy" },
+        { href: "/terms", label: "Terms" },
+      ],
+    },
+  ];
   const contactPhones = [
     ...new Set(
       [businessInfo?.phone, businessInfo?.phone_alt].filter(
